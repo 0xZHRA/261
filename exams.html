@@ -22,7 +22,99 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <style>
+        :root { --accent-primary: #2563EB; --bg-card: #FFFFFF; --bg-subtle: #EDF1F7; --paper-ink: #0F172A; --border-subtle: #E2E8F0; --font-sans: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; --font-mono: 'JetBrains Mono', monospace; --font-scale: 1; }
         body { font-family: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; background: #F4F6F9; color: #0F172A; margin: 0; padding: 0; }
+
+/* Structured Exam Question & Sub-Part Layout */
+.q-card .badge-qnum,
+.badge-qnum {
+    background: var(--accent-primary) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--accent-primary) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+}
+.q-stem-setup {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    line-height: 1.65;
+    color: var(--paper-ink);
+    margin: 2px 0 12px 0;
+}
+.q-ask-prompt {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--paper-ink);
+    margin: 12px 0 12px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.05);
+    border-inline-start: 3px solid var(--accent-primary);
+}
+[data-theme="dark"] .q-ask-prompt {
+    background: rgba(59, 130, 246, 0.11);
+}
+.exam-parts-box {
+    margin: 12px 0 14px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-subtle, #f4f6f9);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-parts-title {
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--accent-primary, #2563eb);
+    margin-bottom: 10px;
+}
+.exam-parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 16px;
+}
+.exam-part-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: calc(15.5px * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--paper-ink, #0f172a);
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-part-badge {
+    font-weight: 800;
+    color: var(--accent-primary, #2563eb);
+    font-family: var(--font-mono, monospace);
+    font-size: calc(13.5px * var(--font-scale, 1));
+    flex: none;
+}
+.exam-part-body {
+    min-width: 0;
+    word-break: break-word;
+}
+.ans-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+.ans-part-chip {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: calc(14.5px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
         .toolbar { position: sticky; top: 0; z-index: 20; background: #0F172A; color: #F8FAFC; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-family: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
         .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .btn { background: #1E293B; color: #fff; border: 1px solid #334155; padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: none; }
@@ -93,6 +185,217 @@
 
     <script src="ee201_exam2_bank.js"></script>
     <script>
+
+        function stripComponentDumps(s) {
+            let out = '';
+            let i = 0;
+            let inMath = false;
+            while (i < s.length) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    out += s[i];
+                    i++;
+                    continue;
+                }
+                if (s[i] === '(' && !inMath) {
+                    let depth = 1;
+                    let j = i + 1;
+                    let innerDollars = 0;
+                    while (j < s.length && depth > 0) {
+                        if (s[j] === '$') innerDollars++;
+                        else if (s[j] === '(') depth++;
+                        else if (s[j] === ')') depth--;
+                        j++;
+                    }
+                    if (depth === 0) {
+                        const inner = s.slice(i + 1, j - 1);
+                        const sepCheck = inner.replace(/\\,/g, ' ');
+                        const hasSep = /[,;]|\\parallel|\[dot|\bwith\b/i.test(sepCheck);
+                        const hasComp = /\\Omega|\\text\{\s*(?:V|A|mA|H|mH|F|nF|mF|k?\\Omega)|\\mu\\text\{F\}|\\uparrow|\\downarrow|\\leftarrow|\\rightarrow|\\parallel|CCVS|CCCS|VCCS|VCVS|shunt|bottom wire|top arms/i.test(inner);
+                        const hasNumUnit = /\d[\d.,\s\\]*(?:\\Omega|k\\Omega|mA|mH|uF|nF|mF|\bV\b|\bA\b|\bH\b|\bF\b)/.test(sepCheck);
+                        const low = inner.trim().toLowerCase();
+                        const keep = /^(in |hint:|where |note |note:|make-before|version|\$\+\$|if |and doubling|passive sign|values in|given |both |all |check |across |pointing )/.test(low);
+                        if (!keep && innerDollars % 2 === 0 && inner.length > 16 && hasSep && (hasComp || hasNumUnit)) {
+                            i = j;
+                            continue;
+                        }
+                    }
+                }
+                out += s[i];
+                i++;
+            }
+            return out.replace(/\s+([,.:;?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+        }
+
+        function splitSentencesOutsideMath(s) {
+            const sents = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                const ch = s[i];
+                if (ch === '$') inMath = !inMath;
+                cur += ch;
+                if (!inMath && (ch === '.' || ch === '?') && i + 1 < s.length && s[i + 1] === ' ') {
+                    const tail = cur.slice(-5);
+                    if (!/(?:e\.g\.|i\.e\.|Eq\.|Ex\.|No\.|vs\.)$/.test(tail)) {
+                        sents.push(cur.trim());
+                        cur = '';
+                        i++;
+                    }
+                }
+            }
+            if (cur.trim()) sents.push(cur.trim());
+            return sents;
+        }
+
+        function findPartMarkersOutsideMath(s) {
+            const markers = [];
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    continue;
+                }
+                if (!inMath && s[i] === '(' && (i === 0 || ' \t:;'.includes(s[i - 1]))) {
+                    const m = s.slice(i).match(/^\(([a-h]|[1-8]|iv|iii|ii|i)\)\s+/);
+                    if (m) {
+                        markers.push({ start: i, bodyStart: i + m[0].length, label: m[1] });
+                        i += m[0].length - 1;
+                    }
+                }
+            }
+            return markers;
+        }
+
+        function capExamWord(s) {
+            const trimmed = (s || '').trim();
+            if (/^[a-z]{2}/.test(trimmed)) {
+                return trimmed[0].toUpperCase() + trimmed.slice(1);
+            }
+            return trimmed;
+        }
+
+        function parseExamQuestion(q) {
+            let txt = (q.question || '').replace(/^Textbook (?:Syllabus )?(?:Problem|Example|Concept Check) [^:]+:\s*/, '').trim();
+            const hasFig = Boolean(q.figure);
+            if (hasFig) txt = stripComponentDumps(txt);
+
+            const markers = findPartMarkersOutsideMath(txt);
+            const seqSets = [
+                ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+                ['1', '2', '3', '4', '5', '6', '7', '8'],
+                ['i', 'ii', 'iii', 'iv']
+            ];
+            let chosen = null;
+            for (const seq of seqSets) {
+                const hits = [];
+                let want = 0;
+                for (const mk of markers) {
+                    if (want < seq.length && mk.label === seq[want]) {
+                        hits.push(mk);
+                        want++;
+                    }
+                }
+                if (hits.length >= 2) {
+                    chosen = hits;
+                    break;
+                }
+            }
+
+            if (chosen) {
+                const before = txt.slice(0, chosen[0].start).trim();
+                let setup = before;
+                let heading = 'Find each of the following:';
+                if (before.endsWith(':')) {
+                    const sents = splitSentencesOutsideMath(before);
+                    if (sents.length >= 2) {
+                        setup = sents.slice(0, -1).join(' ').trim();
+                        heading = sents[sents.length - 1].trim();
+                    } else {
+                        const mTail = before.match(/^(.*?,\s*)(find[^:]*:|observes:)$/i);
+                        if (mTail) {
+                            setup = mTail[1].replace(/,\s*$/, '').trim() + '.';
+                            heading = capExamWord(mTail[2]);
+                        } else if (/^(find|determine|calculate|write|derive)/i.test(before)) {
+                            setup = '';
+                            heading = capExamWord(before);
+                        } else if (/^(for|in|consider)\s/i.test(before)) {
+                            setup = before.replace(/:$/, '') + ', find:';
+                            heading = 'Required:';
+                        } else {
+                            setup = '';
+                            heading = before;
+                        }
+                    }
+                }
+                const parts = chosen.map((mk, idx) => {
+                    const end = idx + 1 < chosen.length ? chosen[idx + 1].start : txt.length;
+                    let body = txt.slice(mk.bodyStart, end).trim();
+                    body = body.replace(/[\s;,]*(?:,\s*and|;\s*and|\band\b)?\s*$/, '').trim();
+                    return { label: mk.label, body };
+                });
+
+                let ask = '';
+                const last = parts[parts.length - 1];
+                const lastSents = splitSentencesOutsideMath(last.body);
+                if (lastSents.length >= 2 && /[:?]$/.test(lastSents[lastSents.length - 1])) {
+                    last.body = lastSents.slice(0, -1).join(' ').replace(/[;.,\s]+$/, '');
+                    ask = lastSents[lastSents.length - 1];
+                } else {
+                    last.body = last.body.replace(/\.\s*$/, '');
+                }
+                parts.forEach(p => { p.body = capExamWord(p.body); });
+                return { setup, heading, parts, ask };
+            }
+
+            const sents = splitSentencesOutsideMath(txt);
+            if (sents.length >= 2 && hasFig) {
+                return { setup: sents.slice(0, -1).join(' '), heading: '', parts: [], ask: sents[sents.length - 1] };
+            }
+            return { setup: hasFig ? txt : '', heading: '', parts: [], ask: hasFig ? '' : txt };
+        }
+
+        function renderExamQuestionBodyHtml(q, figHtml) {
+            const p = parseExamQuestion(q);
+            const setupHtml = p.setup ? `<div class="q-stem-setup">${p.setup}</div>` : '';
+            let partsHtml = '';
+            if (p.parts && p.parts.length) {
+                const rows = p.parts.map(pt =>
+                    `<div class="exam-part-row"><span class="exam-part-badge">(${pt.label})</span><div class="exam-part-body">${pt.body}</div></div>`
+                ).join('');
+                partsHtml = `<div class="exam-parts-box"><div class="exam-parts-title">${p.heading}</div><div class="exam-parts-grid">${rows}</div></div>`;
+            }
+            const askHtml = p.ask ? `<div class="q-ask-prompt">${p.ask}</div>` : '';
+            return `${setupHtml}${figHtml || ''}${partsHtml}${askHtml}`;
+        }
+
+        function formatOfficialAnswerHtml(ans) {
+            const raw = String(ans || '').trim();
+            if (!raw) return '';
+            const chunks = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < raw.length; i++) {
+                const ch = raw[i];
+                if (ch === '$') inMath = !inMath;
+                if (!inMath && ch === ';') {
+                    chunks.push(cur.trim());
+                    cur = '';
+                    while (i + 1 < raw.length && /[\s\\quad]/.test(raw.slice(i + 1, i + 7))) {
+                        if (raw.startsWith('\\quad', i + 1)) { i += 5; continue; }
+                        if (/\s/.test(raw[i + 1])) { i++; continue; }
+                        break;
+                    }
+                    continue;
+                }
+                cur += ch;
+            }
+            if (cur.trim()) chunks.push(cur.trim());
+            const valid = chunks.length >= 2 && chunks.every(c => (c.match(/\$/g) || []).length % 2 === 0);
+            if (!valid) return raw;
+            return `<div class="ans-parts-list">${chunks.map(c => `<div class="ans-part-chip">${c}</div>`).join('')}</div>`;
+        }
+
         let QS = [];
         function renderMathNow(el) {
             if (typeof renderMathInElement === 'function') {
@@ -148,19 +451,22 @@
                 title = 'Master Verified Archive (All 168 Questions)';
             }
             const prep = list.map((q, i) => ({ q, n: i + 1, res: scramble(q.choices, q.correct_answer, scram, i + 11) }));
-            const qHtml = prep.map(({ q, n, res }) => `
+            const qHtml = prep.map(({ q, n, res }) => {
+                const fig = q.figure ? `<div class="q-fig"><img src="${q.figure}" alt="${q.id}"></div>` : '';
+                const examBody = renderExamQuestionBodyHtml(q, fig);
+                return `
                 <div class="q-block">
                     <div class="q-head">
                         <span><strong>Question ${n}</strong> · ${q.id} (${q.term} · ${q.source_type})</span>
                         <span>Sec ${q.section} · ${q.format.toUpperCase()}</span>
                     </div>
-                    <div>${q.question}</div>
-                    ${q.figure ? `<div class="q-fig"><img src="${q.figure}" alt="${q.id}"></div>` : ''}
+                    ${examBody}
                     ${q.format === 'mcq'
                         ? `<div class="choices">${res.items.map(c => `<div><strong>(${c.letter})</strong> ${c.t}</div>`).join('')}</div>`
                         : `<div class="workspace-box">Work Space — Show all node equations / initial &amp; final values</div>`
                     }
-                </div>`).join('');
+                </div>`;
+            }).join('');
 
             const keyRows = prep.map(({ q, n, res }) => `
                 <tr>

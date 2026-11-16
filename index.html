@@ -3024,7 +3024,6 @@ div.choice-btn {
 }
 
 html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
 }
 body {
@@ -3033,32 +3032,18 @@ body {
     font-family: var(--font-sans) !important;
     font-size: calc(15.5px * var(--font-scale, 1));
     line-height: 1.6;
-    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Smooth Animations */
-@keyframes cardFadeUp {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@keyframes drawerDrop {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+/* Crisp Minimalist Transitions */
 @keyframes zoomFadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-/* Full-Screen Container & Navbar Controls */
+/* Full-Screen Container & Navbar Controls (No expensive backdrop-blur on Android tablets) */
 .top-nav-bar {
-    background: rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg-card) !important;
     border-bottom: 1px solid var(--border-subtle) !important;
-}
-[data-theme="dark"] .top-nav-bar {
-    background: rgba(17, 24, 39, 0.88) !important;
 }
 .nav-inner-container {
     max-width: 100% !important;
@@ -3083,7 +3068,7 @@ body {
     font-family: var(--font-sans);
     font-size: 12.5px !important;
     padding: 5px 10px !important;
-    transition: all 0.18s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 .nav-right {
     display: flex !important;
@@ -3121,7 +3106,6 @@ body {
     margin: 0 auto !important;
     padding: 16px clamp(14px, 2.2vw, 34px) 64px !important;
     box-sizing: border-box !important;
-    transition: max-width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.centered-reader .main-wrapper {
     --portal-max-width: 1140px;
@@ -3182,7 +3166,6 @@ body.centered-reader .main-wrapper {
     padding: 16px 20px;
     margin-bottom: 16px;
     box-shadow: var(--shadow-sm);
-    animation: drawerDrop 0.22s ease;
 }
 .blueprint-drawer.open {
     display: block;
@@ -3199,7 +3182,7 @@ body.centered-reader .main-wrapper {
     border-radius: 12px;
     padding: 10px 14px;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
     text-align: left;
     font-family: var(--font-sans);
 }
@@ -3280,12 +3263,25 @@ body.centered-reader .main-wrapper {
     object-fit: contain;
 }
 
-/* Notes 2-Column Responsive Study Layout */
+/* Notes 2-Column Responsive Study Layout (Collapsible Left Sidebar) */
 .notes-layout-grid {
     display: grid;
     grid-template-columns: 268px minmax(0, 1fr);
     gap: 20px;
     align-items: start;
+}
+.notes-layout-grid.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+}
+.notes-layout-grid.sidebar-collapsed .notes-sidebar {
+    display: none !important;
+}
+.sidebar-toggle-chip {
+    background: rgba(37, 99, 235, 0.08) !important;
+    color: var(--accent-primary) !important;
+    border: 1px solid rgba(37, 99, 235, 0.24) !important;
+    font-weight: 700 !important;
 }
 .notes-sidebar {
     position: sticky;
@@ -3383,7 +3379,7 @@ body.centered-reader .main-wrapper {
     padding: 6px 12px;
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 .chapter-mode-btn.active {
     background: var(--bg-card);
@@ -3394,7 +3390,6 @@ body.centered-reader .main-wrapper {
 .ee-note-view {
     border-radius: 16px !important;
     padding: 24px 28px !important;
-    animation: cardFadeUp 0.25s ease;
     content-visibility: visible !important;
 }
 .ee-note-view .card-title {
@@ -3632,7 +3627,7 @@ body.centered-reader .main-wrapper {
     color: var(--text-secondary);
     cursor: pointer;
     min-height: 34px;
-    transition: all 0.16s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .preset-pill:hover {
     border-color: var(--accent-primary);
@@ -3647,7 +3642,6 @@ body.centered-reader .main-wrapper {
 #advancedFiltersDrawer {
     display: none;
     border-top: 1px solid var(--border-subtle);
-    animation: drawerDrop 0.2s ease;
 }
 #advancedFiltersDrawer.open {
     display: block;
@@ -3687,8 +3681,6 @@ body.centered-reader .main-wrapper {
     padding: 22px 26px !important;
     margin-bottom: 18px !important;
     box-shadow: var(--shadow-sm) !important;
-    animation: cardFadeUp 0.24s ease;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .q-card.paper-sheet:hover {
     border-color: var(--border-strong) !important;
@@ -3758,13 +3750,11 @@ body.centered-reader .main-wrapper {
     font-size: calc(15.5px * var(--font-scale, 1)) !important;
     text-align: left;
     cursor: pointer;
-    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease !important;
 }
 .choice-btn:hover {
     border-color: var(--accent-primary) !important;
     background: var(--bg-card) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
 }
 .choice-letter {
     flex: none !important;
@@ -4018,6 +4008,97 @@ body.centered-reader .main-wrapper {
     }
 }
 
+
+/* Structured Exam Question & Sub-Part Layout */
+.q-card .badge-qnum,
+.badge-qnum {
+    background: var(--accent-primary) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--accent-primary) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+}
+.q-stem-setup {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    line-height: 1.65;
+    color: var(--paper-ink);
+    margin: 2px 0 12px 0;
+}
+.q-ask-prompt {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--paper-ink);
+    margin: 12px 0 12px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.05);
+    border-inline-start: 3px solid var(--accent-primary);
+}
+[data-theme="dark"] .q-ask-prompt {
+    background: rgba(59, 130, 246, 0.11);
+}
+.exam-parts-box {
+    margin: 12px 0 14px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-subtle, #f4f6f9);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-parts-title {
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--accent-primary, #2563eb);
+    margin-bottom: 10px;
+}
+.exam-parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 16px;
+}
+.exam-part-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: calc(15.5px * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--paper-ink, #0f172a);
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-part-badge {
+    font-weight: 800;
+    color: var(--accent-primary, #2563eb);
+    font-family: var(--font-mono, monospace);
+    font-size: calc(13.5px * var(--font-scale, 1));
+    flex: none;
+}
+.exam-part-body {
+    min-width: 0;
+    word-break: break-word;
+}
+.ans-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+.ans-part-chip {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: calc(14.5px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
     </style>
 </head>
 <body>
@@ -4233,12 +4314,15 @@ body.centered-reader .main-wrapper {
 
         <!-- ==================== NOTES VIEW ==================== -->
         <section id="notesView">
-            <div class="notes-layout-grid">
+            <div class="notes-layout-grid" id="notesLayoutGrid">
                 <aside class="notes-sidebar no-print">
                     <div id="courseMasteryBanner" style="padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
                             <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-primary);">Zero-to-Ready Path</span>
-                            <button class="fx-link" id="btnToggleCh0" onclick="toggleChapter0()" style="font-size:11.5px;">Show Ch. 0 ▼</button>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <button class="fx-link" id="btnToggleCh0" onclick="toggleChapter0()" style="font-size:11.5px;">Show Ch. 0 ▼</button>
+                                <button class="fx-link" id="btnCollapseSidebar" onclick="toggleNotesSidebar()" title="Collapse chapter sidebar" style="font-size:11.5px; font-weight:700;">⟨ Hide</button>
+                            </div>
                         </div>
                         <strong id="courseMasteryHeadline" style="font-size:12.5px; color:var(--text-primary); display:block;">0 / 12 Chapters · 0 / 140 Drills</strong>
                         <div class="stats-bar" style="margin-top:6px;"><span id="courseMasteryBar" style="width:0%;"></span></div>
@@ -4335,6 +4419,7 @@ body.centered-reader .main-wrapper {
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v1">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v1', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v1', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v1', 'practice')">✍️ Practice Stages (7)</button>
@@ -4463,6 +4548,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v2">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v2', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v2', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v2', 'practice')">✍️ Practice Stages (14)</button>
@@ -4597,6 +4683,7 @@ Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \f
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v3">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v3', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v3', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v3', 'practice')">✍️ Practice Stages (14)</button>
@@ -4727,6 +4814,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v4">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v4', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v4', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v4', 'practice')">✍️ Practice Stages (13)</button>
@@ -4858,6 +4946,7 @@ See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v5">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v5', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v5', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v5', 'practice')">✍️ Practice Stages (9)</button>
@@ -4987,6 +5076,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$</div>
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v6">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v6', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v6', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v6', 'practice')">✍️ Practice Stages (9)</button>
@@ -5116,6 +5206,7 @@ $w(t) = \frac{1}{2}(2)(5 - 15e^{-3t})^2 = \mathbf{25 - 150e^{-3t} + 225e^{-6t}\t
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v7">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v7', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v7', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v7', 'practice')">✍️ Practice Stages (15)</button>
@@ -5242,6 +5333,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v8">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v8', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v8', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v8', 'practice')">✍️ Practice Stages (11)</button>
@@ -5373,6 +5465,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v9">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v9', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v9', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v9', 'practice')">✍️ Practice Stages (11)</button>
@@ -5504,6 +5597,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v10">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v10', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v10', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v10', 'practice')">✍️ Practice Stages (9)</button>
@@ -5635,6 +5729,7 @@ Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v11">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v11', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v11', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v11', 'practice')">✍️ Practice Stages (14)</button>
@@ -5764,6 +5859,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a <strong>resisto
                 </div>
                 <div class="body-text">
                     <div class="chapter-mode-bar no-print" id="modeBar_v12">
+                        <button type="button" class="chapter-mode-btn sidebar-toggle-chip" onclick="toggleNotesSidebar()" title="Show or hide the left chapters sidebar"><span class="sidebar-toggle-label">⟨ Hide Sidebar</span></button>
                         <button class="chapter-mode-btn active" data-mode="all" onclick="setChapterMode('v12', 'all')">📖 All-in-One</button>
                         <button class="chapter-mode-btn" data-mode="learn" onclick="setChapterMode('v12', 'learn')">💡 Concept &amp; Walkthrough</button>
                         <button class="chapter-mode-btn" data-mode="practice" onclick="setChapterMode('v12', 'practice')">✍️ Practice Stages (14)</button>
@@ -6153,6 +6249,217 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
 
     <script src="ee201_exam2_bank.js"></script>
     <script>
+
+        function stripComponentDumps(s) {
+            let out = '';
+            let i = 0;
+            let inMath = false;
+            while (i < s.length) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    out += s[i];
+                    i++;
+                    continue;
+                }
+                if (s[i] === '(' && !inMath) {
+                    let depth = 1;
+                    let j = i + 1;
+                    let innerDollars = 0;
+                    while (j < s.length && depth > 0) {
+                        if (s[j] === '$') innerDollars++;
+                        else if (s[j] === '(') depth++;
+                        else if (s[j] === ')') depth--;
+                        j++;
+                    }
+                    if (depth === 0) {
+                        const inner = s.slice(i + 1, j - 1);
+                        const sepCheck = inner.replace(/\\,/g, ' ');
+                        const hasSep = /[,;]|\\parallel|\[dot|\bwith\b/i.test(sepCheck);
+                        const hasComp = /\\Omega|\\text\{\s*(?:V|A|mA|H|mH|F|nF|mF|k?\\Omega)|\\mu\\text\{F\}|\\uparrow|\\downarrow|\\leftarrow|\\rightarrow|\\parallel|CCVS|CCCS|VCCS|VCVS|shunt|bottom wire|top arms/i.test(inner);
+                        const hasNumUnit = /\d[\d.,\s\\]*(?:\\Omega|k\\Omega|mA|mH|uF|nF|mF|\bV\b|\bA\b|\bH\b|\bF\b)/.test(sepCheck);
+                        const low = inner.trim().toLowerCase();
+                        const keep = /^(in |hint:|where |note |note:|make-before|version|\$\+\$|if |and doubling|passive sign|values in|given |both |all |check |across |pointing )/.test(low);
+                        if (!keep && innerDollars % 2 === 0 && inner.length > 16 && hasSep && (hasComp || hasNumUnit)) {
+                            i = j;
+                            continue;
+                        }
+                    }
+                }
+                out += s[i];
+                i++;
+            }
+            return out.replace(/\s+([,.:;?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+        }
+
+        function splitSentencesOutsideMath(s) {
+            const sents = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                const ch = s[i];
+                if (ch === '$') inMath = !inMath;
+                cur += ch;
+                if (!inMath && (ch === '.' || ch === '?') && i + 1 < s.length && s[i + 1] === ' ') {
+                    const tail = cur.slice(-5);
+                    if (!/(?:e\.g\.|i\.e\.|Eq\.|Ex\.|No\.|vs\.)$/.test(tail)) {
+                        sents.push(cur.trim());
+                        cur = '';
+                        i++;
+                    }
+                }
+            }
+            if (cur.trim()) sents.push(cur.trim());
+            return sents;
+        }
+
+        function findPartMarkersOutsideMath(s) {
+            const markers = [];
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    continue;
+                }
+                if (!inMath && s[i] === '(' && (i === 0 || ' \t:;'.includes(s[i - 1]))) {
+                    const m = s.slice(i).match(/^\(([a-h]|[1-8]|iv|iii|ii|i)\)\s+/);
+                    if (m) {
+                        markers.push({ start: i, bodyStart: i + m[0].length, label: m[1] });
+                        i += m[0].length - 1;
+                    }
+                }
+            }
+            return markers;
+        }
+
+        function capExamWord(s) {
+            const trimmed = (s || '').trim();
+            if (/^[a-z]{2}/.test(trimmed)) {
+                return trimmed[0].toUpperCase() + trimmed.slice(1);
+            }
+            return trimmed;
+        }
+
+        function parseExamQuestion(q) {
+            let txt = (q.question || '').replace(/^Textbook (?:Syllabus )?(?:Problem|Example|Concept Check) [^:]+:\s*/, '').trim();
+            const hasFig = Boolean(q.figure);
+            if (hasFig) txt = stripComponentDumps(txt);
+
+            const markers = findPartMarkersOutsideMath(txt);
+            const seqSets = [
+                ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+                ['1', '2', '3', '4', '5', '6', '7', '8'],
+                ['i', 'ii', 'iii', 'iv']
+            ];
+            let chosen = null;
+            for (const seq of seqSets) {
+                const hits = [];
+                let want = 0;
+                for (const mk of markers) {
+                    if (want < seq.length && mk.label === seq[want]) {
+                        hits.push(mk);
+                        want++;
+                    }
+                }
+                if (hits.length >= 2) {
+                    chosen = hits;
+                    break;
+                }
+            }
+
+            if (chosen) {
+                const before = txt.slice(0, chosen[0].start).trim();
+                let setup = before;
+                let heading = 'Find each of the following:';
+                if (before.endsWith(':')) {
+                    const sents = splitSentencesOutsideMath(before);
+                    if (sents.length >= 2) {
+                        setup = sents.slice(0, -1).join(' ').trim();
+                        heading = sents[sents.length - 1].trim();
+                    } else {
+                        const mTail = before.match(/^(.*?,\s*)(find[^:]*:|observes:)$/i);
+                        if (mTail) {
+                            setup = mTail[1].replace(/,\s*$/, '').trim() + '.';
+                            heading = capExamWord(mTail[2]);
+                        } else if (/^(find|determine|calculate|write|derive)/i.test(before)) {
+                            setup = '';
+                            heading = capExamWord(before);
+                        } else if (/^(for|in|consider)\s/i.test(before)) {
+                            setup = before.replace(/:$/, '') + ', find:';
+                            heading = 'Required:';
+                        } else {
+                            setup = '';
+                            heading = before;
+                        }
+                    }
+                }
+                const parts = chosen.map((mk, idx) => {
+                    const end = idx + 1 < chosen.length ? chosen[idx + 1].start : txt.length;
+                    let body = txt.slice(mk.bodyStart, end).trim();
+                    body = body.replace(/[\s;,]*(?:,\s*and|;\s*and|\band\b)?\s*$/, '').trim();
+                    return { label: mk.label, body };
+                });
+
+                let ask = '';
+                const last = parts[parts.length - 1];
+                const lastSents = splitSentencesOutsideMath(last.body);
+                if (lastSents.length >= 2 && /[:?]$/.test(lastSents[lastSents.length - 1])) {
+                    last.body = lastSents.slice(0, -1).join(' ').replace(/[;.,\s]+$/, '');
+                    ask = lastSents[lastSents.length - 1];
+                } else {
+                    last.body = last.body.replace(/\.\s*$/, '');
+                }
+                parts.forEach(p => { p.body = capExamWord(p.body); });
+                return { setup, heading, parts, ask };
+            }
+
+            const sents = splitSentencesOutsideMath(txt);
+            if (sents.length >= 2 && hasFig) {
+                return { setup: sents.slice(0, -1).join(' '), heading: '', parts: [], ask: sents[sents.length - 1] };
+            }
+            return { setup: hasFig ? txt : '', heading: '', parts: [], ask: hasFig ? '' : txt };
+        }
+
+        function renderExamQuestionBodyHtml(q, figHtml) {
+            const p = parseExamQuestion(q);
+            const setupHtml = p.setup ? `<div class="q-stem-setup">${p.setup}</div>` : '';
+            let partsHtml = '';
+            if (p.parts && p.parts.length) {
+                const rows = p.parts.map(pt =>
+                    `<div class="exam-part-row"><span class="exam-part-badge">(${pt.label})</span><div class="exam-part-body">${pt.body}</div></div>`
+                ).join('');
+                partsHtml = `<div class="exam-parts-box"><div class="exam-parts-title">${p.heading}</div><div class="exam-parts-grid">${rows}</div></div>`;
+            }
+            const askHtml = p.ask ? `<div class="q-ask-prompt">${p.ask}</div>` : '';
+            return `${setupHtml}${figHtml || ''}${partsHtml}${askHtml}`;
+        }
+
+        function formatOfficialAnswerHtml(ans) {
+            const raw = String(ans || '').trim();
+            if (!raw) return '';
+            const chunks = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < raw.length; i++) {
+                const ch = raw[i];
+                if (ch === '$') inMath = !inMath;
+                if (!inMath && ch === ';') {
+                    chunks.push(cur.trim());
+                    cur = '';
+                    while (i + 1 < raw.length && /[\s\\quad]/.test(raw.slice(i + 1, i + 7))) {
+                        if (raw.startsWith('\\quad', i + 1)) { i += 5; continue; }
+                        if (/\s/.test(raw[i + 1])) { i++; continue; }
+                        break;
+                    }
+                    continue;
+                }
+                cur += ch;
+            }
+            if (cur.trim()) chunks.push(cur.trim());
+            const valid = chunks.length >= 2 && chunks.every(c => (c.match(/\$/g) || []).length % 2 === 0);
+            if (!valid) return raw;
+            return `<div class="ans-parts-list">${chunks.map(c => `<div class="ans-part-chip">${c}</div>`).join('')}</div>`;
+        }
+
         const VALID_KEYS = ['pass', 'pine', 'full'];
         const KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
         let cloudSyncTimeout = null;
@@ -6333,6 +6640,8 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             fontScale: 1.08,
             focusMode: false,
             chapterMode: {},
+            renderedNoteStages: new Set(),
+            searchTimer: null,
             selectedSections: new Set(),
             selectedTerms: new Set(),
             status: 'ALL',
@@ -6398,10 +6707,22 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             document.getElementById('tabNotes').classList.toggle('active', tab === 'notes');
             document.getElementById('tabVideos').classList.toggle('active', tab === 'videos');
             document.getElementById('tabExamBank').classList.toggle('active', tab === 'exambank');
-            if (tab === 'exambank') renderMathOnElement(document.getElementById('exambankView'));
+            if (tab === 'videos') {
+                const vEl = document.getElementById('videosView');
+                if (vEl && vEl.dataset.mathDone !== '1') {
+                    renderMathOnElement(vEl);
+                    vEl.dataset.mathDone = '1';
+                }
+            }
+            if (tab === 'exambank') {
+                const exEl = document.getElementById('viewPractice');
+                if (exEl && exEl.dataset.mathDone !== '1') {
+                    renderMathOnElement(exEl);
+                    exEl.dataset.mathDone = '1';
+                }
+            }
             if (tab === 'notes') {
-                renderNoteDrawers();
-                renderMathOnElement(document.getElementById('notesView'));
+                ensureNoteStagesRendered(APP.activeView);
             }
         }
 
@@ -6528,6 +6849,31 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             if (modal) modal.classList.remove('open');
         }
 
+        function applyNotesSidebarPref(collapsed) {
+            const grid = document.getElementById('notesLayoutGrid');
+            if (grid) grid.classList.toggle('sidebar-collapsed', collapsed);
+            try { localStorage.setItem('ee201_notes_sidebar_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+            document.querySelectorAll('.sidebar-toggle-label').forEach(el => {
+                el.textContent = collapsed ? '☰ Show Chapters' : '⟨ Hide Sidebar';
+            });
+            document.querySelectorAll('.sidebar-toggle-chip').forEach(btn => {
+                btn.classList.toggle('active', collapsed);
+            });
+        }
+
+        function initNotesSidebarPref() {
+            let collapsed = false;
+            try { collapsed = localStorage.getItem('ee201_notes_sidebar_collapsed') === '1'; } catch (e) {}
+            applyNotesSidebarPref(collapsed);
+        }
+
+        function toggleNotesSidebar() {
+            const grid = document.getElementById('notesLayoutGrid');
+            if (!grid) return;
+            const willCollapse = !grid.classList.contains('sidebar-collapsed');
+            applyNotesSidebarPref(willCollapse);
+        }
+
         function initChapter0Pref() {
             const showExplicit = localStorage.getItem('ee201_hide_ch0') === '0';
             const host = document.getElementById('chapter0Host');
@@ -6544,9 +6890,9 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             host.style.display = willHide ? 'none' : 'block';
             try { localStorage.setItem('ee201_hide_ch0', willHide ? '1' : '0'); } catch (e) {}
             if (btn) btn.textContent = willHide ? 'Show Ch. 0 ▼' : 'Hide Ch. 0 ▲';
-            if (!willHide) {
+            if (!willHide && host.dataset.mathDone !== '1') {
                 renderMathOnElement(host);
-                host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                host.dataset.mathDone = '1';
             }
         }
 
@@ -6564,15 +6910,15 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                 c.classList.toggle('active', c.dataset.view === vid);
             });
             refreshChapterMastery(vid);
+            ensureNoteStagesRendered(vid);
             setChapterMode(vid, APP.chapterMode[vid] || 'all');
             const target = document.getElementById('note_' + vid);
             if (target) {
-                renderMathOnElement(target);
-                if (scrollTop) {
-                    const nav = document.getElementById('notesTeleportChips');
-                    if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (target.dataset.mathDone !== '1') {
+                    renderMathOnElement(target);
+                    target.dataset.mathDone = '1';
                 }
+                if (scrollTop) window.scrollTo(0, 0);
             }
             if (updateUrl) {
                 try {
@@ -6628,7 +6974,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             APP.scrambleOn = true;
             document.getElementById('scrambleStateLabel').textContent = 'ON';
             document.getElementById('presetScramble').classList.add('active');
-            renderPracticeView();
+            refreshSingleCard(qid, null);
             if (!wasScramble) showToast('Options scrambled for active recall!');
         }
 
@@ -6689,6 +7035,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             if (!confirm('Reset all solved progress and bookmarks?')) return;
             APP.progress = {};
             APP.bookmarks = new Set();
+            APP.renderedNoteStages.clear();
             saveProgress();
             updateStatsStrip();
             renderPracticeView();
@@ -6719,7 +7066,31 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             if (APP.bookmarks.has(qid)) APP.bookmarks.delete(qid);
             else APP.bookmarks.add(qid);
             saveProgress();
-            renderPracticeView();
+            if (APP.status === 'BOOKMARKED') renderPracticeView();
+            else refreshSingleCard(qid, null);
+        }
+
+        function refreshSingleCard(qid, targetHostId) {
+            const qObj = APP.questions.find(x => x.id === qid);
+            if (!qObj) return;
+            if (targetHostId) {
+                const el = document.getElementById(targetHostId);
+                if (el) {
+                    el.innerHTML = buildQuestionCardHtml(qObj, 1, 1, { compactNote: true, hostId: targetHostId });
+                    renderMathOnElement(el);
+                }
+                return;
+            }
+            const cardEl = document.querySelector(`#questionsContainer article[data-qid="${qid}"]`);
+            if (cardEl && APP.status === 'ALL') {
+                const idx = APP.filtered.findIndex(x => x.id === qid);
+                const pageIdx = idx >= 0 ? idx + 1 : 1;
+                cardEl.outerHTML = buildQuestionCardHtml(qObj, pageIdx, APP.filtered.length || 1);
+                const updated = document.querySelector(`#questionsContainer article[data-qid="${qid}"]`);
+                if (updated) renderMathOnElement(updated);
+            } else {
+                renderPracticeView();
+            }
         }
 
         function answerMcq(qid, chosenOrigLetter, dispLetter, correctDispLetter, targetHostId) {
@@ -6728,15 +7099,8 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             saveProgress();
             const qObj = APP.questions.find(x => x.id === qid);
             updateStatsStrip();
-            if (targetHostId) {
-                const el = document.getElementById(targetHostId);
-                if (qObj && el) {
-                    el.innerHTML = buildQuestionCardHtml(qObj, 1, 1, { compactNote: true, hostId: targetHostId });
-                    renderMathOnElement(el);
-                }
-            } else {
-                renderPracticeView();
-            }
+            refreshSingleCard(qid, targetHostId);
+            if (!targetHostId && qObj) APP.renderedNoteStages.delete(qObj.view_id);
             if (qObj) refreshChapterMastery(qObj.view_id);
             refreshCourseMasteryBanner();
         }
@@ -6746,15 +7110,8 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             saveProgress();
             const qObj = APP.questions.find(x => x.id === qid);
             updateStatsStrip();
-            if (targetHostId) {
-                const el = document.getElementById(targetHostId);
-                if (qObj && el) {
-                    el.innerHTML = buildQuestionCardHtml(qObj, 1, 1, { compactNote: true, hostId: targetHostId });
-                    renderMathOnElement(el);
-                }
-            } else {
-                renderPracticeView();
-            }
+            refreshSingleCard(qid, targetHostId);
+            if (!targetHostId && qObj) APP.renderedNoteStages.delete(qObj.view_id);
             if (qObj) refreshChapterMastery(qObj.view_id);
             refreshCourseMasteryBanner();
         }
@@ -6764,17 +7121,29 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             saveProgress();
             const qObj = APP.questions.find(x => x.id === qid);
             updateStatsStrip();
-            if (targetHostId) {
-                const el = document.getElementById(targetHostId);
-                if (qObj && el) {
-                    el.innerHTML = buildQuestionCardHtml(qObj, 1, 1, { compactNote: true, hostId: targetHostId });
-                    renderMathOnElement(el);
-                }
-            } else {
-                renderPracticeView();
-            }
+            refreshSingleCard(qid, targetHostId);
+            if (!targetHostId && qObj) APP.renderedNoteStages.delete(qObj.view_id);
             if (qObj) refreshChapterMastery(qObj.view_id);
             refreshCourseMasteryBanner();
+        }
+
+        function buildSolutionContentHtml(q, correctDispLetter) {
+            const bref = q.book_reference || {};
+            const ansHtml = q.format === 'mcq'
+                ? (correctDispLetter || q.correct_answer)
+                : formatOfficialAnswerHtml(q.correct_answer);
+            return `
+                <div class="book-ref-box">
+                    <strong>📘 Textbook Reference (Nilsson &amp; Riedel 10th Ed):</strong>
+                    ${bref.chapter || ''}, ${bref.section || ''} — <em>${bref.concept || ''}</em>
+                    · <strong>Worked Example:</strong> ${bref.example || ''}
+                    · <strong>Similar Problem:</strong> ${bref.similar_problem || ''} (${bref.tb_pages || ''})
+                </div>
+                <div class="intuition-box">
+                    <strong>💡 Zero-to-Ready Intuition:</strong> ${q.beginner_intuition}
+                </div>
+                <div class="sol-verified-badge">Official Answer: ${ansHtml}</div>
+                <div>${q.solution}</div>`;
         }
 
         function toggleAccordion(btn) {
@@ -6782,6 +7151,14 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             const content = box.querySelector('.sol-accordion-content');
             const chev = box.querySelector('.sol-chevron');
             const open = !content.classList.contains('open');
+            if (open && content.dataset.rendered !== '1') {
+                const qid = content.dataset.qid;
+                const qObj = APP.questions.find(x => x.id === qid);
+                if (qObj) {
+                    content.innerHTML = buildSolutionContentHtml(qObj, content.dataset.correctLetter);
+                    content.dataset.rendered = '1';
+                }
+            }
             content.classList.toggle('open', open);
             if (chev) chev.classList.toggle('rotate-open', open);
             if (open) renderMathOnElement(content);
@@ -6791,7 +7168,10 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             const el = document.getElementById('wans_' + id);
             if (el) {
                 el.classList.toggle('open');
-                renderMathOnElement(el);
+                if (el.classList.contains('open') && el.dataset.mathDone !== '1') {
+                    renderMathOnElement(el);
+                    el.dataset.mathDone = '1';
+                }
             }
         }
 
@@ -6818,6 +7198,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             } else {
                 const okCls = prog && prog.correct ? ' ok-active' : '';
                 const errCls = prog && !prog.correct ? ' err-active' : '';
+                const writtenAnsHtml = formatOfficialAnswerHtml(q.correct_answer);
                 interactionHtml = `
                 <div class="written-selfcheck">
                     <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Written Exam Problem — Work it out on paper, then verify:</div>
@@ -6827,26 +7208,30 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                         <button class="btn-written${errCls}" onclick="markWritten('${q.id}', false, ${hostArg})">↺ Needs Review</button>
                     </div>
                     <div class="written-ans-reveal" id="wans_${q.id}_${opts.compactNote ? 'n' : 'p'}">
-                        <strong>Verified Official Answer:</strong> ${q.correct_answer}
+                        <strong>Verified Official Answer:</strong> ${writtenAnsHtml}
                     </div>
                 </div>`;
             }
 
             const figHtml = q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id} circuit figure" loading="lazy"></div>` : '';
+            const examBodyHtml = renderExamQuestionBodyHtml(q, figHtml);
             const coreHwBadge = q.is_core_hw ? `<span class="badge-corehw" title="Core 80% Blueprint (Term 261 HW3/HW4)">⭐ Core 80% HW</span>` : '';
             const gapBadge = q.hw_gap ? `<span class="badge-hwgap" title="${(q.hw_gap_tag || '').replace(/"/g, '&quot;')}">⚡ 20% Outside HW3/4</span>` : '';
             const slotBadge = q.written_slot ? `<span class="badge-slot">${q.written_slot.toUpperCase()}</span>` : '';
-            const bref = q.book_reference || {};
+            const qnumBadge = opts.compactNote ? '' : `<span class="badge-qnum">Question ${pageIdx}</span>`;
+
+            const cardDomId = opts.hostId ? `${opts.hostId}_card` : `card_${q.id}`;
 
             return `
-            <article class="q-card paper-sheet" id="card_${q.id}" data-qid="${q.id}">
+            <article class="q-card paper-sheet" id="${cardDomId}" data-qid="${q.id}">
                 <div class="paper-pagehead">
                     <span>KFUPM · EE 201: Electric Circuits I · Major Exam II Bank</span>
                     <span class="paper-pagehead-end">${opts.compactNote ? 'Sec ' + q.section : 'Item ' + pageIdx + ' of ' + totalCount} · ${q.format.toUpperCase()}</span>
                 </div>
                 <div class="q-card-header">
                     <div class="q-meta-badges">
-                        <span class="badge-term">${q.term} · ${q.number}</span>
+                        ${qnumBadge}
+                        <span class="badge-term">${q.id}</span>
                         <span class="badge-section">Sec ${q.section}</span>
                         <span class="badge-topic">${q.topic}</span>
                         ${coreHwBadge}
@@ -6860,27 +7245,14 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                         <button class="btn-share" onclick="copyQuestionForChatGPT('${q.id}')" title="Copy prompt for ChatGPT">📋</button>
                     </div>
                 </div>
-                <div class="q-body-text"><span class="q-num">Q${pageIdx} (${q.id}):</span> ${q.question}</div>
-                ${figHtml}
+                ${examBodyHtml}
                 ${interactionHtml}
                 <div class="accordion-box">
                     <button class="sol-accordion-trigger" onclick="toggleAccordion(this)">
                         <span class="sol-chevron">▶</span>
                         <span class="sol-mini-label">Step-by-Step Guide, Textbook Ref &amp; Zero-to-Ready Intuition</span>
                     </button>
-                    <div class="sol-accordion-content">
-                        <div class="book-ref-box">
-                            <strong>📘 Textbook Reference (Nilsson &amp; Riedel 10th Ed):</strong>
-                            ${bref.chapter || ''}, ${bref.section || ''} — <em>${bref.concept || ''}</em>
-                            · <strong>Worked Example:</strong> ${bref.example || ''}
-                            · <strong>Similar Problem:</strong> ${bref.similar_problem || ''} (${bref.tb_pages || ''})
-                        </div>
-                        <div class="intuition-box">
-                            <strong>💡 Zero-to-Ready Intuition:</strong> ${q.beginner_intuition}
-                        </div>
-                        <div class="sol-verified-badge">Official Answer: ${q.format === 'mcq' ? ordered.correctLetter : q.correct_answer}</div>
-                        <div>${q.solution}</div>
-                    </div>
+                    <div class="sol-accordion-content" data-qid="${q.id}" data-correct-letter="${ordered.correctLetter}"></div>
                 </div>
             </article>`;
         }
@@ -6944,9 +7316,12 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         }
 
         function onSearchInput() {
-            APP.search = (document.getElementById('filterSearchInput').value || '').trim().toLowerCase();
-            APP.page = 1;
-            applyFilters();
+            clearTimeout(APP.searchTimer);
+            APP.searchTimer = setTimeout(() => {
+                APP.search = (document.getElementById('filterSearchInput').value || '').trim().toLowerCase();
+                APP.page = 1;
+                applyFilters();
+            }, 110);
         }
 
         function applyPreset(mode) {
@@ -6982,7 +7357,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             switchBankTab('practice');
             renderChips();
             applyFilters();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
         function jumpToGapBank(vid) {
@@ -6991,7 +7366,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             switchBankTab('practice');
             renderChips();
             applyFilters();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
         function jumpToSlotBank(slotId) {
@@ -7004,7 +7379,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             switchBankTab('practice');
             renderChips();
             applyFilters();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
         function applyFilters() {
@@ -7020,10 +7395,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 if (APP.status === 'BOOKMARKED' && !bm) return false;
                 if (APP.status === 'CORRECT' && (!p || !p.correct)) return false;
                 if (APP.status === 'INCORRECT' && (!p || p.correct)) return false;
-                if (APP.search) {
-                    const blob = [q.id, q.term, q.section, q.topic, q.question, q.hw_gap_tag || '', (q.choices || []).join(' '), q.solution].join(' ').toLowerCase();
-                    if (!blob.includes(APP.search)) return false;
-                }
+                if (APP.search && !(q._searchBlob || '').includes(APP.search)) return false;
                 return true;
             });
             const ce = document.getElementById('filterStatsCount');
@@ -7070,9 +7442,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function goToPage(p) {
             APP.page = p;
             renderPracticeView();
-            const vp = document.getElementById('viewPractice');
-            if (vp) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            else window.scrollTo({ top: 72, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
         function renderPracticeView() {
@@ -7178,31 +7548,41 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 const wrapId = `${stagePrefix}_${q.id}`;
                 return `<div id="${wrapId}" style="margin-bottom:14px;">${buildQuestionCardHtml(q, 1, 1, { compactNote: true, hostId: wrapId })}</div>`;
             }).join('');
+            renderMathOnElement(hostEl);
         }
 
-        function renderNoteDrawers() {
+        function updateAllNoteCountsAndMastery() {
             Object.keys(APP.stagesMap || {}).forEach(vid => {
-                const qs = APP.questions.filter(q => q.view_id === vid);
+                const qsCount = APP.questions.filter(q => q.view_id === vid).length;
                 const mc = document.getElementById('modalCount_' + vid);
-                if (mc) mc.textContent = `${qs.length} Qs`;
+                if (mc) mc.textContent = `${qsCount} Qs`;
                 const nc = document.getElementById('noteCount_' + vid);
-                if (nc) nc.textContent = qs.length;
-
-                const st = APP.stagesMap[vid] || {};
-                renderStageList(document.getElementById('noteStage1_' + vid), st.warmup || [], `noteS1_${vid}`);
-                renderStageList(document.getElementById('noteStage2_' + vid), st.core || [], `noteS2_${vid}`);
-                renderStageList(document.getElementById('noteStage3_' + vid), st.challenge || [], `noteS3_${vid}`);
+                if (nc) nc.textContent = qsCount;
 
                 const stageCount = getStageQuestionIds(vid).length;
                 const extraBtn = document.getElementById('btnExtraBank_' + vid);
-                if (extraBtn && qs.length > stageCount) {
+                if (extraBtn && qsCount > stageCount) {
                     extraBtn.style.display = 'inline-flex';
-                    extraBtn.textContent = `+${qs.length - stageCount} Extra Sec Questions in Full Bank →`;
+                    extraBtn.textContent = `+${qsCount - stageCount} Extra Sec Questions in Full Bank →`;
                 }
                 refreshChapterMastery(vid);
             });
             refreshCourseMasteryBanner();
-            renderMathOnElement(document.getElementById('note_' + APP.activeView));
+        }
+
+        function ensureNoteStagesRendered(vid) {
+            if (!vid || APP.renderedNoteStages.has(vid) || !APP.questions.length) return;
+            const st = APP.stagesMap[vid] || {};
+            renderStageList(document.getElementById('noteStage1_' + vid), st.warmup || [], `noteS1_${vid}`);
+            renderStageList(document.getElementById('noteStage2_' + vid), st.core || [], `noteS2_${vid}`);
+            renderStageList(document.getElementById('noteStage3_' + vid), st.challenge || [], `noteS3_${vid}`);
+            APP.renderedNoteStages.add(vid);
+        }
+
+        function renderNoteDrawers() {
+            APP.renderedNoteStages.clear();
+            updateAllNoteCountsAndMastery();
+            ensureNoteStagesRendered(APP.activeView);
         }
 
         function startSectionMiniQuiz(vid) {
@@ -7351,19 +7731,23 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
 
             const ord = getOrderedChoices(q, APP.sim.scramble);
             const curAns = APP.sim.answers[q.id];
+            const simWrittenAns = formatOfficialAnswerHtml(q.correct_answer);
             const body = q.format === 'mcq'
                 ? `<div class="choices-grid">${ord.items.map(c => `<button class="choice-btn ${curAns?.choice === c.dispLetter ? 'selected' : ''}" data-correct="${c.dispLetter === ord.correctLetter ? '1' : '0'}" onclick="selectSimChoice('${q.id}','${c.dispLetter}','${ord.correctLetter}')"><span class="choice-letter">${c.dispLetter}</span><span class="choice-text">${c.txt}</span></button>`).join('')}</div>`
-                : `<div class="written-selfcheck"><div>Solve on paper first, then self-grade:</div><div class="written-action-row"><button class="btn-written" onclick="toggleWrittenAnswer('sim_${q.id}')">Peek Answer</button><button class="btn-written ${curAns?.choice === 'SOLVED' ? 'ok-active' : ''}" onclick="markSimWritten('${q.id}',true)">✓ Solved</button><button class="btn-written ${curAns?.choice === 'REVIEW' ? 'err-active' : ''}" onclick="markSimWritten('${q.id}',false)">↺ Review</button></div><div class="written-ans-reveal" id="wans_sim_${q.id}">${q.correct_answer}</div></div>`;
+                : `<div class="written-selfcheck"><div>Solve on paper first, then self-grade:</div><div class="written-action-row"><button class="btn-written" onclick="toggleWrittenAnswer('sim_${q.id}')">Peek Answer</button><button class="btn-written ${curAns?.choice === 'SOLVED' ? 'ok-active' : ''}" onclick="markSimWritten('${q.id}',true)">✓ Solved</button><button class="btn-written ${curAns?.choice === 'REVIEW' ? 'err-active' : ''}" onclick="markSimWritten('${q.id}',false)">↺ Review</button></div><div class="written-ans-reveal" id="wans_sim_${q.id}">${simWrittenAns}</div></div>`;
+
+            const figHtml = q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id}"></div>` : '';
+            const simBodyHtml = renderExamQuestionBodyHtml(q, figHtml);
 
             const host = document.getElementById('simQuestionHost');
             host.innerHTML = `
                 <div class="q-meta-badges" style="margin-bottom:10px;">
-                    <span class="badge-term">${q.term} · ${q.number}</span>
+                    <span class="badge-qnum">Question ${APP.sim.index + 1}</span>
+                    <span class="badge-term">${q.id}</span>
                     <span class="badge-section">Sec ${q.section}</span>
                     <span class="badge-topic">${q.topic}</span>
                 </div>
-                <div class="q-body-text"><span class="q-num">Q${APP.sim.index + 1}.</span> ${q.question}</div>
-                ${q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id}"></div>` : ''}
+                ${simBodyHtml}
                 ${body}`;
             renderMathOnElement(host);
         }
@@ -7433,19 +7817,22 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 return { q, idx: idx + 1, ord };
             });
 
-            const paperQuestions = mapped.map(({ q, idx, ord }) => `
+            const paperQuestions = mapped.map(({ q, idx, ord }) => {
+                const pFig = q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id}"></div>` : '';
+                const pBody = renderExamQuestionBodyHtml(q, pFig);
+                return `
                 <div class="print-sheet-paper" style="background:var(--paper-bg); color:var(--paper-ink); padding:18px 22px; border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:16px;">
                     <div class="paper-pagehead" style="margin-bottom:10px;">
                         <span><strong>Question ${idx}</strong> (${q.id} · ${q.term} · Sec ${q.section})</span>
                         <span>[${q.format === 'mcq' ? 'MCQ' : 'Written'}]</span>
                     </div>
-                    <div class="q-body-text">${q.question}</div>
-                    ${q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id}"></div>` : ''}
+                    ${pBody}
                     ${q.format === 'mcq'
                         ? `<div class="choices-grid" style="margin-top:8px;">${ord.items.map(c => `<div style="display:flex; gap:10px; padding:4px 0;"><strong style="min-width:24px;">(${c.dispLetter})</strong><span>${c.txt}</span></div>`).join('')}</div>`
                         : `<div style="height:110px; border:1px dashed #a1a1aa; border-radius:6px; margin-top:10px; padding:6px 10px; font-size:11px; color:#71717a;">Work Space (${q.topic})</div>`
                     }
-                </div>`).join('');
+                </div>`;
+            }).join('');
 
             const keyRows = mapped.map(({ q, idx, ord }) => `
                 <tr>
@@ -7502,22 +7889,25 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             APP.bookmarks = loaded.bookmarks;
             const pLbl = document.getElementById('activeProfileLabel');
             if (pLbl) pLbl.textContent = prof;
-            APP.questions = bankData.all_questions || [];
+            APP.questions = (bankData.all_questions || []).map(q => {
+                q._searchBlob = [q.id, q.term, q.section, q.topic, q.question, q.hw_gap_tag || '', (q.choices || []).join(' '), q.solution].join(' ').toLowerCase();
+                return q;
+            });
             APP.topics = bankData.metadata?.topics || [];
             APP.selectedSections = new Set(APP.topics.map(t => t.view_id));
             APP.selectedTerms = new Set(APP.questions.map(q => q.term));
             document.getElementById('navTotalBadge').textContent = APP.questions.length;
             updateStatsStrip();
             initChapter0Pref();
+            initNotesSidebarPref();
             const params = new URLSearchParams(window.location.search);
             const rawHash = (window.location.hash || '').replace('#', '').trim();
             const reqView = params.get('view') || rawHash;
             const validView = (reqView && APP.stagesMap[reqView]) ? reqView : 'v1';
             renderChips();
             applyFilters();
-            renderNoteDrawers();
+            updateAllNoteCountsAndMastery();
             selectTopic(validView, false);
-            renderMathOnElement(document.body);
             if (document.documentElement.classList.contains('auth-passed')) {
                 fetchCloudProfileData(prof);
             }
