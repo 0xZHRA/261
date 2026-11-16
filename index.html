@@ -3417,6 +3417,22 @@ div.choice-btn {
 .teleport-chip.is-mastered {
     border-color: rgba(16, 185, 129, 0.55) !important;
 }
+.badge-slot {{
+    display: inline-block;
+}}
+.badge-corehw {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+}
+[data-theme="dark"] .badge-corehw {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.5);
+}
 .chapter-nav-footer {
     display: flex;
     justify-content: space-between;
@@ -3509,7 +3525,7 @@ div.choice-btn {
                 <div class="nav-tabs" style="display:flex; gap:4px; background:var(--bg-subtle); padding:4px; border-radius:9px; border:1px solid var(--border-subtle);">
                     <button class="tab-btn active" id="tabNotes" onclick="switchWorkspace('notes')">Notes <span class="exam-bank-badge">12</span></button>
                     <button class="tab-btn" id="tabVideos" onclick="switchWorkspace('videos')">Videos</button>
-                    <button class="tab-btn" id="tabExamBank" onclick="switchWorkspace('exambank')">Exam Bank <span class="exam-bank-badge" id="navTotalBadge">175</span></button>
+                    <button class="tab-btn" id="tabExamBank" onclick="switchWorkspace('exambank')">Exam Bank <span class="exam-bank-badge" id="navTotalBadge">168</span></button>
                     <a href="exams.html" class="tab-btn" style="text-decoration:none;">Print Exams ↗</a>
                 </div>
             </div>
@@ -3638,7 +3654,7 @@ div.choice-btn {
             <div class="hero-kicker">KFUPM EE 201 · Term 261 Sec 06 (Dr. Muhammad Khalid) · Major Exam 2 Zero-to-Ready</div>
             <h1 class="hero-title">Electric Circuits I — Major Exam 2 Complete Workbench</h1>
             <p class="hero-sub">
-                175 SymPy-verified problems across Nilsson &amp; Riedel Ch. 4 (4.9–4.13), Ch. 6 (6.1–6.5), and Ch. 7 (7.1–7.5), built directly from KFUPM Majors (T173–T253), Quizzes, Homeworks (T231/T242/T261), and Textbook Examples—complete with beginner-first intuition, textbook references, official PDF errata alerts, option scrambling, and a dedicated <strong>63-question Missing-from-HW3/HW4 Study Pack</strong> for ChatGPT.
+                168 SymPy-verified problems across Nilsson &amp; Riedel Ch. 4 (4.9–4.13), Ch. 6 (6.1–6.5), and Ch. 7 (7.1–7.5), built around the <strong>⭐ 10 Core Term 261 Homework 3 &amp; 4 Blueprints (~80% of Major 2 ideas)</strong> plus KFUPM Majors (T173–T253), Quizzes, Textbook Examples, and a dedicated <strong>70-question Remaining-20% Study Pack</strong>.
             </p>
             <div class="blueprint-grid">
                 <button class="blueprint-slot" onclick="jumpToSlotBank('slot1')">
@@ -3733,7 +3749,7 @@ div.choice-btn {
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                     <div>
                         <span class="tag-pill tag-concept">Zero-to-Ready Course Path</span>
-                        <strong id="courseMasteryHeadline" style="margin-left:8px; font-size:14px; color:var(--text-primary);">0 / 12 Chapters Mastered (0 / 143 Stage Drills)</strong>
+                        <strong id="courseMasteryHeadline" style="margin-left:8px; font-size:14px; color:var(--text-primary);">0 / 12 Chapters Mastered (0 / 140 Stage Drills)</strong>
                     </div>
                     <div id="courseGraduationActions" style="display:none; gap:8px; flex-wrap:wrap;">
                         <button class="page-btn active" onclick="switchBankTab('simulator'); startPresetSimulator('t261_blueprint');">All Chapters Mastered! Launch Full Term 261 Mock Exam →</button>
@@ -3768,7 +3784,7 @@ div.choice-btn {
                         <span class="badge-slot" id="masteryTopBadge_v1" style="display:none;">✓ Chapter Mastered</span>
                     </div>
                     <h2 class="card-title">Source Transformation</h2>
-                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Textbook Reference: Nilsson &amp;amp; Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.9, Problems 4.59–4.61</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Textbook Reference: Nilsson &amp;amp; Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.8, Problems 4.59–4.61</div>
                     <div class="prereq-box">
                         <strong>Prerequisite Toolkit Link:</strong> Uses: Ohm's Law ($V = I R$), Series/Parallel Resistor Reduction, and Source Combination (adding series batteries or parallel current arrows).
                     </div>
@@ -3793,8 +3809,8 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/t242_hw3_p3.png" alt="Section 4.9 diagram" loading="lazy">
-                        <div class="q-figure-cap">T242 HW3 P3: Notice $20\,\Omega$ in parallel with $10\text{ A}\uparrow$, and $120\text{ V}$ in series with $40\,\Omega$ — roll inward cleanly!</div>
+                        <img class="q-figure-img" src="figures/tb_ex4_8.png" alt="Section 4.9 diagram" loading="lazy">
+                        <div class="q-figure-cap">Textbook Example 4.8: Peel outer voltage/current sources inward ($V_s \text{ series } R \leftrightarrow I_s \parallel R$) toward the single target branch.</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -3806,27 +3822,27 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
                     <div class="trap-box"><strong>Redundant Resistor Shortcut (Exam Favorite!):</strong> Any resistor wired directly in <em>parallel</em> across an ideal voltage source $V_s$ does NOT change node voltages anywhere else (because $V_s$ locks that node at $V_s$ volts!). Similarly, any resistor in <em>series</em> with an ideal current source $I_s$ does NOT change current entering the node ($I_s$ forces $I_s$ through!). Drop them when solving external nodes!</div><div class="trap-box"><strong>Dependent Source Rule:</strong> You CAN transform a dependent source ($k v_x$ in series with $R$ $\leftrightarrow$ $\frac{k v_x}{R}$ in parallel with $R$), AS LONG AS $v_x$ itself sits somewhere else untouched!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T231 HW3 (P1, P4) &amp; T242 HW3 (P3, P4)
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Not a standalone problem in Term 261 HW3/HW4 (remaining 20% speed-up tool that simplifies messy loops before Nodal/Thévenin)
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v1">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 4.9)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v1">Solve all 10 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v1">Solve all 7 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v1">0 / 10 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v1">0 / 7 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v1" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
-                            <span class="stage-pill" id="pillStage1_v1">Stage 1 Warm-Up: 0/3</span>
-                            <span class="stage-pill" id="pillStage2_v1">Stage 2 Core Exam: 0/4</span>
-                            <span class="stage-pill" id="pillStage3_v1">Stage 3 HW-Gap / Traps: 0/3</span>
+                            <span class="stage-pill" id="pillStage1_v1">Stage 1 Warm-Up: 0/2</span>
+                            <span class="stage-pill" id="pillStage2_v1">Stage 2 Core Exam: 0/3</span>
+                            <span class="stage-pill" id="pillStage3_v1">Stage 3 HW-Gap / Traps: 0/2</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v1')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v1')">All Sec 4.9 Questions (<span id="noteCount_v1">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v1')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v1')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v1')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -3834,7 +3850,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
                     <div style="margin-top:18px;">
                         <div class="stage-section-header stage-warmup">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (2 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Start here. Try solving on paper first, pick your choice (or reveal solution), then mark your result.</div>
                             </div>
                         </div>
@@ -3842,7 +3858,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
 
                         <div class="stage-section-header stage-core">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (4 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (3 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Real KFUPM Major 2 past-exam speed &amp; algebraic patterns.</div>
                             </div>
                         </div>
@@ -3850,7 +3866,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
 
                         <div class="stage-section-header stage-challenge">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (2 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Concepts tested on Major 2 that HW3/HW4 skipped or twisted — essential to finish before moving on!</div>
                             </div>
                         </div>
@@ -3862,7 +3878,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
                             Chapter Mastered — Section 4.9 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 10 hands-on problems for <strong>Source Transformation</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 7 hands-on problems for <strong>Source Transformation</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v1')">Launch Timed Mini-Quiz on Sec 4.9 →</button>
@@ -3902,18 +3918,24 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
 
                     <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
                     <div class="intuition-box" style="border-inline-start-color:#10b981; background:rgba(16,185,129,0.08);">
-<strong>Full Step-by-Step Zero-Skip Example (With Dependent Source!):</strong> Find $V_{Th}$ and $R_{Th}$ at open terminals $a$-$b$ if $V_s = 10\text{ V}$ feeds $R_1 = 2\,\Omega$ into node $x$, where $i_x$ flows right through $R_1$ (Wait: $i_x = \frac{10 - v_x}{2}$), a vertical resistor $R_2 = 4\,\Omega$ goes from $x$ to ground, and a dependent current source $2 i_x\downarrow$ pulls DOWN at node $a$ (tied to $x$ via wire? Let's put $R_3 = 2\,\Omega$ from $x$ to ground and $2 i_x\uparrow$ UP into open terminal $a$ across $4\,\Omega$)!<br>
-<strong>Step 1 — Find $V_{Th} = V_{oc}$ (Leave terminals $a$-$b$ OPEN!):</strong><br>
-At $a$-$b$ open, no current leaves out terminal $a$. Write KCL at node $x$ (no dependent term entering $x$, OR suppose $2i_x\uparrow$ enters $a$):<br>
-$\frac{v_x - 10}{2} + \frac{v_x}{4} = 0$. Clear fractions by multiplying every term by $4$: $2(v_x - 10) + v_x = 0 \implies 3v_x = 20 \implies v_x = \frac{20}{3}\text{ V}$.<br>
-Then $i_x = \frac{10 - 20/3}{2} = \frac{10/3}{2} = \frac{5}{3}\text{ A}$. If terminal $a$ has $2i_x\uparrow$ pushing into $4\,\Omega$ connected back to ground, $V_{Th} = V_a = (2 i_x)(4\,\Omega) = 2(\frac{5}{3})(4) = \mathbf{13.33\text{ V}}$.<br>
-<strong>Step 2 — Find $R_{Th}$ by Test Source (Deactivate $10\text{ V} \to$ Short Wire, KEEP $2i_x$ ON!):</strong><br>
-Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and calculate $I_T$ flowing INTO terminal $a$: $i_x$ comes ONLY from the test network, or $V_T = 1\text{ V} \implies R_{Th} = \frac{V_T}{I_T}$! (Or short $a$-$b$ to find $I_{sc}$ directly and divide $R_{Th} = V_{Th}/I_{sc}$!).</div>
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 1 — Dependent Source $V_{oc}/i_{sc}$!):</strong><br>
+See `t261_hw3_p1.png`: $40\text{ V}$ in series with $4\,\Omega$ feeds Node $A$; a $4\,\Omega$ bridges $A \to 2$; Node $2$ connects $4\text{ A}\uparrow$, $8\,\Omega$ ($i_X\downarrow$), and a right $4\,\Omega$ to load $R_X$. Dependent source $2i_X\leftarrow$ pulls out of Node $2$ into Node $A$. Notice $i_X = \frac{v_2}{8}$, so $2i_X = \frac{v_2}{4}$ stays ACTIVE in EVERY step!<br>
+<strong>Step 1 — Open-Circuit Voltage $V_{Th} = v_2$ (Remove $R_X$!):</strong><br>
+With $R_X$ removed, zero current flows through the right $4\,\Omega$, so there is NO drop across it and $V_{Th} = v_2$.<br>
+• KCL at Node $A$ (leaving): $\frac{v_A - 40}{4} + \frac{v_A - v_2}{4} - 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $4$:
+$$(v_A - 40) + (v_A - v_2) - v_2 = 0 \implies 2v_A - 2v_2 = 40 \implies \mathbf{v_A - v_2 = 20}\quad (1)$$
+• KCL at Node $2$ (leaving): $\frac{v_2 - v_A}{4} - 4 + \frac{v_2}{8} + 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $8$:
+$$2(v_2 - v_A) - 32 + v_2 + 2v_2 = 0 \implies \mathbf{5v_2 - 2v_A = 32}\quad (2)$$
+Plug $v_A = v_2 + 20$ into $(2)$: $5v_2 - 2(v_2 + 20) = 32 \implies 3v_2 = 72 \implies \mathbf{V_{Th} = v_2 = 24\text{ V}}$ ($v_A = 44\text{ V}$)!<br>
+<strong>Step 2 — Short-Circuit Current $i_{sc}$ (Place wire across load!):</strong><br>
+Node $A$ is unchanged ($v_A = v_2 + 20$), while Node $2$ loses one extra current $\frac{v_2}{4}$ into the short:
+$$5v_2 - 2v_A + 2v_2 = 32 \implies 7v_2 - 2(v_2 + 20) = 32 \implies 5v_2 = 72 \implies v_2 = 14.4\text{ V}.$$
+Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \frac{V_{Th}}{i_{sc}} = \frac{24}{3.6} = \frac{20}{3} \approx 6.67\,\Omega}$!</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/tb_ex4_11.png" alt="Section 4.10–4.11 diagram" loading="lazy">
-                        <div class="q-figure-cap">Textbook Example 4.11: Injecting $v_T$ fixes $3 v_T$ immediately, letting us read $i = -3v_T / 2\text{ k}$ and KCL $i_T = \frac{v_T}{25} + 20i \implies R_{Th} = 100\,\Omega$.</div>
+                        <img class="q-figure-img" src="figures/t261_hw3_p1.png" alt="Section 4.10–4.11 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW3 Problem 1: Master $V_{Th}$ (open $R_X$) and $i_{sc}$ (short load) keeping $2i_X$ active, giving $(24\text{ V}, 20/3\,\Omega)$.</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -3922,30 +3944,30 @@ Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and cal
                     </ol>
 
                     <h4>Common Exam Traps &amp; Sign Killers</h4>
-                    <div class="trap-box"><strong>NEVER Turn Off Dependent Sources:</strong> Only circle sources go to zero when finding $R_{Th}$! A diamond source stays alive and reacts to your test voltage $V_T$ or test current $I_T$.</div><div class="trap-box"><strong>$I_{sc}$ Failure Case ($V_{Th}=0$):</strong> If $V_{Th} = 0\text{ V}$, then $I_{sc} = 0\text{ A}$ too, so $V_{oc}/I_{sc} = 0/0$ is useless! Always switch to Test Source ($V_T = 1\text{ V}$ or $I_T = 1\text{ A}$) when $V_{Th} = 0$ (e.g., balanced bridges or pure-dependent networks like Ex 4.11 &amp; T242 HW3 P5!).</div>
+                    <div class="trap-box"><strong>NEVER Turn Off Dependent Sources:</strong> Only circle sources go to zero when finding $R_{Th}$! A diamond source stays alive and reacts to your test voltage $V_T$ or test current $I_T$.</div><div class="trap-box"><strong>$I_{sc}$ Failure Case ($V_{Th}=0$):</strong> If $V_{Th} = 0\text{ V}$, then $I_{sc} = 0\text{ A}$ too, so $V_{oc}/I_{sc} = 0/0$ is useless! Always switch to Test Source ($V_T = 1\text{ V}$ or $I_T = 1\text{ A}$) when $V_{Th} = 0$ (e.g., Ex 4.11 &amp; M2 221 Q2!).</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Core in T231 HW3 (P2–P4) &amp; T242 HW3 (P5–P6) — Two-Load Black-Box &amp; Bridge Sign Traps MISSING from HW!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P1 ($V_{oc}/i_{sc}$ with $2i_X$) + HW4 P2/P4 (test-source $I_T$ with dependent sources)! Remaining 20% Gap: Two-load modeling, $V_{Th}=0$ pure-dependent loops &amp;amp; floating $b$-$c$ ports.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v2">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 4.10–4.11)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v2">Solve all 15 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v2">Solve all 14 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v2">0 / 15 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v2">0 / 14 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v2" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
                             <span class="stage-pill" id="pillStage1_v2">Stage 1 Warm-Up: 0/4</span>
-                            <span class="stage-pill" id="pillStage2_v2">Stage 2 Core Exam: 0/6</span>
+                            <span class="stage-pill" id="pillStage2_v2">Stage 2 Core Exam: 0/5</span>
                             <span class="stage-pill" id="pillStage3_v2">Stage 3 HW-Gap / Traps: 0/5</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v2')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v2')">All Sec 4.10–4.11 Questions (<span id="noteCount_v2">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v2')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v2')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v2')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -3961,7 +3983,7 @@ Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and cal
 
                         <div class="stage-section-header stage-core">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (6 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (5 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Real KFUPM Major 2 past-exam speed &amp; algebraic patterns.</div>
                             </div>
                         </div>
@@ -3981,7 +4003,7 @@ Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and cal
                             Chapter Mastered — Section 4.10–4.11 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 15 hands-on problems for <strong>Thévenin &amp; Norton Equivalents</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 14 hands-on problems for <strong>Thévenin &amp; Norton Equivalents</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v2')">Launch Timed Mini-Quiz on Sec 4.10–4.11 →</button>
@@ -4046,7 +4068,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
                     <div class="trap-box"><strong>Thévenin Preserves $P_L$, NOT $P_{\text{source}}$:</strong> Never assume $\eta = 50\%$ unless there are NO internal parallel/bleed resistors in the original circuit!</div><div class="trap-box"><strong>Negative $R_{Th}$ Check:</strong> You cannot match a physical positive resistor $R_L > 0$ to a negative $R_{Th} < 0$; make sure no sign error flipped your test-source ratio.</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T231 HW3 P5 — True Efficiency η at P_max Trap (M2 201 Q9) is MISSING from HW3/HW4!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P1 (V_Th=24 V, R_Th=20/3 Ohm, v_X/p_X table, R_X=R_Th, P_max=21.6 W)! Remaining 20% Gap: Source efficiency eta at P_max trap (M2 201 Q9) &amp;amp; bounded R_L.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v3">
@@ -4066,7 +4088,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v3')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v3')">All Sec 4.12 Questions (<span id="noteCount_v3">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v3')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v3')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v3')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4142,17 +4164,21 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
 
                     <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
                     <div class="intuition-box" style="border-inline-start-color:#10b981; background:rgba(16,185,129,0.08);">
-<strong>Full Zero-Skip Example (3 Sources + Why Power Fails!):</strong><br>
-Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives partial current $i' = +3\text{ A}$, Case 2 gives $i'' = +1\text{ A}$.<br>
-1. <strong>Total current adds linearly:</strong> $i_{\text{total}} = i' + i'' = 3 + 1 = \mathbf{4\text{ A}}$.<br>
-2. <strong>Total power ($P = i^2 R$):</strong> $P_{\text{total}} = (4)^2(2\,\Omega) = \mathbf{32\text{ W}}$!<br>
-3. <strong>Notice why partial powers FAIL:</strong> $P_1 = (3)^2(2) = 18\text{ W}$ and $P_2 = (1)^2(2) = 2\text{ W}$, so $P_1 + P_2 = 20\text{ W} \neq 32\text{ W}$ (you lost the cross term $2 i' i'' R = 2(3)(1)(2) = 12\text{ W}$)!<br>
-<strong>Black-Box Scaling Shortcut (M2 201 Q3 — Missing from HW!):</strong> If a linear circuit has two inputs $(\alpha, \beta)$ giving $y = k_1 \alpha + k_2 \beta$, find $k_1 = y/\alpha$ when $\beta = 0$, find $k_2 = y/\beta$ when $\alpha = 0$, and then plug ANY new $(\alpha, \beta)$ straight into $y = k_1 \alpha + k_2 \beta$!</div>
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 2 — With Dependent Source $v_x\uparrow$ &amp; Supernode $\{T,R\}$!):</strong><br>
+See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $3\text{ A}$) PLUS dependent CCCS $v_x\uparrow$ from center node $M$ to top node $T$, where $v_x = -v_M$ ($+$ at ground, $-$ at $M$). Find $v_x$ and $i_y = \frac{v_T - v_L}{2}$!<br>
+<strong>Step 1 (Write general equations ONCE keeping $v_x\uparrow$ active!):</strong><br>
+• At node $M$ (currents leaving): $\frac{v_M - v_L}{2} + \frac{v_M - v_R}{2} + \frac{v_M}{2} + v_x = 0$. Plug $v_x = -v_M$ &amp; multiply by $2$: $\mathbf{v_M = v_L + v_R}\ (\text{I})$.
+• At Supernode $\{T, R\}$ ($6\text{ V}$ floats between them): $\frac{v_T - v_L}{2} - v_x + \frac{v_R - v_M}{2} - I_3 = 0 \xrightarrow{v_x = -v_M,\times 2} \mathbf{v_T - v_L + v_M + v_R = 2I_3}\ (\text{II})$.<br>
+<strong>Step 2 (Solve 3 Cases — one circle ON at a time, diamond $v_x$ stays ON in ALL 3!):</strong><br>
+• <strong>$10\text{ V}$ alone</strong> ($6\text{ V}\to\text{short } v_T=v_R,\ 3\text{ A}\to\text{open } I_3=0$): $v_M=10+v_R$, $3v_R=0 \implies v_R=v_T=0,\ v_M=10 \implies v_x'=\mathbf{-10\text{ V}},\ i_y'=\mathbf{-5\text{ A}}$.<br>
+• <strong>$6\text{ V}$ alone</strong> ($v_L=0, I_3=0, v_T=v_R+6$): $v_M=v_R$, $3v_R=-6 \implies v_R=-2, v_T=4 \implies v_x''=\mathbf{+2\text{ V}},\ i_y''=\mathbf{+2\text{ A}}$.<br>
+• <strong>$3\text{ A}$ alone</strong> ($v_L=0, v_T=v_R, I_3=3$): $v_M=v_R$, $3v_R=6 \implies v_R=v_T=2 \implies v_x'''=\mathbf{-2\text{ V}},\ i_y'''=\mathbf{+1\text{ A}}$.<br>
+<strong>Step 3 (Sum linearly!):</strong> $v_x = -10 + 2 - 2 = \mathbf{-10\text{ V}}$ and $i_y = -5 + 2 + 1 = \mathbf{-2\text{ A}}$. (Check Power Trap: never add partial powers $p_1 + p_2$ because $P = I^2 R$ is nonlinear!)</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/tb_ex4_13.png" alt="Section 4.13 diagram" loading="lazy">
-                        <div class="q-figure-cap">Textbook Example 4.13: Run Pass 1 with $10\text{ V}$ ON ($2\text{ A}$ open), Pass 2 with $2\text{ A}$ ON ($10\text{ V}$ short), keeping the dependent source active in both!</div>
+                        <img class="q-figure-img" src="figures/t261_hw3_p2.png" alt="Section 4.13 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW3 Problem 2: Solve $10\text{ V}$, $6\text{ V}$, and $3\text{ A}$ one by one using Supernode $\{T, R\}$, keeping dependent source $v_x\uparrow$ active in all 3 cases!</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -4164,27 +4190,27 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
                     <div class="trap-box"><strong>Turning Off a Dependent Source:</strong> NEVER replace a diamond ($3 v_x$ or $0.2 i_x$) with a short or open! Recompute $v_x'$ inside Pass 1, $v_x''$ inside Pass 2.</div><div class="trap-box"><strong>Mixing $\text{k}\Omega$ and $\text{A}$ (Term 252 W3 Errata!):</strong> Even the official Term 252 W3 solution slipped $10^3$ when mixing $\text{k}\Omega$ with $2\text{ A}$! Convert every resistor to $\Omega$ (or every current source to $\text{mA}$) before writing KCL!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T231 HW3 (P6, P7) — Black-box scaling y = k1 a + k2 b (M2 201 Q3) MISSING from HW!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P2 (10 V, 6 V, 3 A + active dependent CCCS v_x + Supernode {T, R})! Remaining 20% Gap: Black-box scaling y = k1*a + k2*b (M2 201 Q3) &amp;amp; why power cannot superpose!
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v4">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 4.13)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v4">Solve all 14 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v4">Solve all 13 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v4">0 / 14 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v4">0 / 13 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v4" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
-                            <span class="stage-pill" id="pillStage1_v4">Stage 1 Warm-Up: 0/4</span>
-                            <span class="stage-pill" id="pillStage2_v4">Stage 2 Core Exam: 0/5</span>
-                            <span class="stage-pill" id="pillStage3_v4">Stage 3 HW-Gap / Traps: 0/5</span>
+                            <span class="stage-pill" id="pillStage1_v4">Stage 1 Warm-Up: 0/5</span>
+                            <span class="stage-pill" id="pillStage2_v4">Stage 2 Core Exam: 0/4</span>
+                            <span class="stage-pill" id="pillStage3_v4">Stage 3 HW-Gap / Traps: 0/4</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v4')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v4')">All Sec 4.13 Questions (<span id="noteCount_v4">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v4')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v4')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v4')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4192,7 +4218,7 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
                     <div style="margin-top:18px;">
                         <div class="stage-section-header stage-warmup">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (4 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (5 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Start here. Try solving on paper first, pick your choice (or reveal solution), then mark your result.</div>
                             </div>
                         </div>
@@ -4200,7 +4226,7 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
 
                         <div class="stage-section-header stage-core">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (5 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (4 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Real KFUPM Major 2 past-exam speed &amp; algebraic patterns.</div>
                             </div>
                         </div>
@@ -4208,7 +4234,7 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
 
                         <div class="stage-section-header stage-challenge">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (5 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (4 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Concepts tested on Major 2 that HW3/HW4 skipped or twisted — essential to finish before moving on!</div>
                             </div>
                         </div>
@@ -4220,7 +4246,7 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
                             Chapter Mastered — Section 4.13 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 14 hands-on problems for <strong>Superposition Theorem (Written Slot 1)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 13 hands-on problems for <strong>Superposition Theorem (Written Slot 1)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v4')">Launch Timed Mini-Quiz on Sec 4.13 →</button>
@@ -4284,7 +4310,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$</div>
                     <div class="trap-box"><strong>Forgetting $+i_L(t_0)$:</strong> In T232 Q6, $i(0) = 100\text{ A}$! Finding area$/L = 750\text{ A}$ and forgetting to add $100\text{ A}$ (making $850\text{ A}$) is a classic MCQ distractor!</div><div class="trap-box"><strong>Series KVL Black-Box ($v_o = v_L + v_C$):</strong> Notice T253 M2 P1b puts $L$ and $C$ in series: apply $v_L = L di/dt$ and $v_C = \frac{1}{C}\int_0^t i\,d\tau + v_C(0^+)$, then add them!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> ENTIRE SECTION MISSING FROM HW3 &amp; HW4! (All 9 Bank Questions are Exam/Textbook Problems)
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Not standalone in Term 261 HW3/HW4 (remaining 20% topic — master all 9 derivative, area-integral &amp;amp; energy drills below!)
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v5">
@@ -4304,7 +4330,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$</div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v5')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v5')">All Sec 6.1 Questions (<span id="noteCount_v5">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v5')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v5')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v5')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4380,20 +4406,19 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$</div>
 
                     <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
                     <div class="intuition-box" style="border-inline-start-color:#10b981; background:rgba(16,185,129,0.08);">
-<strong>Full Zero-Skip Example (Solving T252 Q5 Line-by-Line):</strong><br>
-A $C = 2\text{ F}$ capacitor starts with $v_C(0) = 3\text{ V}$. Current $i_C(t)$ starts at $2\text{ A}$ at $t=0$, rises linearly to $8\text{ A}$ at $t=4\text{ s}$, then falls linearly from $8\text{ A}$ at $t=4\text{ s}$ down through $4\text{ A}$ at $t=8\text{ s}$ (hitting $0$ at $t=12\text{ s}$). Find $v_C(8\text{ s})$!<br>
-<strong>Step 1 (Write the exact formula):</strong> $v_C(8) = v_C(0) + \frac{1}{C}\int_0^8 i_C(t)\,dt$.<br>
-<strong>Step 2 (Trapezoid 1 on $[0, 4\text{ s}]$):</strong> Notice it starts at $y_1 = 2\text{ A}$ (NOT $0\text{ A}$!) and ends at $y_2 = 8\text{ A}$ across width $\Delta t = 4 - 0 = 4\text{ s}$.
-$$\text{Area}_1 = \frac{y_1 + y_2}{2}\cdot \Delta t = \frac{2 + 8}{2}\times 4 = 5 \times 4 = 20\text{ C}.$$
-<strong>Step 3 (Trapezoid 2 on $[4\text{ s}, 8\text{ s}]$):</strong> Height goes from $8\text{ A}$ at $t=4$ to $4\text{ A}$ at $t=8$ across width $8 - 4 = 4\text{ s}$:
-$$\text{Area}_2 = \frac{8 + 4}{2}\times 4 = 6 \times 4 = 24\text{ C}.$$
-<strong>Step 4 (Sum, divide by $C=2$, add $v_C(0)=3$):</strong>
-$$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 = \mathbf{25\text{ V}}.$$</div>
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 3 — Voltage, Power, Energy &amp; Zero-Energy Time!):</strong><br>
+Given $C = 2\text{ F}$, initial voltage $v_C(0) = -10\text{ V}$, and $i_C(t) = 90e^{-3t}\text{ A}$ ($t > 0$) entering the $+$ terminal.<br>
+<strong>Step 1 — Voltage $v_C(t)$ (DON'T forget $+v_C(0)$!):</strong><br>
+$$v_C(t) = v_C(0) + \frac{1}{C}\int_0^t i_C(x)\,dx = -10 + \frac{1}{2}\int_0^t 90e^{-3x}\,dx = -10 + 45\left[\frac{e^{-3x}}{-3}\right]_0^t = -10 + 15(1 - e^{-3t}) = \mathbf{5 - 15e^{-3t}\text{ V}}.$$
+<strong>Step 2 — Power $p(t) = v_C(t) i_C(t)$ &amp; Absorbing vs Delivering:</strong><br>
+$p(t) = (5 - 15e^{-3t})(90e^{-3t}) = \mathbf{450e^{-3t} - 1350e^{-6t}\text{ W}}$. At $t = 0^+$, $p(0^+) = -900\text{ W}$ (delivering energy while $v_C < 0$!).<br>
+<strong>Step 3 — Energy $w(t) = \frac{1}{2}Cv_C^2$ &amp; Exact Time When $w = 0$:</strong><br>
+$w(t) = \frac{1}{2}(2)(5 - 15e^{-3t})^2 = \mathbf{25 - 150e^{-3t} + 225e^{-6t}\text{ J}}$ (starts at $w(0) = 100\text{ J}$, hits $0$ when $5 - 15e^{-3t} = 0 \implies e^{-3t} = 1/3 \implies \mathbf{t = \frac{\ln 3}{3} = 0.366\text{ s}}$, then recharges toward $25\text{ J}$!).</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/t252_mcq_q5.png" alt="Section 6.2 diagram" loading="lazy">
-                        <div class="q-figure-cap">T252 Q5: Add $v_C(0)=3\text{ V}$ to $\frac{1}{2}\bigl[\text{Trap}[0,4] + \text{Trap}[4,8]\bigr] = 3 + \frac{20+24}{2} = 25\text{ V}$.</div>
+                        <img class="q-figure-img" src="figures/t261_hw3_p3.png" alt="Section 6.2 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW3 Problem 3: Integrate $i_C(t)=90e^{-3t}$ starting from $v_C(0)=-10\text{ V}$ to watch energy drain from $100\text{ J} \to 0\text{ J}$ ($0.366\text{ s}$) then recharge toward $25\text{ J}$!</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -4405,27 +4430,27 @@ $$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 =
                     <div class="trap-box"><strong>Non-Zero Trapezoid Base (T252 Q5!):</strong> Look closely at $t = 0$ on $i_C(t)$ graphs—often $i_C(0) \neq 0$, making the first shape a trapezoid rather than a triangle!</div><div class="trap-box"><strong>Radians in $\sin(\omega t)$ Differentiation (T252 Q10!):</strong> Derivative of $50\sin(100t)$ is $50 \times 100 \cos(100t) = 5000\cos(100t)\text{ V/s}$—remember the chain-rule factor $\omega = 100$!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> ENTIRE SECTION MISSING FROM HW3 &amp; HW4! (All 8 Bank Questions are Official Exam Drills)
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P3 ($C=2\text{ F}$, $v_C(0)=-10\text{ V}$, $i_C=90e^{-3t}$, $v_C, p, w$, zero-energy $t=0.366\text{ s}$, plot)! Remaining 20% Gap: Piecewise graphical area integration &amp;amp; $i_C=C\,dv_C/dt$ slopes.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v6">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 6.2)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v6">Solve all 8 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v6">Solve all 9 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v6">0 / 8 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v6">0 / 9 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v6" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
                             <span class="stage-pill" id="pillStage1_v6">Stage 1 Warm-Up: 0/3</span>
-                            <span class="stage-pill" id="pillStage2_v6">Stage 2 Core Exam: 0/3</span>
+                            <span class="stage-pill" id="pillStage2_v6">Stage 2 Core Exam: 0/4</span>
                             <span class="stage-pill" id="pillStage3_v6">Stage 3 HW-Gap / Traps: 0/2</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v6')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v6')">All Sec 6.2 Questions (<span id="noteCount_v6">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v6')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v6')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v6')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4441,7 +4466,7 @@ $$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 =
 
                         <div class="stage-section-header stage-core">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (4 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Real KFUPM Major 2 past-exam speed &amp; algebraic patterns.</div>
                             </div>
                         </div>
@@ -4461,7 +4486,7 @@ $$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 =
                             Chapter Mastered — Section 6.2 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 8 hands-on problems for <strong>The Capacitor (6.2)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 9 hands-on problems for <strong>The Capacitor (6.2)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v6')">Launch Timed Mini-Quiz on Sec 6.2 →</button>
@@ -4522,7 +4547,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
                     <div class="trap-box"><strong>Reversing $C$ and $L$ Rules Under Exam Pressure:</strong> Say out loud before calculating: <em>'Inductors add in SERIES; Capacitors add in PARALLEL.'</em></div><div class="trap-box"><strong>Shorted Bridge Arm (M2 222 Q9!):</strong> Look carefully for vertical/diagonal shorting wires bypassing a corner of a diamond!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> ALL 16 Network Reductions, Shorted-Arm Bridges &amp; Multi-L/C DC Steady-State Problems are MISSING FROM HW3 &amp; HW4!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> DC steady state ($L \to$ short, $C \to$ open) is practiced inside every Term 261 HW4 problem (P1–P4)! Standalone $C_{\text{eq}}/L_{\text{eq}}$ bridges &amp;amp; shorted-arm reductions are the remaining 20%.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v7">
@@ -4542,7 +4567,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v7')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v7')">All Sec 6.3 Questions (<span id="noteCount_v7">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v7')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v7')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v7')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4631,8 +4656,8 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/tb_ex6_6.png" alt="Section 6.4–6.5 diagram" loading="lazy">
-                        <div class="q-figure-cap">Textbook Example 6.6: Write mesh KVL carefully adding self drops $L\,di/dt$ and signed mutual drops $\pm M\,di/dt$ using the dot rule.</div>
+                        <img class="q-figure-img" src="figures/t261_hw3_p4.png" alt="Section 6.4–6.5 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW3 Problem 4: Track $(i_1 - i_2)$ entering the $11\text{ H}$ dot while $i_3$ leaves the $2\text{ H}$ dot, giving $-8\,di_3/dt$ in Mesh 1 and $-8\,d(i_1-i_2)/dt$ in Mesh 3!</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -4644,27 +4669,27 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
                     <div class="trap-box"><strong>Parallel Coupled Denominator Trap (TB P6.41):</strong> When BOTH dots are at the top (aiding), $L_{\text{parallel}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}$ (MINUS $2M$ in the denominator, NOT $+2M$, and numerator is $L_1 L_2 - M^2$, NOT $L_1 L_2$!).</div><div class="trap-box"><strong>Max Stored-Energy Cancel Check (T232 EE213 Q4):</strong> At $k = 1$, $M = \sqrt{L_1 L_2}$, so $W = \frac{1}{2}\left(\sqrt{L_1}i_1 \pm \sqrt{L_2}i_2\right)^2 = 0$ hits when $i_2 = \mp \sqrt{L_1/L_2}\,i_1$!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> COMPLETELY MISSING FROM HW3 &amp; HW4! (Guaranteed Term 261 Written Slot 3 — Master All 9 Bank Questions Here!)
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P4 (3-Mesh $M=8\text{ H}$) &amp;amp; HW3 P5 (4-Mesh dual couplings $M_1=8\text{ H}, M_2=7\text{ H}$)! Remaining 20% Gap: Numeric $M=k\sqrt{L_1L_2}$, coupled energy $W$, 3-coil series &amp;amp; parallel $L_{\text{eq}}$.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v8">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 6.4–6.5)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v8">Solve all 9 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v8">Solve all 11 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v8">0 / 9 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v8">0 / 11 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v8" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
                             <span class="stage-pill" id="pillStage1_v8">Stage 1 Warm-Up: 0/3</span>
                             <span class="stage-pill" id="pillStage2_v8">Stage 2 Core Exam: 0/3</span>
-                            <span class="stage-pill" id="pillStage3_v8">Stage 3 HW-Gap / Traps: 0/3</span>
+                            <span class="stage-pill" id="pillStage3_v8">Stage 3 HW-Gap / Traps: 0/5</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v8')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v8')">All Sec 6.4–6.5 Questions (<span id="noteCount_v8">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v8')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v8')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v8')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4688,7 +4713,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
 
                         <div class="stage-section-header stage-challenge">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (5 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Concepts tested on Major 2 that HW3/HW4 skipped or twisted — essential to finish before moving on!</div>
                             </div>
                         </div>
@@ -4700,7 +4725,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
                             Chapter Mastered — Section 6.4–6.5 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 9 hands-on problems for <strong>Mutual Inductance &amp; Dot Convention (Written Slot 3)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 11 hands-on problems for <strong>Mutual Inductance &amp; Dot Convention (Written Slot 3)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v8')">Launch Timed Mini-Quiz on Sec 6.4–6.5 →</button>
@@ -4753,8 +4778,8 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/tb_ex7_1.png" alt="Section 7.1 diagram" loading="lazy">
-                        <div class="q-figure-cap">Textbook Example 7.1: Open switch cuts off $20\text{ A}$; $2\text{ H}$ sees $2 + (40 \parallel 10) = 10\,\Omega \implies \tau = 0.2\text{ s}$.</div>
+                        <img class="q-figure-img" src="figures/t261_hw4_p1.png" alt="Section 7.1 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW4 Problem 1: Opening the switch traps $3\text{ A}$ in $0.27\text{ H}$, flipping $i_2$ from $+1.5\text{ A} \to -3\text{ A}$ backward through $18\,\Omega$ ($\tau = 10\text{ ms}$).</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -4766,7 +4791,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
                     <div class="trap-box"><strong>Factor of 2 in Energy Exponent ($e^{-2t/\tau}$)!</strong> Current decays at $e^{-t/\tau}$, so energy $\frac{1}{2}Li^2$ decays TWICE as fast at $e^{-2t/\tau}$. Setting $e^{-t/\tau} = 0.5$ instead of $e^{-2t/\tau} = 0.5$ doubles your time answer!</div><div class="trap-box"><strong>Inverse Extraction from Waveforms (M2 221 Q12 — HW Gap!):</strong> Given $v(t) = V_0 e^{-\alpha t}$ and $i(t) = I_0 e^{-\alpha t}$, immediately read $R = V_0 / I_0$ and $\alpha = R / L \implies L = R / \alpha$!</div><div class="trap-box"><strong>Settling Time Rule ($5\tau$):</strong> A circuit takes $5\tau$ AFTER the switch clicks to settle ($<1\%$): $t_{\text{settle}} = t_{\text{switch}} + 5\tau$ (M2 212 Q2!).</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T261 HW4 P1 — Inverse R-L from Waveforms (M2 221 Q12) &amp; Delayed 5τ Settling (M2 212 Q2) MISSING from HW4!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P1 ($54\text{ V}, 0.27\text{ H}, i_1=3e^{-100t}, i_2\text{ jump}, 66.7\%$ energy, $t_{1/2}=3.47\text{ ms}$)! Remaining 20% Gap: Inverse R-L from waveforms &amp;amp; delayed $5\tau$ settling.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v9">
@@ -4786,7 +4811,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v9')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v9')">All Sec 7.1 Questions (<span id="noteCount_v9">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v9')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v9')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v9')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4862,21 +4887,21 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
 
                     <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
                     <div class="intuition-box" style="border-inline-start-color:#10b981; background:rgba(16,185,129,0.08);">
-<strong>Full Zero-Skip Example (With Dependent Source Like T261 HW4 P2!):</strong><br>
-Suppose $C = 50\,\mu\text{F}$ was charged to $v_C(0^-) = 10\text{ V}$, and for $t > 0$ connects to a dependent-source network. Wait—let's do Example 7.3 cleanly first:<br>
-<strong>Step 1 ($t = 0^-$):</strong> Switch at $x$ connects $100\text{ V}$ straight across $0.5\,\mu\text{F}$ (open gap in DC), so $v_C(0^-) = v_C(0^+) = \mathbf{100\text{ V}}$.<br>
-<strong>Step 2 ($t > 0$, switch at $y$):</strong> $0.5\,\mu\text{F}$ connects into $32\text{ k}\Omega$ in series with $(240\text{ k}\Omega \parallel 60\text{ k}\Omega)$.<br>
-• First compute $240\text{ k} \parallel 60\text{ k} = \frac{240 \times 60}{240 + 60} = \frac{14{,}400}{300} = 48\text{ k}\Omega$.<br>
-• Add $32\text{ k}\Omega$ in series: $R_{\text{eq}} = 32 + 48 = 80\text{ k}\Omega = 80{,}000\,\Omega$.<br>
-<strong>Step 3 (Compute $\tau = R_{\text{eq}} C$ watching prefixes!):</strong><br>
-$\tau = (80 \times 10^3)(0.5 \times 10^{-6}) = 40 \times 10^{-3} = 0.04\text{ s}$ ($\frac{1}{\tau} = \frac{1}{0.04} = 25\text{ s}^{-1}$).<br>
-So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.<br>
-<strong>Step 4 (Output voltage $v_o$ across $240\text{ k}\parallel 60\text{ k} = 48\text{ k}\Omega$):</strong> Use VDR at $t \ge 0^+$: $v_o(t) = v_C(t)\cdot\frac{48}{32+48} = \frac{48}{80}(100e^{-25t}) = \mathbf{60e^{-25t}\text{ V}}$!</div>
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW4 Problem 2 — With Dependent CCVS $15{,}000\,i_\Delta$!):</strong><br>
+See `t261_hw4_p2.png`: $90\text{ V}$ + $2\text{ k}\Omega$ feeds node $a$ through $S_1$; $0.5\,\mu\text{F}$ ($+v-$) sits in the middle; to the right sits a series branch ($5\text{ k}\Omega$ carrying $i_\Delta\downarrow$ + dependent source $+15{,}000\,i_\Delta-$), plus $S_2$ to a $20\text{ k}\Omega$ resistor. Both switches open at $t=0$!<br>
+<strong>Step 1 (Spot the dependent branch equivalent resistance FIRST!):</strong><br>
+Since $5\text{ k}\Omega$ and $+15{,}000\,i_\Delta-$ are in series carrying $i_\Delta$: $v_{\text{branch}} = 5000\,i_\Delta + 15000\,i_\Delta = 20{,}000\,i_\Delta \implies R_{\text{branch}} = \mathbf{20\text{ k}\Omega}$!<br>
+<strong>Step 2 ($t < 0$ before $S_1, S_2$ open — $C$ is OPEN!):</strong><br>
+Node $a$ sees $20\text{ k}\Omega \parallel 20\text{ k}\Omega = 10\text{ k}\Omega$. By VDR: $v(0^-) = 90 \cdot \frac{10}{2+10} = \mathbf{75\text{ V}}$, and initial stored energy $w(0) = \frac{1}{2}(0.5\times 10^{-6})(75)^2 = \mathbf{1.406\text{ mJ}}$.<br>
+<strong>Step 3 ($t > 0$ after $S_1, S_2$ open):</strong><br>
+$C$ sits ONLY across the dependent branch ($R_{\text{eq}} = 20\text{ k}\Omega$), so $\tau = (20\text{ k}\Omega)(0.5\,\mu\text{F}) = \mathbf{10\text{ ms}}$ ($1/\tau = 100\text{ s}^{-1}$). Thus $\mathbf{v(t) = 75e^{-100t}\text{ V}}$ and $i_\Delta(t) = \frac{v}{20\text{ k}} = \mathbf{3.75e^{-100t}\text{ mA}}$.<br>
+<strong>Step 4 (Energy split $1:3$ &amp; $75\%$ discharge time):</strong><br>
+Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}(1.406) = 0.352\text{ mJ}$ and $w_{\text{dep}} = \frac{3}{4}(1.406) = 1.055\text{ mJ}$! $75\%$ leaves $\iff 25\%$ stays $\implies e^{-200t} = 0.25 \implies \mathbf{t = \frac{\ln 4}{200} = 6.93\text{ ms}}$!</div>
 
                     <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
                     <div class="q-figure-wrap">
-                        <img class="q-figure-img" src="figures/tb_ex7_3.png" alt="Section 7.2 diagram" loading="lazy">
-                        <div class="q-figure-cap">Textbook Example 7.3: Pre-charged $v_C(0)=100\text{ V}$ discharges through $80\text{ k}\Omega$ ($\tau = 40\text{ ms}$) while $v_o$ jumps via VDR to $60e^{-25t}\text{ V}$.</div>
+                        <img class="q-figure-img" src="figures/t261_hw4_p2.png" alt="Section 7.2 diagram" loading="lazy">
+                        <div class="q-figure-cap">Term 261 HW4 Problem 2: Series $5\text{ k}\Omega + 15{,}000\,i_\Delta$ reduces immediately to $R_{\text{branch}} = 20\text{ k}\Omega$ ($\tau = 10\text{ ms}$) with $1:3$ energy sharing!</div>
                     </div>
 
                     <h4>Step-by-Step Solution Blueprint</h4>
@@ -4888,7 +4913,7 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.<br>
                     <div class="trap-box"><strong>Converting $\text{k}\Omega \times \mu\text{F}$ Fast Trick:</strong> $\text{k}\Omega \times \mu\text{F} = (10^3)(10^{-6}) = 10^{-3}\text{ s} = \mathbf{\text{ms}}$! Checking units in your head prevents $1000\times$ exponent mistakes!</div><div class="trap-box"><strong>Inverse Extraction from Waveforms (M2 173 P10 — HW Gap!):</strong> Given $v(t) = V_0 e^{-\alpha t}$ and $i(t) = I_0 e^{-\alpha t}$, immediately read $R = V_0 / I_0$ and $\alpha = \frac{1}{RC} \implies C = \frac{1}{R \alpha}$!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T261 HW4 P2 — Inverse R-C Identification (M2 173 P10) &amp; Equivalent Capacitor Reductions in Exams!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P2 ($0.5\,\mu\text{F}$ + dependent $15{,}000\,i_\Delta$ branch $= 20\text{ k}\Omega$, dependent energy split $1:3$, $75\%$ energy decay time)! Remaining 20% Gap: Inverse R-C waveform extraction.
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v10">
@@ -4901,14 +4926,14 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.<br>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v10" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
-                            <span class="stage-pill" id="pillStage1_v10">Stage 1 Warm-Up: 0/3</span>
+                            <span class="stage-pill" id="pillStage1_v10">Stage 1 Warm-Up: 0/4</span>
                             <span class="stage-pill" id="pillStage2_v10">Stage 2 Core Exam: 0/3</span>
-                            <span class="stage-pill" id="pillStage3_v10">Stage 3 HW-Gap / Traps: 0/3</span>
+                            <span class="stage-pill" id="pillStage3_v10">Stage 3 HW-Gap / Traps: 0/2</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v10')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v10')">All Sec 7.2 Questions (<span id="noteCount_v10">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v10')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v10')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v10')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -4916,7 +4941,7 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.<br>
                     <div style="margin-top:18px;">
                         <div class="stage-section-header stage-warmup">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 1: Foundation Warm-Up (4 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Start here. Try solving on paper first, pick your choice (or reveal solution), then mark your result.</div>
                             </div>
                         </div>
@@ -4932,7 +4957,7 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.<br>
 
                         <div class="stage-section-header stage-challenge">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (3 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 3: Missing-from-HW &amp; Exam Traps Challenge (2 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Concepts tested on Major 2 that HW3/HW4 skipped or twisted — essential to finish before moving on!</div>
                             </div>
                         </div>
@@ -5008,7 +5033,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a <strong>resisto
                     <div class="trap-box"><strong>Using $x(0^-)$ for Resistor/Switch Variables:</strong> NEVER set $i_o(0^+) = i_o(0^-)$—resistor currents jump! Always use the $0^+$ battery/current-source replacement for $C$ or $L$!</div><div class="trap-box"><strong>Official M2 212 W2 PDF Errata:</strong> That official PDF summary table printed $e^{+(20/3)t}$ (positive exponent!)—remember passive $RL/RC$ circuits ALWAYS decay with a MINUS sign ($e^{-t/\tau}$).</div><div class="trap-box"><strong>Inverse Extraction (T253 M2 P2a — HW Gap!):</strong> Given $i(t) = I_\infty + A e^{-t/\tau}$ and $v_R(t)$, read $R = v_R(t)/i(t)$, $\tau = L/R \implies L = R\tau$, and $v_s = I_\infty R$!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> Covered in T261 HW4 P3 &amp; P4 — Inverse Waveform Extraction (T253 M2 P2a) &amp; Switch Current KCL (M2 222 Q18) MISSING from HW4!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P3 (RL Step) &amp;amp; HW4 P4 (RC Step with dependent $0.5\,i_\Delta$ Thévenin)! Remaining 20% Gap: Inverse waveform extraction (T253 M2 P2a) &amp;amp; switch-current KCL (M2 222 Q18).
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v11">
@@ -5028,7 +5053,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a <strong>resisto
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v11')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v11')">All Sec 7.3–7.4 Questions (<span id="noteCount_v11">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v11')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v11')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v11')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -5126,34 +5151,34 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
 
                     <h4>Step-by-Step Solution Blueprint</h4>
                     <ol>
-                        <li><strong>Step 1 — Map the Timeline Clearly:</strong> Draw 3 mini-circuits on your scrap paper labeled $t < 0$, $0 \le t < t_1$, and $t \ge t_1$ (showing ONLY the switches that are CLOSED in each interval!).</li><li><strong>Step 2 — Check If Interval 1 Reached Steady State ($t_1 \ge 5\tau_1$):</strong> Always compute $x_1(t_1)$ numerically! If $t_1 = 25\text{ ms}$ and $\tau_1 = 70\,\mu\text{s}$ (like HW5 Q3), $e^{-357} \approx 0$, so steady state holds. Otherwise (like HW4 P5 or T253 P4), you MUST carry the exact exponential evaluation!</li><li><strong>Step 3 — Watch Floating Open-Circuit Capacitor Holds (TB P7.80!):</strong> If an intermediate switch isolates $C$ with NO connected resistors, $i_C = 0 \implies v_C(t)$ stays <strong>CONSTANT</strong> horizontally across that whole interval!</li><li><strong>Step 4 — Pulse Sources (TB P7.83!):</strong> A square/biphasic pulse stepping $+10\text{ V} \to -10\text{ V} \to 0\text{ V}$ is just sequential switching where $v_s$ changes instead of a mechanical switch—solve each flat pulse segment with $(t - t_k)$!</li>
+                        <li><strong>Step 1 — Map the Timeline Clearly:</strong> Draw 3 mini-circuits on your scrap paper labeled $t < 0$, $0 \le t < t_1$, and $t \ge t_1$ (showing ONLY the switches that are CLOSED in each interval!).</li><li><strong>Step 2 — Check If Interval 1 Reached Steady State ($t_1 \ge 5\tau_1$):</strong> Always compute $x_1(t_1)$ numerically! If $t_1 \ge 5\tau_1$ (so $e^{-t_1/\tau_1} < 0.007$), steady state is nearly reached; otherwise (like Term 261 HW4 P5 or T253 P4 where $t_1 = 5\text{ ms} < 5\tau_1$), carry the exact exponential evaluation!</li><li><strong>Step 3 — Watch Floating Open-Circuit Capacitor Holds (TB P7.80!):</strong> If an intermediate switch isolates $C$ with NO connected resistors, $i_C = 0 \implies v_C(t)$ stays <strong>CONSTANT</strong> horizontally across that whole interval!</li><li><strong>Step 4 — Pulse Sources (TB P7.83!):</strong> A square/biphasic pulse stepping $+10\text{ V} \to -10\text{ V} \to 0\text{ V}$ is just sequential switching where $v_s$ changes instead of a mechanical switch—solve each flat pulse segment with $(t - t_k)$!</li>
                     </ol>
 
                     <h4>Common Exam Traps &amp; Sign Killers</h4>
                     <div class="trap-box"><strong>Missing Time-Shift $(t - t_1)$:</strong> Writing $e^{-t/\tau_2}$ instead of $e^{-(t - t_1)/\tau_2}$ gives completely wrong initial value at $t = t_1$! Always test your Stage 2 equation by plugging $t = t_1$ into your exponent to confirm it becomes $e^0 = 1$!</div><div class="trap-box"><strong>Pre- vs. Post-Switch Resistor/Inductor Voltage Jumps (TB P7.75!):</strong> $i_L$ stays continuous at $t_1$, but $v_L$ and $v_R$ CAN jump at $t_1^+$ because $R_{\text{eq}}$ changes abruptly!</div><div class="trap-box"><strong>Official T241 M2 P5 Typo:</strong> That PDF misprinted <code>For -&infin; &lt; t &lt; 0</code> over its Stage 3 ($t &gt; 4\text{ s}$) solution—always check physical time bounds!</div>
 
                     <div class="hw-gap-callout">
-                        <strong>HW3 &amp; HW4 Coverage Audit:</strong> HW4 P5 ONLY covers RL sequential! Sequential RC, 3-Position Switch, Floating Cap Hold (P7.80), Multi-Interval Energy (M2 173 P2) &amp; Pulse Response (P7.83) are MISSING from HW4!
+                        <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P5 (Make-before-break RL sequential with $10i_L$ dependent source)! Remaining 20% Gap: Sequential RC switching, 3-position/floating-C hold (P7.80), multi-interval energy &amp;amp; pulse response (P7.83).
                     </div>
 
                     <div class="chapter-mastery-card" id="masteryBox_v12">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                             <div>
                                 <strong style="font-size:14.5px; color:var(--text-primary);">Hands-On Chapter Mastery (Sec 7.5)</strong>
-                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v12">Solve all 15 linked problems across Stages 1–3 below before advancing.</div>
+                                <div style="font-size:12px; color:var(--text-secondary);" id="masteryHint_v12">Solve all 14 linked problems across Stages 1–3 below before advancing.</div>
                             </div>
-                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v12">0 / 15 Solved</strong>
+                            <strong style="font-size:14px; color:var(--accent-primary);" id="masteryFrac_v12">0 / 14 Solved</strong>
                         </div>
                         <div class="stats-bar" style="margin-top:8px;"><span id="masteryBar_v12" style="width:0%;"></span></div>
                         <div class="stage-pills-row">
                             <span class="stage-pill" id="pillStage1_v12">Stage 1 Warm-Up: 0/4</span>
-                            <span class="stage-pill" id="pillStage2_v12">Stage 2 Core Exam: 0/5</span>
+                            <span class="stage-pill" id="pillStage2_v12">Stage 2 Core Exam: 0/4</span>
                             <span class="stage-pill" id="pillStage3_v12">Stage 3 HW-Gap / Traps: 0/6</span>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
                             <button class="page-btn active" onclick="startSectionMiniQuiz('v12')">Timed Section Mini-Quiz</button>
                             <button class="page-btn" onclick="jumpToSectionBank('v12')">All Sec 7.5 Questions (<span id="noteCount_v12">0</span>)</button>
-                            <button class="page-btn" onclick="jumpToGapBank('v12')">HW3/4 Missing Concepts Only</button>
+                            <button class="page-btn" onclick="jumpToGapBank('v12')">Remaining 20% Outside T261 HW3/4</button>
                             <button class="page-btn" onclick="copySectionChatGPT('v12')">Copy HW-Gap Prompt</button>
                         </div>
                     </div>
@@ -5169,7 +5194,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
 
                         <div class="stage-section-header stage-core">
                             <div>
-                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (5 Questions)</strong>
+                                <strong style="font-size:14px; color:var(--text-primary);">Stage 2: Core Major 2 Exam Drills (4 Questions)</strong>
                                 <div style="font-size:12px; color:var(--text-secondary);">Real KFUPM Major 2 past-exam speed &amp; algebraic patterns.</div>
                             </div>
                         </div>
@@ -5189,7 +5214,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                             Chapter Mastered — Section 7.5 Complete!
                         </div>
                         <div style="font-size:13.5px; color:var(--text-primary); margin-bottom:12px;">
-                            You solved all 15 hands-on problems for <strong>Sequential Switching (Written Slot 5)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
+                            You solved all 14 hands-on problems for <strong>Sequential Switching (Written Slot 5)</strong>. Take a quick timed mini-quiz to lock it into muscle memory, or advance straight to the next chapter.
                         </div>
                         <div style="display:flex; flex-wrap:wrap; gap:10px;">
                             <button class="page-btn" onclick="startSectionMiniQuiz('v12')">Launch Timed Mini-Quiz on Sec 7.5 →</button>
@@ -5276,14 +5301,14 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                 <button class="tab-btn active" id="subtabPractice" onclick="switchBankTab('practice')">Practice Bank (Paper Sheet)</button>
                 <button class="tab-btn" id="subtabSimulator" onclick="switchBankTab('simulator')">Timed Mock Exam Simulator</button>
                 <button class="tab-btn" id="subtabPrint" onclick="switchBankTab('print')">Print Exam &amp; Answer Key</button>
-                <button class="tab-btn" id="subtabChatGPTPack" onclick="switchBankTab('chatgpt')">ChatGPT HW-Gap Pack (63)</button>
+                <button class="tab-btn" id="subtabChatGPTPack" onclick="switchBankTab('chatgpt')">ChatGPT Gap Pack (70)</button>
             </div>
 
             <!-- PRACTICE PANEL -->
             <div id="viewPractice" class="bank-view-panel active">
                 <div class="stats-strip no-print">
                     <div class="stats-cell">
-                        <div class="stats-head"><span class="stats-label">Mastery Progress</span><span class="stats-value" id="statSolved">0 / 175</span></div>
+                        <div class="stats-head"><span class="stats-label">Mastery Progress</span><span class="stats-value" id="statSolved">0 / 168</span></div>
                         <div class="stats-bar"><span id="statSolvedBar" style="width:0%;"></span></div>
                     </div>
                     <div class="stats-cell">
@@ -5291,8 +5316,8 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                         <div class="stats-meta" id="statAccuracyMeta">0 correct · 0 wrong</div>
                     </div>
                     <div class="stats-cell">
-                        <div class="stats-head"><span class="stats-label">HW3/HW4 Gap Questions</span><span class="stats-value" id="statGapMastered">0 / 63</span></div>
-                        <div class="stats-meta">Concepts not covered in HW3/HW4</div>
+                        <div class="stats-head"><span class="stats-label">Remaining 20% Outside HW3/4</span><span class="stats-value" id="statGapMastered">0 / 70</span></div>
+                        <div class="stats-meta">Concepts outside Term 261 HW3 &amp; HW4</div>
                     </div>
                     <button class="stats-reset" onclick="resetProgress()" title="Reset all saved answers &amp; bookmarks">↺</button>
                 </div>
@@ -5300,11 +5325,11 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                 <div class="fx-card no-print">
                     <div class="quick-presets-bar">
                         <span class="fx-title" style="margin-right:4px;">Quick Presets:</span>
-                        <button class="preset-pill active" id="presetAll" onclick="applyPreset('all')">All (175)</button>
-                        <button class="preset-pill" id="presetGap" onclick="applyPreset('hwgap')">Missing from HW3/HW4 (63)</button>
+                        <button class="preset-pill active" id="presetAll" onclick="applyPreset('all')">All (168)</button>
+                        <button class="preset-pill" id="presetHW34" onclick="applyPreset('hw34')">⭐ Core 80%: T261 HW3 &amp; HW4 (10)</button>
+                        <button class="preset-pill" id="presetGap" onclick="applyPreset('hwgap')">Remaining 20% Gaps (70)</button>
                         <button class="preset-pill" id="presetMCQ" onclick="applyPreset('mcq')">MCQs Only (97)</button>
-                        <button class="preset-pill" id="presetWritten" onclick="applyPreset('written')">Written Problems (78)</button>
-                        <button class="preset-pill" id="presetHW4" onclick="applyPreset('hw4')">Term 261 HW4</button>
+                        <button class="preset-pill" id="presetWritten" onclick="applyPreset('written')">Written Problems (71)</button>
                         <button class="preset-pill" id="presetScramble" onclick="toggleGlobalScramble()">🎲 Scramble MCQ Options: <span id="scrambleStateLabel">OFF</span></button>
                     </div>
                     <div class="fx-top">
@@ -5341,7 +5366,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                     </div>
                     <div class="filter-meta-bar" style="padding:8px 16px;">
                         <div>
-                            <strong id="filterStatsCount">175 of 175 questions</strong>
+                            <strong id="filterStatsCount">168 of 168 questions</strong>
                             <span id="filterTagsSummary" style="margin-left:10px;"></span>
                         </div>
                         <button id="btnClearAllFilters" class="fx-link" style="display:none; color:var(--accent-primary);" onclick="clearAllFilters()">Clear All Filters ×</button>
@@ -5454,7 +5479,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                             <h2 style="margin:0 0 4px 0;">ChatGPT Baseline Companion — Concepts NOT in HW3 &amp; HW4</h2>
                             <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">Paste HW3 + HW4 into ChatGPT first, then click <strong>Copy Full Gap Pack</strong> (or pick any section) to fill every syllabus blind spot.</p>
                         </div>
-                        <button class="page-btn active" onclick="copyAllGapPack(this)">Copy Complete 63-Question Gap Pack 📋</button>
+                        <button class="page-btn active" onclick="copyAllGapPack(this)">Copy Complete 70-Question Gap Pack 📋</button>
                     </div>
                     <div id="chatgptGapList"></div>
                 </div>
@@ -5654,7 +5679,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
             seedMap: {},
             progress: loadLocalProfileData().progress,
             bookmarks: loadLocalProfileData().bookmarks,
-            stagesMap: {"v1": {"warmup": ["T252_Q8", "T231_HW3_P1", "T242_HW3_P4"], "core": ["T253_E1_P2a", "M2_201_Q7", "T232_M2_P1", "T241_M2_P1"], "challenge": ["T242_HW3_P3", "M2_212_Q7", "M2_221_W2_EX_NOTE"]}, "v2": {"warmup": ["TB_EX4_10", "T252_Q6", "T231_HW3_P2", "T232_Q3"], "core": ["T253_E1_P2b", "T232_Q1", "T232_Q2", "M2_173_P5", "T242_HW3_P6", "TB_EX4_11"], "challenge": ["M2_221_Q6", "M2_201_Q8", "M2_222_Q4", "M2_221_Q2", "T242_HW3_P5"]}, "v3": {"warmup": ["T252_Q3", "T252_Q9", "TB_EX4_12", "M2_222_Q1"], "core": ["T233_MT_MCQ8", "M2_222_Q3", "T251_Q3", "T231_HW3_P5", "T241_M2_P4"], "challenge": ["M2_201_Q9", "M2_173_P6", "M2_221_Q10", "T231_M2_Q11", "M2_221_W1"]}, "v4": {"warmup": ["T233_MT_MCQ1", "M2_221_Q5", "M2_222_Q6", "M2_212_Q8"], "core": ["M2_222_Q7", "T231_HW3_P7", "T232_M2_P2", "T241_M2_P2", "M2_221_W2"], "challenge": ["M2_201_Q3", "T231_HW3_P6", "T252_W3", "M2_173_P3_W", "TB_EX4_13"]}, "v5": {"warmup": ["T252_Q11", "T252_Q4", "M2_212_Q4"], "core": ["M2_222_Q11", "T232_M2_Q6", "M2_201_Q10"], "challenge": ["M2_173_P8", "T253_M2_P1b", "TB_EX6_2"]}, "v6": {"warmup": ["T252_Q12", "T252_Q10", "M2_222_Q12"], "core": ["T252_Q5", "M2_221_Q3", "M2_212_Q5"], "challenge": ["M2_201_Q4", "T232_M2_P3"]}, "v7": {"warmup": ["T253_Q3_Q1", "T252_Q7", "M2_221_Q1", "M2_221_Q7"], "core": ["T252_Q1", "T252_Q2", "M2_222_Q8", "M2_222_Q10", "M2_212_Q9", "T252_W1"], "challenge": ["T253_M2_P1a", "M2_222_Q9", "M2_212_Q6", "T231_M2_Q3", "M2_173_P9"]}, "v8": {"warmup": ["TB_P6_40", "T232_EE213_Q3", "T232_EE213_Q1"], "core": ["T253_M2_P3b", "TB_EX6_6", "TB_P6_42"], "challenge": ["T232_EE213_Q4", "TB_P6_41", "TB_P6_39"]}, "v9": {"warmup": ["T261_HW4_P1", "T231_M2_Q1", "M2_173_P2", "TB_EX7_1"], "core": ["T232_M2_Q4", "M2_222_Q17", "M2_212_Q1", "M2_201_Q6"], "challenge": ["M2_221_Q12", "M2_212_Q2", "T231_M2_Q8"]}, "v10": {"warmup": ["M2_222_Q13", "T232_M2_Q5", "M2_212_Q3"], "core": ["T261_HW4_P2", "M2_221_Q11", "TB_EX7_3"], "challenge": ["T252_W2", "M2_201_W2", "M2_173_P10"]}, "v11": {"warmup": ["T261_HW4_P3", "T231_M2_Q2", "T231_M2_Q4", "TB_EX7_5"], "core": ["T261_HW4_P4", "T231_M2_Q5", "M2_222_Q14", "M2_222_Q15", "M2_212_W2", "T253_M2_P2b"], "challenge": ["T253_M2_P2a", "M2_222_Q18", "M2_221_W3", "T232_M2_P4"]}, "v12": {"warmup": ["M2_222_Q19", "M2_222_Q20", "TB_EX7_11", "T261_HW4_P5"], "core": ["T231_HW5_Q3", "T253_Q3_Q2", "T253_M2_P4", "TB_EX7_12", "TB_P7_72"], "challenge": ["T241_M2_P5", "M2_173_P2_W", "TB_P7_75", "TB_P7_76", "TB_P7_80", "TB_P7_83"]}},
+            stagesMap: {"v1": {"warmup": ["T252_Q8", "M2_201_Q7"], "core": ["T253_E1_P2a", "T232_M2_P1", "T241_M2_P1"], "challenge": ["M2_212_Q7", "M2_221_W2_EX_NOTE"]}, "v2": {"warmup": ["TB_EX4_10", "T252_Q6", "T232_Q3", "M2_222_Q5"], "core": ["T253_E1_P2b", "T232_Q1", "T232_Q2", "M2_173_P5", "TB_EX4_11"], "challenge": ["M2_221_Q6", "M2_201_Q8", "M2_222_Q4", "M2_221_Q2", "M2_212_W1"]}, "v3": {"warmup": ["T261_HW3_P1", "T252_Q3", "T252_Q9", "TB_EX4_12"], "core": ["T233_MT_MCQ8", "M2_222_Q3", "T251_Q3", "M2_222_Q1", "T241_M2_P4"], "challenge": ["M2_201_Q9", "M2_173_P6", "M2_221_Q10", "T231_M2_Q11", "M2_221_W1"]}, "v4": {"warmup": ["T261_HW3_P2", "T233_MT_MCQ1", "M2_221_Q5", "M2_222_Q6", "M2_212_Q8"], "core": ["M2_222_Q7", "T232_M2_P2", "T241_M2_P2", "M2_221_W2"], "challenge": ["M2_201_Q3", "T252_W3", "M2_173_P3_W", "TB_EX4_13"]}, "v5": {"warmup": ["T252_Q11", "T252_Q4", "M2_212_Q4"], "core": ["M2_222_Q11", "T232_M2_Q6", "M2_201_Q10"], "challenge": ["M2_173_P8", "T253_M2_P1b", "TB_EX6_2"]}, "v6": {"warmup": ["T261_HW3_P3", "T252_Q12", "T252_Q10"], "core": ["T252_Q5", "M2_221_Q3", "M2_212_Q5", "M2_222_Q12"], "challenge": ["M2_201_Q4", "T232_M2_P3"]}, "v7": {"warmup": ["T253_Q3_Q1", "T252_Q7", "M2_221_Q1", "M2_221_Q7"], "core": ["T252_Q1", "T252_Q2", "M2_222_Q8", "M2_222_Q10", "M2_212_Q9", "T252_W1"], "challenge": ["T253_M2_P1a", "M2_222_Q9", "M2_212_Q6", "T231_M2_Q3", "M2_173_P9"]}, "v8": {"warmup": ["T261_HW3_P4", "TB_P6_40", "T232_EE213_Q3"], "core": ["T261_HW3_P5", "T232_EE213_Q1", "TB_EX6_6"], "challenge": ["T253_M2_P3b", "T232_EE213_Q4", "TB_P6_41", "TB_P6_42", "TB_P6_39"]}, "v9": {"warmup": ["T261_HW4_P1", "T231_M2_Q1", "M2_173_P2", "TB_EX7_1"], "core": ["T232_M2_Q4", "M2_222_Q17", "M2_212_Q1", "M2_201_Q6"], "challenge": ["M2_221_Q12", "M2_212_Q2", "T231_M2_Q8"]}, "v10": {"warmup": ["T261_HW4_P2", "M2_222_Q13", "T232_M2_Q5", "M2_212_Q3"], "core": ["M2_221_Q11", "TB_EX7_3", "T252_W2"], "challenge": ["M2_201_W2", "M2_173_P10"]}, "v11": {"warmup": ["T261_HW4_P3", "T231_M2_Q2", "T231_M2_Q4", "TB_EX7_5"], "core": ["T261_HW4_P4", "T231_M2_Q5", "M2_222_Q14", "M2_222_Q15", "M2_212_W2", "T253_M2_P2b"], "challenge": ["T253_M2_P2a", "M2_222_Q18", "M2_221_W3", "T232_M2_P4"]}, "v12": {"warmup": ["T261_HW4_P5", "M2_222_Q19", "M2_222_Q20", "TB_EX7_11"], "core": ["T253_Q3_Q2", "T253_M2_P4", "TB_EX7_12", "TB_P7_72"], "challenge": ["T241_M2_P5", "M2_173_P2_W", "TB_P7_75", "TB_P7_76", "TB_P7_80", "TB_P7_83"]}},
             activeView: 'v1',
             sim: { questions: [], index: 0, answers: {}, flags: new Set(), timer: null, seconds: 4500, scramble: true }
         };
@@ -5879,7 +5904,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         }
 
         function updateStatsStrip() {
-            const total = APP.questions.length || 175;
+            const total = APP.questions.length || 168;
             const solvedKeys = Object.keys(APP.progress);
             const correctCount = solvedKeys.filter(k => APP.progress[k].correct).length;
             const wrongCount = solvedKeys.length - correctCount;
@@ -6016,7 +6041,8 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             }
 
             const figHtml = q.figure ? `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.figure}" alt="${q.id} circuit figure" loading="lazy"></div>` : '';
-            const gapBadge = q.hw_gap ? `<span class="badge-hwgap" title="${(q.hw_gap_tag || '').replace(/"/g, '&quot;')}">⚡ HW3/4 Concept Gap</span>` : '';
+            const coreHwBadge = q.is_core_hw ? `<span class="badge-corehw" title="Core 80% Blueprint (Term 261 HW3/HW4)">⭐ Core 80% HW</span>` : '';
+            const gapBadge = q.hw_gap ? `<span class="badge-hwgap" title="${(q.hw_gap_tag || '').replace(/"/g, '&quot;')}">⚡ 20% Outside HW3/4</span>` : '';
             const slotBadge = q.written_slot ? `<span class="badge-slot">${q.written_slot.toUpperCase()}</span>` : '';
             const bref = q.book_reference || {};
 
@@ -6031,6 +6057,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                         <span class="badge-term">${q.term} · ${q.number}</span>
                         <span class="badge-section">Sec ${q.section}</span>
                         <span class="badge-topic">${q.topic}</span>
+                        ${coreHwBadge}
                         ${slotBadge}
                         ${gapBadge}
                     </div>
@@ -6142,10 +6169,10 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             APP.status = 'ALL';
             document.querySelectorAll('.status-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL'));
             if (mode === 'all') document.getElementById('presetAll').classList.add('active');
+            else if (mode === 'hw34') { APP.selectedTerms = new Set(['261_HW3', '261_HW4']); document.getElementById('presetHW34').classList.add('active'); }
             else if (mode === 'hwgap') { APP.hwGapOnly = true; document.getElementById('presetGap').classList.add('active'); }
             else if (mode === 'mcq') { APP.formatFilter = 'mcq'; document.getElementById('presetMCQ').classList.add('active'); }
             else if (mode === 'written') { APP.formatFilter = 'written'; document.getElementById('presetWritten').classList.add('active'); }
-            else if (mode === 'hw4') { APP.selectedTerms = new Set(['261_HW4']); document.getElementById('presetHW4').classList.add('active'); }
             APP.page = 1;
             renderChips();
             applyFilters();
@@ -6570,7 +6597,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 qs = APP.questions.filter(q => q.hw_gap).slice(0, 20);
                 subtitle = 'Concepts NOT Covered in HW3 & HW4 Practice Exam (20 Qs)';
             } else if (mode === 'all_recent') {
-                qs = APP.questions.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW4'].includes(q.term));
+                qs = APP.questions.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW3', '261_HW4'].includes(q.term));
                 subtitle = 'Recent Official KFUPM Papers (T241–T261)';
             } else {
                 qs = APP.filtered;

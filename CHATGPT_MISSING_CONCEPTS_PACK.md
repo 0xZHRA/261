@@ -1,19 +1,28 @@
-# EE 201 Major 2 — Concepts NOT Covered in Homework 3 & Homework 4 (ChatGPT Study Pack)
+# EE 201 Major Exam 2 — Remaining 20% Concepts Outside Term 261 HW3 & HW4 (ChatGPT Study Pack)
 
-> **How to use this pack:** Upload or paste your **Homework 3** and **Homework 4** PDFs/solutions into ChatGPT as your baseline explanation style, then paste the curated questions below so ChatGPT teaches you **every syllabus concept & exam trap that HW3 and HW4 skipped**.
+> **How to use this pack:** **Term 261 Homework 3 + Homework 4 (10 Core Problems)** cover the **~80% main concept foundation**. Use this pack for the **remaining ~20% syllabus concepts, alternative twists, and exam traps** not directly covered in Term 261 HW3 & HW4.
 
 ## Copy-Ready Prompt for ChatGPT
 ```text
 I am preparing for my KFUPM EE 201 (Electric Circuits I, Nilsson & Riedel 10th Ed) Major Exam 2.
-Homework 3 and Homework 4 (attached/pasted below) are my base examples, but they do NOT cover several important concepts and exam edge cases from Sections 4.9–7.5.
-Using the exact step-by-step teaching style of HW3/HW4—starting from zero intuition, drawing/explaining node labels, and warning me about common traps—walk me through each missing-concept question below one at a time, wait for my attempt if I want, and quiz me on one follow-up twist after each.
+Term 261 Homework 3 and Homework 4 (attached/pasted below) are my 80% core foundation, and I want to cover the remaining ~20% concepts and exam edge cases from Sections 4.9–7.5.
+Using the exact step-by-step teaching style of Term 261 HW3/HW4—starting from zero intuition, drawing/explaining node labels, and warning me about common traps—walk me through each missing-concept question below one at a time, wait for my attempt if I want, and quiz me on one follow-up twist after each.
 ```
 
-## Summary Coverage Matrix (63 Curated Missing-Concept Questions across Sections 4.9–7.5)
+## Summary Coverage Matrix (70 Curated Remaining-20% Questions across Sections 4.9–7.5)
 
 | View | Section | Missing Concept Tag | Question ID | Format | Circuit Figure File |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `v1` | 4.9 | Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4) | **T252_Q8** | MCQ | `figures/t252_mcq_q8.png` |
+| `v1` | 4.9 | Sec 4.9 Multi-Stage Bidirectional Source Transformation (Not standalone in T261 HW3/HW4) | **T253_E1_P2a** | WRITTEN | `figures/t253_e1_p2a.png` |
+| `v1` | 4.9 | Sec 4.9 Successive Source Transformation & Cancellation (Not standalone in T261 HW3/HW4) | **T241_M2_P1** | WRITTEN | `figures/t241_m2_p1.png` |
+| `v1` | 4.9 | Sec 4.9 Source Transformation Cancel Trap (Not standalone in T261 HW3/HW4) | **T232_M2_P1** | WRITTEN | `figures/t232_p1.png` |
+| `v1` | 4.9 | Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4) | **M2_201_Q7** | MCQ | `figures/m2_201_q7.png` |
+| `v1` | 4.9 | Sec 4.9 Source Transformation Power Developed (Not standalone in T261 HW3/HW4) | **M2_221_W2_EX_NOTE** | WRITTEN | `figures/tb_ex4_8.png` |
+| `v1` | 4.9 | Sec 4.9 Redundant Series R with Current Source & Dependent Node (Not standalone in T261 HW3/HW4) | **M2_212_Q7** | MCQ | `figures/m2_212_q7.png` |
+| `v2` | 4.10–4.11 | Sec 4.10 Source-Free Pure-Dependent Network R_Th (V_Th = 0, Not in T261 HW3/HW4) | **M2_221_Q2** | MCQ | `figures/m2_221_q2.png` |
 | `v2` | 4.10–4.11 | Black-Box Experimental Norton/Thévenin from Two Loads (Not in HW3/HW4) | **M2_221_Q6** | MCQ | `figures/m2_221_q6.png` |
+| `v2` | 4.10–4.11 | Sec 4.11 Norton Current Across Arbitrary Floating Port b-c (Not in T261 HW3/HW4) | **M2_222_Q4** | MCQ | `figures/m2_222_q4.png` |
 | `v2` | 4.10–4.11 | Practical Two-Load Thévenin Modeling (Not in HW3/HW4) | **M2_201_Q8** | MCQ | `Text-only` |
 | `v3` | 4.12 | Power Transfer Efficiency at Pmax (Not in HW3/HW4) | **M2_201_Q9** | MCQ | `figures/m2_201_q9.png` |
 | `v4` | 4.13 | Black-Box Superposition Scaling Table y = k1*a + k2*b (Not in HW3/HW4) | **M2_201_Q3** | MCQ | `figures/m2_201_q3.png` |
@@ -28,7 +37,6 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
 | `v5` | 6.1 | Sec 6.1 Inductor Current & Stored Energy (Not in HW3/HW4) | **TB_EX6_2** | WRITTEN | `figures/tb_ex6_2.png` |
 | `v6` | 6.2 | Sec 6.2 Capacitor Graphical Integration (Not in HW3/HW4) | **T252_Q5** | MCQ | `figures/t252_mcq_q5.png` |
 | `v6` | 6.2 | Sec 6.2 Sinusoidal Capacitor Current (Not in HW3/HW4) | **T252_Q10** | MCQ | `Text-only` |
-| `v6` | 6.2 | Sec 6.2 Stored Capacitor Energy (Not in HW3/HW4) | **T252_Q12** | MCQ | `Text-only` |
 | `v6` | 6.2 | Sec 6.2 Piecewise Capacitor Derivation v(t) from i(t) Graph (Not in HW3/HW4) | **T232_M2_P3** | WRITTEN | `figures/t232_p3.png` |
 | `v6` | 6.2 | Sec 6.2 Capacitor Slope Differentiation (Not in HW3/HW4) | **M2_222_Q12** | MCQ | `Text-only` |
 | `v6` | 6.2 | Sec 6.2 Differentiating Applied Voltage Across Ceq (Not in HW3/HW4) | **M2_221_Q3** | MCQ | `figures/m2_221_q3.png` |
@@ -50,15 +58,14 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
 | `v7` | 6.3 | Sec 6.3 DC Steady-State L/C Circuit (Not in HW3/HW4) | **M2_212_Q9** | MCQ | `figures/m2_212_q9.png` |
 | `v7` | 6.3 | Sec 6.3 Multi-Node Ceq Network (Not in HW3/HW4) | **M2_201_Q5** | MCQ | `figures/m2_201_q5.png` |
 | `v7` | 6.3 | Sec 6.3 Dual Lab & Cab Reduction (Not in HW3/HW4) | **M2_173_P9** | MCQ | `figures/m2_173_p9.png` |
-| `v8` | 6.4–6.5 | Sec 6.4-6.5 Coupled Coils Terminal Voltages v1, v2 (NOT IN HW3/HW4 - Written Slot 3!) | **T253_M2_P3b** | WRITTEN | `figures/t253_m2_p3b.png` |
-| `v8` | 6.4–6.5 | Sec 6.4-6.5 Three-Coil Series Coupled Leq (NOT IN HW3/HW4 - Written Slot 3!) | **T232_EE213_Q1** | MCQ | `figures/t232_ee213_q1.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Deriving Dot Markings via Right-Hand Rule (NOT IN HW3/HW4!) | **T232_EE213_Q3** | MCQ | `figures/t232_ee213_q3.png` |
-| `v8` | 6.4–6.5 | Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (NOT IN HW3/HW4 - Written Slot 3!) | **T232_EE213_Q4** | MCQ | `figures/t232_ee213_q4.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Coupled-Inductor Mesh KVL (NOT IN HW3/HW4 - Written Slot 3!) | **TB_EX6_6** | WRITTEN | `figures/tb_ex6_6.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Mutual Coupling with Switched Primary Current (NOT IN HW3/HW4 - Written Slot 3!) | **TB_P6_39** | WRITTEN | `figures/tb_p6_39.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (NOT IN HW3/HW4 - Written Slot 3!) | **TB_P6_40** | WRITTEN | `figures/tb_p6_40.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (NOT IN HW3/HW4 - Written Slot 3!) | **TB_P6_41** | WRITTEN | `figures/tb_p6_41.png` |
-| `v8` | 6.4–6.5 | Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (NOT IN HW3/HW4 - Written Slot 3!) | **TB_P6_42** | WRITTEN | `figures/tb_p6_42.png` |
+| `v8` | 6.4–6.5 | Sec 6.4-6.5 Numeric Coupled Terminal Voltages v1(t), v2(t) with M=k*sqrt(L1*L2) (Not in T261 HW3) | **T253_M2_P3b** | WRITTEN | `figures/t253_m2_p3b.png` |
+| `v8` | 6.4–6.5 | Sec 6.4-6.5 Three-Coil Series Coupled Leq (Not in T261 HW3 P4-P5 - Written Slot 3!) | **T232_EE213_Q1** | MCQ | `figures/t232_ee213_q1.png` |
+| `v8` | 6.4–6.5 | Sec 6.4 Deriving Dot Markings via Right-Hand Rule (Not in T261 HW3 P4-P5) | **T232_EE213_Q3** | MCQ | `figures/t232_ee213_q3.png` |
+| `v8` | 6.4–6.5 | Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (Not in T261 HW3) | **T232_EE213_Q4** | MCQ | `figures/t232_ee213_q4.png` |
+| `v8` | 6.4–6.5 | Sec 6.4 Mutual Coupling with Switched Primary Current (Not in T261 HW3 P4-P5) | **TB_P6_39** | WRITTEN | `figures/tb_p6_39.png` |
+| `v8` | 6.4–6.5 | Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (Not in T261 HW3) | **TB_P6_40** | WRITTEN | `figures/tb_p6_40.png` |
+| `v8` | 6.4–6.5 | Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (Not in T261 HW3) | **TB_P6_41** | WRITTEN | `figures/tb_p6_41.png` |
+| `v8` | 6.4–6.5 | Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (Not in T261 HW3) | **TB_P6_42** | WRITTEN | `figures/tb_p6_42.png` |
 | `v9` | 7.1 | Sec 7.1 Inverse R-L Identification from Exponential Waveforms (Not in HW3/HW4) | **M2_221_Q12** | MCQ | `figures/m2_221_q12.png` |
 | `v9` | 7.1 | Sec 7.1 Five-Tau Settling Time from Delayed t0 = 4ms (Not in HW3/HW4) | **M2_212_Q2** | MCQ | `figures/m2_212_q2.png` |
 | `v10` | 7.2 | Sec 7.2 Inverse R-C Identification from Exponential Waveforms (Not in HW3/HW4) | **M2_173_P10** | MCQ | `figures/m2_173_p10.png` |
@@ -79,7 +86,92 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
 
 ## Full Questions by Section (Ready to Copy/Paste)
 
+### Sec 4.9 — Source Transformation (`v1`)
+
+#### [T252_Q8] Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4)
+- **Source:** 252 — Official Major 2 MCQ (8)
+- **Textbook Reference:** 4.9 — Source Transformations (Example 4.8 (p. 117); Assessment Problem 4.13 (p. 118), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/t252_mcq_q8.png`
+- **Question:** Using source transformation, find $V_{\text{out}}$ in the circuit shown.
+  - **A)** $1.6\text{ V}$
+  - **B)** $2.2\text{ V}$
+  - **C)** $3.0\text{ V}$
+  - **D)** $3.5\text{ V}$
+  - **E)** $4.2\text{ V}$
+- **Verified Final Answer:** C
+
+#### [T253_E1_P2a] Sec 4.9 Multi-Stage Bidirectional Source Transformation (Not standalone in T261 HW3/HW4)
+- **Source:** 253 — Official Exam 1 Solution (2a)
+- **Textbook Reference:** 4.9 — Successive Source Transformations (Example 4.8 (p. 117); Problem 4.62 (p. 142), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/t253_e1_p2a.png`
+- **Question:** Use the source transformation method to find the current $I_x$ in the circuit shown ($10\text{ k}\Omega, 8\text{ mA}, 20\text{ V}, 18\text{ k}\Omega, 14\text{ k}\Omega, 6\text{ k}\Omega, 12\text{ k}\Omega, 25\text{ V}, 10\text{ mA}, 5\text{ k}\Omega, 3\text{ k}\Omega, 5\text{ mA}, 2\text{ k}\Omega$).
+- **Verified Final Answer:** $I_x = \frac{13}{7}\text{ mA} \approx 1.857\text{ mA}$
+
+#### [T241_M2_P1] Sec 4.9 Successive Source Transformation & Cancellation (Not standalone in T261 HW3/HW4)
+- **Source:** 241 — Official Major 2 Exam (P1)
+- **Textbook Reference:** 4.9 — Successive Source Transformations (Example 4.8 (p. 117); Assessment Problem 4.13 (p. 118), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/t241_m2_p1.png`
+- **Question:** Use successive source transformations to simplify the circuit ($100\text{ V}, 10\,\Omega, 15\,\Omega, 3\,\Omega, 6\,\Omega, 4\text{ A}, 20\,\Omega, 5\,\Omega$) and find the current $i_o$ flowing downward in the rightmost $15\,\Omega$ resistor.
+- **Verified Final Answer:** $i_o = 1.6\text{ A}$
+
+#### [T232_M2_P1] Sec 4.9 Source Transformation Cancel Trap (Not standalone in T261 HW3/HW4)
+- **Source:** 232 — Official Major 2 Written (P1)
+- **Textbook Reference:** 4.9 — Successive Source Transformations (Example 4.8 (p. 117); Assessment Problem 4.13 (p. 118), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/t232_p1.png`
+- **Question:** Find the current $i_o$ in the circuit shown ($100\text{ V}, 10\,\Omega, 15\,\Omega, 3\,\Omega, 6\,\Omega, 4\text{ A}, 20\,\Omega, 5\,\Omega, 15\,\Omega$) by making a succession of appropriate source transformations.
+- **Verified Final Answer:** $i_o = 0\text{ A}$
+
+#### [M2_201_Q7] Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4)
+- **Source:** 201 — Official Major 2 MCQ (7)
+- **Textbook Reference:** 4.9 — Source Transformation (Example 4.8 (p. 117); Assessment Problem 4.13 (p. 118), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/m2_201_q7.png`
+- **Question:** For the circuit shown ($3\text{ k}\Omega, 3\text{ k}\Omega, 2\text{ mA}\downarrow, 12\text{ k}\Omega, 7\text{ k}\Omega, 12\text{ k}\Omega, 4\text{ k}\Omega, 32\text{ V}$), use source transformation to find $V_o$ (in Volts).
+  - **A)** $-1$
+  - **B)** $2$
+  - **C)** $14$
+  - **D)** $12$
+  - **E)** $5$
+  - **F)** $-3$
+  - **G)** $8$
+  - **H)** $-7$
+- **Verified Final Answer:** G
+
+#### [M2_221_W2_EX_NOTE] Sec 4.9 Source Transformation Power Developed (Not standalone in T261 HW3/HW4)
+- **Source:** TB — Textbook Worked Example (Ex 4.8)
+- **Textbook Reference:** 4.9 — Source Transformations (Example 4.8 (p. 117); Assessment Problem 4.13 (p. 118), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/tb_ex4_8.png`
+- **Question:** Use source transformations to reduce the circuit in Nilsson &amp; Riedel Example 4.8 ($6\text{ V}, 4\,\Omega, 30\,\Omega, 6\,\Omega, 10\,\Omega, 20\,\Omega, 5\,\Omega, 40\text{ V}$) so that the power developed by the $6\text{ V}$ source can be found.
+- **Verified Final Answer:** $P_{6\text{ V}} = 1.5\text{ W}$ delivered
+
+#### [M2_212_Q7] Sec 4.9 Redundant Series R with Current Source & Dependent Node (Not standalone in T261 HW3/HW4)
+- **Source:** 212 — Official Major 2 MCQ (7)
+- **Textbook Reference:** 4.9 — Source Transformation + Nodal Verification (Example 4.8 (p. 117); Problem 4.61 (p. 142), pp. 116–118)
+- **Attach Circuit Image:** `EE201_Portal/figures/m2_212_q7.png`
+- **Question:** For the circuit shown ($12\text{ A}\uparrow, 6\,\Omega, 5\,\Omega, 1\,\Omega, 2i_o\uparrow, 6\,\Omega\text{ with }i_o\downarrow, 4\,\Omega, 8\text{ V}$), the current $i_o$ is:
+  - **A)** $2\text{ A}$
+  - **B)** $4\text{ A}$
+  - **C)** $5\text{ A}$
+  - **D)** $6\text{ A}$
+  - **E)** $7\text{ A}$
+  - **F)** $8\text{ A}$
+- **Verified Final Answer:** F
+
 ### Sec 4.10–4.11 — Thévenin & Norton Equivalents (`v2`)
+
+#### [M2_221_Q2] Sec 4.10 Source-Free Pure-Dependent Network R_Th (V_Th = 0, Not in T261 HW3/HW4)
+- **Source:** 221 — Official Major 2 MCQ (2)
+- **Textbook Reference:** 4.10 — Thévenin Resistance (Source-Free Dependent Network) (Example 4.11 (p. 122); Problem 4.74 (p. 143), pp. 121–122)
+- **Attach Circuit Image:** `EE201_Portal/figures/m2_221_q2.png`
+- **Question:** The Thévenin equivalent resistance, $R_{eq}$, of the circuit shown ($2\,\Omega$ with $+ v_z -$, $10\,\Omega$, dependent current source $v_z$) is (in ohms):
+  - **A)** $8$
+  - **B)** $4$
+  - **C)** $12$
+  - **D)** $10$
+  - **E)** $2$
+  - **F)** $6$
+  - **G)** $0$
+  - **H)** None of the above
+- **Verified Final Answer:** B
 
 #### [M2_221_Q6] Black-Box Experimental Norton/Thévenin from Two Loads (Not in HW3/HW4)
 - **Source:** 221 — Official Major 2 MCQ (6)
@@ -95,6 +187,18 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
   - **G)** $R_N = 3.75\,\Omega,\ I_N = \frac{23}{5}\text{ A}$
   - **H)** $R_N = 2.25\,\Omega,\ I_N = 9\text{ A}$
 - **Verified Final Answer:** B
+
+#### [M2_222_Q4] Sec 4.11 Norton Current Across Arbitrary Floating Port b-c (Not in T261 HW3/HW4)
+- **Source:** 222 — Official Major 2 MCQ (4)
+- **Textbook Reference:** 4.11 — Norton Equivalent Short-Circuit Current (Section 4.11 (pp. 120–122); Problem 4.68 (p. 142), pp. 120–122)
+- **Attach Circuit Image:** `EE201_Portal/figures/m2_222_q4.png`
+- **Question:** For the circuit shown ($24\text{ V}, 3\,\Omega, 3\,\Omega, 4\,\Omega, 1\,\Omega, 5\,\Omega, 2\text{ A}$), find the Norton current between terminals $b$ and $c$ ($I_N$ flowing from $b$ to $c$).
+  - **A)** $4.4\text{ A}$
+  - **B)** $1.4\text{ A}$
+  - **C)** $12\text{ A}$
+  - **D)** $2\text{ A}$
+  - **E)** $8\text{ A}$
+- **Verified Final Answer:** A
 
 #### [M2_201_Q8] Practical Two-Load Thévenin Modeling (Not in HW3/HW4)
 - **Source:** 201 — Official Major 2 MCQ (8)
@@ -273,17 +377,6 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
   - **D)** $500\text{ mA}$
   - **E)** $200\text{ mA}$
 - **Verified Final Answer:** C
-
-#### [T252_Q12] Sec 6.2 Stored Capacitor Energy (Not in HW3/HW4)
-- **Source:** 252 — Official Major 2 MCQ (12)
-- **Textbook Reference:** 6.2 — Capacitor Energy Storage (Equation 6.19 (p. 184); Problem 6.16 (p. 205), pp. 183–185)
-- **Question:** A $100\,\mu\text{F}$ capacitor is charged until it stores $8\text{ mJ}$. What is the voltage across the capacitor terminals?
-  - **A)** $160\text{ V}$
-  - **B)** $80\text{ V}$
-  - **C)** $4\text{ V}$
-  - **D)** $12.65\text{ V}$
-  - **E)** $40.52\text{ V}$
-- **Verified Final Answer:** D
 
 #### [T232_M2_P3] Sec 6.2 Piecewise Capacitor Derivation v(t) from i(t) Graph (Not in HW3/HW4)
 - **Source:** 232 — Official Major 2 Written (P3)
@@ -536,14 +629,14 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
 
 ### Sec 6.4–6.5 — Mutual Inductance & Dot Convention (`v8`)
 
-#### [T253_M2_P3b] Sec 6.4-6.5 Coupled Coils Terminal Voltages v1, v2 (NOT IN HW3/HW4 - Written Slot 3!)
+#### [T253_M2_P3b] Sec 6.4-6.5 Numeric Coupled Terminal Voltages v1(t), v2(t) with M=k*sqrt(L1*L2) (Not in T261 HW3)
 - **Source:** 253 — Official Major 2 Written (3b)
 - **Textbook Reference:** 6.4–6.5 — Mutual Inductance Terminal Equations (Equations 6.29–6.32 & Example 6.6 (pp. 191–195); Problems 6.39 & 6.45 (pp. 207–208), pp. 189–197)
 - **Attach Circuit Image:** `EE201_Portal/figures/t253_m2_p3b.png`
 - **Question:** Consider the coupled-inductor circuit shown ($L_1 = 1\text{ H}$, $L_2 = 3\text{ H}$, coupling coefficient $k = 0.8$; both $i_1$ and $i_2$ enter the dotted terminals, which are marked $+$ for $v_1$ and $v_2$). For $t > 0$, if $i_1(t) = 10e^{-2t} - 5e^{-3t} - 5\text{ A}$ and $i_2(t) = t^2 - 3t + 2\text{ A}$, find $v_1(t)$ and $v_2(t)$.
 - **Verified Final Answer:** $M = 1.386\text{ H};\ v_1(t) = -20e^{-2t} + 15e^{-3t} + 2.772t - 4.158\text{ V};\ v_2(t) = 6t - 9 - 27.72e^{-2t} + 20.79e^{-3t}\text{ V}$
 
-#### [T232_EE213_Q1] Sec 6.4-6.5 Three-Coil Series Coupled Leq (NOT IN HW3/HW4 - Written Slot 3!)
+#### [T232_EE213_Q1] Sec 6.4-6.5 Three-Coil Series Coupled Leq (Not in T261 HW3 P4-P5 - Written Slot 3!)
 - **Source:** 232_213 — Official EE213 Exam 1 MCQ (1)
 - **Textbook Reference:** 6.4 — Series Coupled Inductors ($L_1 + L_2 \pm 2M$) (Section 6.4 (pp. 189–193); Problem 6.40 (p. 207), pp. 189–193)
 - **Attach Circuit Image:** `EE201_Portal/figures/t232_ee213_q1.png`
@@ -555,7 +648,7 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
   - **E)** $26\text{ H}$
 - **Verified Final Answer:** D
 
-#### [T232_EE213_Q3] Sec 6.4 Deriving Dot Markings via Right-Hand Rule (NOT IN HW3/HW4!)
+#### [T232_EE213_Q3] Sec 6.4 Deriving Dot Markings via Right-Hand Rule (Not in T261 HW3 P4-P5)
 - **Source:** 232_213 — Official EE213 Exam 1 MCQ (3)
 - **Textbook Reference:** 6.4 — Physical Origin of Dot Convention (Right-Hand Rule) (Section 6.4 (pp. 190–191); Problem 6.43 (p. 207), pp. 189–193)
 - **Attach Circuit Image:** `EE201_Portal/figures/t232_ee213_q3.png`
@@ -567,7 +660,7 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
   - **E)** $A_2,\ C_1,\text{ and } B_2$
 - **Verified Final Answer:** D
 
-#### [T232_EE213_Q4] Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (NOT IN HW3/HW4 - Written Slot 3!)
+#### [T232_EE213_Q4] Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (Not in T261 HW3)
 - **Source:** 232_213 — Official EE213 Exam 1 MCQ (4)
 - **Textbook Reference:** 6.5 — Energy in Magnetically Coupled Coils (Equations 6.53–6.58 (pp. 195–197); Problems 6.47 & 6.48 (p. 208), pp. 194–197)
 - **Attach Circuit Image:** `EE201_Portal/figures/t232_ee213_q4.png`
@@ -579,35 +672,28 @@ Using the exact step-by-step teaching style of HW3/HW4—starting from zero intu
   - **E)** None of the above
 - **Verified Final Answer:** E
 
-#### [TB_EX6_6] Sec 6.4 Coupled-Inductor Mesh KVL (NOT IN HW3/HW4 - Written Slot 3!)
-- **Source:** TB — Textbook Worked Example (Ex 6.6)
-- **Textbook Reference:** 6.4 — Mesh Equations with Mutual Inductance (Example 6.6 (pp. 193–195); Problem 6.39 (p. 207), pp. 191–195)
-- **Attach Circuit Image:** `EE201_Portal/figures/tb_ex6_6.png`
-- **Question:** Textbook Example 6.6: Write the mesh-current differential equations (for $i_1$ and $i_2$ as marked) in the magnetically coupled circuit shown ($i_g, 5\,\Omega, 4\text{ H}, 16\text{ H}, M = 8\text{ H}, 20\,\Omega, 60\,\Omega$, note dot on left of $4\text{ H}$ and top of $16\text{ H}$).
-- **Verified Final Answer:** Self + mutual KVL terms using $v_{\text{mutual}} = \pm M\frac{di}{dt}$ along each mesh
-
-#### [TB_P6_39] Sec 6.4 Mutual Coupling with Switched Primary Current (NOT IN HW3/HW4 - Written Slot 3!)
+#### [TB_P6_39] Sec 6.4 Mutual Coupling with Switched Primary Current (Not in T261 HW3 P4-P5)
 - **Source:** TB — Textbook Syllabus Problem (P 6.39)
 - **Textbook Reference:** 6.4–6.5 — Coupled Coils Switching Transient (Problem 6.39 (p. 207); Example 6.6 (p. 193), pp. 191–195, 207)
 - **Attach Circuit Image:** `EE201_Portal/figures/tb_p6_39.png`
 - **Question:** Textbook Syllabus Problem 6.39: There is no energy stored in the circuit at $t = 0$ when the switch opens. Given $i_g(t)$, $L_1$, $L_2$, and $M$, write $v_1(t)$ and $i_2(t)$ using the coupled-coil equations.
 - **Verified Final Answer:** $L_2\frac{di_2}{dt} + R i_2 = M\frac{di_1}{dt},\ v_1 = L_1\frac{di_1}{dt} - M\frac{di_2}{dt}$ (signs set by dot arrows!)
 
-#### [TB_P6_40] Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (NOT IN HW3/HW4 - Written Slot 3!)
+#### [TB_P6_40] Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (Not in T261 HW3)
 - **Source:** TB — Textbook Syllabus Problem (P 6.40)
 - **Textbook Reference:** 6.4 — Equivalent Inductance of Series Coupled Coils (Problem 6.40 (p. 207); Solutions Manual p. 6-32, pp. 191–194, 207)
 - **Attach Circuit Image:** `EE201_Portal/figures/tb_p6_40.png`
 - **Question:** Textbook Syllabus Problem 6.40: Two magnetically coupled coils ($L_1, L_2, M$) are connected in series between terminals $a$ and $b$ as shown (both dots on left). (a) Find $L_{ab}$. (b) Find $L_{ab}$ if one coil's dot is reversed.
 - **Verified Final Answer:** (a) $L_{ab} = L_1 + L_2 + 2M$ (series-aiding); (b) $L_{ab} = L_1 + L_2 - 2M$ (series-opposing)
 
-#### [TB_P6_41] Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (NOT IN HW3/HW4 - Written Slot 3!)
+#### [TB_P6_41] Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (Not in T261 HW3)
 - **Source:** TB — Textbook Syllabus Problem (P 6.41)
 - **Textbook Reference:** 6.4 — Parallel Connected Coupled Inductors (Problem 6.41 (p. 207); Solutions Manual p. 6-32, pp. 191–194, 207)
 - **Attach Circuit Image:** `EE201_Portal/figures/tb_p6_41.png`
 - **Question:** Textbook Syllabus Problem 6.41: Two magnetically coupled coils ($L_1, L_2, M$) are connected in parallel across terminals $a$ and $b$ (both dots at top). Find $L_{ab}$, and state how $L_{ab}$ changes if coil 2's polarity is reversed.
 - **Verified Final Answer:** (a) $L_{ab} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}$; (b) $L_{ab} = \frac{L_1 L_2 - M^2}{L_1 + L_2 + 2M}$ (sign of $M$ flips)
 
-#### [TB_P6_42] Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (NOT IN HW3/HW4 - Written Slot 3!)
+#### [TB_P6_42] Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (Not in T261 HW3)
 - **Source:** TB — Textbook Syllabus Problem (P 6.42)
 - **Textbook Reference:** 6.4 — Experimental Dot-Polarity Test (Section 6.4 (p. 191) & Problem 6.42 (p. 207); Solutions Manual p. 6-32, pp. 190–191, 207)
 - **Attach Circuit Image:** `EE201_Portal/figures/tb_p6_42.png`

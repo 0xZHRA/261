@@ -74,10 +74,10 @@
         <div class="toolbar-group">
             <select id="examPreset" class="btn" onchange="buildPrintable()">
                 <option value="blueprint">Term 261 Full Blueprint (10 MCQs + 5 Written Slots)</option>
-                <option value="hwgap">63 Missing-from-HW3/HW4 Concept Gap Compendium</option>
+                <option value="hw34">10 Core 80%: Term 261 HW3 &amp; HW4 Complete Paper</option>
+                <option value="hwgap">70 Remaining-20% Outside T261 HW3/HW4 Compendium</option>
                 <option value="recent">Recent Official KFUPM Majors &amp; Quizzes (T241–T261)</option>
-                <option value="hw4">Term 261 Homework 4 Complete Set</option>
-                <option value="all">All 175 Verified Questions (Master Archive)</option>
+                <option value="all">All 168 Verified Questions (Master Archive)</option>
             </select>
             <label style="font-size:12.5px;"><input type="checkbox" id="chkScramble" onchange="buildPrintable()"> Scramble Choices</label>
             <label style="font-size:12.5px;"><input type="checkbox" id="chkSol" checked onchange="buildPrintable()"> Detailed Solutions</label>
@@ -130,18 +130,18 @@
                 const mcqs = QS.filter(q => q.format === 'mcq').slice(0, 10);
                 const slots = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5'].map(sl => QS.find(q => q.written_slot === sl && q.format === 'written')).filter(Boolean);
                 list = [...mcqs, ...slots];
+            } else if (mode === 'hw34') {
+                list = QS.filter(q => ['261_HW3', '261_HW4'].includes(q.term));
+                title = 'Term 261 Homework 3 &amp; Homework 4 — 80% Core Complete Solution Paper (10 Problems)';
             } else if (mode === 'hwgap') {
                 list = QS.filter(q => q.hw_gap);
-                title = 'Concepts NOT Covered in Homework 3 & Homework 4 (63 Questions)';
+                title = 'Remaining 20% Concepts Outside Term 261 HW3 &amp; HW4 (70 Questions)';
             } else if (mode === 'recent') {
-                list = QS.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW4'].includes(q.term));
+                list = QS.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW3', '261_HW4'].includes(q.term));
                 title = 'Recent Official KFUPM Papers (Term 241 – Term 261)';
-            } else if (mode === 'hw4') {
-                list = QS.filter(q => q.term === '261_HW4');
-                title = 'Term 261 Homework 4 Complete Solution Paper';
             } else {
                 list = QS;
-                title = 'Master Verified Archive (All 175 Questions)';
+                title = 'Master Verified Archive (All 168 Questions)';
             }
             const prep = list.map((q, i) => ({ q, n: i + 1, res: scramble(q.choices, q.correct_answer, scram, i + 11) }));
             const qHtml = prep.map(({ q, n, res }) => `

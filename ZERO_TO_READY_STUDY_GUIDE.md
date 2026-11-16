@@ -1,7 +1,7 @@
 # EE 201 Major Exam 2 — Zero-to-Ready Complete Study Guide & Hands-On Roadmap
 
 > **Interactive Portal (Passwords: `pass`, `pine`, `full`):** https://0xzhra.github.io/EE201/
-> Every chapter below starts from first principles with **zero skipped algebra/circuit steps**, explicit sign conventions, and **3 progressive hands-on drill stages** (Warm-Up -> Core Major 2 -> Missing-from-HW Traps).
+> **Core 80% Method:** Anchored around the **10 Core Term 261 Homework 3 &amp; Homework 4 Problems** + every remaining 20% exam trap across Sections 4.9–7.5, with **zero skipped algebra/circuit steps** and **3 progressive hands-on drill stages** (Warm-Up -> Core Major 2 -> Remaining-20% Traps).
 > After completing every stage in a chapter inside the portal, click **Launch Timed Mini-Quiz** to verify speed under pressure or **Advance to Next Chapter** until all 12 chapters unlock the **Full Term 261 Blueprint Simulator**.
 
 ---
@@ -86,9 +86,9 @@ Read this once before touching Section 4.9. Nothing in Ch. 4, 6, or 7 is magic�
 ## Chapter 1/12 — Section 4.9: Source Transformation (`v1`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v1
-- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.9, Problems 4.59–4.61
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.8, Problems 4.59–4.61
 - **Prerequisite Toolkit Link:** Uses: Ohm's Law ($V = I R$), Series/Parallel Resistor Reduction, and Source Combination (adding series batteries or parallel current arrows).
-- **HW3 & HW4 Audit:** Covered in T231 HW3 (P1, P4) & T242 HW3 (P3, P4)
+- **80/20 Term 261 HW3 & HW4 Audit:** Not a standalone problem in Term 261 HW3/HW4 (remaining 20% speed-up tool that simplifies messy loops before Nodal/Thévenin)
 
 ### Zero-to-Ready Intuition
 Suppose a circuit looks messy with 3 loops and 4 nodes. Source transformation lets you **swap any real voltage source** ($V_s$ in series with $R$) into a **real current source** ($I_s$ in parallel with the *exact same* $R$)—and vice versa—so neighboring series or parallel resistors can merge like dominoes! Think of swapping between pushing voltage with a series pipe vs. pumping current next to a bypass pipe: outside terminals $a$-$b$ feel the exact same voltage and current.
@@ -120,23 +120,20 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$
 - **Redundant Resistor Shortcut (Exam Favorite!):** Any resistor wired directly in *parallel* across an ideal voltage source $V_s$ does NOT change node voltages anywhere else (because $V_s$ locks that node at $V_s$ volts!). Similarly, any resistor in *series* with an ideal current source $I_s$ does NOT change current entering the node ($I_s$ forces $I_s$ through!). Drop them when solving external nodes!
 - **Dependent Source Rule:** You CAN transform a dependent source ($k v_x$ in series with $R$ $\leftrightarrow$ $\frac{k v_x}{R}$ in parallel with $R$), AS LONG AS $v_x$ itself sits somewhere else untouched!
 
-### Linked Hands-On Practice Stages (10 Interactive Questions in Portal `?view=v1`)
+### Linked Hands-On Practice Stages (7 Interactive Questions in Portal `?view=v1`)
 
-**Stage 1: Foundation Warm-Up (3 Qs):**
-- `T252_Q8` (252 · MCQ)
-- `T231_HW3_P1` (231_HW3 · WRITTEN)
-- `T242_HW3_P4` (242_HW3 · WRITTEN)
+**Stage 1: Foundation Warm-Up (2 Qs):**
+- `T252_Q8` (252 · MCQ) `[HW-Gap: Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4)]`
+- `M2_201_Q7` (201 · MCQ) `[HW-Gap: Sec 4.9 Source Transformation Ladder Reduction (Not standalone in T261 HW3/HW4)]`
 
-**Stage 2: Core Major 2 Exam Drills (4 Qs):**
-- `T253_E1_P2a` (253 · WRITTEN)
-- `M2_201_Q7` (201 · MCQ)
-- `T232_M2_P1` (232 · WRITTEN)
-- `T241_M2_P1` (241 · WRITTEN)
+**Stage 2: Core Major 2 Exam Drills (3 Qs):**
+- `T253_E1_P2a` (253 · WRITTEN) `[HW-Gap: Sec 4.9 Multi-Stage Bidirectional Source Transformation (Not standalone in T261 HW3/HW4)]`
+- `T232_M2_P1` (232 · WRITTEN) `[HW-Gap: Sec 4.9 Source Transformation Cancel Trap (Not standalone in T261 HW3/HW4)]`
+- `T241_M2_P1` (241 · WRITTEN) `[HW-Gap: Sec 4.9 Successive Source Transformation & Cancellation (Not standalone in T261 HW3/HW4)]`
 
-**Stage 3: Missing-from-HW & Traps Challenge (3 Qs):**
-- `T242_HW3_P3` (242_HW3 · WRITTEN)
-- `M2_212_Q7` (212 · MCQ)
-- `M2_221_W2_EX_NOTE` (TB · WRITTEN)
+**Stage 3: Missing-from-HW & Traps Challenge (2 Qs):**
+- `M2_212_Q7` (212 · MCQ) `[HW-Gap: Sec 4.9 Redundant Series R with Current Source & Dependent Node (Not standalone in T261 HW3/HW4)]`
+- `M2_221_W2_EX_NOTE` (TB · WRITTEN) `[HW-Gap: Sec 4.9 Source Transformation Power Developed (Not standalone in T261 HW3/HW4)]`
 
 ---
 
@@ -145,7 +142,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v2
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.10–4.11 (pp. 116–122), Examples 4.10 & 4.11
 - **Prerequisite Toolkit Link:** Uses: Open-Circuit ($i=0$), Short-Circuit ($v=0$), Nodal Analysis (supernodes for floating batteries), or Mesh Analysis + Dependent-Source Test Source ($V_T / I_T$).
-- **HW3 & HW4 Audit:** Core in T231 HW3 (P2–P4) & T242 HW3 (P5–P6) — Two-Load Black-Box & Bridge Sign Traps MISSING from HW!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P1 ($V_{oc}/i_{sc}$ with $2i_X$) + HW4 P2/P4 (test-source $I_T$ with dependent sources)! Remaining 20% Gap: Two-load modeling, $V_{Th}=0$ pure-dependent loops & floating $b$-$c$ ports.
 
 ### Zero-to-Ready Intuition
 Suppose a huge, complicated circuit feeds two terminals $a$ and $b$. Thévenin's Theorem proves that **NO MATTER how big that linear circuit is**, as long as you only care about what connects to terminals $a$-$b$, you can replace the entire circuit with **ONE single battery $V_{Th}$ in series with ONE single resistor $R_{Th}$**! Norton's Theorem is just its Source Transformation twin: **ONE current source $I_N = V_{Th}/R_{Th}$ in parallel with the exact same resistor $R_{Th}$**.
@@ -156,19 +153,25 @@ Suppose a huge, complicated circuit feeds two terminals $a$ and $b$. Thévenin's
 - $$R_{Th} = \frac{V_T}{I_T} \quad(\text{turn OFF independent sources ONLY; inject }V_T\text{ or }I_T\text{ at }a\text{-}b)$$
 
 ### Full Zero-Skip Worked Example (Every Step Shown)
-**Full Step-by-Step Zero-Skip Example (With Dependent Source!):** Find $V_{Th}$ and $R_{Th}$ at open terminals $a$-$b$ if $V_s = 10\text{ V}$ feeds $R_1 = 2\,\Omega$ into node $x$, where $i_x$ flows right through $R_1$ (Wait: $i_x = \frac{10 - v_x}{2}$), a vertical resistor $R_2 = 4\,\Omega$ goes from $x$ to ground, and a dependent current source $2 i_x\downarrow$ pulls DOWN at node $a$ (tied to $x$ via wire? Let's put $R_3 = 2\,\Omega$ from $x$ to ground and $2 i_x\uparrow$ UP into open terminal $a$ across $4\,\Omega$)!
+**Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 1 — Dependent Source $V_{oc}/i_{sc}$!):**
 
-**Step 1 — Find $V_{Th} = V_{oc}$ (Leave terminals $a$-$b$ OPEN!):**
+See `t261_hw3_p1.png`: $40\text{ V}$ in series with $4\,\Omega$ feeds Node $A$; a $4\,\Omega$ bridges $A \to 2$; Node $2$ connects $4\text{ A}\uparrow$, $8\,\Omega$ ($i_X\downarrow$), and a right $4\,\Omega$ to load $R_X$. Dependent source $2i_X\leftarrow$ pulls out of Node $2$ into Node $A$. Notice $i_X = \frac{v_2}{8}$, so $2i_X = \frac{v_2}{4}$ stays ACTIVE in EVERY step!
 
-At $a$-$b$ open, no current leaves out terminal $a$. Write KCL at node $x$ (no dependent term entering $x$, OR suppose $2i_x\uparrow$ enters $a$):
+**Step 1 — Open-Circuit Voltage $V_{Th} = v_2$ (Remove $R_X$!):**
 
-$\frac{v_x - 10}{2} + \frac{v_x}{4} = 0$. Clear fractions by multiplying every term by $4$: $2(v_x - 10) + v_x = 0 \implies 3v_x = 20 \implies v_x = \frac{20}{3}\text{ V}$.
+With $R_X$ removed, zero current flows through the right $4\,\Omega$, so there is NO drop across it and $V_{Th} = v_2$.
 
-Then $i_x = \frac{10 - 20/3}{2} = \frac{10/3}{2} = \frac{5}{3}\text{ A}$. If terminal $a$ has $2i_x\uparrow$ pushing into $4\,\Omega$ connected back to ground, $V_{Th} = V_a = (2 i_x)(4\,\Omega) = 2(\frac{5}{3})(4) = \mathbf{13.33\text{ V}}$.
+• KCL at Node $A$ (leaving): $\frac{v_A - 40}{4} + \frac{v_A - v_2}{4} - 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $4$:
+$$(v_A - 40) + (v_A - v_2) - v_2 = 0 \implies 2v_A - 2v_2 = 40 \implies \mathbf{v_A - v_2 = 20}\quad (1)$$
+• KCL at Node $2$ (leaving): $\frac{v_2 - v_A}{4} - 4 + \frac{v_2}{8} + 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $8$:
+$$2(v_2 - v_A) - 32 + v_2 + 2v_2 = 0 \implies \mathbf{5v_2 - 2v_A = 32}\quad (2)$$
+Plug $v_A = v_2 + 20$ into $(2)$: $5v_2 - 2(v_2 + 20) = 32 \implies 3v_2 = 72 \implies \mathbf{V_{Th} = v_2 = 24\text{ V}}$ ($v_A = 44\text{ V}$)!
 
-**Step 2 — Find $R_{Th}$ by Test Source (Deactivate $10\text{ V} \to$ Short Wire, KEEP $2i_x$ ON!):**
+**Step 2 — Short-Circuit Current $i_{sc}$ (Place wire across load!):**
 
-Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and calculate $I_T$ flowing INTO terminal $a$: $i_x$ comes ONLY from the test network, or $V_T = 1\text{ V} \implies R_{Th} = \frac{V_T}{I_T}$! (Or short $a$-$b$ to find $I_{sc}$ directly and divide $R_{Th} = V_{Th}/I_{sc}$!).
+Node $A$ is unchanged ($v_A = v_2 + 20$), while Node $2$ loses one extra current $\frac{v_2}{4}$ into the short:
+$$5v_2 - 2v_A + 2v_2 = 32 \implies 7v_2 - 2(v_2 + 20) = 32 \implies 5v_2 = 72 \implies v_2 = 14.4\text{ V}.$$
+Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \frac{V_{Th}}{i_{sc}} = \frac{24}{3.6} = \frac{20}{3} \approx 6.67\,\Omega}$!
 
 ### Step-by-Step Solution Blueprint
 1. **Step 1 — Pick the Right Method (3 Cases):**
@@ -180,30 +183,29 @@ Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and cal
 
 ### Common Exam Traps & Sign Killers
 - **NEVER Turn Off Dependent Sources:** Only circle sources go to zero when finding $R_{Th}$! A diamond source stays alive and reacts to your test voltage $V_T$ or test current $I_T$.
-- **$I_{sc}$ Failure Case ($V_{Th}=0$):** If $V_{Th} = 0\text{ V}$, then $I_{sc} = 0\text{ A}$ too, so $V_{oc}/I_{sc} = 0/0$ is useless! Always switch to Test Source ($V_T = 1\text{ V}$ or $I_T = 1\text{ A}$) when $V_{Th} = 0$ (e.g., balanced bridges or pure-dependent networks like Ex 4.11 & T242 HW3 P5!).
+- **$I_{sc}$ Failure Case ($V_{Th}=0$):** If $V_{Th} = 0\text{ V}$, then $I_{sc} = 0\text{ A}$ too, so $V_{oc}/I_{sc} = 0/0$ is useless! Always switch to Test Source ($V_T = 1\text{ V}$ or $I_T = 1\text{ A}$) when $V_{Th} = 0$ (e.g., Ex 4.11 & M2 221 Q2!).
 
-### Linked Hands-On Practice Stages (15 Interactive Questions in Portal `?view=v2`)
+### Linked Hands-On Practice Stages (14 Interactive Questions in Portal `?view=v2`)
 
 **Stage 1: Foundation Warm-Up (4 Qs):**
 - `TB_EX4_10` (TB · WRITTEN)
 - `T252_Q6` (252 · MCQ)
-- `T231_HW3_P2` (231_HW3 · WRITTEN)
 - `T232_Q3` (232 · MCQ)
+- `M2_222_Q5` (222 · MCQ)
 
-**Stage 2: Core Major 2 Exam Drills (6 Qs):**
+**Stage 2: Core Major 2 Exam Drills (5 Qs):**
 - `T253_E1_P2b` (253 · WRITTEN)
 - `T232_Q1` (232 · MCQ)
 - `T232_Q2` (232 · MCQ)
 - `M2_173_P5` (173 · MCQ)
-- `T242_HW3_P6` (242_HW3 · WRITTEN)
 - `TB_EX4_11` (TB · WRITTEN)
 
 **Stage 3: Missing-from-HW & Traps Challenge (5 Qs):**
 - `M2_221_Q6` (221 · MCQ) `[HW-Gap: Black-Box Experimental Norton/Thévenin from Two Loads (Not in HW3/HW4)]`
 - `M2_201_Q8` (201 · MCQ) `[HW-Gap: Practical Two-Load Thévenin Modeling (Not in HW3/HW4)]`
-- `M2_222_Q4` (222 · MCQ)
-- `M2_221_Q2` (221 · MCQ)
-- `T242_HW3_P5` (242_HW3 · WRITTEN)
+- `M2_222_Q4` (222 · MCQ) `[HW-Gap: Sec 4.11 Norton Current Across Arbitrary Floating Port b-c (Not in T261 HW3/HW4)]`
+- `M2_221_Q2` (221 · MCQ) `[HW-Gap: Sec 4.10 Source-Free Pure-Dependent Network R_Th (V_Th = 0, Not in T261 HW3/HW4)]`
+- `M2_212_W1` (212 · WRITTEN)
 
 ---
 
@@ -212,7 +214,7 @@ Attach a test voltage source $V_T = 1\text{ V}$ ($+$ at $a$, $-$ at $b$) and cal
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v3
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.12 (pp. 123–125), Example 4.12, Problems 4.78–4.85
 - **Prerequisite Toolkit Link:** Uses: Sec 4.10–4.11 Thévenin Equivalent ($V_{Th}, R_{Th}$), Voltage Divider $v_L = V_{Th}\frac{R_L}{R_{Th}+R_L}$, and Power $P = I^2 R = V^2 / R$.
-- **HW3 & HW4 Audit:** Covered in T231 HW3 P5 — True Efficiency η at P_max Trap (M2 201 Q9) is MISSING from HW3/HW4!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P1 (V_Th=24 V, R_Th=20/3 Ohm, v_X/p_X table, R_X=R_Th, P_max=21.6 W)! Remaining 20% Gap: Source efficiency eta at P_max trap (M2 201 Q9) & bounded R_L.
 
 ### Zero-to-Ready Intuition
 Imagine connecting a speaker or heater load resistor $R_L$ to a circuit whose Thévenin equivalent is $(V_{Th}, R_{Th})$. If you pick $R_L = 0$ (short), huge current flows but $v_L = 0$, so $P_L = v_L i_L = \mathbf{0\text{ W}}$. If you pick $R_L = \infty$ (open), full voltage appears across $R_L$ but $i_L = 0$, so $P_L = \mathbf{0\text{ W}}$! Calculus ($dP_L/dR_L = 0$) proves the exact sweet spot sits right in the middle: **match the load to the source's Thévenin resistance: $R_L = R_{Th}$**!
@@ -252,16 +254,16 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
 ### Linked Hands-On Practice Stages (14 Interactive Questions in Portal `?view=v3`)
 
 **Stage 1: Foundation Warm-Up (4 Qs):**
+- `T261_HW3_P1` (261_HW3 · WRITTEN)
 - `T252_Q3` (252 · MCQ)
 - `T252_Q9` (252 · MCQ)
 - `TB_EX4_12` (TB · WRITTEN)
-- `M2_222_Q1` (222 · MCQ)
 
 **Stage 2: Core Major 2 Exam Drills (5 Qs):**
 - `T233_MT_MCQ8` (233_MT · MCQ)
 - `M2_222_Q3` (222 · MCQ)
 - `T251_Q3` (251_Q3 · WRITTEN)
-- `T231_HW3_P5` (231_HW3 · WRITTEN)
+- `M2_222_Q1` (222 · MCQ)
 - `T241_M2_P4` (241 · WRITTEN)
 
 **Stage 3: Missing-from-HW & Traps Challenge (5 Qs):**
@@ -278,7 +280,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v4
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.13 (pp. 125–128), Example 4.13, Problems 4.86–4.91
 - **Prerequisite Toolkit Link:** Uses: Independent source deactivation (V-source $\to$ Short wire, I-source $\to$ Open gap), VDR, CDR, and Keeping Dependent Diamond Sources Active.
-- **HW3 & HW4 Audit:** Covered in T231 HW3 (P6, P7) — Black-box scaling y = k1 a + k2 b (M2 201 Q3) MISSING from HW!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P2 (10 V, 6 V, 3 A + active dependent CCCS v_x + Supernode {T, R})! Remaining 20% Gap: Black-box scaling y = k1*a + k2*b (M2 201 Q3) & why power cannot superpose!
 
 ### Zero-to-Ready Intuition
 When 3 different batteries/current sources push electricity at once, solving everything simultaneously gets messy. Superposition lets you solve **ONE independent source at a time** (turn off the other circles cleanly), find the partial current $i'$ from Source 1, then $i''$ from Source 2, then $i'''$ from Source 3, and **ADD them together at the end**: $i = i' + i'' + i'''$!
@@ -289,17 +291,24 @@ When 3 different batteries/current sources push electricity at once, solving eve
 - $$P_{\text{total}} = R\,(i' + i'' + \dots)^2 \neq P' + P'' + \dots\quad (\text{NEVER add partial powers!})$$
 
 ### Full Zero-Skip Worked Example (Every Step Shown)
-**Full Zero-Skip Example (3 Sources + Why Power Fails!):**
+**Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 2 — With Dependent Source $v_x\uparrow$ & Supernode $\{T,R\}$!):**
 
-Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives partial current $i' = +3\text{ A}$, Case 2 gives $i'' = +1\text{ A}$.
+See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $3\text{ A}$) PLUS dependent CCCS $v_x\uparrow$ from center node $M$ to top node $T$, where $v_x = -v_M$ ($+$ at ground, $-$ at $M$). Find $v_x$ and $i_y = \frac{v_T - v_L}{2}$!
 
-1. **Total current adds linearly:** $i_{\text{total}} = i' + i'' = 3 + 1 = \mathbf{4\text{ A}}$.
+**Step 1 (Write general equations ONCE keeping $v_x\uparrow$ active!):**
 
-2. **Total power ($P = i^2 R$):** $P_{\text{total}} = (4)^2(2\,\Omega) = \mathbf{32\text{ W}}$!
+• At node $M$ (currents leaving): $\frac{v_M - v_L}{2} + \frac{v_M - v_R}{2} + \frac{v_M}{2} + v_x = 0$. Plug $v_x = -v_M$ & multiply by $2$: $\mathbf{v_M = v_L + v_R}\ (\text{I})$.
+• At Supernode $\{T, R\}$ ($6\text{ V}$ floats between them): $\frac{v_T - v_L}{2} - v_x + \frac{v_R - v_M}{2} - I_3 = 0 \xrightarrow{v_x = -v_M,\times 2} \mathbf{v_T - v_L + v_M + v_R = 2I_3}\ (\text{II})$.
 
-3. **Notice why partial powers FAIL:** $P_1 = (3)^2(2) = 18\text{ W}$ and $P_2 = (1)^2(2) = 2\text{ W}$, so $P_1 + P_2 = 20\text{ W} \neq 32\text{ W}$ (you lost the cross term $2 i' i'' R = 2(3)(1)(2) = 12\text{ W}$)!
+**Step 2 (Solve 3 Cases — one circle ON at a time, diamond $v_x$ stays ON in ALL 3!):**
 
-**Black-Box Scaling Shortcut (M2 201 Q3 — Missing from HW!):** If a linear circuit has two inputs $(\alpha, \beta)$ giving $y = k_1 \alpha + k_2 \beta$, find $k_1 = y/\alpha$ when $\beta = 0$, find $k_2 = y/\beta$ when $\alpha = 0$, and then plug ANY new $(\alpha, \beta)$ straight into $y = k_1 \alpha + k_2 \beta$!
+• **$10\text{ V}$ alone** ($6\text{ V}\to\text{short } v_T=v_R,\ 3\text{ A}\to\text{open } I_3=0$): $v_M=10+v_R$, $3v_R=0 \implies v_R=v_T=0,\ v_M=10 \implies v_x'=\mathbf{-10\text{ V}},\ i_y'=\mathbf{-5\text{ A}}$.
+
+• **$6\text{ V}$ alone** ($v_L=0, I_3=0, v_T=v_R+6$): $v_M=v_R$, $3v_R=-6 \implies v_R=-2, v_T=4 \implies v_x''=\mathbf{+2\text{ V}},\ i_y''=\mathbf{+2\text{ A}}$.
+
+• **$3\text{ A}$ alone** ($v_L=0, v_T=v_R, I_3=3$): $v_M=v_R$, $3v_R=6 \implies v_R=v_T=2 \implies v_x'''=\mathbf{-2\text{ V}},\ i_y'''=\mathbf{+1\text{ A}}$.
+
+**Step 3 (Sum linearly!):** $v_x = -10 + 2 - 2 = \mathbf{-10\text{ V}}$ and $i_y = -5 + 2 + 1 = \mathbf{-2\text{ A}}$. (Check Power Trap: never add partial powers $p_1 + p_2$ because $P = I^2 R$ is nonlinear!)
 
 ### Step-by-Step Solution Blueprint
 1. **Step 1 — Count Independent Circle Sources ONLY:** If there are 3 circles and 1 diamond, you do **3 sub-circuits** (the diamond stays inside ALL 3 sub-circuits!).
@@ -311,24 +320,23 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
 - **Turning Off a Dependent Source:** NEVER replace a diamond ($3 v_x$ or $0.2 i_x$) with a short or open! Recompute $v_x'$ inside Pass 1, $v_x''$ inside Pass 2.
 - **Mixing $\text{k}\Omega$ and $\text{A}$ (Term 252 W3 Errata!):** Even the official Term 252 W3 solution slipped $10^3$ when mixing $\text{k}\Omega$ with $2\text{ A}$! Convert every resistor to $\Omega$ (or every current source to $\text{mA}$) before writing KCL!
 
-### Linked Hands-On Practice Stages (14 Interactive Questions in Portal `?view=v4`)
+### Linked Hands-On Practice Stages (13 Interactive Questions in Portal `?view=v4`)
 
-**Stage 1: Foundation Warm-Up (4 Qs):**
+**Stage 1: Foundation Warm-Up (5 Qs):**
+- `T261_HW3_P2` (261_HW3 · WRITTEN)
 - `T233_MT_MCQ1` (233_MT · MCQ)
 - `M2_221_Q5` (221 · MCQ)
 - `M2_222_Q6` (222 · MCQ)
 - `M2_212_Q8` (212 · MCQ)
 
-**Stage 2: Core Major 2 Exam Drills (5 Qs):**
+**Stage 2: Core Major 2 Exam Drills (4 Qs):**
 - `M2_222_Q7` (222 · MCQ)
-- `T231_HW3_P7` (231_HW3 · WRITTEN)
 - `T232_M2_P2` (232 · WRITTEN)
 - `T241_M2_P2` (241 · WRITTEN)
 - `M2_221_W2` (221 · WRITTEN)
 
-**Stage 3: Missing-from-HW & Traps Challenge (5 Qs):**
+**Stage 3: Missing-from-HW & Traps Challenge (4 Qs):**
 - `M2_201_Q3` (201 · MCQ) `[HW-Gap: Black-Box Superposition Scaling Table y = k1*a + k2*b (Not in HW3/HW4)]`
-- `T231_HW3_P6` (231_HW3 · WRITTEN)
 - `T252_W3` (252 · WRITTEN)
 - `M2_173_P3_W` (173 · WRITTEN)
 - `TB_EX4_13` (TB · WRITTEN)
@@ -340,7 +348,7 @@ Suppose two sources feed a $2\,\Omega$ resistor ($i\downarrow$): Case 1 gives pa
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v5
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.1 (pp. 176–180), Examples 6.1–6.2, Problems 6.1–6.10
 - **Prerequisite Toolkit Link:** Uses: Slope of a line = Rise/Run ($\Delta i / \Delta t$), Area of Rectangle ($b \cdot h$) & Triangle ($\frac{1}{2} b \cdot h$), and Unit Prefixes ($\text{mH} = 10^{-3}\text{ H}$, $\text{ms} = 10^{-3}\text{ s}$).
-- **HW3 & HW4 Audit:** ENTIRE SECTION MISSING FROM HW3 & HW4! (All 9 Bank Questions are Exam/Textbook Problems)
+- **80/20 Term 261 HW3 & HW4 Audit:** Not standalone in Term 261 HW3/HW4 (remaining 20% topic — master all 9 derivative, area-integral & energy drills below!)
 
 ### Zero-to-Ready Intuition
 A resistor turns energy into heat immediately. An **inductor** (coil of wire) stores energy in a magnetic field like a heavy spinning flywheel: **you CANNOT change its current $i_L$ instantaneously** (because jumping current in zero time would mean infinite $di/dt$, requiring infinite voltage!). So $i_L(0^+) = i_L(0^-)$ ALWAYS holds across any switch click. Meanwhile, if $i_L$ is steady (flat DC, slope $= 0$), $v_L = L(0) = 0\text{ V}$ — so under DC steady state, an inductor acts like a plain wire (**Short Circuit**)!
@@ -400,7 +408,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v6
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.2 (pp. 180–185), Examples 6.3–6.4, Problems 6.11–6.19
 - **Prerequisite Toolkit Link:** Uses: Exact dual of Inductor (swap $v \leftrightarrow i$ and $L \leftrightarrow C$), Slope = $\Delta v / \Delta t$, Trapezoid Area = $\frac{y_1 + y_2}{2}\Delta t$, and Energy $w_C = \frac{1}{2}Cv^2$.
-- **HW3 & HW4 Audit:** ENTIRE SECTION MISSING FROM HW3 & HW4! (All 8 Bank Questions are Official Exam Drills)
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P3 ($C=2\text{ F}$, $v_C(0)=-10\text{ V}$, $i_C=90e^{-3t}$, $v_C, p, w$, zero-energy $t=0.366\text{ s}$, plot)! Remaining 20% Gap: Piecewise graphical area integration & $i_C=C\,dv_C/dt$ slopes.
 
 ### Zero-to-Ready Intuition
 A **capacitor** (two metal plates separated by an insulator) stores energy in an electric field like a water tank storing water height: **you CANNOT change its voltage $v_C$ instantaneously** ($v_C(0^+) = v_C(0^-)$ ALWAYS!), because jumping voltage in zero time would mean infinite $dv/dt$ and infinite current! Under steady DC ($v_C =$ constant, slope $= 0$), $i_C = C(0) = 0\text{ A}$ — so in DC steady state, a capacitor acts like a broken wire (**Open Circuit**)!
@@ -411,18 +419,20 @@ A **capacitor** (two metal plates separated by an insulator) stores energy in an
 - $$p_C(t) = v_C(t) i_C(t),\qquad w_C(t) = \frac{1}{2}C v_C^2(t) \ge 0$$
 
 ### Full Zero-Skip Worked Example (Every Step Shown)
-**Full Zero-Skip Example (Solving T252 Q5 Line-by-Line):**
+**Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 3 — Voltage, Power, Energy & Zero-Energy Time!):**
 
-A $C = 2\text{ F}$ capacitor starts with $v_C(0) = 3\text{ V}$. Current $i_C(t)$ starts at $2\text{ A}$ at $t=0$, rises linearly to $8\text{ A}$ at $t=4\text{ s}$, then falls linearly from $8\text{ A}$ at $t=4\text{ s}$ down through $4\text{ A}$ at $t=8\text{ s}$ (hitting $0$ at $t=12\text{ s}$). Find $v_C(8\text{ s})$!
+Given $C = 2\text{ F}$, initial voltage $v_C(0) = -10\text{ V}$, and $i_C(t) = 90e^{-3t}\text{ A}$ ($t > 0$) entering the $+$ terminal.
 
-**Step 1 (Write the exact formula):** $v_C(8) = v_C(0) + \frac{1}{C}\int_0^8 i_C(t)\,dt$.
+**Step 1 — Voltage $v_C(t)$ (DON'T forget $+v_C(0)$!):**
 
-**Step 2 (Trapezoid 1 on $[0, 4\text{ s}]$):** Notice it starts at $y_1 = 2\text{ A}$ (NOT $0\text{ A}$!) and ends at $y_2 = 8\text{ A}$ across width $\Delta t = 4 - 0 = 4\text{ s}$.
-$$\text{Area}_1 = \frac{y_1 + y_2}{2}\cdot \Delta t = \frac{2 + 8}{2}\times 4 = 5 \times 4 = 20\text{ C}.$$
-**Step 3 (Trapezoid 2 on $[4\text{ s}, 8\text{ s}]$):** Height goes from $8\text{ A}$ at $t=4$ to $4\text{ A}$ at $t=8$ across width $8 - 4 = 4\text{ s}$:
-$$\text{Area}_2 = \frac{8 + 4}{2}\times 4 = 6 \times 4 = 24\text{ C}.$$
-**Step 4 (Sum, divide by $C=2$, add $v_C(0)=3$):**
-$$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 = \mathbf{25\text{ V}}.$$
+$$v_C(t) = v_C(0) + \frac{1}{C}\int_0^t i_C(x)\,dx = -10 + \frac{1}{2}\int_0^t 90e^{-3x}\,dx = -10 + 45\left[\frac{e^{-3x}}{-3}\right]_0^t = -10 + 15(1 - e^{-3t}) = \mathbf{5 - 15e^{-3t}\text{ V}}.$$
+**Step 2 — Power $p(t) = v_C(t) i_C(t)$ & Absorbing vs Delivering:**
+
+$p(t) = (5 - 15e^{-3t})(90e^{-3t}) = \mathbf{450e^{-3t} - 1350e^{-6t}\text{ W}}$. At $t = 0^+$, $p(0^+) = -900\text{ W}$ (delivering energy while $v_C < 0$!).
+
+**Step 3 — Energy $w(t) = \frac{1}{2}Cv_C^2$ & Exact Time When $w = 0$:**
+
+$w(t) = \frac{1}{2}(2)(5 - 15e^{-3t})^2 = \mathbf{25 - 150e^{-3t} + 225e^{-6t}\text{ J}}$ (starts at $w(0) = 100\text{ J}$, hits $0$ when $5 - 15e^{-3t} = 0 \implies e^{-3t} = 1/3 \implies \mathbf{t = \frac{\ln 3}{3} = 0.366\text{ s}}$, then recharges toward $25\text{ J}$!).
 
 ### Step-by-Step Solution Blueprint
 1. **Piecewise Equation Derivation (Like T232 M2 P3!):** On an interval $[t_k, t_{k+1}]$, write the straight-line formula for $i_C(t) = m t + b$ first, integrate $\frac{1}{C}\int_{t_k}^t (m\tau + b)\,d\tau$, and add the exact endpoint voltage $v_C(t_k)$!
@@ -433,17 +443,18 @@ $$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 =
 - **Non-Zero Trapezoid Base (T252 Q5!):** Look closely at $t = 0$ on $i_C(t)$ graphs—often $i_C(0) \neq 0$, making the first shape a trapezoid rather than a triangle!
 - **Radians in $\sin(\omega t)$ Differentiation (T252 Q10!):** Derivative of $50\sin(100t)$ is $50 \times 100 \cos(100t) = 5000\cos(100t)\text{ V/s}$—remember the chain-rule factor $\omega = 100$!
 
-### Linked Hands-On Practice Stages (8 Interactive Questions in Portal `?view=v6`)
+### Linked Hands-On Practice Stages (9 Interactive Questions in Portal `?view=v6`)
 
 **Stage 1: Foundation Warm-Up (3 Qs):**
-- `T252_Q12` (252 · MCQ) `[HW-Gap: Sec 6.2 Stored Capacitor Energy (Not in HW3/HW4)]`
+- `T261_HW3_P3` (261_HW3 · WRITTEN)
+- `T252_Q12` (252 · MCQ)
 - `T252_Q10` (252 · MCQ) `[HW-Gap: Sec 6.2 Sinusoidal Capacitor Current (Not in HW3/HW4)]`
-- `M2_222_Q12` (222 · MCQ) `[HW-Gap: Sec 6.2 Capacitor Slope Differentiation (Not in HW3/HW4)]`
 
-**Stage 2: Core Major 2 Exam Drills (3 Qs):**
+**Stage 2: Core Major 2 Exam Drills (4 Qs):**
 - `T252_Q5` (252 · MCQ) `[HW-Gap: Sec 6.2 Capacitor Graphical Integration (Not in HW3/HW4)]`
 - `M2_221_Q3` (221 · MCQ) `[HW-Gap: Sec 6.2 Differentiating Applied Voltage Across Ceq (Not in HW3/HW4)]`
 - `M2_212_Q5` (212 · MCQ) `[HW-Gap: Sec 6.2 Parallel R-C Total Absorbed Power (Not in HW3/HW4)]`
+- `M2_222_Q12` (222 · MCQ) `[HW-Gap: Sec 6.2 Capacitor Slope Differentiation (Not in HW3/HW4)]`
 
 **Stage 3: Missing-from-HW & Traps Challenge (2 Qs):**
 - `M2_201_Q4` (201 · MCQ) `[HW-Gap: Sec 6.2 Instantaneous Capacitor Power p(t)=v(t)i(t) (Not in HW3/HW4)]`
@@ -456,7 +467,7 @@ $$\Delta Q = 20 + 24 = 44\text{ C} \implies v_C(8) = 3 + \frac{44}{2} = 3 + 22 =
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v7
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.3 (pp. 185–189), Example 6.5, Problems 6.20–6.30
 - **Prerequisite Toolkit Link:** Uses: Node Labeling (tracing every connected wire with the same letter before reducing), Resistor Series/Parallel intuition, and DC steady state ($L \to$ short, $C \to$ open).
-- **HW3 & HW4 Audit:** ALL 16 Network Reductions, Shorted-Arm Bridges & Multi-L/C DC Steady-State Problems are MISSING FROM HW3 & HW4!
+- **80/20 Term 261 HW3 & HW4 Audit:** DC steady state ($L \to$ short, $C \to$ open) is practiced inside every Term 261 HW4 problem (P1–P4)! Standalone $C_{\text{eq}}/L_{\text{eq}}$ bridges & shorted-arm reductions are the remaining 20%.
 
 ### Zero-to-Ready Intuition
 **Inductors** behave JUST like resistors ($L_{\text{series}} = L_1 + L_2$, $L_{\text{parallel}} = \frac{L_1 L_2}{L_1 + L_2}$). **Capacitors** are the EXACT OPPOSITE ($C_{\text{parallel}} = C_1 + C_2$ adds up because plates add area; $C_{\text{series}} = \frac{C_1 C_2}{C_1 + C_2}$ shrinks)! And once a DC circuit has sat untouched for a long time, replace EVERY inductor with a solid wire (**Short**) and EVERY capacitor with an empty gap (**Open**) — now it turns into an easy Ch. 2–3 DC resistive problem!
@@ -517,7 +528,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v8
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.4–6.5 (pp. 189–197), Example 6.6, Problems 6.39–6.52
 - **Prerequisite Toolkit Link:** Uses: Mesh KVL, Derivative of exponential/polynomial functions ($t^2, e^{-2t}$), and Right-Hand Grip Rule on physical core windings.
-- **HW3 & HW4 Audit:** COMPLETELY MISSING FROM HW3 & HW4! (Guaranteed Term 261 Written Slot 3 — Master All 9 Bank Questions Here!)
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P4 (3-Mesh $M=8\text{ H}$) & HW3 P5 (4-Mesh dual couplings $M_1=8\text{ H}, M_2=7\text{ H}$)! Remaining 20% Gap: Numeric $M=k\sqrt{L_1L_2}$, coupled energy $W$, 3-coil series & parallel $L_{\text{eq}}$.
 
 ### Zero-to-Ready Intuition
 When two coils sit near each other (or share an iron core), changing current in Coil 1 sends magnetic flux through Coil 2 and creates an extra voltage $M\frac{di_1}{dt}$ in Coil 2! Because windings can wrap clockwise or counterclockwise around the core, engineers put a **Dot ($\bullet$)** on one terminal of each coil to tell you the voltage sign:
@@ -558,22 +569,24 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!
 - **Parallel Coupled Denominator Trap (TB P6.41):** When BOTH dots are at the top (aiding), $L_{\text{parallel}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}$ (MINUS $2M$ in the denominator, NOT $+2M$, and numerator is $L_1 L_2 - M^2$, NOT $L_1 L_2$!).
 - **Max Stored-Energy Cancel Check (T232 EE213 Q4):** At $k = 1$, $M = \sqrt{L_1 L_2}$, so $W = \frac{1}{2}\left(\sqrt{L_1}i_1 \pm \sqrt{L_2}i_2\right)^2 = 0$ hits when $i_2 = \mp \sqrt{L_1/L_2}\,i_1$!
 
-### Linked Hands-On Practice Stages (9 Interactive Questions in Portal `?view=v8`)
+### Linked Hands-On Practice Stages (11 Interactive Questions in Portal `?view=v8`)
 
 **Stage 1: Foundation Warm-Up (3 Qs):**
-- `TB_P6_40` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (NOT IN HW3/HW4 - Written Slot 3!)]`
-- `T232_EE213_Q3` (232_213 · MCQ) `[HW-Gap: Sec 6.4 Deriving Dot Markings via Right-Hand Rule (NOT IN HW3/HW4!)]`
-- `T232_EE213_Q1` (232_213 · MCQ) `[HW-Gap: Sec 6.4-6.5 Three-Coil Series Coupled Leq (NOT IN HW3/HW4 - Written Slot 3!)]`
+- `T261_HW3_P4` (261_HW3 · WRITTEN)
+- `TB_P6_40` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Series-Aiding & Series-Opposing Leq Formula Derivation (Not in T261 HW3)]`
+- `T232_EE213_Q3` (232_213 · MCQ) `[HW-Gap: Sec 6.4 Deriving Dot Markings via Right-Hand Rule (Not in T261 HW3 P4-P5)]`
 
 **Stage 2: Core Major 2 Exam Drills (3 Qs):**
-- `T253_M2_P3b` (253 · WRITTEN) `[HW-Gap: Sec 6.4-6.5 Coupled Coils Terminal Voltages v1, v2 (NOT IN HW3/HW4 - Written Slot 3!)]`
-- `TB_EX6_6` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Coupled-Inductor Mesh KVL (NOT IN HW3/HW4 - Written Slot 3!)]`
-- `TB_P6_42` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (NOT IN HW3/HW4 - Written Slot 3!)]`
+- `T261_HW3_P5` (261_HW3 · WRITTEN)
+- `T232_EE213_Q1` (232_213 · MCQ) `[HW-Gap: Sec 6.4-6.5 Three-Coil Series Coupled Leq (Not in T261 HW3 P4-P5 - Written Slot 3!)]`
+- `TB_EX6_6` (TB · WRITTEN)
 
-**Stage 3: Missing-from-HW & Traps Challenge (3 Qs):**
-- `T232_EE213_Q4` (232_213 · MCQ) `[HW-Gap: Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (NOT IN HW3/HW4 - Written Slot 3!)]`
-- `TB_P6_41` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (NOT IN HW3/HW4 - Written Slot 3!)]`
-- `TB_P6_39` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Mutual Coupling with Switched Primary Current (NOT IN HW3/HW4 - Written Slot 3!)]`
+**Stage 3: Missing-from-HW & Traps Challenge (5 Qs):**
+- `T253_M2_P3b` (253 · WRITTEN) `[HW-Gap: Sec 6.4-6.5 Numeric Coupled Terminal Voltages v1(t), v2(t) with M=k*sqrt(L1*L2) (Not in T261 HW3)]`
+- `T232_EE213_Q4` (232_213 · MCQ) `[HW-Gap: Sec 6.5 Energy in Magnetically Coupled Coils W = 1/2 L1 i1^2 + 1/2 L2 i2^2 +- M i1 i2 (Not in T261 HW3)]`
+- `TB_P6_41` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Parallel Coupled Inductors (L1L2 - M^2)/(L1+L2-+2M) (Not in T261 HW3)]`
+- `TB_P6_42` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Experimental Dot Determination Using DC Voltmeter Kick (Not in T261 HW3)]`
+- `TB_P6_39` (TB · WRITTEN) `[HW-Gap: Sec 6.4 Mutual Coupling with Switched Primary Current (Not in T261 HW3 P4-P5)]`
 
 ---
 
@@ -582,7 +595,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v9
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.1 (pp. 213–219), Examples 7.1–7.2, Problems 7.1–7.18
 - **Prerequisite Toolkit Link:** Uses: DC Steady State ($L \to$ Short Wire for $t < 0$), $R_{Th}$ looking into inductor port ($t > 0$), and $e^{-t/\tau}$ exponential decay.
-- **HW3 & HW4 Audit:** Covered in T261 HW4 P1 — Inverse R-L from Waveforms (M2 221 Q12) & Delayed 5τ Settling (M2 212 Q2) MISSING from HW4!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P1 ($54\text{ V}, 0.27\text{ H}, i_1=3e^{-100t}, i_2\text{ jump}, 66.7\%$ energy, $t_{1/2}=3.47\text{ ms}$)! Remaining 20% Gap: Inverse R-L from waveforms & delayed $5\tau$ settling.
 
 ### Zero-to-Ready Intuition
 Suppose a DC battery has charged up an inductor to current $I_0$ for a long time, and at $t = 0$ a switch **disconnects the battery**! Does the current vanish instantly? **NO!** Inductor current refuses to jump ($i_L(0^+) = I_0$). The inductor temporarily acts like a discharging battery, pushing current $I_0$ around the remaining resistors until all magnetic energy $\frac{1}{2}L I_0^2$ burns up as heat: $i_L(t) = I_0 e^{-t/\tau}$!
@@ -649,7 +662,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v10
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.2 (pp. 219–224), Examples 7.3–7.4, Problems 7.19–7.32
 - **Prerequisite Toolkit Link:** Uses: DC Steady State ($C \to$ Open Gap for $t < 0$), $R_{Th}$ looking into capacitor port ($t > 0$), $\tau = R_{Th} C$, and VDR for output voltages.
-- **HW3 & HW4 Audit:** Covered in T261 HW4 P2 — Inverse R-C Identification (M2 173 P10) & Equivalent Capacitor Reductions in Exams!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P2 ($0.5\,\mu\text{F}$ + dependent $15{,}000\,i_\Delta$ branch $= 20\text{ k}\Omega$, dependent energy split $1:3$, $75\%$ energy decay time)! Remaining 20% Gap: Inverse R-C waveform extraction.
 
 ### Zero-to-Ready Intuition
 Dual of Section 7.1! A capacitor starts pre-charged to $V_0$ and at $t = 0$ the source disconnects, leaving $C$ connected to a resistive network $R_{Th}$. Voltage $v_C$ CANNOT jump ($v_C(0^+) = V_0$), so $v_C(t)$ drains exponentially toward $0\text{ V}$ with time constant $\tau = R_{Th} C$. Meanwhile, resistor voltages and $i_C$ CAN jump instantaneously at $t = 0^+$!
@@ -660,25 +673,25 @@ Dual of Section 7.1! A capacitor starts pre-charged to $V_0$ and at $t = 0$ the 
 - $$w_C(t) = \frac{1}{2}C V_0^2\,e^{-2t/\tau},\qquad w_{\text{diss}}(t) = w_0(1 - e^{-2t/\tau})$$
 
 ### Full Zero-Skip Worked Example (Every Step Shown)
-**Full Zero-Skip Example (With Dependent Source Like T261 HW4 P2!):**
+**Full Zero-Skip Core Walkthrough (Term 261 HW4 Problem 2 — With Dependent CCVS $15{,}000\,i_\Delta$!):**
 
-Suppose $C = 50\,\mu\text{F}$ was charged to $v_C(0^-) = 10\text{ V}$, and for $t > 0$ connects to a dependent-source network. Wait—let's do Example 7.3 cleanly first:
+See `t261_hw4_p2.png`: $90\text{ V}$ + $2\text{ k}\Omega$ feeds node $a$ through $S_1$; $0.5\,\mu\text{F}$ ($+v-$) sits in the middle; to the right sits a series branch ($5\text{ k}\Omega$ carrying $i_\Delta\downarrow$ + dependent source $+15{,}000\,i_\Delta-$), plus $S_2$ to a $20\text{ k}\Omega$ resistor. Both switches open at $t=0$!
 
-**Step 1 ($t = 0^-$):** Switch at $x$ connects $100\text{ V}$ straight across $0.5\,\mu\text{F}$ (open gap in DC), so $v_C(0^-) = v_C(0^+) = \mathbf{100\text{ V}}$.
+**Step 1 (Spot the dependent branch equivalent resistance FIRST!):**
 
-**Step 2 ($t > 0$, switch at $y$):** $0.5\,\mu\text{F}$ connects into $32\text{ k}\Omega$ in series with $(240\text{ k}\Omega \parallel 60\text{ k}\Omega)$.
+Since $5\text{ k}\Omega$ and $+15{,}000\,i_\Delta-$ are in series carrying $i_\Delta$: $v_{\text{branch}} = 5000\,i_\Delta + 15000\,i_\Delta = 20{,}000\,i_\Delta \implies R_{\text{branch}} = \mathbf{20\text{ k}\Omega}$!
 
-• First compute $240\text{ k} \parallel 60\text{ k} = \frac{240 \times 60}{240 + 60} = \frac{14{,}400}{300} = 48\text{ k}\Omega$.
+**Step 2 ($t < 0$ before $S_1, S_2$ open — $C$ is OPEN!):**
 
-• Add $32\text{ k}\Omega$ in series: $R_{\text{eq}} = 32 + 48 = 80\text{ k}\Omega = 80{,}000\,\Omega$.
+Node $a$ sees $20\text{ k}\Omega \parallel 20\text{ k}\Omega = 10\text{ k}\Omega$. By VDR: $v(0^-) = 90 \cdot \frac{10}{2+10} = \mathbf{75\text{ V}}$, and initial stored energy $w(0) = \frac{1}{2}(0.5\times 10^{-6})(75)^2 = \mathbf{1.406\text{ mJ}}$.
 
-**Step 3 (Compute $\tau = R_{\text{eq}} C$ watching prefixes!):**
+**Step 3 ($t > 0$ after $S_1, S_2$ open):**
 
-$\tau = (80 \times 10^3)(0.5 \times 10^{-6}) = 40 \times 10^{-3} = 0.04\text{ s}$ ($\frac{1}{\tau} = \frac{1}{0.04} = 25\text{ s}^{-1}$).
+$C$ sits ONLY across the dependent branch ($R_{\text{eq}} = 20\text{ k}\Omega$), so $\tau = (20\text{ k}\Omega)(0.5\,\mu\text{F}) = \mathbf{10\text{ ms}}$ ($1/\tau = 100\text{ s}^{-1}$). Thus $\mathbf{v(t) = 75e^{-100t}\text{ V}}$ and $i_\Delta(t) = \frac{v}{20\text{ k}} = \mathbf{3.75e^{-100t}\text{ mA}}$.
 
-So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.
+**Step 4 (Energy split $1:3$ & $75\%$ discharge time):**
 
-**Step 4 (Output voltage $v_o$ across $240\text{ k}\parallel 60\text{ k} = 48\text{ k}\Omega$):** Use VDR at $t \ge 0^+$: $v_o(t) = v_C(t)\cdot\frac{48}{32+48} = \frac{48}{80}(100e^{-25t}) = \mathbf{60e^{-25t}\text{ V}}$!
+Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}(1.406) = 0.352\text{ mJ}$ and $w_{\text{dep}} = \frac{3}{4}(1.406) = 1.055\text{ mJ}$! $75\%$ leaves $\iff 25\%$ stays $\implies e^{-200t} = 0.25 \implies \mathbf{t = \frac{\ln 4}{200} = 6.93\text{ ms}}$!
 
 ### Step-by-Step Solution Blueprint
 1. **Step 1 — Pre-switching $v_C(0^-)$:** Replace every $C$ with an open gap and read the voltage across its plates (use VDR or Nodal!). Copy $v_C(0^+) = v_C(0^-)$.
@@ -691,18 +704,18 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.
 
 ### Linked Hands-On Practice Stages (9 Interactive Questions in Portal `?view=v10`)
 
-**Stage 1: Foundation Warm-Up (3 Qs):**
+**Stage 1: Foundation Warm-Up (4 Qs):**
+- `T261_HW4_P2` (261_HW4 · WRITTEN)
 - `M2_222_Q13` (222 · MCQ)
 - `T232_M2_Q5` (232 · MCQ)
 - `M2_212_Q3` (212 · MCQ)
 
 **Stage 2: Core Major 2 Exam Drills (3 Qs):**
-- `T261_HW4_P2` (261_HW4 · WRITTEN)
 - `M2_221_Q11` (221 · MCQ)
 - `TB_EX7_3` (TB · WRITTEN)
-
-**Stage 3: Missing-from-HW & Traps Challenge (3 Qs):**
 - `T252_W2` (252 · WRITTEN)
+
+**Stage 3: Missing-from-HW & Traps Challenge (2 Qs):**
 - `M2_201_W2` (201 · WRITTEN)
 - `M2_173_P10` (173 · MCQ) `[HW-Gap: Sec 7.2 Inverse R-C Identification from Exponential Waveforms (Not in HW3/HW4)]`
 
@@ -713,7 +726,7 @@ So $\mathbf{v_C(t) = 100e^{-25t}\text{ V},\ t \ge 0}$.
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v11
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.3–7.4 (pp. 224–238), Examples 7.5–7.10, Problems 7.33–7.71
 - **Prerequisite Toolkit Link:** Uses: Sections 7.1–7.2 PLUS $t = 0^+$ Snapshot Rule (freeze $C$ as a fixed battery $v_C(0^+)$, freeze $L$ as a fixed current source $i_L(0^+)$) and DC Steady State as $t \to \infty$.
-- **HW3 & HW4 Audit:** Covered in T261 HW4 P3 & P4 — Inverse Waveform Extraction (T253 M2 P2a) & Switch Current KCL (M2 222 Q18) MISSING from HW4!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P3 (RL Step) & HW4 P4 (RC Step with dependent $0.5\,i_\Delta$ Thévenin)! Remaining 20% Gap: Inverse waveform extraction (T253 M2 P2a) & switch-current KCL (M2 222 Q18).
 
 ### Zero-to-Ready Intuition
 Now a DC battery or current source STAYS connected after $t = 0$! You do NOT need to solve a differential equation on an exam—EVERY single first-order variable $x(t)$ (inductor current, capacitor voltage, OR any resistor voltage/current!) obeys ONE magic universal recipe for $t \ge t_0^+$:
@@ -778,7 +791,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a **resistor volt
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v12
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.5 (pp. 238–244), Examples 7.11–7.12, Problems 7.72–7.84
 - **Prerequisite Toolkit Link:** Uses: Everything in Section 7.3–7.4 repeated end-to-end, carefully shifting the exponent to $e^{-(t - t_1)/\tau_2}$ at each switch click $t_1$!
-- **HW3 & HW4 Audit:** HW4 P5 ONLY covers RL sequential! Sequential RC, 3-Position Switch, Floating Cap Hold (P7.80), Multi-Interval Energy (M2 173 P2) & Pulse Response (P7.83) are MISSING from HW4!
+- **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P5 (Make-before-break RL sequential with $10i_L$ dependent source)! Remaining 20% Gap: Sequential RC switching, 3-position/floating-C hold (P7.80), multi-interval energy & pulse response (P7.83).
 
 ### Zero-to-Ready Intuition
 Sequential switching simply glues **two (or three) regular Chapter 7 problems back-to-back**! You solve Interval 1 ($0 \le t \le t_1$) normally using Section 7.3–7.4. Then at the exact moment Switch 2 clicks ($t = t_1$), you **plug $t = t_1$ into Interval 1's formula** to freeze the capacitor voltage $v_C(t_1^-)$ or inductor current $i_L(t_1^-)$. Because state variables NEVER jump, $v_C(t_1^+) = v_C(t_1^-)$ becomes your starting value for Interval 2 ($t \ge t_1$), using the NEW $R_{Th,2}$, NEW $\tau_2$, NEW $x(\infty_2)$, and shifted exponent $(t - t_1)$!
@@ -818,7 +831,7 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
 
 ### Step-by-Step Solution Blueprint
 1. **Step 1 — Map the Timeline Clearly:** Draw 3 mini-circuits on your scrap paper labeled $t < 0$, $0 \le t < t_1$, and $t \ge t_1$ (showing ONLY the switches that are CLOSED in each interval!).
-2. **Step 2 — Check If Interval 1 Reached Steady State ($t_1 \ge 5\tau_1$):** Always compute $x_1(t_1)$ numerically! If $t_1 = 25\text{ ms}$ and $\tau_1 = 70\,\mu\text{s}$ (like HW5 Q3), $e^{-357} \approx 0$, so steady state holds. Otherwise (like HW4 P5 or T253 P4), you MUST carry the exact exponential evaluation!
+2. **Step 2 — Check If Interval 1 Reached Steady State ($t_1 \ge 5\tau_1$):** Always compute $x_1(t_1)$ numerically! If $t_1 \ge 5\tau_1$ (so $e^{-t_1/\tau_1} < 0.007$), steady state is nearly reached; otherwise (like Term 261 HW4 P5 or T253 P4 where $t_1 = 5\text{ ms} < 5\tau_1$), carry the exact exponential evaluation!
 3. **Step 3 — Watch Floating Open-Circuit Capacitor Holds (TB P7.80!):** If an intermediate switch isolates $C$ with NO connected resistors, $i_C = 0 \implies v_C(t)$ stays **CONSTANT** horizontally across that whole interval!
 4. **Step 4 — Pulse Sources (TB P7.83!):** A square/biphasic pulse stepping $+10\text{ V} \to -10\text{ V} \to 0\text{ V}$ is just sequential switching where $v_s$ changes instead of a mechanical switch—solve each flat pulse segment with $(t - t_k)$!
 
@@ -829,16 +842,15 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
 For -∞ < t < 0
  over its Stage 3 ($t &gt; 4\text{ s}$) solution—always check physical time bounds!
 
-### Linked Hands-On Practice Stages (15 Interactive Questions in Portal `?view=v12`)
+### Linked Hands-On Practice Stages (14 Interactive Questions in Portal `?view=v12`)
 
 **Stage 1: Foundation Warm-Up (4 Qs):**
+- `T261_HW4_P5` (261_HW4 · WRITTEN)
 - `M2_222_Q19` (222 · MCQ)
 - `M2_222_Q20` (222 · MCQ)
 - `TB_EX7_11` (TB · WRITTEN)
-- `T261_HW4_P5` (261_HW4 · WRITTEN)
 
-**Stage 2: Core Major 2 Exam Drills (5 Qs):**
-- `T231_HW5_Q3` (231_HW5 · WRITTEN)
+**Stage 2: Core Major 2 Exam Drills (4 Qs):**
 - `T253_Q3_Q2` (253_Q3 · WRITTEN) `[HW-Gap: Sec 7.5 Sequential RC Step-Response to Voltage Divider]`
 - `T253_M2_P4` (253 · WRITTEN) `[HW-Gap: Sec 7.5 Sequential Switching of an RC Circuit (Term 261 HW4 P5 covers RL only)]`
 - `TB_EX7_12` (TB · WRITTEN) `[HW-Gap: Sec 7.5 Two-Time Threshold Solving in Sequential RC Circuit]`
