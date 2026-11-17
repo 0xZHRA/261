@@ -7347,9 +7347,66 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             }
         ];
 
+        function syncPresetPillsUI() {
+            document.querySelectorAll('.quick-presets-bar .preset-pill').forEach(p => {
+                if (p.id !== 'presetScramble') p.classList.remove('active');
+            });
+            const allTermsCount = new Set(APP.questions.map(q => q.term)).size;
+            const allSecSelected = APP.selectedSections.size === APP.topics.length;
+            const allTermsSelected = APP.selectedTerms.size === allTermsCount;
+            const isDefaultAll = allSecSelected && allTermsSelected && !APP.hwGapOnly && !APP.slotFilter && APP.formatFilter === 'ALL' && APP.status === 'ALL' && !APP.search;
+            const isHW34Only = APP.selectedTerms.size === 2 && APP.selectedTerms.has('261_HW3') && APP.selectedTerms.has('261_HW4') && allSecSelected && !APP.hwGapOnly && !APP.slotFilter && APP.formatFilter === 'ALL';
+            if (isDefaultAll) document.getElementById('presetAll')?.classList.add('active');
+            else if (isHW34Only) document.getElementById('presetHW34')?.classList.add('active');
+            if (APP.hwGapOnly) document.getElementById('presetGap')?.classList.add('active');
+            if (APP.formatFilter === 'mcq') document.getElementById('presetMCQ')?.classList.add('active');
+            if (APP.formatFilter === 'written') document.getElementById('presetWritten')?.classList.add('active');
+        }
+
+        function clearConflictingFiltersForSelection(opts = {}) {
+            const cleared = [];
+            if (opts.clearSlot && APP.slotFilter) {
+                APP.slotFilter = null;
+                cleared.push('Slot filter');
+            }
+            const basePool = APP.questions.filter(q => APP.selectedSections.has(q.view_id) && APP.selectedTerms.has(q.term));
+            if (APP.hwGapOnly && (opts.clearGap || !basePool.some(q => q.hw_gap))) {
+                APP.hwGapOnly = false;
+                cleared.push('20% Gaps');
+            }
+            const gapPool = APP.hwGapOnly ? basePool.filter(q => q.hw_gap) : basePool;
+            if (APP.formatFilter !== 'ALL' && !gapPool.some(q => q.format === APP.formatFilter)) {
+                cleared.push(APP.formatFilter.toUpperCase());
+                APP.formatFilter = 'ALL';
+            }
+            const fmtPool = APP.formatFilter === 'ALL' ? gapPool : gapPool.filter(q => q.format === APP.formatFilter);
+            if (APP.status !== 'ALL') {
+                const statusMatches = fmtPool.some(q => {
+                    const p = APP.progress[q.id];
+                    const bm = APP.bookmarks.has(q.id);
+                    if (APP.status === 'UNATTEMPTED') return !p;
+                    if (APP.status === 'BOOKMARKED') return bm;
+                    if (APP.status === 'CORRECT') return !!(p && p.correct);
+                    if (APP.status === 'INCORRECT') return !!(p && !p.correct);
+                    return true;
+                });
+                if (!statusMatches) {
+                    cleared.push('Status: ' + APP.status);
+                    APP.status = 'ALL';
+                    document.querySelectorAll('.status-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL'));
+                }
+            }
+            if (cleared.length && typeof showToast === 'function') {
+                showToast('Auto-cleared conflicting filter: ' + cleared.join(', '));
+            }
+        }
+
         function selectOnlySectionGroup(vids) {
             APP.selectedSections = new Set(vids);
+            if (APP.selectedTerms.size === 0) APP.selectedTerms = new Set(APP.questions.map(q => q.term));
+            clearConflictingFiltersForSelection({ clearSlot: true });
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7357,7 +7414,10 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function selectOnlyTermGroup(termsList) {
             const present = termsList.filter(tm => APP.questions.some(q => q.term === tm));
             APP.selectedTerms = new Set(present);
+            if (APP.selectedSections.size === 0) APP.selectedSections = new Set(APP.topics.map(t => t.view_id));
+            clearConflictingFiltersForSelection({ clearSlot: true, clearGap: true });
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7419,9 +7479,14 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         }
 
         function toggleSectionFilter(vid) {
-            if (APP.selectedSections.has(vid)) APP.selectedSections.delete(vid);
-            else APP.selectedSections.add(vid);
+            const added = !APP.selectedSections.has(vid);
+            if (added) APP.selectedSections.add(vid);
+            else APP.selectedSections.delete(vid);
+            if (added && APP.selectedSections.size > 0 && APP.selectedTerms.size > 0) {
+                clearConflictingFiltersForSelection({ clearSlot: true });
+            }
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7429,14 +7494,20 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function toggleAllSections(val) {
             APP.selectedSections = val ? new Set(APP.topics.map(t => t.view_id)) : new Set();
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
 
         function toggleTermFilter(tm) {
-            if (APP.selectedTerms.has(tm)) APP.selectedTerms.delete(tm);
-            else APP.selectedTerms.add(tm);
+            const added = !APP.selectedTerms.has(tm);
+            if (added) APP.selectedTerms.add(tm);
+            else APP.selectedTerms.delete(tm);
+            if (added && APP.selectedTerms.size > 0 && APP.selectedSections.size > 0) {
+                clearConflictingFiltersForSelection({ clearSlot: true });
+            }
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7445,6 +7516,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             const allT = [...new Set(APP.questions.map(q => q.term))];
             APP.selectedTerms = val ? new Set(allT) : new Set();
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7453,6 +7525,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             APP.status = st;
             APP.page = 1;
             document.querySelectorAll('.status-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.status === st));
+            syncPresetPillsUI();
             applyFilters();
         }
 
@@ -7461,14 +7534,12 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             APP.searchTimer = setTimeout(() => {
                 APP.search = (document.getElementById('filterSearchInput').value || '').trim().toLowerCase();
                 APP.page = 1;
+                syncPresetPillsUI();
                 applyFilters();
             }, 110);
         }
 
         function applyPreset(mode) {
-            document.querySelectorAll('.quick-presets-bar .preset-pill').forEach(p => {
-                if (p.id !== 'presetScramble') p.classList.remove('active');
-            });
             APP.hwGapOnly = false;
             APP.slotFilter = null;
             APP.formatFilter = 'ALL';
@@ -7476,12 +7547,12 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             APP.selectedTerms = new Set(APP.questions.map(q => q.term));
             APP.status = 'ALL';
             document.querySelectorAll('.status-pill-btn').forEach(b => b.classList.toggle('active', b.dataset.status === 'ALL'));
-            if (mode === 'all') document.getElementById('presetAll').classList.add('active');
-            else if (mode === 'hw34') { APP.selectedTerms = new Set(['261_HW3', '261_HW4']); document.getElementById('presetHW34').classList.add('active'); }
-            else if (mode === 'hwgap') { APP.hwGapOnly = true; document.getElementById('presetGap').classList.add('active'); }
-            else if (mode === 'mcq') { APP.formatFilter = 'mcq'; document.getElementById('presetMCQ').classList.add('active'); }
-            else if (mode === 'written') { APP.formatFilter = 'written'; document.getElementById('presetWritten').classList.add('active'); }
+            if (mode === 'hw34') APP.selectedTerms = new Set(['261_HW3', '261_HW4']);
+            else if (mode === 'hwgap') APP.hwGapOnly = true;
+            else if (mode === 'mcq') APP.formatFilter = 'mcq';
+            else if (mode === 'written') APP.formatFilter = 'written';
             APP.page = 1;
+            syncPresetPillsUI();
             renderChips();
             applyFilters();
         }
@@ -7495,6 +7566,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function jumpToSectionBank(vid) {
             applyPreset('all');
             APP.selectedSections = new Set([vid]);
+            syncPresetPillsUI();
             switchBankTab('practice');
             renderChips();
             applyFilters();
@@ -7504,6 +7576,7 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function jumpToGapBank(vid) {
             applyPreset('hwgap');
             APP.selectedSections = new Set([vid]);
+            syncPresetPillsUI();
             switchBankTab('practice');
             renderChips();
             applyFilters();
@@ -7517,10 +7590,26 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             if (btn) btn.classList.remove('active');
             applyPreset('all');
             APP.slotFilter = slotId;
+            syncPresetPillsUI();
             switchBankTab('practice');
             renderChips();
             applyFilters();
             window.scrollTo(0, 0);
+        }
+
+        function getActiveConstraintTags() {
+            const tags = [];
+            const allTermsCount = new Set(APP.questions.map(q => q.term)).size;
+            if (APP.hwGapOnly) tags.push('⚡ 20% Gaps Only');
+            if (APP.formatFilter !== 'ALL') tags.push('Format: ' + APP.formatFilter.toUpperCase() + ' Only');
+            if (APP.slotFilter) tags.push('Slot: ' + APP.slotFilter.toUpperCase());
+            if (APP.status !== 'ALL') tags.push('Status: ' + APP.status);
+            if (APP.search) tags.push('Search: "' + APP.search + '"');
+            if (APP.selectedSections.size === 0) tags.push('0 chapters selected');
+            else if (APP.selectedSections.size < APP.topics.length) tags.push(`Chapters: ${APP.selectedSections.size}/${APP.topics.length}`);
+            if (APP.selectedTerms.size === 0) tags.push('0 sources selected');
+            else if (APP.selectedTerms.size < allTermsCount) tags.push(`Sources: ${APP.selectedTerms.size}/${allTermsCount}`);
+            return tags;
         }
 
         function applyFilters() {
@@ -7543,6 +7632,11 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             if (ce) ce.textContent = `${APP.filtered.length} of ${APP.questions.length} questions`;
             const clr = document.getElementById('btnClearAllFilters');
             if (clr) clr.style.display = APP.filtered.length < APP.questions.length ? 'inline-block' : 'none';
+            const sumEl = document.getElementById('filterTagsSummary');
+            if (sumEl) {
+                const tags = getActiveConstraintTags();
+                sumEl.textContent = tags.length ? ('Active: ' + tags.join(' • ')) : 'Showing all questions';
+            }
             renderPracticeView();
         }
 
@@ -7590,7 +7684,14 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             const host = document.getElementById('questionsContainer');
             if (!host) return;
             if (!APP.filtered.length) {
-                host.innerHTML = `<div class="section-card"><h3>No matching questions</h3><p>Click "Reset ×" or adjust filters to restore all ${APP.questions.length} questions.</p></div>`;
+                const tags = getActiveConstraintTags();
+                host.innerHTML = `<div class="section-card">
+                    <h3>No matching questions</h3>
+                    <p id="emptyConstraintsMsg" style="margin-bottom:12px;"></p>
+                    <button class="page-btn active" onclick="clearAllFilters()">↺ Reset All Filters (Show All ${APP.questions.length} Questions)</button>
+                </div>`;
+                const msgEl = document.getElementById('emptyConstraintsMsg');
+                if (msgEl) msgEl.textContent = tags.length ? ('Active constraints: ' + tags.join(' • ')) : `No questions match your current filters.`;
                 renderPagination(0);
                 return;
             }
