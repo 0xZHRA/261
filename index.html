@@ -3648,12 +3648,63 @@ body.centered-reader .main-wrapper {
 }
 #sectionFilterChips .teleport-chip,
 #termFilterChips .teleport-chip {
-    background: var(--bg-subtle);
+    background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     color: var(--text-secondary);
     border-radius: 9px;
     padding: 5px 10px;
     font-size: 12px;
+}
+.filter-group-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.filter-group-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+.filter-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.filter-group-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+.filter-group-count {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-inline-start: 4px;
+}
+.filter-only-btn {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--accent-primary);
+    cursor: pointer;
+}
+.filter-only-btn:hover {
+    border-color: var(--accent-primary);
+    background: rgba(37, 99, 235, 0.08);
+}
+.filter-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 #sectionFilterChips .teleport-chip.active,
 #termFilterChips .teleport-chip.active {
@@ -6106,23 +6157,23 @@ Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} =
                         </div>
                         <div class="fx-block">
                             <div class="fx-block-head">
-                                <span class="fx-title">Filter by Textbook Section (4.9 – 7.5)</span>
+                                <span class="fx-title">Filter by Textbook Chapter &amp; Section (4.9 – 7.5)</span>
                                 <div class="fx-links">
                                     <button class="fx-link" onclick="toggleAllSections(true)">All</button>
                                     <button class="fx-link" onclick="toggleAllSections(false)">None</button>
                                 </div>
                             </div>
-                            <div id="sectionFilterChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                            <div id="sectionFilterChips" class="filter-group-stack"></div>
                         </div>
                         <div class="fx-block">
                             <div class="fx-block-head">
-                                <span class="fx-title">Filter by Exam Term / Homework / Quiz / Textbook</span>
+                                <span class="fx-title">Filter by File Type &amp; Exam Term (Separate Homeworks, Major 2, Quizzes, Midterms &amp; Textbook)</span>
                                 <div class="fx-links">
                                     <button class="fx-link" onclick="toggleAllTerms(true)">All</button>
                                     <button class="fx-link" onclick="toggleAllTerms(false)">None</button>
                                 </div>
                             </div>
-                            <div id="termFilterChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                            <div id="termFilterChips" class="filter-group-stack"></div>
                         </div>
                     </div>
                 </div>
@@ -7257,22 +7308,112 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             </article>`;
         }
 
+        const CHAPTER_SECTION_GROUPS = [
+            { title: 'Chapter 4 — Circuit Theorems', vids: ['v1', 'v2', 'v3', 'v4'] },
+            { title: 'Chapter 6 — Inductance, Capacitance & Mutual Inductance', vids: ['v5', 'v6', 'v7', 'v8'] },
+            { title: 'Chapter 7 — First-Order RL & RC Circuits', vids: ['v9', 'v10', 'v11', 'v12'] }
+        ];
+
+        const SOURCE_FILE_GROUPS = [
+            {
+                title: '📝 Core Homeworks (Term 261)',
+                terms: ['261_HW3', '261_HW4'],
+                labels: { '261_HW3': 'HW 3 · Term 261', '261_HW4': 'HW 4 · Term 261' }
+            },
+            {
+                title: '📄 Official Major 2 Exams (Old Exams)',
+                terms: ['253', '252', '241', '232', '231', '222', '221', '212', '201', '173'],
+                labels: {
+                    '253': 'Term 253 · Major 2 / Exam 1', '252': 'Term 252 · Major 2', '241': 'Term 241 · Major 2',
+                    '232': 'Term 232 · Major 2', '231': 'Term 231 · Major 2', '222': 'Term 222 · Major 2',
+                    '221': 'Term 221 · Major 2', '212': 'Term 212 · Major 2', '201': 'Term 201 · Major 2',
+                    '173': 'Term 173 · Major 2'
+                }
+            },
+            {
+                title: '⚡ Official Quizzes',
+                terms: ['253_Q3', '251_Q3'],
+                labels: { '253_Q3': 'Term 253 · Quiz 3', '251_Q3': 'Term 251 · Quiz 3' }
+            },
+            {
+                title: '🏛️ Midterm & EE 213 Exams',
+                terms: ['233_MT', '232_213'],
+                labels: { '233_MT': 'Term 233 · Midterm Exam', '232_213': 'Term 232 · EE 213 Exam 1' }
+            },
+            {
+                title: '📘 Textbook Worked Examples & Problems',
+                terms: ['TB'],
+                labels: { 'TB': 'Nilsson & Riedel · Ch. 4, 6 & 7' }
+            }
+        ];
+
+        function selectOnlySectionGroup(vids) {
+            APP.selectedSections = new Set(vids);
+            APP.page = 1;
+            renderChips();
+            applyFilters();
+        }
+
+        function selectOnlyTermGroup(termsList) {
+            const present = termsList.filter(tm => APP.questions.some(q => q.term === tm));
+            APP.selectedTerms = new Set(present);
+            APP.page = 1;
+            renderChips();
+            applyFilters();
+        }
+
         function renderChips() {
             const secHost = document.getElementById('sectionFilterChips');
             if (secHost) {
-                secHost.innerHTML = APP.topics.map(t => {
-                    const on = APP.selectedSections.has(t.view_id);
-                    return `<button class="teleport-chip ${on ? 'active' : ''}" onclick="toggleSectionFilter('${t.view_id}')">${t.section} (${t.count})</button>`;
+                const tMap = new Map(APP.topics.map(t => [t.view_id, t]));
+                secHost.innerHTML = CHAPTER_SECTION_GROUPS.map(grp => {
+                    const items = grp.vids.map(v => tMap.get(v)).filter(Boolean);
+                    if (!items.length) return '';
+                    const grpTotal = items.reduce((acc, t) => acc + (t.count || 0), 0);
+                    const grpArg = JSON.stringify(items.map(t => t.view_id)).replace(/"/g, "'");
+                    const chipsHtml = items.map(t => {
+                        const on = APP.selectedSections.has(t.view_id);
+                        return `<button class="teleport-chip ${on ? 'active' : ''}" onclick="toggleSectionFilter('${t.view_id}')">${t.section} · ${t.title} (${t.count})</button>`;
+                    }).join('');
+                    return `
+                        <div class="filter-group-box">
+                            <div class="filter-group-head">
+                                <span class="filter-group-title">${grp.title} <span class="filter-group-count">(${grpTotal})</span></span>
+                                <button type="button" class="filter-only-btn" onclick="selectOnlySectionGroup(${grpArg})">Only this chapter</button>
+                            </div>
+                            <div class="filter-chips-row">${chipsHtml}</div>
+                        </div>`;
                 }).join('');
             }
             const termCounts = {};
             APP.questions.forEach(q => termCounts[q.term] = (termCounts[q.term] || 0) + 1);
-            const terms = Object.keys(termCounts);
             const termHost = document.getElementById('termFilterChips');
             if (termHost) {
-                termHost.innerHTML = terms.map(tm => {
-                    const on = APP.selectedTerms.has(tm);
-                    return `<button class="teleport-chip ${on ? 'active' : ''}" onclick="toggleTermFilter('${tm}')">${tm} (${termCounts[tm]})</button>`;
+                const knownTerms = new Set();
+                SOURCE_FILE_GROUPS.forEach(g => g.terms.forEach(tm => knownTerms.add(tm)));
+                const extraTerms = Object.keys(termCounts).filter(tm => !knownTerms.has(tm));
+                const groupsToRender = extraTerms.length
+                    ? [...SOURCE_FILE_GROUPS, { title: '📂 Other Files', terms: extraTerms, labels: {} }]
+                    : SOURCE_FILE_GROUPS;
+
+                termHost.innerHTML = groupsToRender.map(grp => {
+                    const activeTerms = grp.terms.filter(tm => termCounts[tm] > 0);
+                    if (!activeTerms.length) return '';
+                    const grpTotal = activeTerms.reduce((acc, tm) => acc + (termCounts[tm] || 0), 0);
+                    const grpArg = JSON.stringify(activeTerms).replace(/"/g, "'");
+                    const chipsHtml = activeTerms.map(tm => {
+                        const on = APP.selectedTerms.has(tm);
+                        const lbl = (grp.labels && grp.labels[tm]) || tm;
+                        return `<button class="teleport-chip ${on ? 'active' : ''}" onclick="toggleTermFilter('${tm}')">${lbl} (${termCounts[tm]})</button>`;
+                    }).join('');
+                    return `
+                        <div class="filter-group-box">
+                            <div class="filter-group-head">
+                                <span class="filter-group-title">${grp.title} <span class="filter-group-count">(${grpTotal})</span></span>
+                                <button type="button" class="filter-only-btn" onclick="selectOnlyTermGroup(${grpArg})">Only this type</button>
+                            </div>
+                            <div class="filter-chips-row">${chipsHtml}</div>
+                        </div>`;
                 }).join('');
             }
         }
