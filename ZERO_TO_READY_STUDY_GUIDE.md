@@ -1,8 +1,8 @@
-# EE 201 Major Exam 2 — Zero-to-Ready Complete Study Guide & Hands-On Roadmap
+# EE 201 Final Exam & Major Exam 2 — Zero-to-Ready Complete Study Guide & Hands-On Roadmap
 
 > **Interactive Portal (Passwords: `pass`, `pine`, `full`):** https://0xzhra.github.io/EE201/
-> **Core 80% Method:** Anchored around the **10 Core Term 261 Homework 3 &amp; Homework 4 Problems** + every remaining 20% exam trap across Sections 4.9–7.5, with **zero skipped algebra/circuit steps** and **3 progressive hands-on drill stages** (Warm-Up -> Core Major 2 -> Remaining-20% Traps).
-> After completing every stage in a chapter inside the portal, click **Launch Timed Mini-Quiz** to verify speed under pressure or **Advance to Next Chapter** until all 12 chapters unlock the **Full Term 261 Blueprint Simulator**.
+> **Core 80% + Final Exam Ch. 8–10 Method:** Anchored around the **10 Core Term 261 Homework 3 &amp; Homework 4 Problems** + every remaining 20% exam trap across Sections 4.9–7.5 PLUS all **Final Exam Chapters 8–10 (Sec 8.1–8.4, 9.1–9.11, 10.1–10.6)**, with **zero skipped algebra/circuit steps** and **3 progressive hands-on drill stages** (Warm-Up -> Core -> Challenge Traps).
+> After completing every stage in a chapter inside the portal, click **Launch Timed Mini-Quiz** to verify speed under pressure or **Advance to Next Chapter** until all 20 chapters unlock the **Full Final Exam Simulator**.
 
 ---
 
@@ -83,7 +83,7 @@ Read this once before touching Section 4.9. Nothing in Ch. 4, 6, or 7 is magic�
 
 ---
 
-## Chapter 1/12 — Section 4.9: Source Transformation (`v1`)
+## Chapter 1/20 — Section 4.9: Source Transformation (`v1`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v1
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.8, Problems 4.59–4.61
@@ -137,7 +137,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$
 
 ---
 
-## Chapter 2/12 — Section 4.10–4.11: Thévenin & Norton Equivalents (`v2`)
+## Chapter 2/20 — Section 4.10–4.11: Thévenin & Norton Equivalents (`v2`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v2
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.10–4.11 (pp. 116–122), Examples 4.10 & 4.11
@@ -209,7 +209,7 @@ Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \f
 
 ---
 
-## Chapter 3/12 — Section 4.12: Maximum Power Transfer (Written Slot 2) (`v3`)
+## Chapter 3/20 — Section 4.12: Maximum Power Transfer (Written Slot 2) (`v3`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v3
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.12 (pp. 123–125), Example 4.12, Problems 4.78–4.85
@@ -275,7 +275,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
 
 ---
 
-## Chapter 4/12 — Section 4.13: Superposition Theorem (Written Slot 1) (`v4`)
+## Chapter 4/20 — Section 4.13: Superposition Theorem (Written Slot 1) (`v4`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v4
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.13 (pp. 125–128), Example 4.13, Problems 4.86–4.91
@@ -343,7 +343,7 @@ See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $
 
 ---
 
-## Chapter 5/12 — Section 6.1: The Inductor (6.1) (`v5`)
+## Chapter 5/20 — Section 6.1: The Inductor (6.1) (`v5`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v5
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.1 (pp. 176–180), Examples 6.1–6.2, Problems 6.1–6.10
@@ -403,7 +403,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$
 
 ---
 
-## Chapter 6/12 — Section 6.2: The Capacitor (6.2) (`v6`)
+## Chapter 6/20 — Section 6.2: The Capacitor (6.2) (`v6`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v6
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.2 (pp. 180–185), Examples 6.3–6.4, Problems 6.11–6.19
@@ -462,7 +462,7 @@ $w(t) = \frac{1}{2}(2)(5 - 15e^{-3t})^2 = \mathbf{25 - 150e^{-3t} + 225e^{-6t}\t
 
 ---
 
-## Chapter 7/12 — Section 6.3: Series-Parallel L/C & DC Steady State (6.3) (`v7`)
+## Chapter 7/20 — Section 6.3: Series-Parallel L/C & DC Steady State (6.3) (`v7`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v7
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.3 (pp. 185–189), Example 6.5, Problems 6.20–6.30
@@ -523,7 +523,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
 
 ---
 
-## Chapter 8/12 — Section 6.4–6.5: Mutual Inductance & Dot Convention (Written Slot 3) (`v8`)
+## Chapter 8/20 — Section 6.4–6.5: Mutual Inductance & Dot Convention (Written Slot 3) (`v8`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v8
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.4–6.5 (pp. 189–197), Example 6.6, Problems 6.39–6.52
@@ -590,7 +590,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!
 
 ---
 
-## Chapter 9/12 — Section 7.1: Natural Response of an RL Circuit (7.1) (`v9`)
+## Chapter 9/20 — Section 7.1: Natural Response of an RL Circuit (7.1) (`v9`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v9
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.1 (pp. 213–219), Examples 7.1–7.2, Problems 7.1–7.18
@@ -657,7 +657,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
 
 ---
 
-## Chapter 10/12 — Section 7.2: Natural Response of an RC Circuit (7.2) (`v10`)
+## Chapter 10/20 — Section 7.2: Natural Response of an RC Circuit (7.2) (`v10`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v10
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.2 (pp. 219–224), Examples 7.3–7.4, Problems 7.19–7.32
@@ -721,7 +721,7 @@ Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}
 
 ---
 
-## Chapter 11/12 — Section 7.3–7.4: Step & General First-Order Response (Written Slot 4) (`v11`)
+## Chapter 11/20 — Section 7.3–7.4: Step & General First-Order Response (Written Slot 4) (`v11`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v11
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.3–7.4 (pp. 224–238), Examples 7.5–7.10, Problems 7.33–7.71
@@ -786,7 +786,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a **resistor volt
 
 ---
 
-## Chapter 12/12 — Section 7.5: Sequential Switching (Written Slot 5) (`v12`)
+## Chapter 12/20 — Section 7.5: Sequential Switching (Written Slot 5) (`v12`)
 
 - **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v12
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.5 (pp. 238–244), Examples 7.11–7.12, Problems 7.72–7.84
@@ -863,5 +863,538 @@ For -∞ < t < 0
 - `TB_P7_76` (TB · WRITTEN) `[HW-Gap: Sec 7.5 Sequential Bridge RC Switch Current ($i_{\text{sw}}$)]`
 - `TB_P7_80` (TB · WRITTEN) `[HW-Gap: Sec 7.5 Floating / Open-Circuited Capacitor Intermediate Interval]`
 - `TB_P7_83` (TB · WRITTEN) `[HW-Gap: Sec 7.5/7.6 Step & Pulse Waveform Sequential Response (No Mechanical Switches)]`
+
+---
+
+## Chapter 13/20 — Section 8.1–8.2: Natural Response of Parallel RLC & Damping Cases (`v13`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v13
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 8.1–8.2 (pp. 266–278), Examples 8.1–8.5, Problems 8.1–8.28
+- **Prerequisite Toolkit Link:** Uses: DC Steady State ($L \to$ Short, $C \to$ Open at $t=0^-$), Continuity ($v_C(0^+)=v_C(0^-),\ i_L(0^+)=i_L(0^-)$), Quadratic roots $s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$.
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 10 (Final Exam): Parallel RLC natural response, critical/over/under-damping ($\alpha = \frac{1}{2RC}$), and finding initial derivatives $dv(0^+)/dt$ via KCL.
+
+### Zero-to-Ready Intuition
+When a resistor $R$, inductor $L$, and capacitor $C$ all sit in **parallel** (sharing the exact same node voltage $v(t)$), KCL says their three currents must sum to zero: $\frac{v}{R} + \frac{1}{L}\int v\,dt + C\frac{dv}{dt} = 0$. The resistor $R$ tries to burn off energy fast ($\alpha = \frac{1}{2RC}$), while $L$ and $C$ bounce energy back and forth at resonance ($\omega_0 = \frac{1}{\sqrt{LC}}$).
+
+• If **$\alpha > \omega_0$ (Overdamped)**: Two real roots $s_1, s_2$ — smooth two-exponential decay.
+
+• If **$\alpha = \omega_0$ (Critically Damped)**: Double root $s_1 = s_2 = -\alpha$ — fastest decay without ringing ($D_1 t e^{-\alpha t} + D_2 e^{-\alpha t}$).
+
+• If **$\alpha < \omega_0$ (Underdamped)**: Complex roots $-\alpha \pm j\omega_d$ — decaying oscillation at $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$!
+
+### Core Formulas & Sign Rules
+- $$\alpha_{\text{parallel}} = \frac{1}{2 R_{\text{eq}} C}, \qquad \omega_0 = \frac{1}{\sqrt{L_{\text{eq}} C_{\text{eq}}}}, \qquad s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$$
+- $$\text{Over (}\alpha > \omega_0\text{): } v = A_1 e^{s_1 t} + A_2 e^{s_2 t},\quad \text{Critical (}\alpha = \omega_0\text{): } v = (D_1 t + D_2)e^{-\alpha t}$$
+- $$\text{Under (}\alpha < \omega_0\text{): } v = e^{-\alpha t}(B_1\cos\omega_d t + B_2\sin\omega_d t),\quad \omega_d = \sqrt{\omega_0^2 - \alpha^2}$$
+- $$\text{Critical Parallel KCL Derivative: }\frac{dv(0^+)}{dt} = \frac{i_C(0^+)}{C} = \frac{-(v(0^+)/R + i_L(0^+))}{C}$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip Recipe (Parallel RLC With Zero Guesswork — Like T212 Final Q17!):**
+
+Suppose after $t=0$, $R=100\,\Omega$, $C=100\,\mu\text{F}$, and $L=6.25\text{ H}$ sit in parallel, with $v_C(0^+)=0\text{ V}$ and $i_L(0^+)=9\text{ A}$ downward.
+
+**Step 1 — Compute $\alpha$ & $\omega_0$ (ALWAYS use $R_{\text{eq}}$ seen across $C \parallel L$!):**
+
+$$\alpha = \frac{1}{2RC} = \frac{1}{2(100)(100\times 10^{-6})} = \mathbf{50\text{ s}^{-1}}, \qquad \omega_0 = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{6.25 \times 10^{-4}}} = \frac{1}{0.025} = \mathbf{40\text{ rad/s}}.$$
+**Step 2 — Pick Response Form & Roots ($\alpha = 50 > \omega_0 = 40 \implies$ Overdamped!):**
+
+$s_{1,2} = -50 \pm \sqrt{50^2 - 40^2} = -50 \pm 30 \implies s_1 = \mathbf{-20\text{ s}^{-1}},\ s_2 = \mathbf{-80\text{ s}^{-1}}$.
+
+So $v(t) = A_1 e^{-20t} + A_2 e^{-80t}$.
+
+**Step 3 — Lock Initial Conditions at $t = 0^+$ (NEVER skip KCL!):**
+
+• Eq. (1): $v(0^+) = 0 = A_1 + A_2 \implies A_2 = -A_1$.
+
+• Eq. (2) by KCL at top node: $i_C(0^+) + \frac{v(0^+)}{R} + i_L(0^+) = 0 \implies C\frac{dv(0^+)}{dt} = -\frac{0}{100} - 9 \implies \mathbf{\frac{dv(0^+)}{dt} = \frac{-9}{10^{-4}} = -90{,}000\text{ V/s}}$.
+
+Differentiate $v(t)$ at $0^+$: $-20 A_1 - 80 A_2 = 60 A_1 = -90{,}000 \implies \mathbf{A_1 = -1500,\ A_2 = +1500}$.
+
+Thus $v(t) = 1500\bigl(e^{-80t} - e^{-20t}\bigr)\text{ V}$!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Zero all independent sources for $t > 0$ to find $R_{\text{eq}}$:** If a battery $V_s$ stays connected in series with $R_1$, shorting $V_s$ puts $R_1 \parallel R_2$ across the RLC tank (like T212 Final Q4!).
+2. **Step 2 — Find BOTH state variables at $t = 0^-$:** Inductor = Short, Capacitor = Open $\implies$ read $v_C(0^-)$ and $i_L(0^-)$. Copy directly to $t = 0^+$.
+3. **Step 3 — Compute $\alpha, \omega_0$, classify damping, and solve $A_1, A_2$ (or $B_1, B_2$ or $D_1, D_2$):** Always differentiate your template at $t=0^+$ carefully: remember $\frac{d}{dt}(D_1 t e^{-\alpha t} + D_2 e^{-\alpha t})\big|_{0^+} = D_1 - \alpha D_2$, and $\frac{d}{dt}(e^{-\alpha t}(B_1\cos\omega_d t + B_2\sin\omega_d t))\big|_{0^+} = -\alpha B_1 + \omega_d B_2$!
+
+### Common Exam Traps & Sign Killers
+- **Mixing Up Parallel vs Series $\alpha$:** Parallel uses $\alpha = \frac{1}{2RC}$; Series uses $\alpha = \frac{R}{2L}$! Notice in T212 Q4, even though $10\text{ V}$ is in series with $R_1$, shorting it puts $R_1 \parallel R_2$ in PARALLEL with $L$ and $C$!
+- **Sign of $i_L(0^+)$ in $i_C(0^+)$ KCL:** Draw passive-sign arrows for $v_C(+/-)$ and check whether $i_L(0^+)$ leaves the $+$ node ($i_C = -v/R - i_L$) or enters it!
+
+### Linked Hands-On Practice Stages (6 Interactive Questions in Portal `?view=v13`)
+
+**Stage 1: Foundation Warm-Up (3 Qs):**
+- `F212_Q4` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `ONL_FIN_P1Q6` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F212_Q6` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (2 Qs):**
+- `ONL_FIN_P3Q5` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F212_Q17` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (1 Qs):**
+- `F131_Q5` (131_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 14/20 — Section 8.3–8.4: Series RLC & Step Response of 2nd-Order Circuits (`v14`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v14
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 8.3–8.4 (pp. 279–293), Examples 8.6–8.10, Problems 8.29–8.58
+- **Prerequisite Toolkit Link:** Uses: Section 8.1–8.2 + Series KVL ($R i_L + L\frac{di_L}{dt} + v_C = V_s$ so $L\frac{di_L(0^+)}{dt} = V_{\text{after}} - v_C(0^+) - R i_L(0^+)$).
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 10 (Final Exam): Series RLC ($\alpha = \frac{R}{2L}$), Step response $x(t) = x_f + \text{transient}$, and inverse parameter extraction from roots $s_1, s_2$.
+
+### Zero-to-Ready Intuition
+Now $R$, $L$, and $C$ sit in **series** on a single loop, so they share the exact same current $i(t)$! Just swap the formula for $\alpha$: now **$\alpha = \frac{R}{2L}$** (because large $R$ blocks current quickly in series!). And if a DC source $V_s$ or $I_s$ stays connected after $t=0$ (**Step Response**), simply add the steady-state final value $x_f = x(\infty)$ onto the exact same transient template!
+
+### Core Formulas & Sign Rules
+- $$\alpha_{\text{series}} = \frac{R_{\text{eq}}}{2 L}, \qquad \omega_0 = \frac{1}{\sqrt{L C}}, \qquad s^2 + 2\alpha s + \omega_0^2 = (s - s_1)(s - s_2)$$
+- $$\text{Series KVL Derivative: }\frac{di_L(0^+)}{dt} = \frac{v_L(0^+)}{L} = \frac{V_{\text{src,after}} - v_C(0^+) - R i_L(0^+)}{L}$$
+- $$\text{Step Response: } x(t) = x(\infty) + \text{transient}(t) \implies x(0^+) = x(\infty) + A_1 + A_2\ (\text{don't drop }x(\infty)\text{!})$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip Inverse + Step Walkthrough (Matching Term 253 Quiz 4!):**
+
+Suppose a series $R$-$L$-$C$ loop ($C = 31.25\text{ nF}$) has roots $s_1 = -4000\text{ s}^{-1}$ and $s_2 = -6000\text{ s}^{-1}$, initial capacitor energy $w_C(0)=9\,\mu\text{J}$, and $i_L(0)=0$. Find $R, L$, and $i(t)$!
+
+**Step 1 — Rebuild Characteristic Polynomial from Roots:**
+
+$(s + 4000)(s + 6000) = s^2 + 10{,}000\,s + 24\times 10^6 \equiv s^2 + 2\alpha s + \omega_0^2$.
+
+Match coefficients directly: $\mathbf{2\alpha = 10{,}000 \implies \alpha = 5000\text{ s}^{-1}}$, and $\mathbf{\omega_0^2 = \frac{1}{LC} = 24\times 10^6}$.
+
+**Step 2 — Extract $L$ and $R$:**
+
+$L = \frac{1}{24\times 10^6 \times 31.25\times 10^{-9}} = \mathbf{\frac{4}{3}\text{ H}}$, and $\frac{R}{L} = 2\alpha = 10{,}000 \implies R = \frac{40{,}000}{3}\,\Omega$!
+
+**Step 3 — Find $i(0^+)$ & $di(0^+)/dt$ via KVL:**
+
+$w_C(0) = \frac{1}{2}C v_C^2(0) \implies v_C(0) = \pm \sqrt{\frac{18\times 10^{-6}}{31.25\times 10^{-9}}} = \pm 24\text{ V}$. At $t=0^+$, KVL gives $\frac{di(0^+)}{dt} = \frac{-v_C(0^+) - R i(0^+)}{L} = \frac{\mp 24}{4/3} = \mathbf{\mp 18\text{ A/s}}$.
+
+Plug into $i(t) = A_1(e^{-4000t} - e^{-6000t})$ (since $A_1 + A_2 = 0$): $2000 A_1 = \mp 18 \implies A_1 = \mp 9\text{ mA}$!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Series or Parallel?:** After killing independent sources for $t>0$, look at $L$ and $C$: one closed single loop = **Series ($\alpha = R/2L$)**; sharing top & bottom nodes = **Parallel ($\alpha = 1/2RC$)**.
+2. **Step 2 — Roots-to-Component Shortcut:** Given $s_1, s_2$, use $-(s_1 + s_2) = 2\alpha$ and $s_1 s_2 = \omega_0^2 = \frac{1}{LC}$ immediately!
+3. **Step 3 — Complete Step Response Check:** Test BOTH $t=0^+$ (does formula equal $x(0^+)$?) AND $t \to \infty$ (does transient decay to $0$ leaving $x(\infty)$?).
+
+### Common Exam Traps & Sign Killers
+- **Finding $A_1, A_2$ Before Including $x(\infty)$:** In Step Response, $x(0^+) = x_f + A_1 + A_2$ (NOT $A_1 + A_2$)! Note the derivative $\frac{dx}{dt}$ ignores constant $x_f$!
+- **Two-Side Mixed Topology (Like F131 Q5):** When a switch opens, only trace the side containing the asked variable—the other side decouples completely!
+
+### Linked Hands-On Practice Stages (4 Interactive Questions in Portal `?view=v14`)
+
+**Stage 1: Foundation Warm-Up (2 Qs):**
+- `F133_Q12` (133_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F212_Q2` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (1 Qs):**
+- `T253_M2_P3a` (253_Q · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (1 Qs):**
+- `T253_Q4_P1` (253_Q · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 15/20 — Section 9.1–9.4: Sinusoids, Complex Numbers & Phasor Domain (`v15`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v15
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.1–9.4 & App. B (pp. 306–319), Examples 9.1–9.4
+- **Prerequisite Toolkit Link:** Uses: Euler's identity $e^{j\theta} = \cos\theta + j\sin\theta$, Rectangular $a + jb \leftrightarrow$ Polar $M\angle\theta$, and DEG vs RAD calculator care!
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 11–12 (Final Exam): $\sin \leftrightarrow \cos$ conversion ($-90^\circ$), App. B complex arithmetic, and $Z_R = R,\ Z_L = j\omega L,\ Z_C = -j/(\omega C)$.
+
+### Zero-to-Ready Intuition
+Solving differential equations ($L\frac{di}{dt}, \frac{1}{C}\int i\,dt$) when sources wiggle as $\cos(\omega t + \phi)$ is painful. Instead, since EVERY steady-state voltage/current shares the SAME frequency $\omega$, freeze just the **amplitude and angle** into one complex arrow (a **Phasor** $\mathbf{V} = V_m\angle\phi$). Now derivatives multiply by $j\omega$, integrals divide by $j\omega$, inductors become resistors with impedance $j\omega L$, and capacitors become $-\frac{j}{\omega C}$ — turning calculus back into Ch. 2–4 Ohm's Law!
+
+### Core Formulas & Sign Rules
+- $$V_m\cos(\omega t + \theta) \Longleftrightarrow \mathbf{V} = V_m\angle\theta, \qquad \sin(\theta) = \cos(\theta - 90^\circ), \qquad -\sin(\theta) = \cos(\theta + 90^\circ)$$
+- $$Z_R = R, \qquad Z_L = j\omega L, \qquad Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$$
+- $$\text{Conjugate \& Magnitude: }(a + jb)^* = a - jb, \qquad |a + jb| = \sqrt{a^2 + b^2}, \qquad \frac{1}{j} = -j$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip Phasor Conversion Checklist:**
+
+Given $v_1(t) = 12\cos(5000t + 30^\circ)\text{ V}$ and $i_2(t) = -8\sin(5000t - 20^\circ)\text{ A}$:
+
+**Step 1 — Convert EVERY function to POSITIVE COSINE first!**
+
+• Rule 1 (Sine $\to$ Cosine): $\sin(\theta) = \cos(\theta - 90^\circ)$.
+
+• Rule 2 (Negative sign): $-\cos(\theta) = \cos(\theta \pm 180^\circ)$, and $-\sin(\theta) = \cos(\theta + 90^\circ)$!
+
+Check $i_2$: $-8\sin(5000t - 20^\circ) = 8\cos(5000t - 20^\circ + 90^\circ) = \mathbf{8\cos(5000t + 70^\circ)\text{ A}} \implies \mathbf{I_2 = 8\angle +70^\circ\text{ A}}$.
+
+**Step 2 — Convert every $R, L, C$ at $\omega = 5000\text{ rad/s}$:**
+
+• $Z_R = R$
+
+• $Z_L = j\omega L$ (inductor: $+90^\circ$, current LAGS voltage!)
+
+• $Z_C = \frac{1}{j\omega C} = \mathbf{-j\frac{1}{\omega C}}$ (capacitor: $-90^\circ$, current LEADS voltage — *ELI the ICE man*!)
+
+**Step 3 — Solve Complex Algebra in Polar/Rect, then Inverse Transform:**
+
+$\mathbf{X} = M\angle\theta \implies x(t) = M\cos(\omega t + \theta)$!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Lock Calculator to Complex Mode (CMPLX on Casio fx-991):** Practice typing $50\angle 30^\circ$ and converting $\to r\angle\theta$ vs $a+bi$ cleanly before the exam!
+2. **Step 2 — Fix Signs & Trig BEFORE Phasors:** Always bring every source to $+A\cos(\omega t + \phi)$ with $A > 0$.
+3. **Step 3 — Numerical Time Evaluation Trap:** When asked for $v(t=1\text{ s})$ like T212 Q3 or Q12, remember $\omega t$ inside $\cos(\omega t + \theta)$ is in **RADIANS** while $\theta$ is in **DEGREES**! Convert $\omega t \times \frac{180^\circ}{\pi}$ first!
+
+### Common Exam Traps & Sign Killers
+- **Adding $\sin$ and $\cos$ Without Converting (F133 Q8 & T212 Q11):** NEVER read a $\sin$ term directly as a phasor alongside $\cos$! Always convert $\sin \to \cos(\dots - 90^\circ)$ first.
+- **Forgetting $\omega = 2\pi f$:** If given $f = 60\text{ Hz}$, plug $\omega = 120\pi \approx 377\text{ rad/s}$ (NOT $60$) into $j\omega L$ and $-j/(\omega C)$!
+
+### Linked Hands-On Practice Stages (4 Interactive Questions in Portal `?view=v15`)
+
+**Stage 1: Foundation Warm-Up (2 Qs):**
+- `ONL_FIN_P2Q1` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F133_Q14` (133_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (1 Qs):**
+- `T253_Q5_P1` (253_Q · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (1 Qs):**
+- `F212_Q12` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 16/20 — Section 9.5–9.7: AC Impedance, Thévenin & AC/DC Superposition (`v16`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v16
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.5–9.7 (pp. 320–329), Examples 9.5–9.10
+- **Prerequisite Toolkit Link:** Uses: Sec 9.1–9.4 Phasor domain + Ch. 4 Source Trans / Thévenin / Superposition rules generalized to complex numbers $Z$.
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 12 (Final Exam): Series/Parallel impedances (**Delta-to-Wye EXCLUDED** on Term 261 syllabus), AC Source Trans & Thévenin, and Multi-Frequency / AC+DC Superposition.
+
+### Zero-to-Ready Intuition
+Once every $R, L, C$ becomes a complex impedance $Z$, EVERY DC theorem from Chapters 3 & 4 works identically: VDR, CDR, Source Transformation ($V_s = I_s Z_s$), and Thévenin/Norton ($V_{Th}, Z_{Th}$)!
+
+**TWO MASSIVE FINAL EXAM SECRETS:**
+
+1. **Purely Resistive Input ($Z_{\text{in}}$):** Setting imaginary part $\text{Im}(Z_{\text{in}}) = 0$ solves resonant tuning questions (F212 Q10)!
+
+2. **AC + DC (or Two Different $\omega$) Superposition (F212 Q3, F131 Q4, F071 P3):** You **CANNOT add phasors of different frequencies**! Solve the DC circuit ($\omega=0$: $L\to\text{Short}$, $C\to\text{Open}$) to get $x_1(t) = \text{const}$, solve the AC phasor circuit at $\omega$ to get $x_2(t) = M\cos(\omega t + \theta)$, and ONLY add them in the **time domain**: $x(t) = \text{const} + M\cos(\omega t + \theta)$!
+
+### Core Formulas & Sign Rules
+- $$Z_{\text{series}} = \sum Z_k, \qquad \frac{1}{Z_{\text{parallel}}} = \sum \frac{1}{Z_k}, \qquad Z_{\text{purely resistive}} \iff \text{Im}(Z) = 0$$
+- $$Z_{Th} = \frac{V_{oc}}{I_{sc}} = \frac{V_{\text{test}}}{I_{\text{test}}}\ (\text{with dependent sources}), \qquad V_{Th} = V_{oc}$$
+- $$\text{AC+DC: } x(t) = X_{\text{DC}} + |X_{\text{AC}}|\cos(\omega t + \theta) \quad (\text{NEVER add DC to AC phasor!})$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip AC + DC Superposition Walkthrough (Term 212 Final Q3!):**
+
+$100\cos(10t)\text{ V}$ pushes through $5\,\Omega + 1.5\text{ H}$ ($i(t)\to$) into parallel $(10\text{ mF} \parallel 10\,\Omega \parallel 30\text{ A DC}\uparrow)$. Find $i(1\text{ s})$!
+
+**Pass 1 — DC Source ($30\text{ A}$) Alone ($\omega = 0$):**
+
+Short $100\cos(10t)\text{ V}$, replace $1.5\text{ H} \to$ Short wire, $10\text{ mF} \to$ Open gap! Now $30\text{ A}\uparrow$ splits between $10\,\Omega$ and $5\,\Omega$ to ground. By CDR (watch arrow: $i$ points LEFT-to-RIGHT INTO the node, opposite the branch current!):
+$$i_{\text{DC}} = -30 \cdot \frac{10}{10 + 5} = \mathbf{-20\text{ A}}.$$
+**Pass 2 — AC Source ($100\angle 0^\circ\text{ V}$) Alone ($\omega = 10\text{ rad/s}$):**
+
+Open $30\text{ A}$. Compute $Z_L = j(10)(1.5) = j15\,\Omega$ and $Z_C = \frac{-j}{10(0.01)} = -j10\,\Omega$.
+
+Parallel $(10\,\Omega \parallel -j10\,\Omega) = \frac{10(-j10)}{10 - j10} = \mathbf{5 - j5\,\Omega}$.
+
+Add series $5 + j15$: $Z_{\text{tot}} = (5 + j15) + (5 - j5) = \mathbf{10 + j10\,\Omega} = 10\sqrt{2}\angle 45^\circ\,\Omega$.
+
+So $\mathbf{I_{\text{AC}}} = \frac{100\angle 0^\circ}{10\sqrt{2}\angle 45^\circ} = 5\sqrt{2}\angle -45^\circ = \mathbf{7.071\angle -45^\circ\text{ A}} \implies i_{\text{AC}}(t) = 7.071\cos(10t - 45^\circ)\text{ A}$.
+
+**Pass 3 — Sum ONLY in Time Domain & Evaluate at $t=1\text{ s}$:**
+
+$i(t) = -20 + 7.071\cos(10t - 45^\circ)\text{ A}$. At $t = 1\text{ s}$, $10\text{ rad} = 572.96^\circ \implies i(1) = -20 + 7.071\cos(527.96^\circ) = \mathbf{-26.92\text{ A}}$!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Series/Parallel ($9.6$):** Combine impedances with complex arithmetic. *(Note: Term 261 syllabus explicitly excludes $\Delta$-to-Y impedance conversions!)*
+2. **Step 2 — AC Thévenin ($9.7$):** Zero independent circle sources; keep dependent diamond sources active using $1\angle 0^\circ\text{ V}$ test source or $V_{oc}/I_{sc}$ (like F131 P2 & F133 Q5–Q6!).
+3. **Step 3 — Different Frequencies:** Partition sources by $\omega$: solve $\omega=0$, solve $\omega_1$, solve $\omega_2$, convert EACH to $\cos(\omega_k t + \theta_k)$, then sum $x_0 + x_1(t) + x_2(t)$!
+
+### Common Exam Traps & Sign Killers
+- **Adding $5 + 100\angle 120^\circ$ Directly (F131 Rubric Warning!):** KFUPM Final 131 Q4 grading key gives **0/3 points** if you add DC scalar and AC phasor before converting back to time domain!
+- **Parallel Reactance Resonance Formula Error:** $(L \parallel C)$ at $\omega$ is $\frac{j\omega L (-j/\omega C)}{j\omega L - j/\omega C} = \frac{L/C}{j(\omega L - 1/\omega C)}$ — check sign carefully when tuning $\text{Im}(Z)=0$!
+
+### Linked Hands-On Practice Stages (9 Interactive Questions in Portal `?view=v16`)
+
+**Stage 1: Foundation Warm-Up (3 Qs):**
+- `ONL_FIN_P1Q4` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F212_Q10` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F133_Q8` (133_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (3 Qs):**
+- `T253_Q5_P2` (253_Q · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F071_P3` (071_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F131_P2` (131_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (3 Qs):**
+- `F212_Q3` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F131_Q4` (131_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F133_Q5` (133_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 17/20 — Section 9.8–9.9: Phasor Node-Voltage & Mesh-Current Analysis (`v17`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v17
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.8–9.9 (pp. 329–333), Examples 9.11–9.12, Problems 9.53–9.73
+- **Prerequisite Toolkit Link:** Uses: Sec 9.4–9.6 Complex Impedances + Ch. 4 Nodal/Mesh Rules + Cramer's Rule / Complex Matrix Inversion.
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 12 (Final Exam): Full complex Nodal (supernodes) and Mesh (supermeshes) systems on multi-source AC networks with dependent sources.
+
+### Zero-to-Ready Intuition
+Nodal and Mesh Analysis in Chapter 9 follow the **100% identical KCL/KVL recipe as Chapters 2–4** — you literally just swap real resistors $R$ for complex impedances $Z$ (keep the exact signs on $jX_L$ and $-jX_C$!) and real battery numbers for phasors $V_m\angle\theta$! Once your $2\times 2$ complex matrix $A\mathbf{x} = \mathbf{b}$ is built, Cramer's Rule ($\det(A) = a_{11}a_{22} - a_{12}a_{21}$) solves complex numbers cleanly on any scientific calculator.
+
+### Core Formulas & Sign Rules
+- $$\text{Nodal KCL: }\sum \frac{V_{\text{node}} - V_{\text{nbr}}}{Z_{\text{branch}}} + \sum I_{\text{leaving}} = 0, \qquad \text{Cramer }2\times 2:\ x_1 = \frac{b_1 a_{22} - b_2 a_{12}}{a_{11}a_{22} - a_{12}a_{21}}$$
+- $$\text{Inductor in Series w/ Current Source: } I_{\text{branch}} = I_s\text{ directly (only drops voltage across }I_s\text{!)}$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip AC Nodal Walkthrough (Term 131 Final Q3 — 18 Points!):**
+
+See `f131_q3.png`: $\omega=200\text{ rad/s}$, $v_a = 100\cos(200t + 30^\circ)\text{ V}$ ($+$ at top), $v_b = 50\cos(200t)\text{ V}$ ($-$ at top, $+$ at bottom!!). Top $1\text{ mF}$ capacitor bridges from left ($v_a$) to node $V_2$; $8\,\Omega$ goes from $v_a$ to $V_1$; $30\text{ mH}$ goes from $V_1$ to ground; $20\text{ mH}$ goes from $V_1$ to $V_2$; $0.25\text{ mF}$ goes from $V_2$ to ground; $30\,\Omega$ goes from $V_2$ to $v_b$.
+
+**Step 1 — Convert Every Element to $\mathbf{j\omega}$ Impedance ($\omega = 200$):**
+
+• $1\text{ mF} \to \frac{-j}{200(10^{-3})} = \mathbf{-j5\,\Omega}$, $\quad 0.25\text{ mF} \to \frac{-j}{200(0.25\times 10^{-3})} = \mathbf{-j20\,\Omega}$.
+
+• $30\text{ mH} \to j(200)(0.03) = \mathbf{j6\,\Omega}$, $\quad 20\text{ mH} \to j(200)(0.02) = \mathbf{j4\,\Omega}$.
+
+• Sources: Left node $= \mathbf{100\angle 30^\circ\text{ V}}$; Right node $= \mathbf{-50\angle 0^\circ\text{ V}}$ (watch polarity: $+$ at ground!).
+
+**Step 2 — Write KCL at Nodes $V_1$ and $V_2$:**
+
+• At $V_1$: $\frac{V_1 - 100\angle 30^\circ}{8} + \frac{V_1}{j6} + \frac{V_1 - V_2}{j4} = 0$
+
+• At $V_2$: $\frac{V_2 - V_1}{j4} + \frac{V_2}{-j20} + \frac{V_2 - 100\angle 30^\circ}{-j5} + \frac{V_2 - (-50\angle 0^\circ)}{30} = 0$
+
+**Step 3 — Solve $2\times 2$ System & Inverse-Phasor:**
+
+$V_1 = 82.77\angle 45.44^\circ\text{ V} \implies \mathbf{v_1(t) = 82.77\cos(200t + 45.44^\circ)\text{ V}}$, and $\mathbf{v_2(t) = 124.83\cos(200t + 42.31^\circ)\text{ V}}$!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Check Source Polarities BEFORE Writing KCL:** Notice in F131 Q3 that $v_b$ has $-$ on top, making the right node voltage $-50\angle 0^\circ$, so KCL uses $V_2 + 50\angle 0^\circ$!
+2. **Step 2 — Label Admittances Clearly ($1/j = -j$):** Simplifying $\frac{1}{j4} = -j0.25$ and $\frac{1}{-j5} = +j0.20$ turns fraction-filled equations into clean $a+jb$ matrix entries for Cramer's Rule!
+3. **Step 3 — Spot Series-with-Current-Source Traps (F212 Q11!):** An inductor or resistor in series with an ideal current source does NOT affect current entering the rest of the circuit—only use its impedance if asked for the voltage across the current source itself!
+
+### Common Exam Traps & Sign Killers
+- **Sign Flip on $1/(-jX_C)$:** Remember $\frac{1}{-jX_C} = \mathbf{+\frac{j}{X_C}}$ (PLUS $j$, not minus $j$!). Checking $\frac{1}{-j} = +j$ saves half of all AC nodal errors!
+- **Missing Phase Angle Conversion in Final Answer:** Read the prompt carefully—does it ask for the phasor $\mathbf{V_x}$ or time domain $v_x(t) = V_m\cos(\omega t + \theta)$?
+
+### Linked Hands-On Practice Stages (5 Interactive Questions in Portal `?view=v17`)
+
+**Stage 1: Foundation Warm-Up (2 Qs):**
+- `ONL_FIN_P4Q3` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F133_Q15` (133_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (2 Qs):**
+- `F212_Q11` (212_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `ONL_FIN_P4Q5` (ONL_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (1 Qs):**
+- `F131_Q3` (131_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 18/20 — Section 9.10–9.11: Linear & Ideal Transformers (`v18`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v18
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.10–9.11 (pp. 333–342), Examples 9.13–9.14, AP 9.14–9.15, P9.74–9.82
+- **Prerequisite Toolkit Link:** Uses: Sec 6.4–6.5 Mutual Inductance & Dot Convention ($\pm j\omega M$) + Sec 9.5–9.9 Phasor Mesh Analysis & Conjugate $Z_{22}^*$.
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 13 (Term 261 Syllabus Topic!): Linear Transformer reflected impedance $Z_r$ (Sec 9.10) & Ideal Transformer dot-polarity signs + $Z_{\text{IN}} = Z_L/a^2$ matching (Sec 9.11).
+
+### Zero-to-Ready Intuition
+Two magnetically coupled coils operated in AC steady state form a **Transformer**!
+
+• **Linear Transformer (Sec 9.10):** Same finite $L_1, L_2, M = k\sqrt{L_1 L_2}$ from Sec 6.4, analyzed in phasors! From the primary side, the entire secondary loop disappears and simply adds a **Reflected Impedance $Z_r = \frac{\omega^2 M^2}{Z_{22}} = \left(\frac{\omega M}{|Z_{22}|}\right)^2 Z_{22}^*$** into the primary loop—notice it reflects the *CONJUGATE* of the secondary reactance (an inductive secondary reflects a *capacitive* $-j$ back to the primary!).
+
+• **Ideal Transformer (Sec 9.11, $k=1, L_1,L_2\to\infty$):** Iron-core tight coupling forces exact ratios $\frac{V_1}{N_1} = \pm \frac{V_2}{N_2}$ and $N_1 I_1 = \pm N_2 I_2$, reflecting load impedance cleanly as **$Z_{\text{IN}} = \left(\frac{N_1}{N_2}\right)^2 Z_L = \frac{1}{a^2} Z_L$**!
+
+### Core Formulas & Sign Rules
+- $$Z_r = \frac{\omega^2 M^2}{Z_{22}} = \left(\frac{\omega M}{|Z_{22}|}\right)^2 Z_{22}^*, \qquad Z_{ab} = R_1 + j\omega L_1 + Z_r \quad (\text{Linear Transformer})$$
+- $$\frac{V_1}{N_1} = \pm \frac{V_2}{N_2}, \qquad N_1 I_1 = \pm N_2 I_2 \quad \text{(Check dots: same polarity vs. one-in one-out!)}$$
+- $$a = \frac{N_2}{N_1} \implies Z_{\text{IN}} = \left(\frac{N_1}{N_2}\right)^2 Z_L = \frac{1}{a^2}Z_L \quad (\text{Ideal Reflected Impedance})$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip Dual Walkthrough (Linear Reflected $Z_r$ & Ideal Dot Sign Rules!):**
+
+**Part A — Linear Transformer (Textbook Ex 9.13):** $R_1=200\,\Omega, L_1=9\text{ H}, R_2=100\,\Omega, L_2=4\text{ H}, k=0.5$, $\omega=400\text{ rad/s}$, load $= 800\,\Omega$ in series with $1\,\mu\text{F}$.
+
+1. $M = 0.5\sqrt{9\times 4} = 3\text{ H} \implies \omega M = 400(3) = 1200\,\Omega$.
+
+2. Reactances: $j\omega L_1 = j3600\,\Omega,\ j\omega L_2 = j1600\,\Omega,\ Z_C = \frac{-j}{400(10^{-6})} = -j2500\,\Omega$.
+
+3. Secondary self-impedance: $Z_{22} = 100 + j1600 + 800 - j2500 = \mathbf{900 - j900\,\Omega}$.
+
+4. Reflected into primary: $Z_r = \left(\frac{1200}{|900-j900|}\right)^2 (900 + j900) = \frac{1.44\times 10^6}{1.62\times 10^6}(900+j900) = \frac{8}{9}(900+j900) = \mathbf{800 + j800\,\Omega}$!
+
+5. Input impedance at primary terminals $ab$: $Z_{ab} = R_1 + j\omega L_1 + Z_r = 200 + j3600 + 800 + j800 = \mathbf{1000 + j4400\,\Omega}$!
+
+**Part B — Ideal Transformer Sign Rule (Two Golden Sentences — Zero Mistakes!):**
+
+• **Voltages:** $\frac{V_1}{N_1} = \mathbf{+}\frac{V_2}{N_2}$ if BOTH $+V_1$ and $+V_2$ sit at dotted (or both undotted) terminals; otherwise MINUS!
+
+• **Currents:** $N_1 I_1 + N_2 I_2 = 0$ if BOTH $I_1, I_2$ enter (or both leave) dots ($\implies I_1 = \mathbf{-}\frac{N_2}{N_1}I_2$); if ONE enters its dot and the other LEAVES its dot, $N_1 I_1 = \mathbf{+}N_2 I_2$ (standard $I_1$ in, $I_2$ out of dot)!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Identify Linear vs Ideal:** Finite $L_1, L_2, M$ or $k &lt; 1$ = **Linear Transformer** (use $Z_r$ or 2 coupled mesh KVL equations with $\pm j\omega M I$). Coils labeled 
+Ideal
+ with $N_1 : N_2$ = **Ideal Transformer**!
+2. **Step 2 — Watch Ideal Dot Locations Closely (AP 9.15 & P9.82!):** If the secondary dot is moved to the BOTTOM while $+V_2$ stays on TOP, immediately write $\frac{V_1}{N_1} = -\frac{V_2}{N_2}$!
+3. **Step 3 — Autotransformer / Direct Connection (P9.80–9.81):** When primary & secondary share a wire directly, NEVER use $Z_L/a^2$ blindly—write KVL $V_{ab} = V_1 + V_2$ and KCL $I_{\text{load}} = I_1 + I_2$ using the ideal constraint equations!
+
+### Common Exam Traps & Sign Killers
+- **Turns Ratio Convention $N_1 : N_2$ vs $a$:** The circuit label shows $N_1 : N_2$ (left : right), while Nilsson defines $a = N_2 / N_1$. So a label 
+25 : 1
+ means $N_1 = 25 N_2$ ($\mathbf{V_1 = 25 V_2}$), so $Z_{\text{IN}} = 25^2 Z_L = 625 Z_L$ (step-DOWN voltage steps UP impedance!).
+- **Reflected Impedance Doesn't Depend on Dots (Unless Direct Wire Connects Coils!):** In an isolated two-winding linear/ideal transformer, reversing one dot flips $V_2$ and $I_2$ by $180^\circ$—so $Z_{ab} = V_1/I_1$ stays UNCHANGED! Only coupled/shared-terminal autotransformers (P9.80) change $Z_{ab}$!
+
+### Linked Hands-On Practice Stages (8 Interactive Questions in Portal `?view=v18`)
+
+**Stage 1: Foundation Warm-Up (3 Qs):**
+- `TB_AP9_14` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_EX9_14` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_AP9_15` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (3 Qs):**
+- `TB_EX9_13` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_P9_74` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_P9_82` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (2 Qs):**
+- `TB_P9_76` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_P9_80` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 19/20 — Section 10.1–10.3: Instantaneous, Average (P), Reactive (Q) & RMS Power (`v19`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v19
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 10.1–10.3 (pp. 360–368), Examples 10.1–10.4, AP 10.1–10.3
+- **Prerequisite Toolkit Link:** Uses: Sec 9.3–9.4 Peak phasors $V_m\angle\theta_v,\ I_m\angle\theta_i$, Cosine-before-angle rule, and Passive Sign Convention.
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 13–14 (Final Exam): Instantaneous power $p(t)$, average $P$ & reactive $Q$ power, passive sign convention, RMS effective values, and lagging vs. leading power factor.
+
+### Zero-to-Ready Intuition
+Why do engineers split AC power into **Average Power $P$ (Watts)** and **Reactive Power $Q$ (VARs)**?
+
+• **$P$ (Real/Average Power)** is energy permanently converted to heat/work by resistors ($P = \frac{1}{2} V_m I_m \cos(\theta_v - \theta_i)$).
+
+• **$Q$ (Reactive Power)** is energy sloshing back and forth twice every cycle inside inductors and capacitors with ZERO net energy burned ($Q = \frac{1}{2} V_m I_m \sin(\theta_v - \theta_i)$)!
+
+And why use **RMS**? Because $V_{\text{rms}} = V_m/\sqrt{2}$ drops the annoying $\frac{1}{2}$ factor so AC formulas look identical to DC: $P = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)$ and $P_R = I_{\text{rms}}^2 R$!
+
+### Core Formulas & Sign Rules
+- $$P = \frac{1}{2}V_m I_m \cos(\theta_v - \theta_i) = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)\ [\text{W}]$$
+- $$Q = \frac{1}{2}V_m I_m \sin(\theta_v - \theta_i) = V_{\text{rms}} I_{\text{rms}} \sin(\theta_v - \theta_i)\ [\text{VAR}]$$
+- $$\text{pf} = \cos(\theta_v - \theta_i) \quad (\text{Lagging: }\theta_v - \theta_i > 0,\ Q > 0\text{ [inductive]};\quad \text{Leading: } Q < 0\text{ [capacitive]})$$
+- $$V_{\text{rms}} = \frac{V_m}{\sqrt{2}}\ (\text{sinusoid}), \qquad X_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}\ (\text{general periodic})$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip AC Power Sign & Trig Walkthrough (Textbook Ex 10.1 + Quiz 7!):**
+
+**Case A (Time-Domain Signals — Ex 10.1):** Inside-box passive sign convention, $v(t) = 100\cos(\omega t + 15^\circ)\text{ V}$ and $i(t) = 4\sin(\omega t - 15^\circ)\text{ A}$. Find $P$ and $Q$!
+
+1. **Convert $\sin \to \cos$ FIRST:** $i(t) = 4\cos(\omega t - 15^\circ - 90^\circ) = 4\cos(\omega t - 105^\circ)\text{ A}$, so $\theta_v = +15^\circ,\ \theta_i = -105^\circ \implies \theta_v - \theta_i = +120^\circ$.
+
+2. **Peak Phasors $\implies$ Use the $\frac{1}{2}$ Factor!!**
+
+$$P = \frac{1}{2}(100)(4)\cos(120^\circ) = 200(-0.5) = \mathbf{-100\text{ W}}\ (\text{delivering real power!})$$
+$$Q = \frac{1}{2}(100)(4)\sin(120^\circ) = 200(0.866) = \mathbf{+173.21\text{ VAR}}\ (\text{absorbing magnetizing VARs!}).$$
+
+**Case B (RMS Phasor Load — Quiz 7):** $V_L = 300\angle 75^\circ\text{ V}_{\text{rms}}$ across $Z_L = 120 + j50 = 130\angle 22.62^\circ\,\Omega$.
+
+$I_L = \frac{300\angle 75^\circ}{130\angle 22.62^\circ} = 2.308\angle 52.38^\circ\text{ A}_{\text{rms}} \implies S = V_L I_L^* = 692.3\angle 22.62^\circ = \mathbf{639.1 + j266.3\text{ VA}}$ (No $\frac{1}{2}$ because $V_L$ is RMS!)!
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Check PEAK vs RMS Immediately:** KFUPM Finals love mixing $10\cos(300t - 45^\circ)\text{ A}$ (PEAK $\implies I_{\text{rms}} = 10/\sqrt{2}$) with $220\angle 0^\circ\text{ V rms}$! Always label every phasor 
+peak
+ or 
+rms
+ in your first line!
+2. **Step 2 — Check Lagging vs Leading:** *Current LAGS Voltage* ($Q > 0$, inductive $+jX$, $\theta = +\cos^{-1}(\text{pf})$); *Current LEADS Voltage* ($Q < 0$, capacitive $-jX$, $\theta = -\cos^{-1}(\text{pf})$)!
+3. **Step 3 — Sign of $P$ and $Q$ Under Passive Sign Convention:** $P > 0$ = absorbing average power; $Q > 0$ = absorbing magnetizing VARs (like inductors); $Q < 0$ = delivering/supplying magnetizing VARs (like capacitors!).
+
+### Common Exam Traps & Sign Killers
+- **Missing the $\frac{1}{2}$ (or $2\times$ Too Big Power!):** Using $V_m I_m \cos\theta$ without dividing by $2$ (or using $V_m^2 / R$ instead of $V_m^2 / (2R)$) is the #1 Ch. 10 point deduction on KFUPM exams!
+- **Forgetting $\sin(\theta_v - \theta_i)$ Order:** Always compute $\theta_v - \theta_i$ (voltage angle MINUS current angle), NOT $\theta_i - \theta_v$!
+
+### Linked Hands-On Practice Stages (4 Interactive Questions in Portal `?view=v19`)
+
+**Stage 1: Foundation Warm-Up (2 Qs):**
+- `TB_EX10_1` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `Q7_071` (071_Q7 · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (1 Qs):**
+- `TB_AP10_6` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (1 Qs):**
+- `F071_P4a` (071_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+---
+
+## Chapter 20/20 — Section 10.4–10.6: Complex Power, PF Correction & Max AC Power Transfer (`v20`)
+
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v20
+- **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 10.4–10.6 (pp. 368–384), Examples 10.5–10.11, AP 10.4–10.7
+- **Prerequisite Toolkit Link:** Uses: Sec 9.7 AC Thévenin ($V_{Th}, Z_{Th}$), Sec 9.11 Ideal Transformer ($Z_{\text{IN}} = Z_L/a^2$), and Sec 10.2–10.3 Power Triangle ($P, Q, |S|, \theta$).
+- **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 14–16 (Final Exam High-Yield Finale!): $S = V_{\text{rms}} I_{\text{rms}}^* = P + jQ$, Load A+B balance, Shunt PF correction capacitor $C$, and $Z_L = Z_{Th}^*$ (+ Transformer matching!).
+
+### Zero-to-Ready Intuition
+Instead of computing $P$ and $Q$ separately, pack BOTH into one complex vector: **$S = P + jQ = \mathbf{V}_{\text{rms}} \mathbf{I}_{\text{rms}}^* = \frac{1}{2}\mathbf{V}\mathbf{I}^*$** (don't forget the star $*$ conjugate on $\mathbf{I}$!!). Because conservation of energy applies to BOTH real and reactive power, complex powers simply **ADD cleanly** across any circuit ($S_{\text{source}} = S_{\text{line}} + S_A + S_B$)!
+
+And two classic Final Exam Written problems live right here:
+
+1. **Power Factor Correction:** Add a parallel capacitor to supply $-jQ_{\text{add}}$, shrinking the angle $\theta_{\text{old}} \to \theta_{\text{new}}$ (or $0^\circ$ for unity pf) without changing real power $P$!
+
+2. **Max AC Average Power Transfer:** Set load impedance equal to the **COMPLEX CONJUGATE** of Thévenin: **$Z_L = Z_{Th}^* = R_{Th} - jX_{Th}$** so the reactances cancel ($jX_{Th} - jX_{Th} = 0$) and only $2R_{Th}$ remains!
+
+### Core Formulas & Sign Rules
+- $$S = P + jQ = \mathbf{V}_{\text{rms}} \mathbf{I}_{\text{rms}}^* = \frac{1}{2}\mathbf{V}\mathbf{I}^* = |I_{\text{rms}}|^2 Z = \frac{|V_{\text{rms}}|^2}{Z^*}$$
+- $$\text{Unity PF Shunt Cap: } Y_{\text{load}} = G + jB \implies \omega C = -B\ \ \text{OR}\ \ C = \frac{Q_{\text{old}} - Q_{\text{new}}}{\omega |V_{\text{rms}}|^2} = \frac{P(\tan\theta_{\text{old}} - \tan\theta_{\text{new}})}{\omega |V_{\text{rms}}|^2}$$
+- $$\text{Max AC Power: } Z_L = Z_{Th}^* = R_{Th} - jX_{Th}, \qquad P_{\max} = \frac{|V_{Th,\text{rms}}|^2}{4 R_{Th}} = \frac{|V_{Th,\text{peak}}|^2}{8 R_{Th}}$$
+- $$\text{Pure Resistive } R_L\text{ Constraint (AP 10.7!): } R_L = |Z_{Th}| = \sqrt{R_{Th}^2 + X_{Th}^2}\ (\text{NOT } R_{Th}!)$$
+
+### Full Zero-Skip Worked Example (Every Step Shown)
+**Full Zero-Skip Walkthrough — Two Guaranteed Final Exam Signatures:**
+
+**1. Two-Load System + Line Drop (Final 082 P1):** $V_L = 250\angle 0^\circ\text{ V}_{\text{rms}}$, Load A absorbs $8\text{ kW}$ at $0.8$ *leading* pf; Load B absorbs $20\text{ kVA}$ at $0.6$ *lagging* pf.
+
+• Load A ($\theta_A = -\cos^{-1}0.8 = -36.87^\circ$, negative since leading!): $P_A = 8000\text{ W},\ Q_A = 8000\tan(-36.87^\circ) = -6000\text{ VAR} \implies S_A = \mathbf{8000 - j6000\text{ VA}}$.
+
+• Load B ($\theta_B = +\cos^{-1}0.6 = +53.13^\circ$, positive since lagging!): $S_B = 20{,}000(0.6 + j0.8) = \mathbf{12{,}000 + j16{,}000\text{ VA}}$.
+
+• Total Load: $S_{\text{tot}} = S_A + S_B = \mathbf{20{,}000 + j10{,}000\text{ VA}}$ ($Q > 0 \implies \text{pf} = \frac{20}{\sqrt{20^2+10^2}} = \mathbf{0.894\text{ lagging}}$!).
+
+• Find load impedance cleanly from $S = \frac{|V_{\text{rms}}|^2}{Z^*} \implies Z_A = \frac{250^2}{8000 + j6000} = \mathbf{5 - j3.75\,\Omega}$!
+
+**2. Max AC Average Power (Final 071 P5):** Find $Z_{Th}$ and $V_{Th}$ first ($Z_{Th} = 4.62 + j13.08\,\Omega,\ |V_{Th,\text{peak}}| = 8.32\text{ V}$ at $\omega = 200\text{ rad/s}$).
+
+• Match **$Z_L = Z_{Th}^* = 4.62 - j13.08\,\Omega$** $\implies R_L = 4.62\,\Omega$ in series with $C = \frac{1}{\omega |X_L|} = \frac{1}{200(13.08)} = \mathbf{382\,\mu\text{F}}$!
+
+• Max Power (Peak Phasor!): $P_{\max} = \frac{|V_{Th,\text{peak}}|^2}{8 R_{Th}} = \frac{8.32^2}{8(4.62)} = \mathbf{1.87\text{ W}}$! (If RMS, use $4 R_{Th}$!)
+
+### Step-by-Step Solution Blueprint
+1. **Step 1 — Conjugate Check on Every $S$ Formula:** Always take the conjugate of $\mathbf{I}$ ($S = \mathbf{V}\mathbf{I}^*$) OR the conjugate of $Z$ in the denominator ($S = |\mathbf{V}_{\text{rms}}|^2 / Z^*$). Check: a positive $+jX$ inductor MUST give $Q > 0$!
+2. **Step 2 — PF Correction at $\omega$ (F092 P3b & AP 10.4):** Convert the load to parallel admittance $Y_L = \frac{1}{Z_L} = G - jB_L$ (inductive). Shunt capacitor adds $+j\omega C$ directly $\implies \omega C = B_L$ gives unity pf ($1.0$)! Double-check $170\cos(\omega t)$ peak vs RMS does NOT change $\omega C = B_L$ when cancelling susceptance $B$ directly!
+3. **Step 3 — Max AC Power With Ideal Transformer (Ex 10.11):** Find Thévenin $(V_{Th}, R_{Th})$ at the secondary load terminals $ab$ using ideal ratio constraints, OR reflect $Z_s$ to the secondary so $R_L = R_{Th}$!
+
+### Common Exam Traps & Sign Killers
+- **Peak $V_{Th}$ in $4 R_{Th}$ Instead of $8 R_{Th}$ (F071 P5 Rubric Warning!):** Final 071 rubric specifically states: if student uses $\frac{|V_{Th}|^2}{4 R_{Th}}$ with a PEAK phasor, deduct points! Peak $\implies 8 R_{Th}$; RMS $\implies 4 R_{Th}$!
+- **Matching $Z_L = Z_{Th}$ Without Conjugate:** Setting $Z_L = Z_{Th}$ doubles the reactance ($2 j X_{Th}$) instead of cancelling it! Always flip the sign of $j$ ($Z_L = Z_{Th}^*$)!
+- **Purely Resistive Load Constraint ($R_L = |Z_{Th}|$, AP 10.7):** If only a pure resistor $R_L$ can vary (zero reactance control), the optimal resistance is $\mathbf{R_L = \sqrt{R_{Th}^2 + X_{Th}^2}}$, NOT $R_{Th}$!
+
+### Linked Hands-On Practice Stages (10 Interactive Questions in Portal `?view=v20`)
+
+**Stage 1: Foundation Warm-Up (3 Qs):**
+- `F071_P4b` (071_FIN · MCQ) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `QUIZ5_ACP` (ACP_Q5 · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_AP10_4` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 2: Core Major 2 Exam Drills (4 Qs):**
+- `F092_P3B` (092_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F092_P5` (092_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F071_P5` (071_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_AP10_7` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+
+**Stage 3: Missing-from-HW & Traps Challenge (3 Qs):**
+- `F082_P1` (082_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `F092_P6` (092_FIN · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
+- `TB_EX10_11` (TB · WRITTEN) `[HW-Gap: Post-Major 2 Final Exam Material (Ch. 8–10)]`
 
 ---

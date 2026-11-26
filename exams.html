@@ -13,7 +13,7 @@
             } catch (e) {}
         })();
     </script>
-    <title>EE 201 Major 2 — Printable Exam Papers & Answer Keys</title>
+    <title>EE 201 Final &amp; Major 2 — Printable Exam Papers &amp; Answer Keys</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -170,10 +170,12 @@
         <div class="toolbar-group">
             <select id="examPreset" class="btn" onchange="buildPrintable()">
                 <option value="blueprint">Term 261 Full Blueprint (10 MCQs + 5 Written Slots)</option>
+                <option value="final_ch8_10">Post-Major 2 Final Topics (Ch. 8 RLC, Ch. 9 AC &amp; Transformers, Ch. 10 Power)</option>
+                <option value="final_mock">KFUPM Official Old Finals Collection (Ch. 4–10)</option>
                 <option value="hw34">10 Core 80%: Term 261 HW3 &amp; HW4 Complete Paper</option>
-                <option value="hwgap">70 Remaining-20% Outside T261 HW3/HW4 Compendium</option>
+                <option value="hwgap">133 Remaining-20% Outside T261 HW3/HW4 Compendium</option>
                 <option value="recent">Recent Official KFUPM Majors &amp; Quizzes (T241–T261)</option>
-                <option value="all">All 168 Verified Questions (Master Archive)</option>
+                <option value="all">All 231 Verified Questions (Master Archive)</option>
             </select>
             <label style="font-size:12.5px;"><input type="checkbox" id="chkScramble" onchange="buildPrintable()"> Scramble Choices</label>
             <label style="font-size:12.5px;"><input type="checkbox" id="chkSol" checked onchange="buildPrintable()"> Detailed Solutions</label>
@@ -437,18 +439,24 @@
                 const mcqs = QS.filter(q => q.format === 'mcq').slice(0, 10);
                 const slots = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5'].map(sl => QS.find(q => q.written_slot === sl && q.format === 'written')).filter(Boolean);
                 list = [...mcqs, ...slots];
+            } else if (mode === 'final_ch8_10') {
+                list = QS.filter(q => ['v13','v14','v15','v16','v17','v18','v19','v20'].includes(q.view_id));
+                title = `Post-Major 2 Final Exam Material — Ch. 8, Ch. 9 &amp; Ch. 10 (${list.length} Problems)`;
+            } else if (mode === 'final_mock') {
+                list = QS.filter(q => ['212_FIN', 'ONL_FIN', '133_FIN', '131_FIN', '092_FIN', '082_FIN', '071_FIN'].includes(q.term));
+                title = `KFUPM Official Old Final Exams (${list.length} Problems)`;
             } else if (mode === 'hw34') {
                 list = QS.filter(q => ['261_HW3', '261_HW4'].includes(q.term));
                 title = 'Term 261 Homework 3 &amp; Homework 4 — 80% Core Complete Solution Paper (10 Problems)';
             } else if (mode === 'hwgap') {
                 list = QS.filter(q => q.hw_gap);
-                title = 'Remaining 20% Concepts Outside Term 261 HW3 &amp; HW4 (70 Questions)';
+                title = 'Remaining 20% Concepts Outside Term 261 HW3 &amp; HW4 (133 Questions)';
             } else if (mode === 'recent') {
                 list = QS.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW3', '261_HW4'].includes(q.term));
                 title = 'Recent Official KFUPM Papers (Term 241 – Term 261)';
             } else {
                 list = QS;
-                title = 'Master Verified Archive (All 168 Questions)';
+                title = 'Master Verified Archive (All 231 Questions)';
             }
             const prep = list.map((q, i) => ({ q, n: i + 1, res: scramble(q.choices, q.correct_answer, scram, i + 11) }));
             const qHtml = prep.map(({ q, n, res }) => {
