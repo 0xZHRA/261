@@ -5,17 +5,38 @@ Personal, simplified, interactive study and exam-mastery portal for **KFUPM COE 
 > **AI Agent Picking Up This Repository?**
 > Read **[`HANDOFF.md`](./HANDOFF.md)** first. It preserves the exact user vision, non-negotiable pedagogy/design goals, current build status, local source file locations, interface contracts, verification commands, and step-by-step continuation instructions.
 
+**Live site:** https://0xzhra.github.io/COE202/
+
 ## Current Milestone Status
 
 | Milestone | Scope | Status |
 |---|---|---|
-| **M1 — Portal Shell & Interactive Widgets Core** | `index.html` shell, `#scrollProgressBar`, `#major2View` tab shell, 5 polarity-authentic themes, `course_config.json` (13 chapters, 53 YouTube lectures), `js/interactive_widgets.js` (13 interactive chapter simulators) | **DONE (Gate PASSED)** |
-| **E2E Testing Track (`tests/e2e/`)** | 57-test requirement-driven Playwright + CLI opaque-box verification suite (`--mock`, `--portal-dir`, `--url`) + `0xZHRA/playground` bridge | **57/57 Mock + 5/5 Playground Checks Passing** (`APPROVE` + `CLEAN`; final Challenger wrap-up optional) |
-| **M2 — Chapters `v1..v5` (Major 1 Foundations)** | Number Systems, Boolean Algebra, Canonical/Standard Forms, Gate Timing & Universal/XOR Gates, K-Maps | **Research Done (`docs/research/v1..v5`) — Content HTML Pending** |
-| **M3 — Chapters `v6..v10` (Verilog 1–2, Arithmetic, MSI)** | Verilog Pt.1, Combinational Design, Arithmetic Circuits & Delay, MSI Blocks, Verilog Pt.2 | **Partial Research Done (`v8`, `v9`, `v10`) — Content HTML Pending** |
-| **M4 — Chapters `v11..v13` (Sequential, Counters, Verilog 3)** | Sequential/FSM Design, Registers & Counters, Verilog Pt.3 | **Extraction Scripts & Scope Ready (`docs/research/m4_*`) — Content HTML Pending** |
-| **M5 — Exam Bank & `Major 2 Review`** | Full solved exam bank (`course_bank.js`, `figures/qbank/`) + `Major 2 Review` with red-annotated paper crops (`figures/major2/`) | **Complete Question & Coordinate Inventory Ready (`docs/survey/major2_inventory.md`) — Assembly Pending** |
-| **M6 — Final Assembly, Verification & Deploy** | Assemble `v1..v13` + `Major 2 Review`, pass full E2E (`--portal-dir`), push `main`, enable GitHub Pages, verify live HTTPS 200 | **Pending M2–M5** |
+| **M1 — Portal Shell & Interactive Widgets** | `index.html` shell, `#scrollProgressBar`, 5 themes, `course_config.json`, `js/interactive_widgets.js` (13 simulators) | **DONE** |
+| **M2 — Chapters v1..v5 (Major 1)** | Number systems, Boolean algebra, canonical forms, timing/universal/XOR gates, K-maps | **DONE** — each page passes `verify_lesson.py` |
+| **M3 — Chapters v6..v10 (Major 2)** | Verilog 1, combinational design, arithmetic &amp; delay, MSI blocks, Verilog 2 | **DONE** |
+| **M4 — Chapters v11..v13 (Final)** | Sequential/FSM design, registers &amp; counters, Verilog 3 | **DONE** |
+| **M5 — Exam Bank &amp; Major 2 Review** | 72 solved questions across all 13 chapters (T261 Exam 2 items + exam-style practice), `figures/qbank/`; Major 2 Review with 10 deducted questions, red-annotated figures, step-by-step fixes | **DONE** — figures are reconstructions (see below) |
+| **M6 — Assembly, Verification &amp; Deploy** | `tools/assemble.py`, `verify_portal.py` (full), E2E `--tier all --run-playground-scripts`, GitHub Pages | **DONE** |
+
+Every chapter page has: what-you-already-know, 3 core concept cards (intuition, formula box, worked example, "why it works", quick checks), 3–6 inline SVG diagrams, the chapter's interactive widget, master formulas, wrong-vs-right exam traps, graduated worked exam problems, and a 5-point exam summary.
+
+### About the Major 2 paper images
+The Gradescope scans (`page_08.png`..`page_18.png`) live only on the student's own computer and were not available to the build machine, so `figures/major2/*.png` are **labelled reconstructions** of each answer region drawn from the Gradescope transcription in `docs/survey/major2_inventory.md`, with red boxes/circles on the exact errors. To replace them with real crops (cover page is never read):
+
+```bash
+python tools/major2_figures.py --scans "<path to gradescope_audit>" --preview   # inspect figures/major2/_preview, tune tools/major2_marks.json
+python tools/major2_figures.py --scans "<path to gradescope_audit>"             # overwrite figures/major2/*.png
+```
+
+## Rebuild &amp; Verify
+
+```bash
+python tools/build_bank.py        # course_bank.js/.json, figures/qbank/*, per-chapter counts in index.html
+python tools/assemble.py          # splice sections/v1..v13 + sections/major2_review.html into index.html
+python <playground>/scripts/verify_portal.py --portal index.html
+python tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts --playground-dir <playground>
+python tests/e2e/runner.py --url https://0xzhra.github.io/COE202/ --tier all
+```
 
 ## Repository Structure
 
@@ -25,14 +46,19 @@ COE202/
 ├── .nojekyll                      # GitHub Pages static bypass
 ├── HANDOFF.md                     # Complete AI continuation & preservation guide
 ├── README.md
-├── index.html                     # M1-verified portal shell (5 themes, #scrollProgressBar, #major2View)
+├── index.html                     # Assembled portal (13 chapters, Exam Bank, Major 2 Review)
 ├── course_config.json             # 13 chapters (v1..v13) + 53 Term 261 YouTube videos
-├── course_bank.js                 # Exam Bank JS stub (window.COURSE_BANK, to be populated in M5)
-├── course_bank.json               # Exam Bank JSON stub (to be populated in M5)
+├── course_bank.js                 # Exam Bank (window.COURSE_BANK, 72 questions) — generated by tools/build_bank.py
+├── course_bank.json               # Same bank as JSON
+├── figures/
+│   ├── major2/                    # Red-annotated Major 2 answer figures (10)
+│   └── qbank/                     # Exam Bank question figures
+├── tools/                         # build_bank.py, assemble.py, major2_figures.py (+ major2_marks.json)
 ├── js/
 │   └── interactive_widgets.js     # M1-verified engine for all 13 interactive chapter simulators
 ├── sections/
-│   └── v1..v13/                   # Scaffolded chapter fragments (page_vK.html, video_block.html)
+│   ├── v1..v13/                   # Chapter lesson pages (page_vK.html) + lecture video blocks
+│   └── major2_review.html         # Major 2 Review content (spliced into #major2View)
 ├── tests/
 │   └── e2e/                       # Verified 57-test Playwright/unittest suite + mock_fixture
 └── docs/

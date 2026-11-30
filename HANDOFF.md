@@ -1,5 +1,9 @@
 # COE 202 Study Portal — AI Agent Continuation & Handoff Guide
 
+> **Status update (2026-11-30): M2–M6 are complete.** All 13 chapter pages pass `verify_lesson.py`, the full `verify_portal.py` (without `--skip-lesson-content`) passes, the Exam Bank has 72 questions (T261 Exam 2 items + labelled practice), the Major 2 Review is assembled into `#major2View`, and `tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts` passes 57/57 + 5/5. The site is deployed with GitHub Pages at https://0xzhra.github.io/COE202/.
+>
+> **One open item for the student's own computer:** the Gradescope scans were not reachable from the build machine, so `figures/major2/*.png` are clearly labelled reconstructions. Run `python tools/major2_figures.py --scans <gradescope_audit> --preview`, check/tune `tools/major2_marks.json`, then rerun without `--preview`, `python tools/assemble.py`, and push. Rebuild tools live in `tools/` (see README).
+
 **Stop! Read this entire document before writing a single line of code.**  
 This repository contains a clean, mid-flight snapshot of the **COE 202 Personal Study & Exam-Mastery Portal** project (`0xZHRA/COE202`). A multi-agent teamwork build completed **M1 (Portal Shell + 13 Interactive Widgets)**, nearly completed the **57-test E2E suite**, and archived **deep syllabus, Major 2, and chapter research** before the previous account's subscription/quota limit ended.
 

@@ -1,13 +1,16 @@
 <section class="topic-page-unit topic-page" id="page-v7" style="display: none;">
     <header class="page-header">
-        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch07</div>
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch07 &bull; MAJOR 2</div>
         <h1 class="page-title">Ch7. Combinational Circuit Design Procedure</h1>
         <p class="page-desc">Week 7 — Systematic Design Flow, Code Converters (BCD-to-XS3), BCD-to-7-Segment &amp; Iterative Logic</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v7-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v7-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v7-sec-1')">&sect;1 Design Flow</button>
+                <button class="teleport-chip" onclick="teleportTo('v7-sec-2')">&sect;2 Code Converters</button>
+                <button class="teleport-chip" onclick="teleportTo('v7-sec-3')">&sect;3 7-Segment &amp; Iterative</button>
+                <button class="teleport-chip" onclick="teleportTo('v7-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v7-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v7-traps')">Exam Traps</button>
                 <button class="teleport-chip" onclick="teleportTo('v7-examples')">Worked Examples</button>
@@ -37,19 +40,219 @@
             </div>
         </div>
 
-        <!-- B1. WHAT YOU ALREADY KNOW -->
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+            <p>You can already go from a truth table to a minimal expression (Chapters 3 and 5) and from an expression to gates (Chapter 4). Design is just those skills run in order, starting from a word problem.</p>
+            <p>The hardest step for most students is the first one: turning English into a truth table. This chapter slows that step down.</p>
         </div>
 
         <div class="section-card concept-card" id="v7-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+                <h2 class="card-title section-title">1. The Combinational Design Procedure</h2>
             </div>
             <div class="body-text lesson">
-                <p>Replace this section using verified textbook pages and instructor notes.</p>
+                <p><strong>Intuition.</strong> A combinational circuit has no memory: its outputs depend only on the current inputs. So it is completely described by a truth table, and design means "find the table, then shrink it".</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 140" role="img" aria-label="Five-step combinational design flow">
+                        <defs><marker id="v7-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 10,5 0,10" fill="#3b82f6"/></marker></defs>
+                        <g fill="none" stroke="#3b82f6" stroke-width="2">
+                            <rect x="10" y="40" width="105" height="56" rx="10"/><rect x="135" y="40" width="105" height="56" rx="10"/><rect x="260" y="40" width="105" height="56" rx="10"/><rect x="385" y="40" width="105" height="56" rx="10"/><rect x="510" y="40" width="120" height="56" rx="10" stroke="#10b981"/>
+                            <line x1="115" y1="68" x2="133" y2="68" marker-end="url(#v7-arr1)"/><line x1="240" y1="68" x2="258" y2="68" marker-end="url(#v7-arr1)"/><line x1="365" y1="68" x2="383" y2="68" marker-end="url(#v7-arr1)"/><line x1="490" y1="68" x2="508" y2="68" marker-end="url(#v7-arr1)"/>
+                        </g>
+                        <g font-size="12" fill="currentColor" text-anchor="middle">
+                            <text x="62" y="64" font-weight="700">Step 1: Specify</text><text x="62" y="82">inputs, outputs</text>
+                            <text x="187" y="64" font-weight="700">Step 2: Table</text><text x="187" y="82">mark don't-cares</text>
+                            <text x="312" y="64" font-weight="700">Step 3: Simplify</text><text x="312" y="82">one K-map each</text>
+                            <text x="437" y="64" font-weight="700">Step 4: Draw</text><text x="437" y="82">gates or Verilog</text>
+                            <text x="570" y="64" font-weight="700">Step 5: Verify</text><text x="570" y="82">test some rows</text>
+                        </g>
+                        <text x="320" y="125" text-anchor="middle" font-size="12.5" fill="currentColor">every multi-output problem needs one K-map per output</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Design steps</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Final check</span>
+                    </div>
+                    <p class="svg-caption">The five-step flow from a word problem to a verified circuit.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Procedure: Combinational Design</div>
+                    <ol>
+                        <li>Name the inputs and outputs and decide how many bits each needs.</li>
+                        <li>Fill the truth table from the specification; impossible input rows are don't-cares.</li>
+                        <li>Simplify each output with its own K-map.</li>
+                        <li>Draw the circuit, sharing common terms between outputs where possible.</li>
+                        <li>Verify by plugging in a few rows, including edge cases.</li>
+                    </ol>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18 (Combinational design)</span>
+                </div>
+
+                <div class="example" id="v7-ex-1">
+                    <div class="block-title">Example: Majority Voter</div>
+                    <div class="problem">Design a circuit with inputs A, B, C whose output is 1 when at least two inputs are 1.</div>
+                    <div class="step"><strong>Step 1: Truth table.</strong> Rows with two or more 1s are 011, 101, 110, 111.
+                    $$F = \sum m(3, 5, 6, 7)$$</div>
+                    <div class="step"><strong>Step 2: K-map.</strong> Cell 7 pairs with each of 3, 5 and 6, giving three pairs.
+                    $$F = AB + AC + BC$$</div>
+                    <div class="step"><strong>Step 3: Verify.</strong> Row 101: $AB = 0$, $AC = 1$, so $F = 1$, which is correct.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = AB + AC + BC$$</div>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: No Memory Means a Table Is Enough</div>
+                    <p>Because the outputs depend only on the present inputs, listing every input combination captures the whole behaviour. Sequential circuits (Chapter 11) are different because they remember the past.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v7-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Code Converters (BCD to Excess-3)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A code converter is a lookup table in hardware. For BCD input ABCD, only the rows 0 to 9 are used, so rows 10 to 15 are don't-cares, and that is what keeps the equations short.</p>
+
+                <div class="example" id="v7-ex-2">
+                    <div class="block-title">Example: BCD-to-Excess-3 Converter</div>
+                    <div class="problem">Design a circuit converting a BCD digit ABCD into its Excess-3 code wxyz (value plus 3).</div>
+                    <div class="step"><strong>Step 1: Truth table.</strong> Digit 0 gives 0011, digit 1 gives 0100, and so on up to digit 9, which gives 1100. Rows 10 to 15 are X.</div>
+                    <div class="step"><strong>Step 2: Read the 1-rows of each output.</strong>
+                    $$w = \sum m(5,6,7,8,9), \quad x = \sum m(1,2,3,4,9)$$
+                    $$y = \sum m(0,3,4,7,8), \quad z = \sum m(0,2,4,6,8)$$</div>
+                    <div class="step"><strong>Step 3: K-map each output using d(10..15).</strong>
+                    $$\begin{aligned} w &amp;= A + BC + BD \\ x &amp;= B'C + B'D + BC'D' \\ y &amp;= CD + C'D' \\ z &amp;= D' \end{aligned}$$</div>
+                    <div class="step"><strong>Step 4: Verify digit 5 (0101).</strong> $w = 0 + 0 + 1 = 1$, $x = 0 + 0 + 0 = 0$, $y = 0 + 0 = 0$, $z = 0$: wxyz = 1000, which is 8. Correct.</div>
+                    <div class="answer"><strong>Answer:</strong> $$w = A + B(C + D), \; x = B'(C + D) + BC'D', \; y = (C \oplus D)', \; z = D'$$</div>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18 (Code converters)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 170" role="img" aria-label="Block view of a BCD to Excess-3 converter">
+                        <defs><marker id="v7-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,0 10,5 0,10" fill="currentColor"/></marker></defs>
+                        <rect x="230" y="20" width="180" height="130" rx="12" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="320" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">BCD to XS-3</text>
+                        <text x="320" y="100" text-anchor="middle" font-size="12" fill="currentColor">4 K-maps, d(10 to 15)</text>
+                        <g stroke="currentColor" stroke-width="1.6"><line x1="140" y1="40" x2="230" y2="40" marker-end="url(#v7-arr2)"/><line x1="140" y1="70" x2="230" y2="70" marker-end="url(#v7-arr2)"/><line x1="140" y1="100" x2="230" y2="100" marker-end="url(#v7-arr2)"/><line x1="140" y1="130" x2="230" y2="130" marker-end="url(#v7-arr2)"/>
+                        <line x1="410" y1="40" x2="500" y2="40" marker-end="url(#v7-arr2)"/><line x1="410" y1="70" x2="500" y2="70" marker-end="url(#v7-arr2)"/><line x1="410" y1="100" x2="500" y2="100" marker-end="url(#v7-arr2)"/><line x1="410" y1="130" x2="500" y2="130" marker-end="url(#v7-arr2)"/></g>
+                        <g font-size="13" fill="currentColor"><text x="110" y="45">A</text><text x="110" y="75">B</text><text x="110" y="105">C</text><text x="110" y="135">D</text><text x="510" y="45">w</text><text x="510" y="75">x</text><text x="510" y="105">y</text><text x="510" y="135">z</text>
+                        <text x="20" y="90" fill="#f59e0b">digit 5 = 0101</text><text x="540" y="90" fill="#10b981">1000 = 8</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Sample input</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Sample output (input plus three)</span>
+                    </div>
+                    <p class="svg-caption">Four inputs and four outputs; each output gets its own K-map using the six unused BCD codes as don't-cares.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: z Is Just D Inverted</div>
+                    <p>Adding 3 (binary 0011) to a number always flips its last bit, because the last bit of 3 is 1. So the least significant output never needs more than an inverter.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>In a circuit whose input is a BCD digit, how many truth-table rows are don't-cares?</p>
+                    <div class="options">
+                        <div>(A) 0</div>
+                        <div>(B) 4</div>
+                        <div>(C) 6</div>
+                        <div>(D) 10</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> Four bits have 16 patterns, BCD uses 10 of them, so 6 patterns (10 to 15) never occur.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v7-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. BCD-to-7-Segment Decoder &amp; Iterative Design</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A seven-segment display is seven little lamps named a to g. For each digit you decide which lamps are on, so the decoder is seven separate functions of the same four inputs.</p>
+                <p><strong>Iterative design</strong> handles wide inputs by designing one small cell for one bit and chaining copies, like the ABS1Bit cell of Chapter 6. Each cell passes a small "status" signal to the next.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Seven segment display with segments labelled a to g">
+                        <g fill="#3b82f6" opacity="0.9">
+                            <rect x="110" y="20" width="80" height="14" rx="6"/>
+                            <rect x="190" y="36" width="14" height="70" rx="6"/>
+                            <rect x="190" y="124" width="14" height="70" rx="6"/>
+                            <rect x="110" y="194" width="80" height="14" rx="6"/>
+                            <rect x="96" y="124" width="14" height="70" rx="6" fill="#94a3b8" opacity="0.5"/>
+                            <rect x="96" y="36" width="14" height="70" rx="6"/>
+                            <rect x="110" y="108" width="80" height="14" rx="6"/>
+                        </g>
+                        <g font-size="13" font-weight="700" fill="currentColor"><text x="144" y="15">a</text><text x="212" y="76">b</text><text x="212" y="164">c</text><text x="144" y="226">d</text><text x="78" y="164">e</text><text x="78" y="76">f</text><text x="144" y="104">g</text></g>
+                        <g font-size="13" fill="currentColor">
+                            <text x="270" y="50" font-weight="700">Digit 9 lights a, b, c, d, f, g (e is off)</text>
+                            <text x="270" y="85">a is on for 0, 2, 3, 5, 6, 7, 8, 9</text>
+                            <text x="270" y="110">a = A + C + BD + B'D'</text>
+                            <text x="270" y="145">c is off only for digit 2</text>
+                            <text x="270" y="170">c = B + C' + D</text>
+                            <text x="270" y="200">all use d(10 to 15)</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Segment on</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#94a3b8"></span>Segment off</span>
+                    </div>
+                    <p class="svg-caption">Each segment is its own function of the BCD inputs; here the display shows the digit nine.</p>
+                </div>
+
+                <div class="example" id="v7-ex-3">
+                    <div class="block-title">Example: Segment e</div>
+                    <div class="problem">Find the minimal SOP for segment e of a BCD-to-7-segment decoder (e is on for digits 0, 2, 6, 8).</div>
+                    <div class="step"><strong>Step 1: List the 1s and the don't-cares.</strong>
+                    $$e = \sum m(0, 2, 6, 8) + d(10, 11, 12, 13, 14, 15)$$</div>
+                    <div class="step"><strong>Step 2: Corner quad.</strong> Cells 0, 2, 8, 10 (10 is X) form the corners: $B'D'$.</div>
+                    <div class="step"><strong>Step 3: Cover 6.</strong> Cells 2, 6, 14, 10 (14 and 10 are X) form a column quad with $C = 1, D = 0$: $CD'$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$e = B'D' + CD'$$</div>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18 (7-segment decoder)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Iterative Cells Trade Speed for Simplicity</div>
+                    <p>A 16-bit comparator has $2^{32}$ truth-table rows, far too many to K-map. One small cell (two data bits plus one status input) is easy to design, and chaining 16 copies solves the big problem.</p>
+                    <p>The price is delay: the status signal must ripple through every cell, exactly like the carry in a ripple-carry adder (Chapter 8).</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>An iterative equality comparator uses $E_i = E_{i-1} \cdot (a_i \odot b_i)$ with $E_{-1} = 1$. For $a = 1011$ and $b = 1001$, what is the final E?</p>
+                    <div class="options">
+                        <div>(A) 1</div>
+                        <div>(B) 0</div>
+                        <div>(C) 1011</div>
+                        <div>(D) undefined</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> Bit 1 differs (1 versus 0), so XNOR gives 0 there and the AND chain stays 0 from then on.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v7-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: 7-Segment &amp; Code Converter Lab</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Step through digits 0 to 9 and watch which segments light. Compare the lit segments for digit 2 with the equation for c: it is the only digit where c is dark.</p>
+                <div class="coe-widget-card" data-widget="comb-7seg-lab" data-title="BCD-to-7-Segment &amp; Code Converter Lab"></div>
             </div>
         </div>
 
@@ -60,8 +263,14 @@
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Master Formula Box</div>
-                    <p>Add full self-contained theorem and formula statements here.</p>
+                    <div class="block-title">BCD-to-Excess-3 Equations (inputs ABCD)</div>
+                    $$\begin{aligned} w &amp;= A + BC + BD \\ x &amp;= B'C + B'D + BC'D' \\ y &amp;= CD + C'D' \\ z &amp;= D' \end{aligned}$$
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Selected 7-Segment Equations (BCD inputs, d(10..15))</div>
+                    $$\begin{aligned} a &amp;= A + C + BD + B'D' \\ b &amp;= B' + CD + C'D' \\ c &amp;= B + C' + D \\ e &amp;= B'D' + CD' \\ g &amp;= A + BC' + B'C + CD' \end{aligned}$$
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18</span>
                 </div>
             </div>
         </div>
@@ -72,17 +281,60 @@
                 <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Setting the unused BCD rows 10 to 15 to 0.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Mark them X; they usually make every output much shorter.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Drawing one K-map for "the output" of a 4-output converter.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>One K-map per output bit; four outputs mean four maps.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Skipping verification after simplifying.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Plug one or two rows back in; it catches wrong cell numbering instantly.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Forgetting the start value of an iterative chain.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>State the boundary input (for example $E_{-1} = 1$ or $C_{in} = 0$).</div>
+                </div>
             </div>
         </div>
 
         <div class="section-card question-card" id="v7-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add structured .example blocks here.</p>
+                <div class="example" id="v7-ex-4">
+                    <div class="block-title">Example: BCD Digit Greater Than 5</div>
+                    <div class="problem">Input ABCD is a BCD digit. Output G is 1 when the digit is greater than 5.</div>
+                    <div class="step"><strong>Step 1: Table.</strong> Digits 6, 7, 8, 9 give G = 1; rows 10 to 15 are X.
+                    $$G = \sum m(6, 7, 8, 9) + d(10..15)$$</div>
+                    <div class="step"><strong>Step 2: K-map.</strong> Row A = 1 (cells 8 to 15, with X) is an octet: $A$. Cells 6, 7, 14, 15 give the quad $BC$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$G = A + BC$$</div>
+                    <span class="source-tag">Practice problem (Major 2 design style)</span>
+                </div>
+
+                <div class="example" id="v7-ex-5">
+                    <div class="block-title">Example: Two-Bit Squarer</div>
+                    <div class="problem">Input $X = x_1 x_0$ (0 to 3). Output $Y = X^2$ (0 to 9) in binary. How many output bits are needed, and what are they?</div>
+                    <div class="step"><strong>Step 1: Range.</strong> The largest output is 9, which needs 4 bits $y_3 y_2 y_1 y_0$.</div>
+                    <div class="step"><strong>Step 2: Table.</strong> 0 gives 0000, 1 gives 0001, 2 gives 0100, 3 gives 1001.</div>
+                    <div class="step"><strong>Step 3: Read each column.</strong> $y_3 = x_1 x_0$, $y_2 = x_1 x_0'$, $y_1 = 0$, $y_0 = x_0$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$y_3 = x_1 x_0, \; y_2 = x_1 x_0', \; y_1 = 0, \; y_0 = x_0$$</div>
+                    <span class="source-tag">Practice problem (Major 2 design style)</span>
+                </div>
+
+                <div class="example" id="v7-ex-6">
+                    <div class="block-title">Example: Iterative Odd-Parity Checker</div>
+                    <div class="problem">Design a 1-bit cell for an n-bit chain that outputs 1 at the end when the number of 1s is odd.</div>
+                    <div class="step"><strong>Step 1: Cell status.</strong> Let $P_{i-1}$ mean "odd so far"; the boundary input is $P_{-1} = 0$.</div>
+                    <div class="step"><strong>Step 2: Cell rule.</strong> A new 1 flips the status and a 0 keeps it.
+                    $$P_i = P_{i-1} \oplus x_i$$</div>
+                    <div class="answer"><strong>Answer:</strong> One XOR per bit; the chain output is the XOR of all n bits.</div>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L18 (Iterative design)</span>
+                </div>
             </div>
         </div>
 
@@ -93,7 +345,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Key takeaway 1</li>
+                    <li>Design flow: specify, truth table, K-map per output, draw, verify.</li>
+                    <li>Unused input codes (for BCD: 10 to 15) are don't-cares.</li>
+                    <li>Excess-3: z is D inverted and y is XNOR of C and D.</li>
+                    <li>A 7-segment decoder is seven functions; write each from its lit digits.</li>
+                    <li>Iterative designs chain identical cells and need a boundary input.</li>
                 </ol>
             </div>
         </div>

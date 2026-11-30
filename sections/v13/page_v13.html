@@ -1,13 +1,16 @@
 <section class="topic-page-unit topic-page" id="page-v13" style="display: none;">
     <header class="page-header">
-        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch13</div>
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch13 &bull; FINAL</div>
         <h1 class="page-title">Ch13. Verilog Part 3 — Sequential, FSM, Registers &amp; Counters</h1>
-        <p class="page-desc">Weeks 14–15 — Non-Blocking `&lt;=` vs `=`, Sync/Async Reset D-FFs, FSM Encoding &amp; Counters in Verilog</p>
+        <p class="page-desc">Weeks 14–15 — Non-Blocking &lt;= vs Blocking =, Sync/Async Reset D-FFs, FSM Encoding &amp; Counters in Verilog</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v13-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v13-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-sec-1')">&sect;1 Latches, FFs &amp; Resets</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-sec-2')">&sect;2 Blocking vs. Non-Blocking</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-sec-3')">&sect;3 FSMs, Registers &amp; Counters</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v13-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v13-traps')">Exam Traps</button>
                 <button class="teleport-chip" onclick="teleportTo('v13-examples')">Worked Examples</button>
@@ -37,19 +40,241 @@
             </div>
         </div>
 
-        <!-- B1. WHAT YOU ALREADY KNOW -->
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+            <p>From Chapter 10 you can write <code>always @(*)</code> blocks for combinational logic. From Chapters 11 and 12 you know flip-flops, FSMs, shift registers and counters as circuits.</p>
+            <p>This chapter is the bridge: the same circuits written as Verilog. The one genuinely new idea is the non-blocking assignment <code>&lt;=</code>, and it gets a slow, step-by-step trace below.</p>
         </div>
 
         <div class="section-card concept-card" id="v13-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+                <h2 class="card-title section-title">1. D Latch, D Flip-Flop and Synchronous vs. Asynchronous Reset</h2>
             </div>
             <div class="body-text lesson">
-                <p>Replace this section using verified textbook pages and instructor notes.</p>
+                <p><strong>Intuition.</strong> The sensitivity list decides what kind of hardware you get. <code>@(posedge clk)</code> means "only at the rising edge", which is a flip-flop; a level-based block with a deliberate missing else is a latch.</p>
+                <p>For reset: if <code>rst</code> appears in the sensitivity list (<code>or posedge rst</code>), the reset is <strong>asynchronous</strong> and acts immediately. If only the clock is listed, the reset is <strong>synchronous</strong> and waits for the next edge.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Templates: Latch, Flip-Flop and Resets</div>
+<div class="code-block"><code>// D latch (level-sensitive, the missing else is intentional)
+always @(*)             if (en) q = d;
+
+// D flip-flop, asynchronous active-high reset
+always @(posedge clk or posedge rst)
+    if (rst) q &lt;= 1'b0;
+    else     q &lt;= d;
+
+// D flip-flop, synchronous reset
+always @(posedge clk)
+    if (rst) q &lt;= 1'b0;
+    else     q &lt;= d;</code></div>
+                    <p>Use non-blocking <code>&lt;=</code> for every assignment inside a clocked block. Signals assigned in an always block are declared <code>reg</code>.</p>
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L38 (Verilog for latches &amp; flip-flops)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Waveforms comparing synchronous and asynchronous reset">
+                        <g font-size="12.5" fill="currentColor"><text x="10" y="45">clk</text><text x="10" y="95">rst</text><text x="10" y="150">q async</text><text x="10" y="200">q sync</text></g>
+                        <polyline points="90,50 140,50 140,30 220,30 220,50 300,50 300,30 380,30 380,50 460,50 460,30 540,30 540,50 600,50" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <polyline points="90,105 240,105 240,80 340,80 340,105 600,105" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+                        <polyline points="90,135 240,135 240,160 600,160" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <polyline points="90,185 300,185 300,210 600,210" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g stroke="currentColor" stroke-dasharray="4 4" stroke-width="1"><line x1="240" y1="20" x2="240" y2="215"/><line x1="300" y1="20" x2="300" y2="215"/></g>
+                        <g font-size="11.5" fill="currentColor"><text x="246" y="125">clears at once</text><text x="306" y="178">clears at the next edge</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Reset input</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Asynchronous reset output</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Synchronous reset output</span>
+                    </div>
+                    <p class="svg-caption">An asynchronous reset clears q as soon as reset rises; a synchronous reset waits for the next rising clock edge.</p>
+                </div>
+
+                <div class="example" id="v13-ex-1">
+                    <div class="block-title">Example: Classify the Hardware From the Code</div>
+                    <div class="problem">What does each block build? (i) <code>always @(posedge clk) q &lt;= d;</code> (ii) <code>always @(negedge clk or negedge rst_n) if (!rst_n) q &lt;= 0; else q &lt;= d;</code></div>
+                    <div class="step"><strong>Step 1: Block (i).</strong> Only the rising clock edge is listed and there is no reset: a plain positive-edge D flip-flop.</div>
+                    <div class="step"><strong>Step 2: Block (ii).</strong> The clock is a negedge, and the reset is in the list and tested for 0: a negative-edge D flip-flop with an asynchronous active-low reset.</div>
+                    <div class="answer"><strong>Answer:</strong> (i) positive-edge D-FF; (ii) negative-edge D-FF with asynchronous active-low reset.</div>
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L38</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: The Sensitivity List Is the Clock Pin</div>
+                    <p>Synthesis tools read <code>@(posedge clk)</code> as "connect clk to a flip-flop's clock pin". Anything else listed with posedge or negedge becomes an asynchronous pin, so the reset must be tested first inside the block.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v13-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Blocking = vs. Non-Blocking &lt;=</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Blocking <code>=</code> is like updating a spreadsheet cell immediately: the next line already sees the new value. Non-blocking <code>&lt;=</code> is like everyone writing their answer on a card and revealing all the cards at once: every right-hand side is read first, then all left-hand sides update together.</p>
+                <p>Real flip-flops behave like the cards: they all sample at the same edge. That is why clocked blocks use <code>&lt;=</code>.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Trace of blocking versus non-blocking assignment in a clocked block">
+                        <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Blocking: b = a; c = b;</text>
+                        <text x="480" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Non-blocking: b &lt;= a; c &lt;= b;</text>
+                        <g font-family="ui-monospace, monospace" font-size="13" fill="currentColor">
+                            <text x="30" y="60">before edge: a=1 b=0 c=0</text>
+                            <text x="30" y="90">line 1: b becomes 1</text>
+                            <text x="30" y="120">line 2: c reads NEW b = 1</text>
+                            <text x="30" y="150" fill="#ef4444" font-weight="700">after edge: b=1 c=1</text>
+                            <text x="350" y="60">before edge: a=1 b=0 c=0</text>
+                            <text x="350" y="90">read all: a=1, b=0</text>
+                            <text x="350" y="120">update together</text>
+                            <text x="350" y="150" fill="#10b981" font-weight="700">after edge: b=1 c=0</text>
+                        </g>
+                        <g fill="none" stroke-width="2.2">
+                            <rect x="60" y="180" width="70" height="40" rx="6" stroke="#ef4444"/><rect x="190" y="180" width="70" height="40" rx="6" stroke="#ef4444" stroke-dasharray="5 4"/>
+                            <rect x="380" y="180" width="70" height="40" rx="6" stroke="#10b981"/><rect x="510" y="180" width="70" height="40" rx="6" stroke="#10b981"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.5"><line x1="30" y1="200" x2="60" y2="200"/><line x1="130" y1="200" x2="300" y2="200"/><line x1="350" y1="200" x2="380" y2="200"/><line x1="450" y1="200" x2="510" y2="200"/><line x1="580" y1="200" x2="620" y2="200"/></g>
+                        <g font-size="12" fill="currentColor" text-anchor="middle"><text x="95" y="205">b</text><text x="225" y="205">c</text><text x="415" y="205">b</text><text x="545" y="205">c</text>
+                        <text x="160" y="240">c is just a copy of b: one stage only</text><text x="480" y="240">a real two-stage shift register</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Blocking collapses the pipeline</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Non-blocking gives one flip-flop per stage</span>
+                    </div>
+                    <p class="svg-caption">With blocking assignment the second line sees the value written by the first, so the shift register loses a stage; non-blocking reads everything first.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Rule: Which Assignment Where</div>
+                    <p>Clocked blocks (<code>@(posedge clk)</code>): non-blocking <code>&lt;=</code> only. Combinational blocks (<code>@(*)</code>): blocking <code>=</code> only. Never assign the same variable from two different always blocks.</p>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L39 (Blocking vs. non-blocking)</span>
+                </div>
+
+                <div class="example" id="v13-ex-2">
+                    <div class="block-title">Example: Trace Three Clock Edges</div>
+                    <div class="problem">Registers start at <code>q1 = 0, q2 = 0</code> and input <code>d = 1</code> stays 1. Block: <code>always @(posedge clk) begin q1 &lt;= d; q2 &lt;= q1; end</code>. Give q1 q2 after edges 1, 2, 3, then repeat with blocking <code>=</code>.</div>
+                    <div class="step"><strong>Step 1: Non-blocking, edge 1.</strong> Read d = 1 and q1 = 0, then update: q1 = 1, q2 = 0.</div>
+                    <div class="step"><strong>Step 2: Non-blocking, edges 2 and 3.</strong> Edge 2 reads q1 = 1, giving q1 = 1, q2 = 1; edge 3 stays 1 1.</div>
+                    <div class="step"><strong>Step 3: Blocking, edge 1.</strong> q1 = 1 immediately, and then q2 = q1 reads the new 1: q1 = 1, q2 = 1 already.</div>
+                    <div class="answer"><strong>Answer:</strong> Non-blocking: 10, 11, 11 (two stages). Blocking: 11, 11, 11 (the delay stage disappeared).</div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L39</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Non-Blocking Models Simultaneous Sampling</div>
+                    <p>In hardware, the clock edge reaches every flip-flop at the same moment, and each one captures the value its D input had <em>just before</em> the edge. Non-blocking assignment reproduces exactly that: evaluate all right-hand sides with old values, then commit.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>In <code>always @(posedge clk) begin a &lt;= b; b &lt;= a; end</code>, with a = 0 and b = 1 before the edge, what happens?</p>
+                    <div class="options">
+                        <div>(A) Both become 0</div>
+                        <div>(B) Both become 1</div>
+                        <div>(C) They swap: a = 1, b = 0</div>
+                        <div>(D) Nothing changes</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> Both right-hand sides are read first (b = 1, a = 0), then both update, so the values swap. With blocking <code>=</code> both would end up as 1.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v13-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. FSMs, Shift Registers and Counters in Verilog</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> An FSM in Verilog mirrors the circuit from Chapter 11: a <em>state register</em> (clocked, non-blocking) plus <em>next-state and output logic</em> (combinational, blocking). Writing them as two separate always blocks keeps each one simple and correct.</p>
+                <p>Give states readable names with <code>localparam</code>; the encoding (binary, one-hot, Gray) is just the numbers you assign.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 200" role="img" aria-label="FSM coded as a state register plus combinational next-state and output logic">
+                        <defs><marker id="v13-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                        <rect x="120" y="50" width="170" height="80" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <rect x="380" y="50" width="130" height="80" rx="10" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g font-size="12.5" fill="currentColor" text-anchor="middle"><text x="205" y="80" font-weight="700">next-state logic</text><text x="205" y="100">always @(*), =</text><text x="445" y="80" font-weight="700">state register</text><text x="445" y="100">posedge clk, &lt;=</text></g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="40" y1="75" x2="118" y2="75" marker-end="url(#v13-arr1)"/>
+                            <line x1="290" y1="90" x2="378" y2="90" marker-end="url(#v13-arr1)"/>
+                            <polyline points="510,90 560,90 560,165 80,165 80,110 118,110" marker-end="url(#v13-arr1)"/>
+                            <line x1="560" y1="90" x2="620" y2="90" marker-end="url(#v13-arr1)"/>
+                            <line x1="445" y1="185" x2="445" y2="132" marker-end="url(#v13-arr1)"/>
+                        </g>
+                        <g font-size="12" fill="currentColor"><text x="40" y="68">x</text><text x="300" y="82">next</text><text x="565" y="82">state</text><text x="250" y="180">state fed back</text><text x="452" y="195">clk, rst</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Combinational block (blocking)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Clocked block (non-blocking)</span>
+                    </div>
+                    <p class="svg-caption">The two-block FSM style: combinational logic computes the next state, and the clocked register stores it at each edge.</p>
+                </div>
+
+                <div class="example" id="v13-ex-3">
+                    <div class="block-title">Example: Moore "11" Detector in Verilog</div>
+                    <div class="problem">Code the 3-state Moore machine from Chapter 11 (S0, S1, S2; output z = 1 in S2) with an asynchronous reset to S0.</div>
+                    <div class="step"><strong>Step 1: Name the states.</strong> <code>localparam S0 = 2'b00, S1 = 2'b01, S2 = 2'b10;</code></div>
+                    <div class="step"><strong>Step 2: State register with asynchronous reset, non-blocking.</strong></div>
+                    <div class="step"><strong>Step 3: Next-state logic with a default, blocking.</strong> The default keeps the block latch-free.</div>
+                    <div class="step"><strong>Step 4: Moore output from the state only.</strong> <code>assign z = (state == S2);</code></div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>module det11 (input clk, rst, x, output z);
+    localparam S0 = 2'b00, S1 = 2'b01, S2 = 2'b10;
+    reg [1:0] state, next;
+    always @(posedge clk or posedge rst)
+        if (rst) state &lt;= S0;
+        else     state &lt;= next;
+    always @(*) begin
+        next = S0;                       // default
+        case (state)
+            S0: next = x ? S1 : S0;
+            S1: next = x ? S2 : S0;
+            S2: next = x ? S2 : S0;
+        endcase
+    end
+    assign z = (state == S2);
+endmodule</code></div></div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L40 (FSM modeling)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Mealy Changes Only the Output Line</div>
+                    <p>For a Mealy machine, the output depends on the input as well, so it goes in the combinational block (or an assign) that reads both <code>state</code> and <code>x</code>. The state register stays exactly the same.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>Which line inside <code>always @(posedge clk)</code> describes a 4-bit shift-right register with serial input <code>si</code>?</p>
+                    <div class="options">
+                        <div>(A) <code>q &lt;= {si, q[3:1]};</code></div>
+                        <div>(B) <code>q &lt;= {q[2:0], si};</code></div>
+                        <div>(C) <code>q = q &gt;&gt; si;</code></div>
+                        <div>(D) <code>q &lt;= si;</code></div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (A).</strong> The serial input becomes the new MSB and the old bits 3 to 1 move down one place. Option B is the shift-left version.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v13-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Blocking vs. Non-Blocking Trace &amp; Reset Simulator</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Run the two-line shift example with <code>=</code> and then with <code>&lt;=</code> and compare the register values after each edge. Then pulse reset between clock edges in synchronous and asynchronous modes.</p>
+                <div class="coe-widget-card" data-widget="verilog3-seq-tracer" data-title="Verilog 3: Blocking vs Non-Blocking Trace &amp; Sync/Async Reset D-FF"></div>
             </div>
         </div>
 
@@ -60,8 +285,21 @@
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Master Formula Box</div>
-                    <p>Add full self-contained theorem and formula statements here.</p>
+                    <div class="block-title">Up/Down Counter With Load and Enable</div>
+<div class="code-block"><code>module cnt4 (input clk, rst, load, en, up, input [3:0] d,
+             output reg [3:0] q);
+    always @(posedge clk or posedge rst)
+        if (rst)       q &lt;= 4'd0;          // async reset (highest priority)
+        else if (load) q &lt;= d;             // sync parallel load
+        else if (en)   q &lt;= up ? q + 1 : q - 1;
+endmodule</code></div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L40 (Counters in Verilog)</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Testbench Clock and Reset</div>
+<div class="code-block"><code>reg clk = 0;  always #5 clk = ~clk;     // 10-unit period
+initial begin rst = 1; #12 rst = 0; end   // release reset after 12 units</code></div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L40</span>
                 </div>
             </div>
         </div>
@@ -72,17 +310,66 @@
                 <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Blocking <code>=</code> in a clocked shift register (stages collapse).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Non-blocking <code>&lt;=</code> for every assignment in <code>@(posedge clk)</code>.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Calling a reset asynchronous while writing <code>always @(posedge clk)</code> only.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Asynchronous reset must be in the list: <code>@(posedge clk or posedge rst)</code>.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Testing the clock inside an asynchronous-reset block before testing reset.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>The first <code>if</code> tests reset; the <code>else</code> holds the normal clocked behaviour.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Next-state <code>case</code> with no default and no initial assignment.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Set <code>next = S0;</code> (or <code>next = state;</code>) first to avoid an inferred latch.</div>
+                </div>
             </div>
         </div>
 
         <div class="section-card question-card" id="v13-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add structured .example blocks here.</p>
+                <div class="example" id="v13-ex-4">
+                    <div class="block-title">Example: Universal Shift Register in Verilog</div>
+                    <div class="problem">Write a 4-bit universal shift register: mode 00 hold, 01 shift right (serial in <code>sr</code>), 10 shift left (serial in <code>sl</code>), 11 parallel load <code>d</code>.</div>
+                    <div class="step"><strong>Step 1: One clocked block with a case on the mode.</strong> Every branch uses <code>&lt;=</code>.</div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>always @(posedge clk)
+    case (mode)
+        2'b00: q &lt;= q;
+        2'b01: q &lt;= {sr, q[3:1]};
+        2'b10: q &lt;= {q[2:0], sl};
+        2'b11: q &lt;= d;
+    endcase</code></div></div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L40 (Registers in Verilog)</span>
+                </div>
+
+                <div class="example" id="v13-ex-5">
+                    <div class="block-title">Example: Mod-6 Counter in Verilog</div>
+                    <div class="problem">Write a synchronous mod-6 counter with synchronous reset.</div>
+                    <div class="step"><strong>Step 1: Wrap at 5.</strong> The comparison is done on the present value, so the next edge loads 0 instead of 6.</div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>always @(posedge clk)
+    if (rst || q == 3'd5) q &lt;= 3'd0;
+    else                  q &lt;= q + 3'd1;</code></div></div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L40</span>
+                </div>
+
+                <div class="example" id="v13-ex-6">
+                    <div class="block-title">Example: Predict an Asynchronous Reset</div>
+                    <div class="problem">In <code>always @(posedge clk or posedge rst) if (rst) q &lt;= 0; else q &lt;= d;</code>, q is 1, d is 1, and rst pulses high at $t = 23$ (clock edges at 20 and 30) and falls at 26. What is q at 24, 29 and 31?</div>
+                    <div class="step"><strong>Step 1: At 23 the reset edge triggers the block.</strong> q becomes 0 immediately, so q = 0 at 24.</div>
+                    <div class="step"><strong>Step 2: Between 26 and 30 nothing triggers the block.</strong> q stays 0 at 29.</div>
+                    <div class="step"><strong>Step 3: Edge at 30 with rst = 0.</strong> q takes d = 1, so q = 1 at 31.</div>
+                    <div class="answer"><strong>Answer:</strong> 0, 0, 1.</div>
+                    <span class="source-tag">Practice problem (Final exam Verilog style)</span>
+                </div>
             </div>
         </div>
 
@@ -93,7 +380,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Key takeaway 1</li>
+                    <li>posedge clk in the list means flip-flops; add "or posedge rst" for an asynchronous reset.</li>
+                    <li>Clocked blocks use non-blocking; combinational blocks use blocking.</li>
+                    <li>Non-blocking reads all right-hand sides first, so swaps and shift registers work.</li>
+                    <li>FSM style: clocked state register plus combinational next-state logic with a default.</li>
+                    <li>Shift with concatenation; count with q plus one; wrap by comparing the present value.</li>
                 </ol>
             </div>
         </div>

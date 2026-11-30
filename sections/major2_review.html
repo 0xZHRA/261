@@ -1,0 +1,455 @@
+<style id="major2-review-style">
+#major2View { min-width: 0; max-width: 100%; }
+#major2View .m2-wrap { width: 100%; min-width: 0; max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; box-sizing: border-box; }
+#major2View .m2-hero { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
+#major2View .m2-hero h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--text-primary); }
+#major2View .m2-hero p { margin: 6px 0; color: var(--text-secondary); line-height: 1.65; }
+#major2View .m2-score { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+#major2View .m2-pill { border: 1px solid var(--border-subtle); background: var(--bg-subtle); border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--text-primary); }
+#major2View .m2-pill strong { color: var(--accent); }
+#major2View .m2-card { min-width: 0; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+#major2View .m2-card h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--text-primary); }
+#major2View .m2-card h3 { margin: 18px 0 8px; font-size: 1rem; color: var(--text-primary); }
+#major2View .m2-card p, #major2View .m2-card li { line-height: 1.7; color: var(--text-primary); }
+#major2View .m2-table-wrap { overflow-x: auto; width: 100%; max-width: 100%; }
+#major2View table.m2-ledger { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+#major2View table.m2-ledger th, #major2View table.m2-ledger td { border-bottom: 1px solid var(--border-subtle); padding: 7px 8px; text-align: left; color: var(--text-primary); }
+#major2View table.m2-ledger th { background: var(--bg-subtle); font-weight: 700; }
+#major2View table.m2-ledger tr.m2-lt1 td { color: var(--text-secondary); }
+#major2View table.m2-ledger tfoot td { font-weight: 800; }
+#major2View .m2-ded { color: var(--status-err); font-weight: 700; }
+#major2View .m2-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 2px 7px; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary); }
+#major2View .m2-badge.ge1 { color: var(--status-err); border-color: var(--status-err-border); background: var(--status-err-bg); }
+#major2View .m2-audit { border-inline-start: 4px solid var(--status-ok); }
+#major2View .m2-note { border-inline-start: 4px solid #d97706; }
+#major2View .m2-q-card { border-inline-start: 4px solid var(--status-err); }
+#major2View .m2-q-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+#major2View .m2-figure { margin: 10px 0 4px; }
+#major2View .m2-figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-subtle); background: #fbfaf5; }
+#major2View .m2-figure figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; font-style: italic; }
+#major2View .m2-wrote, #major2View .m2-wrong, #major2View .m2-better { border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+#major2View .m2-wrote { background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+#major2View .m2-wrong { background: var(--status-err-bg); border: 1px solid var(--status-err-border); }
+#major2View .m2-better { background: var(--status-ok-bg); border: 1px solid var(--status-ok-border); }
+#major2View .m2-wrote ol, #major2View .m2-better ol, #major2View .m2-wrong ul { margin: 6px 0 0; padding-inline-start: 1.3rem; }
+#major2View .m2-check { margin-top: 10px; font-size: 13.5px; }
+#major2View .m2-jump { display: inline-block; margin-top: 10px; border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-primary); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+#major2View .m2-jump:hover { border-color: var(--accent); color: var(--accent); }
+#major2View .m2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#major2View code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 0 4px; }
+#major2View .code-block { margin: 6px 0; }
+</style>
+<div class="m2-wrap">
+    <section class="m2-hero" id="m2-top" data-anchor-label="Overview">
+        <h1>Major 2 Review &mdash; T261 Exam 2</h1>
+        <p>This page goes through every question where marks were lost, one at a time. For each one you will see what was written on the paper, exactly where it went wrong (marked in red), and a calm, exam-proof way to do it next time.</p>
+        <p>None of these mistakes mean you do not understand the course. Most of them are one small slip (a missing <code>#2</code>, a cell numbered in the wrong order, a delay multiplied instead of added) and each one has a simple habit that prevents it.</p>
+        <div class="m2-score">
+            <span class="m2-pill">Score <strong>31.0 / 50.0</strong></span>
+            <span class="m2-pill">Points deducted <strong>19.0</strong></span>
+            <span class="m2-pill">Deducted questions <strong>10</strong> (8 with at least 1 pt)</span>
+            <span class="m2-pill">Q4(b) regrade <strong>in review</strong></span>
+        </div>
+    </section>
+
+    <section class="m2-card" id="major2Ledger" data-anchor-label="Deducted questions">
+        <h2>1. Every Question With Deducted Points</h2>
+        <p>The first eight rows lost at least 1 point each. Q1(a) and Q1(b) lost less than 1 point each (together 1.25 of Question 1's 7 points) and are included so that all 19.0 deducted points are accounted for.</p>
+        <div class="m2-table-wrap">
+            <table class="m2-ledger major2-ledger">
+                <thead><tr><th>Question</th><th>Topic</th><th>Earned / Max</th><th>Deducted</th><th>Type</th><th>Lesson</th></tr></thead>
+                <tbody>
+                    <tr><td><a href="#m2-q3a">Q3(a)</a></td><td>Ripple-carry adder delay (3-bit and 8-bit)</td><td>0.5 / 5.0</td><td class="m2-ded">&minus;4.50</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 8</td></tr>
+                    <tr><td><a href="#m2-q4a">Q4(a)</a></td><td>3-to-8 decoder from 2-to-4 decoders</td><td>0.0 / 4.0</td><td class="m2-ded">&minus;4.00</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 9</td></tr>
+                    <tr><td><a href="#m2-q4b">Q4(b)</a></td><td>Functions with one decoder (regrade in review)</td><td>2.0 / 4.0</td><td class="m2-ded">&minus;2.00</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 9</td></tr>
+                    <tr><td><a href="#m2-q6">Q6</a></td><td>Signed/unsigned max-min circuit</td><td>3.0 / 5.0</td><td class="m2-ded">&minus;2.00</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 8</td></tr>
+                    <tr><td><a href="#m2-q2d23">Q2(d)(ii)-(iii)</a></td><td>Truth table of Z and minimum SOP</td><td>4.5 / 6.0</td><td class="m2-ded">&minus;1.50</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 8 / Ch 5</td></tr>
+                    <tr><td><a href="#m2-q5a">Q5(a)</a></td><td>3-variable function on a 4-to-1 MUX</td><td>1.5 / 3.0</td><td class="m2-ded">&minus;1.50</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 9</td></tr>
+                    <tr><td><a href="#m2-q3b">Q3(b)</a></td><td>Y = A &minus; 4B &minus; 1 with minimum hardware</td><td>2.75 / 4.0</td><td class="m2-ded">&minus;1.25</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 8</td></tr>
+                    <tr><td><a href="#m2-q2d1">Q2(d)(i)</a></td><td>Number of bits needed for Z</td><td>0.0 / 1.0</td><td class="m2-ded">&minus;1.00</td><td><span class="m2-badge ge1">&ge; 1 pt</span></td><td>Ch 8</td></tr>
+                    <tr class="m2-lt1"><td><a href="#m2-q1b">Q1(b)</a></td><td>Instantiating ABS1Bit twice (Verilog)</td><td>2.25 / 3.0</td><td class="m2-ded">&minus;0.75</td><td><span class="m2-badge">&lt; 1 pt</span></td><td>Ch 6</td></tr>
+                    <tr class="m2-lt1"><td><a href="#m2-q1a">Q1(a)</a></td><td>ABS1Bit module with assign #2 (Verilog)</td><td>3.5 / 4.0</td><td class="m2-ded">&minus;0.50</td><td><span class="m2-badge">&lt; 1 pt</span></td><td>Ch 6</td></tr>
+                </tbody>
+                <tfoot><tr><td>Total</td><td>10 deducted items of 21 graded items</td><td>31.0 / 50.0</td><td class="m2-ded">&minus;19.00</td><td></td><td></td></tr></tfoot>
+            </table>
+        </div>
+        <p>All other items (Q2(a) parts 1.1 to 2.3, Q2(b), Q2(c) result and overflow, Q5(b), Q5(c)) received full marks.</p>
+    </section>
+
+    <section class="m2-card m2-audit" id="m2-audit" data-anchor-label="Records audit">
+        <h2>2. Missing Pages &amp; Records Check</h2>
+        <p><strong>Result: 0 missing pages, 0 missing deduction records.</strong> All 12 / 12 scanned exam pages were located locally (cover page plus pages 2 to 12, which hold Q1 to Q6), and all 21 / 21 Gradescope rubric records were located, with scores adding up to exactly 31.0 / 50.0.</p>
+        <p>The answer key used for the "better solution" parts is the official T261 Exam 2 key. The Q4(b) regrade request (submitted Nov 25) is still in review, so its two deducted points are shown here as recorded, without assuming the outcome.</p>
+    </section>
+
+    <section class="m2-card m2-note" id="m2-images-note" data-anchor-label="About the images">
+        <h2>3. About the Paper Images on This Page</h2>
+        <p>The scanned pages are stored only on your own computer, and they were not available to the machine that built this site, so each image below is a <strong>careful reconstruction</strong> of the answer region, re-drawn from the Gradescope transcription of what was written (same equations, numbers, labels and wiring). Every image says "Reconstruction" in its header, and the red boxes and circles mark the exact parts that lost marks.</p>
+        <p>To swap in the real scans, run <code>python tools/major2_figures.py --scans &lt;gradescope_audit folder&gt; --preview</code> on your computer, check the red boxes in the preview folder (adjust <code>tools/major2_marks.json</code> if needed), then run it again without <code>--preview</code>. The cover page with your ID is never read.</p>
+    </section>
+
+    <!-- Q3a -->
+    <section class="m2-card m2-q-card" id="m2-q3a" data-m2-question="Q3a" data-anchor-label="Q3(a) RCA delay">
+        <div class="m2-q-head"><h2>Q3(a) &mdash; Delay of a 3-Bit and an 8-Bit Adder</h2><span class="m2-badge ge1">0.5 / 5.0 &bull; &minus;4.50</span></div>
+        <p>The question gave a 1-bit slice (NOT 1 ns, MUX 5 ns, AND 2 ns, XOR1 5 ns, then carry gates AND2 2 ns and OR 2 ns, and sum gate XOR2 5 ns) and asked for the worst-case delay of 3-bit and 8-bit adders built by chaining slices.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You correctly wrote the delay of every gate on bit-slice 0. That part was careful and right.</li>
+                <li>You added the gates along one slice and got 22 ns for a whole slice.</li>
+                <li>You then multiplied by the number of bits: $22 \times 3 = 66$ ns and $22 \times 8 = 176$ ns.</li>
+                <li>In the margin you also started a formula of the form "first stage plus (N &minus; 1) stages", which was actually the right idea.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>Multiplying the slice delay by n assumes slice 2 cannot start anything until slice 1 has completely finished.</li>
+                <li>In reality the NOT, MUX, AND and XOR1 of every slice depend only on that slice's own inputs, so they all run <strong>at the same time</strong>. Only the carry (AND2 + OR) has to wait for the previous slice.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q3a.png" width="1400" height="590" alt="Q3(a) answer with red boxes around 22 ns times 3 and 22 ns times 8">
+            <figcaption>Red boxes: the multiplied slice delays (66 ns and 176 ns).</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key method)</h3>
+            <ol>
+                <li><strong>First slice, inputs to carry-out:</strong> $1 + 5 + 2 + 5 + 2 + 2 = 17$ ns.</li>
+                <li><strong>Every middle slice, carry-in to carry-out:</strong> its XOR1 output has been ready since 13 ns, so it only adds AND2 + OR $= 4$ ns.</li>
+                <li><strong>Last slice, carry-in to sum:</strong> XOR2 $= 5$ ns (longer than its own carry-out of 4 ns, so the sum is the last event).</li>
+                <li><strong>3-bit:</strong> $17 + 4 + 5 = 26$ ns. <strong>8-bit:</strong> $17 + 6 \times 4 + 5 = 46$ ns.</li>
+            </ol>
+            <p class="m2-check"><strong>Mental checklist:</strong> (1) mark which gates see the carry; (2) everything that does not see the carry is counted once; (3) count carry hand-offs, which is n minus 2 middle stages; (4) finish with the slower of last sum and last carry.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v8'); setTimeout(function(){teleportTo('v8-sec-1');}, 60);">Review Ch 8 &sect;1: Ripple-carry delay &rarr;</button>
+    </section>
+
+    <!-- Q4a -->
+    <section class="m2-card m2-q-card" id="m2-q4a" data-m2-question="Q4a" data-anchor-label="Q4(a) decoder tree">
+        <div class="m2-q-head"><h2>Q4(a) &mdash; 3-to-8 Decoder From 2-to-4 Decoders</h2><span class="m2-badge ge1">0.0 / 4.0 &bull; &minus;4.00</span></div>
+        <p>The question asked for a 3-to-8 decoder with enable, built from the minimum number of 2-to-4 decoders with enable.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You drew a selector decoder on the left with inputs $a_2, a_1$ and its enable hardwired to 1.</li>
+                <li>Its outputs drove the enables of three decoders on the right, labelled Y8&ndash;Y5, Y3&ndash;Y0 and Y8&ndash;Y5 again.</li>
+                <li>You added a fifth decoder at the bottom left with inputs $(a_1, a_1)$.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>Five decoders instead of three, so the structure was more than two mistakes away from the key (rubric: wrong / more than 2 mistakes).</li>
+                <li>The external EN never reaches the circuit, because the selector's enable is tied to 1.</li>
+                <li>The selector used $a_2, a_1$ instead of splitting only on $a_2$; one decoder had duplicated inputs; output labels repeated (Y8&ndash;Y5 twice) and Y4 never appeared.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q4a.png" width="1400" height="830" alt="Q4(a) drawing with red marks on EN equals 1, duplicated inputs, repeated labels and five decoders">
+            <figcaption>Red marks: EN = 1, the (a1, a1) decoder, the repeated labels, and the five-decoder structure.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Split the 8 outputs by the MSB: $d_0..d_3$ have $a_2 = 0$ and $d_4..d_7$ have $a_2 = 1$.</li>
+                <li><strong>Selector decoder:</strong> inputs $a_1 = 0$, $a_0 = a_2$; enable = external EN. Output 0 enables the upper decoder, output 1 enables the lower one; outputs 2 and 3 are unused.</li>
+                <li><strong>Upper and lower decoders:</strong> both get $a_1, a_0$; upper drives $d_0..d_3$, lower drives $d_4..d_7$.</li>
+                <li>Check: $EN = 1$, input 110 activates the lower decoder's output 2, which is $d_6$.</li>
+            </ol>
+            <p class="m2-check"><strong>Mental checklist:</strong> outputs needed divided by outputs per decoder (8 / 4 = 2) plus one selector = 3; the external EN goes to the selector; label every output once, 0 to 7.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v9'); setTimeout(function(){teleportTo('v9-sec-1');}, 60);">Review Ch 9 &sect;1: Decoder trees &rarr;</button>
+    </section>
+
+    <!-- Q4b -->
+    <section class="m2-card m2-q-card" id="m2-q4b" data-m2-question="Q4b" data-anchor-label="Q4(b) decoder functions">
+        <div class="m2-q-head"><h2>Q4(b) &mdash; Two Functions on One 3-to-8 Decoder</h2><span class="m2-badge ge1">2.0 / 4.0 &bull; &minus;2.00 &bull; regrade in review</span></div>
+        <p>The question asked for $f(w,x,y)$ (whose only zeros are minterms 0, 1 and 3) and $g(w,x,y) = \prod M(0,1,2,3,4,5)$ using one active-high 3-to-8 decoder and minimum gates.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You converted g correctly: $\prod M(0..5) = \sum m(6,7)$.</li>
+                <li>You drew one decoder with EN = 1 and wrote w, x, y down its left side (top to bottom).</li>
+                <li>For f you ORed outputs 2, 4, 5, 6, 7 with a 5-input OR; for g you ORed outputs 6, 7 with a 2-input OR. Both functions are logically correct.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>The grader deducted 1.5 points for the input order (it was not clear which of w, x, y drives the MSB select pin, because the pins were not labelled $a_2, a_1, a_0$). Your regrade request argues the top-to-bottom order w, x, y is clearly written, and it is still in review.</li>
+                <li>0.5 points for f: a 5-input OR works, but it is not the minimum gate. f has only 3 zeros, so a 3-input NOR on outputs 0, 1, 3 is smaller.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q4b.png" width="1400" height="830" alt="Q4(b) drawing with red marks on the unlabelled input pins and the 5-input OR gate">
+            <figcaption>Red marks: the w, x, y inputs without pin labels, and the 5-input OR used for f.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Write the pin names on the decoder: $a_2 = w$ (MSB), $a_1 = x$, $a_0 = y$ (LSB). This removes any doubt about the order.</li>
+                <li>Count ones and zeros of f: 5 ones, 3 zeros. The smaller side wins, so $f = (d_0 + d_1 + d_3)'$: one 3-input NOR.</li>
+                <li>$g = d_6 + d_7$: one 2-input OR.</li>
+            </ol>
+            <p class="m2-check"><strong>Mental checklist:</strong> label MSB and LSB on every MSI block; compare "number of ones" with "number of zeros" before picking OR or NOR.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v9'); setTimeout(function(){teleportTo('v9-sec-2');}, 60);">Review Ch 9 &sect;2: OR or NOR? &rarr;</button>
+    </section>
+
+    <!-- Q6 -->
+    <section class="m2-card m2-q-card" id="m2-q6" data-m2-question="Q6" data-anchor-label="Q6 max-min">
+        <div class="m2-q-head"><h2>Q6 &mdash; Universal Signed/Unsigned Max-Min Circuit</h2><span class="m2-badge ge1">3.0 / 5.0 &bull; &minus;2.00</span></div>
+        <p>Inputs were two 8-bit numbers A, B and a control <code>type</code> (0 = unsigned, 1 = signed). Outputs were max(A, B) and min(A, B).</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You negated A and B with adder blocks labelled "FA 8 bits" (single inverter bubbles, carry-in written as a constant).</li>
+                <li>Two 2-to-1 MUXes controlled by type chose between each number and its negative.</li>
+                <li>A comparator compared the two MUX outputs, and its X &lt; Y output selected the max and min MUXes.</li>
+                <li>The unsigned max and unsigned min were correct (2 points), and switching between modes earned 1 point.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>Negating both numbers does not let an unsigned comparator compare signed values. For example $A = +5$, $B = -3$: negating gives 251 and 3 as unsigned patterns, so the order is still wrong.</li>
+                <li>The right-hand MUX had its inputs swapped ($-B$ on input 0), which breaks even the unsigned case for B.</li>
+                <li>The max and min MUXes were fed the negated values instead of the original A and B, so the outputs could be negated numbers.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q6.png" width="1400" height="890" alt="Q6 block diagram with red marks on the negation stage, the swapped MUX inputs and the max-min MUX inputs">
+            <figcaption>Red marks: the negation idea, the swapped B inputs, and max/min fed from negated values.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Extend both numbers to 9 bits: $A_8 = A_7 \cdot type$, $B_8 = B_7 \cdot type$ (copy the sign bit only for signed data).</li>
+                <li>One 9-bit adder computes $A_{ext} + B_{ext}' + 1 = A_{ext} - B_{ext}$ (9 inverters on B, $C_{in} = 1$).</li>
+                <li>The result cannot overflow in 9 bits, so its sign bit $S_8 = 1$ exactly when $A &lt; B$, in both modes.</li>
+                <li>Two 8-bit 2-to-1 MUXes on the <em>original</em> inputs: max picks A when $S_8 = 0$ and B when $S_8 = 1$; min does the opposite.</li>
+            </ol>
+            <p class="m2-check"><strong>Mental checklist:</strong> compare by subtracting with one extra bit; signed vs unsigned only changes the extension bit; MUX data inputs are always the original numbers.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v8'); setTimeout(function(){teleportTo('v8-examples');}, 60);">Review Ch 8 worked example: Q6 &rarr;</button>
+    </section>
+
+    <!-- Q2d ii-iii -->
+    <section class="m2-card m2-q-card" id="m2-q2d23" data-m2-question="Q2d-ii-iii" data-anchor-label="Q2(d)(ii)-(iii)">
+        <div class="m2-q-head"><h2>Q2(d)(ii)-(iii) &mdash; Truth Table of Z and the Minimum SOP</h2><span class="m2-badge ge1">4.5 / 6.0 &bull; &minus;1.50</span></div>
+        <p>The input X is a 3-bit 2's complement number $x_2 x_1 x_0$ that is only ever between $-2$ and $+2$. Part (ii) asked for the table of Z and its sign bit; part (iii) asked for the minimum SOP of the sign bit.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>Rows 000, 001, 110 and 111 (X = 0, 1, &minus;2, &minus;1) were filled correctly.</li>
+                <li>Row 010 (X = +2) had Z = &minus;10.</li>
+                <li>Rows 011, 100 and 101 (X = 3, &minus;4, &minus;3) were filled with numbers.</li>
+                <li>For (iii) you wrote the canonical sum $\sum m(2,3,5,6)$ as four full minterms.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>Arithmetic slip in row 010: the correct value is $Z(+2) = 2^2 - 5(2) + 4 = -2$ (its sign bit is still 1). This slip carried forward into part (i).</li>
+                <li>X = 3, &minus;4, &minus;3 never occur, so those rows are don't-cares (X), not numbers. The grader carried your signs forward fairly.</li>
+                <li>(iii) Your expression matched your own table but was not minimum (&minus;0.5); the grader noted its minimum form is $x_2' x_1 + x_1 x_0' + x_2 x_1' x_0$.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q2d_ii_iii.png" width="1400" height="770" alt="Q2(d)(ii)-(iii) table with red boxes on row 010, rows 011 to 101, and the canonical SOP">
+            <figcaption>Red boxes: the Z value for X = +2, the three impossible rows, and the non-minimum SOP.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Mark the impossible inputs first: 011, 100, 101 get Z = X and Sign = X.</li>
+                <li>Valid rows: X = 0 gives 4, X = 1 gives 0, X = +2 gives &minus;2, X = &minus;2 gives &minus;2, X = &minus;1 gives 0.</li>
+                <li>The sign bit is 1 only in rows 010 and 110; with the three X cells, a K-map gives the pair $x_1 x_0'$.</li>
+            </ol>
+            $$\text{Sign} = x_1 x_0'$$
+            <p class="m2-check"><strong>Mental checklist:</strong> write "valid range" next to the table and cross out impossible rows before computing anything; re-check each row by substituting once more.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v5'); setTimeout(function(){teleportTo('v5-sec-3');}, 60);">Review Ch 5 &sect;3: Don't-cares &rarr;</button>
+    </section>
+
+    <!-- Q5a -->
+    <section class="m2-card m2-q-card" id="m2-q5a" data-m2-question="Q5a" data-anchor-label="Q5(a) MUX">
+        <div class="m2-q-head"><h2>Q5(a) &mdash; A 3-Variable Function on a 4-to-1 MUX</h2><span class="m2-badge ge1">1.5 / 3.0 &bull; &minus;1.50</span></div>
+        <p>Implement $F(A,B,C) = \sum m(0,5,6,7)$ with a 4-to-1 MUX, using A and B on the select lines.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You drew a 3-variable K-map with columns AB = 00, 01, 11, 10 and rows C', C.</li>
+                <li>You numbered the cells 0, 1, 3, 2 on row C' and 4, 5, 7, 6 on row C, which is the numbering for C as the most significant variable.</li>
+                <li>You read each column as one MUX input, giving $C', C, 0, C$ from top to bottom, with A and B on the selects.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>With the cells numbered as if C were the MSB, the 1s were placed in the wrong cells, so the residues read off the map were wrong.</li>
+                <li>Three of the four MUX inputs were incorrect (rubric: three MUX inputs incorrect). Selects, data inputs and the MUX itself were also unlabelled.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q5a.png" width="1400" height="710" alt="Q5(a) K-map and MUX with red boxes on the cell numbering and the MUX inputs">
+            <figcaption>Red boxes: the CAB-order cell numbers and the resulting MUX inputs.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Skip the K-map: write the truth table in ABC order and pair the rows that share AB: (0,1), (2,3), (4,5), (6,7).</li>
+                <li>Read each pair as a function of C: rows 0, 1 are 1, 0 so $D_0 = C'$; rows 2, 3 are 0, 0 so $D_1 = 0$; rows 4, 5 are 0, 1 so $D_2 = C$; rows 6, 7 are 1, 1 so $D_3 = 1$.</li>
+                <li>Draw a labelled 4-to-1 MUX: $S_1 = A$, $S_0 = B$, an inverter for $C'$.</li>
+            </ol>
+            $$D_0 = C', \; D_1 = 0, \; D_2 = C, \; D_3 = 1$$
+            <p class="m2-check"><strong>Mental checklist:</strong> the first variable in F(A,B,C) is the MSB; pairing truth-table rows is faster and safer than a K-map for MUX questions; label S1, S0 and D0 to D3.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v9'); setTimeout(function(){teleportTo('v9-sec-3');}, 60);">Review Ch 9 &sect;3: MUX and Shannon &rarr;</button>
+    </section>
+
+    <!-- Q3b -->
+    <section class="m2-card m2-q-card" id="m2-q3b" data-m2-question="Q3b" data-anchor-label="Q3(b) A-4B-1">
+        <div class="m2-q-head"><h2>Q3(b) &mdash; Y = A &minus; 4B &minus; 1 With Minimum Hardware</h2><span class="m2-badge ge1">2.75 / 4.0 &bull; &minus;1.25</span></div>
+        <p>A and B are 3-bit 2's complement numbers. Find the output width and design the circuit with as few adder cells as possible.</p>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You rewrote $Y = A + 4(B' + 1) - 1 = A + 4B' + 3$, which is algebraically valid.</li>
+                <li>You found the maximum 18 and correctly chose 6 bits, but wrote the minimum as $-1$.</li>
+                <li>You wrote $4B$ as $[x_0, 0, 0]$ and the extended B as $[x_2, x_2, x_0, x_0, 0, 0]$, leaving out $x_1$.</li>
+                <li>You drew two 6-bit ripple-carry adders: one for $A + 4B'$ and a second one to add 3 (000011). The grader gave generous partial credit.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>The minimum is at $A = -4$, $B = +3$: $Y = -17$, not $-1$ (6 bits is still the right width).</li>
+                <li>Bit $B_1$ disappeared from $4B$, and the inverters on B were not drawn.</li>
+                <li>The second adder is not needed: adding 3 to $4B'$ just fills the two zero bits with 1s.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q3b.png" width="1400" height="830" alt="Q3(b) work with red boxes on the minimum range, the 4B bit list and the second adder">
+            <figcaption>Red boxes: the minimum value, the dropped bit in 4B, and the extra adder.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Range: $Y_{\max} = 3 + 16 - 1 = 18$ and $Y_{\min} = -4 - 12 - 1 = -17$, so 6 bits.</li>
+                <li>Contract: $A - 4B - 1 = A + (4B)' + 1 - 1 = A + (4B)'$.</li>
+                <li>Operands in 6 bits: $A_2 A_2 A_2 A_2 A_1 A_0$ and $B_2' B_2' B_1' B_0' 1 1$.</li>
+                <li>One adder with $C_{in} = 0$: 1 HA + 5 FAs (or one 6-bit RCA), plus inverters on the B bits.</li>
+            </ol>
+            <p class="m2-check"><strong>Mental checklist:</strong> find min and max by pushing every input to its extreme; "minus X minus 1" is just "X inverted"; write every operand bit-by-bit before drawing adders.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v8'); setTimeout(function(){teleportTo('v8-sec-3');}, 60);">Review Ch 8 &sect;3: Design by contraction &rarr;</button>
+    </section>
+
+    <!-- Q2d i -->
+    <section class="m2-card m2-q-card" id="m2-q2d1" data-m2-question="Q2di" data-anchor-label="Q2(d)(i) bits">
+        <div class="m2-q-head"><h2>Q2(d)(i) &mdash; Number of Bits Needed for Z</h2><span class="m2-badge ge1">0.0 / 1.0 &bull; &minus;1.00</span></div>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You substituted the inputs from the table and found the range of Z as $(-10, 4)$.</li>
+                <li>Using $-2^{n-1} \le Z$, you concluded 5 bits are needed. The reasoning method was correct.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>The only error was the arithmetic for X = +2 (giving &minus;10 instead of &minus;2). The wrong minimum pushed the width from 4 to 5 bits.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q2di.png" width="1400" height="400" alt="Q2(d)(i) sentence with red marks on the range and on 5 bits">
+            <figcaption>Red marks: the minimum of &minus;10 and the resulting 5 bits.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+            <ol>
+                <li>Correct range: $-2 \le Z \le +4$.</li>
+                <li>3 bits hold $-4$ to $+3$, which is not enough for $+4$; 4 bits hold $-8$ to $+7$.</li>
+            </ol>
+            $$\text{Answer: 4 bits}$$
+            <p class="m2-check"><strong>Mental checklist:</strong> after finding the extremes, substitute the extreme input once more as a check, then compare against both ends of the n-bit range.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v8'); setTimeout(function(){teleportTo('v8-sec-2');}, 60);">Review Ch 8 &sect;2: Signed ranges &rarr;</button>
+    </section>
+
+    <!-- Q1b -->
+    <section class="m2-card m2-q-card" id="m2-q1b" data-m2-question="Q1b" data-anchor-label="Q1(b) instances">
+        <div class="m2-q-head"><h2>Q1(b) &mdash; Instantiating ABS1Bit Twice</h2><span class="m2-badge">2.25 / 3.0 &bull; &minus;0.75 (&lt; 1 pt)</span></div>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li>You chained two instances correctly: X1 drives S of both cells, and F1 links bit 0 to bit 1. The structure was right.</li>
+                <li><code>ABS1Bit M0 (X0, X1, Fin, Y0, Y0, F1)</code> and <code>ABS1Bit M1 (X1, X1, F1, Y0, Y1, Fout)</code>.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>Each instance lists 6 signals, but ABS1Bit has 5 ports; the extra Y0 shifts every later connection by one position.</li>
+                <li><code>wire F1;</code> was not declared, and the statements had no semicolons.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q1b.png" width="1400" height="470" alt="Q1(b) instance lines with red boxes on the extra Y0 connections and the undeclared F1">
+            <figcaption>Red marks: the extra Y0 in each instance and the undeclared wire F1.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+<div class="code-block"><code>wire F1;
+ABS1Bit M0 (X0, X1, Fin, Y0, F1);
+ABS1Bit M1 (X1, X1, F1,  Y1, Fout);</code></div>
+            <p class="m2-check"><strong>Mental checklist:</strong> copy the module header above your instance line and match the connections one by one; count them; declare every internal net.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v6'); setTimeout(function(){teleportTo('v6-sec-2');}, 60);">Review Ch 6 &sect;2: Instantiation &rarr;</button>
+    </section>
+
+    <!-- Q1a -->
+    <section class="m2-card m2-q-card" id="m2-q1a" data-m2-question="Q1a" data-anchor-label="Q1(a) assign #2">
+        <div class="m2-q-head"><h2>Q1(a) &mdash; ABS1Bit Module With assign #2</h2><span class="m2-badge">3.5 / 4.0 &bull; &minus;0.50 (&lt; 1 pt)</span></div>
+        <div class="m2-wrote">
+            <h3>What You Wrote (step by step)</h3>
+            <ol>
+                <li><code>assign Fout = Xi | Fin)</code> &mdash; the right Boolean function.</li>
+                <li><code>and (W1, S, Fin)</code> and <code>xor (Yi, W1, Xi)</code> &mdash; the right gates with outputs first.</li>
+            </ol>
+        </div>
+        <div class="m2-wrong">
+            <h3>Where It Went Wrong</h3>
+            <ul>
+                <li>The question required a delay of 2 on the assign: <code>#2</code> was missing (the only deduction, &minus;0.5).</li>
+                <li>Not deducted, but worth fixing: stray ")" and missing semicolons, and W1 was never declared as a wire.</li>
+            </ul>
+        </div>
+        <figure class="m2-figure">
+            <img src="figures/major2/major2_q1a.png" width="1400" height="500" alt="Q1(a) code with a red box on the assign line and a red circle on W1">
+            <figcaption>Red marks: the assign line without its delay, and the undeclared W1.</figcaption>
+        </figure>
+        <div class="m2-better">
+            <h3>A Better, Exam-Proof Solution (official key)</h3>
+<div class="code-block"><code>wire w1;
+and (w1, S, Fin);
+xor (Yi, Xi, w1);
+assign #2 Fout = Fin | Xi;</code></div>
+            <p class="m2-check"><strong>Mental checklist:</strong> underline every number in the question (delays, widths) and tick each one off in your code; end every statement with a semicolon.</p>
+        </div>
+        <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v6'); setTimeout(function(){teleportTo('v6-sec-3');}, 60);">Review Ch 6 &sect;3: assign and #delay &rarr;</button>
+    </section>
+
+    <section class="m2-card" id="m2-jumps" data-anchor-label="Jump to lessons">
+        <h2>Quick Jump Back to the Lessons</h2>
+        <p>Q1(a) and Q1(b) &rarr; Chapter 6. Q2(d), Q3(a), Q3(b) and Q6 &rarr; Chapter 8. Q4(a), Q4(b) and Q5(a) &rarr; Chapter 9.</p>
+        <div class="m2-chips">
+            <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v6'); window.scrollTo(0,0);">Ch 6 Verilog Part 1</button>
+            <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v8'); window.scrollTo(0,0);">Ch 8 Arithmetic &amp; Delay</button>
+            <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v9'); window.scrollTo(0,0);">Ch 9 MSI Blocks</button>
+            <button type="button" class="m2-jump" onclick="switchTab('notes'); switchTopic('v5'); window.scrollTo(0,0);">Ch 5 K-Maps &amp; Don't-Cares</button>
+        </div>
+    </section>
+</div>

@@ -1,13 +1,16 @@
 <section class="topic-page-unit topic-page" id="page-v9" style="display: none;">
     <header class="page-header">
-        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch09</div>
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch09 &bull; MAJOR 2</div>
         <h1 class="page-title">Ch9. MSI Functional Blocks — Decoders, Encoders &amp; MUX/DEMUX</h1>
-        <p class="page-desc">Weeks 9–10 — Decoders, Decoder Trees, Priority Encoders, Multiplexers, Shannon Expansion &amp; DEMUX</p>
+        <p class="page-desc">Weeks 9–10 — Decoders, Decoder Trees, Function Implementation, Priority Encoders, Multiplexers, Shannon Expansion &amp; DEMUX</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v9-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v9-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v9-sec-1')">&sect;1 Decoders &amp; Trees</button>
+                <button class="teleport-chip" onclick="teleportTo('v9-sec-2')">&sect;2 Functions With Decoders</button>
+                <button class="teleport-chip" onclick="teleportTo('v9-sec-3')">&sect;3 MUX, Shannon &amp; Encoders</button>
+                <button class="teleport-chip" onclick="teleportTo('v9-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v9-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v9-traps')">Exam Traps</button>
                 <button class="teleport-chip" onclick="teleportTo('v9-examples')">Worked Examples</button>
@@ -37,19 +40,250 @@
             </div>
         </div>
 
-        <!-- B1. WHAT YOU ALREADY KNOW -->
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+            <p>A decoder is nothing new: its outputs are exactly the minterms from Chapter 3, one wire per row of the truth table. A multiplexer is a "selector switch" built from the same AND-OR structure.</p>
+            <p>Major 2 Questions 4 and 5 were built from these blocks, so each worked example here is tied to one of those questions.</p>
         </div>
 
         <div class="section-card concept-card" id="v9-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+                <h2 class="card-title section-title">1. Decoders, Enable Inputs &amp; Decoder Trees</h2>
             </div>
             <div class="body-text lesson">
-                <p>Replace this section using verified textbook pages and instructor notes.</p>
+                <p><strong>Intuition.</strong> An $n$-to-$2^n$ decoder has one output for every input pattern; exactly one output is active at a time. Output $d_i$ is the minterm $m_i$ of the inputs.</p>
+                <p>The <strong>enable</strong> input EN is a master switch: when EN = 0 every output is inactive. Enables are what let us glue small decoders into bigger ones.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Decoder Equations (2-to-4 with Enable, active-high)</div>
+                    $$d_0 = EN\,a_1' a_0', \quad d_1 = EN\,a_1' a_0, \quad d_2 = EN\,a_1 a_0', \quad d_3 = EN\,a_1 a_0$$
+                    <p>For active-low outputs (shown with bubbles) every $d_i$ is complemented: the selected output goes to 0 and all others stay at 1.</p>
+                    <span class="source-tag">Syllabus Week 9 &bull; Lecture L24 (Decoders)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="3-to-8 decoder built from three 2-to-4 decoders">
+                        <rect x="60" y="110" width="110" height="110" rx="8" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                        <rect x="330" y="20" width="120" height="120" rx="8" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <rect x="330" y="165" width="120" height="120" rx="8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g font-size="11.5" fill="currentColor">
+                            <text x="66" y="135">a1</text><text x="66" y="160">a0</text><text x="66" y="210">EN</text>
+                            <text x="140" y="135">0</text><text x="140" y="160">1</text><text x="140" y="185">2</text><text x="140" y="208">3</text>
+                            <text x="336" y="55">a1</text><text x="336" y="80">a0</text><text x="336" y="128">EN</text>
+                            <text x="425" y="40">0</text><text x="425" y="65">1</text><text x="425" y="90">2</text><text x="425" y="115">3</text>
+                            <text x="336" y="200">a1</text><text x="336" y="225">a0</text><text x="336" y="273">EN</text>
+                            <text x="425" y="185">0</text><text x="425" y="210">1</text><text x="425" y="235">2</text><text x="425" y="260">3</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                            <line x1="20" y1="131" x2="60" y2="131"/><line x1="20" y1="156" x2="60" y2="156"/><line x1="20" y1="206" x2="60" y2="206"/>
+                            <polyline points="170,131 300,131 300,124 330,124"/><polyline points="170,156 290,156 290,269 330,269"/>
+                            <polyline points="215,10 260,10 260,51 330,51"/><polyline points="260,51 260,196 330,196"/>
+                            <polyline points="215,24 280,24 280,76 330,76"/><polyline points="280,76 280,221 330,221"/>
+                            <line x1="450" y1="36" x2="500" y2="36"/><line x1="450" y1="61" x2="500" y2="61"/><line x1="450" y1="86" x2="500" y2="86"/><line x1="450" y1="111" x2="500" y2="111"/>
+                            <line x1="450" y1="181" x2="500" y2="181"/><line x1="450" y1="206" x2="500" y2="206"/><line x1="450" y1="231" x2="500" y2="231"/><line x1="450" y1="256" x2="500" y2="256"/>
+                        </g>
+                        <g font-size="12.5" fill="currentColor">
+                            <text x="2" y="122">0</text><text x="2" y="152">a2</text><text x="2" y="224">EN</text>
+                            <text x="192" y="14">a1</text><text x="192" y="28">a0</text>
+                            <text x="505" y="40">d0</text><text x="505" y="65">d1</text><text x="505" y="90">d2</text><text x="505" y="115">d3</text>
+                            <text x="505" y="185">d4</text><text x="505" y="210">d5</text><text x="505" y="235">d6</text><text x="505" y="260">d7</text>
+                            <text x="60" y="245" fill="#f59e0b">selector, outputs 2 and 3 unused</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Selector decoder driven by a2</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Upper decoder: d0 to d3</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Lower decoder: d4 to d7</span>
+                    </div>
+                    <p class="svg-caption">Exactly three decoders: the selector uses the most significant input to enable one of the two output decoders, which share a1 and a0.</p>
+                </div>
+
+                <div class="example" id="v9-ex-1">
+                    <div class="block-title">Example: Major 2 Q4(a) &mdash; A 3-to-8 Decoder From 2-to-4 Decoders With Enable</div>
+                    <div class="problem">Using only 2-to-4 decoders with enable, build a 3-to-8 decoder with inputs $a_2 a_1 a_0$, enable EN and outputs $d_0$ to $d_7$. Use the minimum number of decoders.</div>
+                    <div class="step"><strong>Step 1: Split the outputs by the MSB.</strong> $d_0..d_3$ have $a_2 = 0$ and $d_4..d_7$ have $a_2 = 1$; inside each half, $a_1 a_0$ picks the output.</div>
+                    <div class="step"><strong>Step 2: Two output decoders.</strong> Both receive $a_1, a_0$. The upper one drives $d_0..d_3$, the lower one drives $d_4..d_7$.</div>
+                    <div class="step"><strong>Step 3: A selector decoder chooses which half is enabled.</strong> Feed it $a_1 = 0$ and $a_0 = a_2$, and connect the external EN to its enable. Its output 0 (active when $a_2 = 0$) enables the upper decoder; its output 1 enables the lower decoder.</div>
+                    <div class="step"><strong>Step 4: Check with an input.</strong> $EN = 1$, $a_2 a_1 a_0 = 110$: selector output 1 is active, so the lower decoder is enabled and decodes $a_1 a_0 = 10$ to its output 2, which is $d_6$. Correct.</div>
+                    <div class="answer"><strong>Answer:</strong> 3 decoders in total; external EN goes only to the selector, and the selector's unused outputs 2 and 3 are left open.</div>
+                    <span class="source-tag">T261 Exam 2, Q4(a) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Enables Multiply Minterms</div>
+                    <p>The selector's output 0 equals $EN\,a_2'$. The upper decoder multiplies that by $a_1' a_0'$ (and so on), so $d_0 = EN\,a_2' a_1' a_0'$, exactly the 3-variable minterm.</p>
+                    <p>Hardwiring the selector's EN to 1 would break the external enable, because the circuit could then never be switched off.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v9-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Implementing Functions With a Decoder (OR or NOR?)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Since the decoder already produces every minterm, a function is just "OR the minterms you want". If the function has many 1s but few 0s, it is cheaper to OR the few 0-minterms and invert, which is one NOR gate.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Rule: Choosing the Minimum Gate</div>
+                    <p>With active-high outputs: if F has $k$ ones, use a $k$-input OR on those outputs; if F has $z$ zeros and $z &lt; k$, use a $z$-input NOR on the zero outputs.</p>
+                    $$F = \sum m(S) = \Big(\sum m(\overline{S})\Big)'$$
+                    <p>With active-low outputs the gates swap: a NAND collects the 1-minterms and an AND collects the 0-minterms.</p>
+                    <span class="source-tag">Syllabus Week 9 &bull; Lecture L25 (Function implementation)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 260" role="img" aria-label="3-to-8 decoder implementing f with a 3-input NOR and g with a 2-input OR">
+                        <rect x="150" y="20" width="120" height="220" rx="8" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="210" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3-to-8</text>
+                        <g font-size="12" fill="currentColor">
+                            <text x="156" y="50">a2</text><text x="156" y="80">a1</text><text x="156" y="110">a0</text><text x="156" y="225">EN</text>
+                            <text x="250" y="40">0</text><text x="250" y="65">1</text><text x="250" y="90">2</text><text x="250" y="115">3</text><text x="250" y="140">4</text><text x="250" y="165">5</text><text x="250" y="190">6</text><text x="250" y="215">7</text>
+                            <text x="95" y="50">w (MSB)</text><text x="115" y="80">x</text><text x="95" y="110">y (LSB)</text><text x="125" y="225">1</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                            <line x1="130" y1="46" x2="150" y2="46"/><line x1="130" y1="76" x2="150" y2="76"/><line x1="130" y1="106" x2="150" y2="106"/><line x1="135" y1="221" x2="150" y2="221"/>
+                            <polyline points="270,36 380,36 380,60 400,60"/><polyline points="270,61 370,61 370,75 400,75"/><polyline points="270,111 380,111 380,90 400,90"/>
+                            <polyline points="270,186 400,186"/><polyline points="270,211 380,211 380,201 400,201"/>
+                        </g>
+                        <path d="M400 50 q14 25 0 50 q42 0 62 -25 q-20 -25 -62 -25 z" fill="none" stroke="#ef4444" stroke-width="2.5"/><circle cx="467" cy="75" r="5" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                        <path d="M400 176 q12 18 0 36 q36 0 52 -18 q-16 -18 -52 -18 z" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g stroke="currentColor" stroke-width="1.5"><line x1="472" y1="75" x2="520" y2="75"/><line x1="452" y1="194" x2="520" y2="194"/></g>
+                        <g font-size="13" fill="currentColor" font-weight="700"><text x="525" y="80">f</text><text x="525" y="199">g</text></g>
+                        <g font-size="11.5" fill="currentColor"><text x="480" y="105">NOR of the 3 zeros</text><text x="460" y="225">OR of minterms 6, 7</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>3-input NOR on outputs 0, 1, 3</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>2-input OR on outputs 6, 7</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Decoder with w on the MSB select input</span>
+                    </div>
+                    <p class="svg-caption">One decoder serves both functions; f uses the cheaper NOR of its three zero minterms instead of a five-input OR.</p>
+                </div>
+
+                <div class="example" id="v9-ex-2">
+                    <div class="block-title">Example: Major 2 Q4(b) &mdash; Two Functions on One Decoder</div>
+                    <div class="problem">Implement $f(w,x,y)$, which is 0 only for minterms 0, 1, 3, and $g(w,x,y) = \prod M(0,1,2,3,4,5)$ using one 3-to-8 decoder (active-high) and minimum-input gates.</div>
+                    <div class="step"><strong>Step 1: Connect inputs in the stated order, and label them.</strong> w goes to the MSB select input $a_2$, x to $a_1$, y to $a_0$; write those labels on the decoder so the grader can see the order.</div>
+                    <div class="step"><strong>Step 2: f has 5 ones but only 3 zeros.</strong> A 5-input OR works but is not minimum; NOR the three zero outputs instead.
+                    $$f = (m_0 + m_1 + m_3)'$$</div>
+                    <div class="step"><strong>Step 3: Convert g to minterms.</strong> The maxterm list leaves only 6 and 7.
+                    $$g = \sum m(6, 7)$$</div>
+                    <div class="answer"><strong>Answer:</strong> f is a 3-input NOR on $d_0, d_1, d_3$; g is a 2-input OR on $d_6, d_7$; EN tied to 1.</div>
+                    <span class="source-tag">T261 Exam 2, Q4(b) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: The NOR Is DeMorgan in Disguise</div>
+                    <p>Exactly one decoder output is 1 at any time. "f is 1" is the same as "none of the zero-outputs is active", and "none of these is 1" is precisely what a NOR gate detects.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>$F(A,B,C) = \sum m(0,1,2,4,5,6,7)$ is built from a 3-to-8 decoder with active-high outputs. Which gate is minimum?</p>
+                    <div class="options">
+                        <div>(A) 7-input OR</div>
+                        <div>(B) 1-input NOR, which is an inverter on $d_3$</div>
+                        <div>(C) 7-input AND</div>
+                        <div>(D) 2-input XOR</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> F has a single zero (minterm 3), so $F = d_3'$, which is just an inverter.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v9-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Multiplexers, Shannon Expansion, Encoders &amp; DEMUX</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A $2^n$-to-1 multiplexer is a rotary switch: the $n$ select lines choose which data input reaches the output. To implement a 3-variable function with a 4-to-1 MUX, put two variables on the selects; for each select combination, the data input is whatever the function becomes in terms of the third variable: 0, 1, C or C'.</p>
+                <p>An <strong>encoder</strong> does the reverse of a decoder, and a <strong>priority encoder</strong> reports the highest-numbered active input. A <strong>DEMUX</strong> routes one input to one of many outputs; it is a decoder whose enable is the data.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Shannon Expansion and the 4-to-1 MUX</div>
+                    $$F = A'B'\,F(0,0,C) + A'B\,F(0,1,C) + AB'\,F(1,0,C) + AB\,F(1,1,C)$$
+                    $$Y = S_1' S_0' D_0 + S_1' S_0 D_1 + S_1 S_0' D_2 + S_1 S_0 D_3$$
+                    <p>Match the two lines term by term: with $S_1 = A$ and $S_0 = B$, each data input $D_i$ is the "residue" function of C for that row pair.</p>
+                    <span class="source-tag">Syllabus Week 10 &bull; Lecture L27 (Multiplexers &amp; Shannon expansion)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 260" role="img" aria-label="Truth table pairs mapped onto the data inputs of a 4-to-1 MUX">
+                        <g font-family="ui-monospace, monospace" font-size="13" fill="currentColor">
+                            <text x="20" y="30" font-weight="700">A B C | F</text>
+                            <text x="20" y="55">0 0 0 | 1</text><text x="20" y="75">0 0 1 | 0</text>
+                            <text x="20" y="105">0 1 0 | 0</text><text x="20" y="125">0 1 1 | 0</text>
+                            <text x="20" y="155">1 0 0 | 0</text><text x="20" y="175">1 0 1 | 1</text>
+                            <text x="20" y="205">1 1 0 | 1</text><text x="20" y="225">1 1 1 | 1</text>
+                        </g>
+                        <g fill="none" stroke-width="2"><rect x="12" y="40" width="120" height="42" rx="6" stroke="#3b82f6"/><rect x="12" y="90" width="120" height="42" rx="6" stroke="#f59e0b"/><rect x="12" y="140" width="120" height="42" rx="6" stroke="#10b981"/><rect x="12" y="190" width="120" height="42" rx="6" stroke="#ef4444"/></g>
+                        <g font-size="13" fill="currentColor" font-weight="700"><text x="150" y="66">F = C'</text><text x="150" y="116">F = 0</text><text x="150" y="166">F = C</text><text x="150" y="216">F = 1</text></g>
+                        <path d="M360 30 L460 60 L460 200 L360 230 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                        <g stroke="currentColor" stroke-width="1.5"><line x1="220" y1="62" x2="360" y2="62"/><line x1="220" y1="112" x2="360" y2="112"/><line x1="220" y1="162" x2="360" y2="162"/><line x1="220" y1="212" x2="360" y2="212"/><line x1="460" y1="130" x2="520" y2="130"/><line x1="400" y1="250" x2="400" y2="218"/><line x1="430" y1="250" x2="430" y2="209"/></g>
+                        <g font-size="12" fill="currentColor"><text x="366" y="66">D0</text><text x="366" y="116">D1</text><text x="366" y="166">D2</text><text x="366" y="216">D3</text><text x="525" y="135" font-weight="700">F</text><text x="378" y="258">S1=A</text><text x="430" y="258">S0=B</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>AB = 00 pair to D0</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>AB = 01 pair to D1</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>AB = 10 pair to D2</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>AB = 11 pair to D3</span>
+                    </div>
+                    <p class="svg-caption">Group the truth table into pairs that share A and B; each pair collapses to zero, one, C or C-bar, which becomes one MUX data input.</p>
+                </div>
+
+                <div class="example" id="v9-ex-3">
+                    <div class="block-title">Example: Major 2 Q5(a) &mdash; A 3-Variable Function on a 4-to-1 MUX</div>
+                    <div class="problem">Implement $F(A,B,C) = \sum m(0, 5, 6, 7)$ with a 4-to-1 MUX using A and B as the select inputs (A is $S_1$).</div>
+                    <div class="step"><strong>Step 1: Write the truth table in ABC order and pair rows that share AB.</strong> Rows (0,1), (2,3), (4,5), (6,7).</div>
+                    <div class="step"><strong>Step 2: Residue for AB = 00.</strong> F(000) = 1 and F(001) = 0, so F follows NOT C: $D_0 = C'$.</div>
+                    <div class="step"><strong>Step 3: Residue for AB = 01.</strong> Rows 2 and 3 are both 0: $D_1 = 0$.</div>
+                    <div class="step"><strong>Step 4: Residues for AB = 10 and 11.</strong> Rows 4, 5 are 0, 1, so $D_2 = C$; rows 6, 7 are 1, 1, so $D_3 = 1$.</div>
+                    <div class="step"><strong>Step 5: Draw with labels.</strong> Label the MUX "4-to-1", the selects $S_1 = A$, $S_0 = B$, the inputs $D_0..D_3$, and draw the inverter that makes C'.</div>
+                    <div class="answer"><strong>Answer:</strong> $$D_0 = C', \; D_1 = 0, \; D_2 = C, \; D_3 = 1$$</div>
+                    <span class="source-tag">T261 Exam 2, Q5(a) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Shannon Expansion Is "Split on the Select Variables"</div>
+                    <p>Fixing A and B to one of their four combinations leaves a function of C alone, and a 1-variable function can only be 0, 1, C or C'. The MUX picks the right residue for the current A and B, so the output equals F in every row.</p>
+                    <p>Using a K-map for this is optional; if you do, number the cells in ABC order first, or the residues will be read from the wrong cells.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>A 4-input priority encoder (input $D_3$ has highest priority) receives $D_3 D_2 D_1 D_0 = 0110$. What does it output?</p>
+                    <div class="options">
+                        <div>(A) $y_1 y_0 = 01$, $V = 1$</div>
+                        <div>(B) $y_1 y_0 = 10$, $V = 1$</div>
+                        <div>(C) $y_1 y_0 = 11$, $V = 1$</div>
+                        <div>(D) $y_1 y_0 = 00$, $V = 0$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> The highest active input is $D_2$, so the code is 2 = 10, and V = 1 because at least one input is active.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v9-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Decoder, MUX &amp; Priority Encoder Lab</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>In the decoder tab, toggle active-high versus active-low and enter the minterms of f from Q4(b); the lab tells you whether OR or NOR (or NAND or AND) gives the fewest inputs. In the MUX tab, set the data inputs to C', 0, C, 1 and step through all eight rows to confirm F from Q5(a).</p>
+                <div class="coe-widget-card" data-widget="msi-decoder-mux-sim" data-title="Decoder / MUX / Priority Encoder Lab (Shannon Expansion)"></div>
             </div>
         </div>
 
@@ -60,8 +294,14 @@
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Master Formula Box</div>
-                    <p>Add full self-contained theorem and formula statements here.</p>
+                    <div class="block-title">4-Input Priority Encoder ($D_3$ highest)</div>
+                    $$y_1 = D_3 + D_2, \quad y_0 = D_3 + D_2' D_1, \quad V = D_0 + D_1 + D_2 + D_3$$
+                    <span class="source-tag">Syllabus Week 9 &bull; Lecture L26 (Encoders)</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Building Bigger Blocks</div>
+                    <p>A $2^n$-to-1 MUX from 2-to-1 MUXes needs $2^n - 1$ of them arranged as a tree. A 4-to-16 decoder from 2-to-4 decoders needs 5 (one selector plus four output decoders); a 3-to-8 from 2-to-4 needs 3.</p>
+                    <span class="source-tag">Syllabus Week 10 &bull; Lecture L28 (MSI design examples)</span>
                 </div>
             </div>
         </div>
@@ -72,17 +312,58 @@
                 <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Five 2-to-4 decoders for a 3-to-8 decoder, with the selector's EN tied to 1.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Three decoders; the external EN drives the selector (Major 2 Q4a).</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>A 5-input OR for a function with only three zeros.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>A 3-input NOR on the zero outputs (Major 2 Q4b).</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Leaving decoder or MUX pins unlabelled, so the variable order is unclear.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Write $a_2$ (MSB) to $a_0$ or $S_1, S_0$ on the block, and which signal goes to each.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Numbering K-map cells in CAB order, then reading MUX inputs from Gray-ordered columns.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Pair truth-table rows in ABC order: (0,1), (2,3), (4,5), (6,7) (Major 2 Q5a).</div>
+                </div>
             </div>
         </div>
 
         <div class="section-card question-card" id="v9-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add structured .example blocks here.</p>
+                <div class="example" id="v9-ex-4">
+                    <div class="block-title">Example: Active-Low Decoder Outputs</div>
+                    <div class="problem">A 3-to-8 decoder has active-low outputs. Implement $F = \sum m(1, 4, 6)$ with one gate.</div>
+                    <div class="step"><strong>Step 1: An active-low output is $m_i'$.</strong> We need $F = m_1 + m_4 + m_6$.</div>
+                    <div class="step"><strong>Step 2: DeMorgan.</strong>
+                    $$m_1 + m_4 + m_6 = (m_1' \, m_4' \, m_6')'$$</div>
+                    <div class="answer"><strong>Answer:</strong> A 3-input NAND on outputs 1, 4, 6.</div>
+                    <span class="source-tag">Syllabus Week 9 &bull; Lecture L25</span>
+                </div>
+
+                <div class="example" id="v9-ex-5">
+                    <div class="block-title">Example: 8-to-1 MUX From 4-to-1 MUXes</div>
+                    <div class="problem">Build an 8-to-1 MUX (selects $S_2 S_1 S_0$) from 4-to-1 and 2-to-1 MUXes.</div>
+                    <div class="step"><strong>Step 1: Two 4-to-1 MUXes on $S_1 S_0$.</strong> One handles $D_0..D_3$ and the other $D_4..D_7$.</div>
+                    <div class="step"><strong>Step 2: A 2-to-1 MUX on $S_2$.</strong> It picks the lower half when $S_2 = 0$ and the upper half when $S_2 = 1$.</div>
+                    <div class="answer"><strong>Answer:</strong> Two 4-to-1 MUXes plus one 2-to-1 MUX.</div>
+                    <span class="source-tag">Syllabus Week 10 &bull; Lecture L28</span>
+                </div>
+
+                <div class="example" id="v9-ex-6">
+                    <div class="block-title">Example: 1-to-4 DEMUX From a Decoder</div>
+                    <div class="problem">Route a data bit D to one of four outputs selected by $S_1 S_0$, using a 2-to-4 decoder with enable.</div>
+                    <div class="step"><strong>Step 1: Selects go to the decoder inputs.</strong> $a_1 = S_1$, $a_0 = S_0$.</div>
+                    <div class="step"><strong>Step 2: Data goes to the enable.</strong> When D = 0 every output is 0; when D = 1 the selected output is 1, so the selected output equals D.</div>
+                    <div class="answer"><strong>Answer:</strong> A decoder with EN = D is a DEMUX: $Y_i = D \cdot m_i(S_1, S_0)$.</div>
+                    <span class="source-tag">Syllabus Week 10 &bull; Lecture L28</span>
+                </div>
             </div>
         </div>
 
@@ -93,7 +374,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Key takeaway 1</li>
+                    <li>Decoder outputs are minterms; EN multiplies all of them.</li>
+                    <li>Decoder trees: one selector decoder on the MSBs enables the output decoders; external EN goes to the selector.</li>
+                    <li>Pick OR on the ones or NOR on the zeros, whichever has fewer inputs (NAND/AND for active-low).</li>
+                    <li>MUX implementation: pair truth-table rows on the select variables; each data input is 0, 1, C or C-bar.</li>
+                    <li>Label every pin (MSB, select order, data inputs); unlabelled diagrams lose marks.</li>
                 </ol>
             </div>
         </div>

@@ -1127,6 +1127,9 @@
                     '<button type="button" class="coe-widget-btn' + (state.mode === 'POS' ? ' active' : '') + '" data-km-mode="POS">POS (0s)</button>' +
                 '</div>' +
                 '<div class="coe-w-row">' +
+                    '<button type="button" class="coe-widget-btn" data-km-pre="all0" data-preset="0">All 0</button>' +
+                    '<button type="button" class="coe-widget-btn" data-km-pre="all1" data-preset="1">All 1</button>' +
+                    '<button type="button" class="coe-widget-btn" data-km-pre="allx" data-preset="X">All X</button>' +
                     '<button type="button" class="coe-widget-btn" data-km-pre="clear">Clear</button>' +
                     '<button type="button" class="coe-widget-btn" data-km-pre="nonepi">4-Var Non-EPI + DC</button>' +
                     '<button type="button" class="coe-widget-btn" data-km-pre="xor">XOR Checkerboard</button>' +
@@ -1184,7 +1187,9 @@
                     var p = b.getAttribute('data-km-pre');
                     var n = 1 << state.nVars;
                     state.hlPi = -1;
-                    if (p === 'clear') state.cells = Array(n).fill(0);
+                    if (p === 'clear' || p === 'all0') state.cells = Array(n).fill(0);
+                    else if (p === 'all1') state.cells = Array(n).fill(1);
+                    else if (p === 'allx') state.cells = Array(n).fill('X');
                     else if (p === 'xor') {
                         state.cells = Array.from({ length: n }, function (_, i) { return popcount(i) % 2; });
                     } else if (p === 'corners') {

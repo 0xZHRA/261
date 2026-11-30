@@ -1,13 +1,16 @@
 <section class="topic-page-unit topic-page" id="page-v1" style="display: block;">
     <header class="page-header">
-        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch01</div>
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch01 &bull; MAJOR 1</div>
         <h1 class="page-title">Ch1. Number Systems, Arithmetic &amp; Binary Codes</h1>
-        <p class="page-desc">Weeks 1–2 — Weighted Systems, Base Conversions, Unsigned Arithmetic, BCD, Excess-3, ASCII &amp; Parity</p>
+        <p class="page-desc">Weeks 1–2 — Weighted Systems, Base Conversions, Unsigned Arithmetic, BCD, Excess-3, Gray, ASCII &amp; Parity</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v1-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v1-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v1-sec-1')">&sect;1 Positional Systems</button>
+                <button class="teleport-chip" onclick="teleportTo('v1-sec-2')">&sect;2 Binary &amp; Hex Arithmetic</button>
+                <button class="teleport-chip" onclick="teleportTo('v1-sec-3')">&sect;3 Codes &amp; Parity</button>
+                <button class="teleport-chip" onclick="teleportTo('v1-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v1-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v1-traps')">Exam Traps</button>
                 <button class="teleport-chip" onclick="teleportTo('v1-examples')">Worked Examples</button>
@@ -37,22 +40,261 @@
             </div>
         </div>
 
-        <!-- B1. WHAT YOU ALREADY KNOW -->
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+            <p>You already count in base 10 without thinking about it: the 3 in 300 means "three hundreds" because of where it sits.</p>
+            <p>This whole chapter is that same idea with a different base. A computer only has two symbols (0 and 1), so it counts in base 2, and we use base 8 and base 16 as short-hand for long binary strings.</p>
+            <p>Take it slowly. Every conversion here is just "multiply by place values" or "divide and collect remainders" &mdash; two moves, used again and again.</p>
         </div>
 
+        <!-- SECTION 1 -->
         <div class="section-card concept-card" id="v1-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+                <h2 class="card-title section-title">1. Positional (Weighted) Number Systems &amp; Base Conversion</h2>
             </div>
             <div class="body-text lesson">
-                <p>Replace this section using verified textbook pages and instructor notes.</p>
+                <p><strong>Intuition first.</strong> In any base $r$, each digit position has a <em>weight</em> that is a power of $r$. Moving one place to the left multiplies the weight by $r$; moving one place to the right divides it by $r$.</p>
+                <p>So a number is just a sum: each digit times the weight of its seat. Binary uses $r = 2$ with digits 0 and 1, octal uses $r = 8$ with digits 0 to 7, and hexadecimal uses $r = 16$ with digits 0 to 9 and A to F (A means ten, F means fifteen).</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 210" role="img" aria-label="Place values of the binary number 1011.01">
+                        <defs><marker id="v1-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker></defs>
+                        <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Binary number 1 0 1 1 . 0 1</text>
+                        <g font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">
+                            <rect x="60" y="45" width="70" height="52" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="95" y="80">1</text>
+                            <rect x="140" y="45" width="70" height="52" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="175" y="80">0</text>
+                            <rect x="220" y="45" width="70" height="52" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="255" y="80">1</text>
+                            <rect x="300" y="45" width="70" height="52" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="335" y="80">1</text>
+                            <circle cx="390" cy="88" r="5" fill="#ef4444"/>
+                            <rect x="410" y="45" width="70" height="52" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="445" y="80">0</text>
+                            <rect x="490" y="45" width="70" height="52" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="525" y="80">1</text>
+                        </g>
+                        <g font-size="13" text-anchor="middle" fill="currentColor">
+                            <text x="95" y="122">weight 8</text><text x="175" y="122">weight 4</text><text x="255" y="122">weight 2</text><text x="335" y="122">weight 1</text>
+                            <text x="445" y="122">weight 0.5</text><text x="525" y="122">weight 0.25</text>
+                        </g>
+                        <line x1="560" y1="150" x2="70" y2="150" stroke="#3b82f6" stroke-width="2" marker-end="url(#v1-arr1)"/>
+                        <text x="320" y="170" text-anchor="middle" font-size="12.5" fill="currentColor">each step to the left doubles the weight</text>
+                        <text x="320" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">8 + 0 + 2 + 1 + 0 + 0.25 = 11.25 in decimal</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Integer positions (positive powers)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Fraction positions (negative powers)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Radix point</span>
+                    </div>
+                    <p class="svg-caption">Every seat has a weight that is a power of the base; add digit times weight to get the decimal value.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Definition: Value of a Base-r Number</div>
+                    <p>A number with integer digits $a_{n-1} \dots a_0$ and fraction digits $a_{-1} \dots a_{-m}$ in base $r$ has the decimal value:</p>
+                    $$N = \sum_{i=-m}^{n-1} a_i \, r^{i}, \quad 0 \le a_i \le r-1$$
+                    <p>Conversion from decimal to base $r$ uses two separate procedures: repeated <strong>division</strong> by $r$ for the integer part (remainders read bottom-up), and repeated <strong>multiplication</strong> by $r$ for the fraction part (integer carries read top-down).</p>
+                    <span class="source-tag">Syllabus Week 1 &bull; Lectures L1–L3 (Weighted systems &amp; base conversions)</span>
+                </div>
+
+                <div class="example" id="v1-ex-1">
+                    <div class="block-title">Example: Convert 156.625 (decimal) to Binary, Octal and Hex</div>
+                    <div class="problem">Convert $156.625_{10}$ into base 2, then use grouping to get base 8 and base 16.</div>
+                    <div class="step"><strong>Step 1: Integer part by repeated division by 2.</strong> Write each remainder as you go.
+                    $$156 \to 78\,r0 \to 39\,r0 \to 19\,r1 \to 9\,r1 \to 4\,r1 \to 2\,r0 \to 1\,r0 \to 0\,r1$$</div>
+                    <div class="step"><strong>Step 2: Read the remainders from the LAST one up to the first.</strong> The last remainder is the most significant bit.
+                    $$156_{10} = 10011100_2$$</div>
+                    <div class="step"><strong>Step 3: Fraction part by repeated multiplication by 2.</strong> Keep the integer part of each product as the next bit.
+                    $$0.625 \times 2 = 1.25 \to 1, \quad 0.25 \times 2 = 0.5 \to 0, \quad 0.5 \times 2 = 1.0 \to 1$$</div>
+                    <div class="step"><strong>Step 4: Group bits around the point.</strong> Groups of 3 give octal and groups of 4 give hex; always group <em>outward from the point</em> and pad with zeros.
+                    $$\underbrace{010}_{2}\,\underbrace{011}_{3}\,\underbrace{100}_{4}.\underbrace{101}_{5}$$
+                    $$\underbrace{1001}_{9}\,\underbrace{1100}_{C}.\underbrace{1010}_{A}$$</div>
+                    <div class="step"><strong>Step 5: Verify.</strong> Check the octal answer by expanding the weights.
+                    $$2(64) + 3(8) + 4 + 5/8 = 156.625 \checkmark$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$156.625_{10} = 10011100.101_2 = 234.5_8 = 9C.A_{16}$$</div>
+                    <span class="source-tag">Practice problem in the style of Major 1 conversion questions</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Division Peels Off the Lowest Digit</div>
+                    <p>Dividing by 2 asks "is the number even or odd?" The remainder is exactly the 1's-place bit, and the quotient is the number with that bit removed and every other bit shifted one seat right.</p>
+                    <p>Repeat, and you peel bits off from the right end. That is why the first remainder is the least significant bit and you must read upward.</p>
+                    <p>Multiplying a fraction by 2 does the opposite: it shifts the first fraction bit across the point into the integer place, where you can read it off.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>What is the decimal value of $2D_{16}$?</p>
+                    <div class="options">
+                        <div>(A) 45</div>
+                        <div>(B) 29</div>
+                        <div>(C) 43</div>
+                        <div>(D) 213</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (A).</strong> The 2 sits in the sixteens seat and D means thirteen, so $2(16) + 13 = 45$.</p>
+                        </div>
+                    </details>
+                </div>
             </div>
         </div>
 
+        <!-- SECTION 2 -->
+        <div class="section-card concept-card" id="v1-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Unsigned Binary &amp; Hexadecimal Arithmetic</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Column addition works exactly like grade-school addition. The only change is <em>when</em> you carry: in base $r$ you carry as soon as a column sum reaches $r$.</p>
+                <p>In binary, $1 + 1 = 10_2$ (write 0, carry 1) and $1 + 1 + 1 = 11_2$ (write 1, carry 1). In hex, a column that adds up to 16 or more writes (sum minus 16) and carries 1.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Column-by-column hex addition of 3A7 plus 2F9">
+                        <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Hex addition 3A7 + 2F9, one column at a time</text>
+                        <g font-family="ui-monospace, monospace" font-size="24" text-anchor="middle" fill="currentColor">
+                            <text x="250" y="70" font-size="14" fill="#ef4444">1</text><text x="330" y="70" font-size="14" fill="#ef4444">1</text>
+                            <text x="250" y="102">3</text><text x="330" y="102">A</text><text x="410" y="102">7</text>
+                            <text x="180" y="138">+</text><text x="250" y="138">2</text><text x="330" y="138">F</text><text x="410" y="138">9</text>
+                            <line x1="160" y1="152" x2="440" y2="152" stroke="currentColor" stroke-width="2"/>
+                            <text x="250" y="184" fill="#10b981" font-weight="700">6</text><text x="330" y="184" fill="#10b981" font-weight="700">A</text><text x="410" y="184" fill="#10b981" font-weight="700">0</text>
+                        </g>
+                        <g font-size="12" fill="currentColor">
+                            <text x="460" y="80">col 0: 7 + 9 = 16, write 0 carry 1</text>
+                            <text x="460" y="110">col 1: 10 + 15 + 1 = 26, write A carry 1</text>
+                            <text x="460" y="140">col 2: 3 + 2 + 1 = 6</text>
+                        </g>
+                        <text x="320" y="212" text-anchor="middle" font-size="13" fill="currentColor">check: 935 + 761 = 1696 = 6A0 in hex</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Carry into next column</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Result digit</span>
+                    </div>
+                    <p class="svg-caption">A column that reaches sixteen or more writes the excess and sends a carry of one to the left.</p>
+                </div>
+
+                <div class="example" id="v1-ex-2">
+                    <div class="block-title">Example: Binary Add, Subtract and Multiply</div>
+                    <div class="problem">Compute $1011_2 + 0110_2$, then $1100_2 - 0101_2$, then $101_2 \times 11_2$.</div>
+                    <div class="step"><strong>Step 1: Add right to left.</strong> Columns: $1+0=1$, $1+1=10$ (0 carry 1), $0+1+1=10$ (0 carry 1), $1+0+1=10$ (0 carry 1), and the last carry drops down.
+                    $$1011_2 + 0110_2 = 10001_2 \quad (11 + 6 = 17)$$</div>
+                    <div class="step"><strong>Step 2: Subtract with borrows.</strong> When the top bit is 0 and the bottom is 1, borrow 1 from the left; the borrowed 1 is worth 2 in this column.
+                    $$1100_2 - 0101_2 = 0111_2 \quad (12 - 5 = 7)$$</div>
+                    <div class="step"><strong>Step 3: Multiply with shifted partial products.</strong> Each 1 in the multiplier copies the multiplicand, shifted left; then add the copies.
+                    $$101_2 \times 11_2 = 101 + 1010 = 1111_2 \quad (5 \times 3 = 15)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$10001_2, \quad 0111_2, \quad 1111_2$$</div>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L4 (Binary &amp; hex arithmetic)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Carry When a Column Reaches the Base</div>
+                    <p>A column's seat can only hold digits from 0 to $r-1$. A sum of $r$ in one seat is exactly the same as 1 in the next seat up, because the next seat is worth $r$ times more.</p>
+                    <p>So the carry is not a trick; it is just rewriting the same amount using the bigger seat.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-card concept-card" id="v1-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Binary Codes: BCD, Excess-3, Gray, ASCII &amp; Parity</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A <em>code</em> is an agreed lookup table between symbols and bit patterns. It is not the same thing as converting the number to binary.</p>
+                <p>BCD (8421) encodes <em>each decimal digit separately</em> in 4 bits, so 13 becomes 0001 0011, not 1101. Excess-3 adds 3 to each digit before encoding, Gray code changes exactly one bit between neighbours, and ASCII gives each character a 7-bit pattern.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Decimal 395 encoded in pure binary, BCD and Excess-3, plus a parity bit example">
+                        <text x="320" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Same number 395, three different bit patterns</text>
+                        <g font-family="ui-monospace, monospace" font-size="15" fill="currentColor">
+                            <text x="30" y="60">Pure binary</text><text x="200" y="60">1 1000 1011  (9 bits)</text>
+                            <text x="30" y="100">BCD 8421</text>
+                            <rect x="196" y="82" width="64" height="26" rx="5" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="204" y="100">0011</text>
+                            <rect x="270" y="82" width="64" height="26" rx="5" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="278" y="100">1001</text>
+                            <rect x="344" y="82" width="64" height="26" rx="5" fill="none" stroke="#3b82f6" stroke-width="2"/><text x="352" y="100">0101</text>
+                            <text x="420" y="100">digits 3 | 9 | 5</text>
+                            <text x="30" y="140">Excess-3</text>
+                            <rect x="196" y="122" width="64" height="26" rx="5" fill="none" stroke="#10b981" stroke-width="2"/><text x="204" y="140">0110</text>
+                            <rect x="270" y="122" width="64" height="26" rx="5" fill="none" stroke="#10b981" stroke-width="2"/><text x="278" y="140">1100</text>
+                            <rect x="344" y="122" width="64" height="26" rx="5" fill="none" stroke="#10b981" stroke-width="2"/><text x="352" y="140">1000</text>
+                            <text x="420" y="140">digits plus 3: 6 | 12 | 8</text>
+                            <text x="30" y="190">Even parity</text><text x="200" y="190">data 1000001</text>
+                            <rect x="330" y="172" width="26" height="26" rx="5" fill="none" stroke="#ef4444" stroke-width="2"/><text x="337" y="190">0</text>
+                            <text x="370" y="190">two 1s already, so parity 0</text>
+                            <text x="30" y="230">Odd parity</text><text x="200" y="230">data 1000001</text>
+                            <rect x="330" y="212" width="26" height="26" rx="5" fill="none" stroke="#ef4444" stroke-width="2"/><text x="337" y="230">1</text>
+                            <text x="370" y="230">make the total count odd</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>BCD digit group</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Excess-3 digit group</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Parity bit</span>
+                    </div>
+                    <p class="svg-caption">Codes work digit by digit or character by character, so they need more bits than pure binary.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Rules: BCD Correction, Gray Code and Parity</div>
+                    <p><strong>BCD addition:</strong> add the 4-bit digit groups in binary; if a group's sum is greater than 9 <em>or</em> produces a carry out, add $0110_2$ (six) to that group and pass the carry to the next digit.</p>
+                    <p><strong>Binary to Gray:</strong> keep the MSB, then each next Gray bit is the XOR of neighbouring binary bits.</p>
+                    $$g_{n-1} = b_{n-1}, \quad g_i = b_{i+1} \oplus b_i$$
+                    <p><strong>Parity:</strong> an even-parity bit makes the total count of 1s (data plus parity) even; an odd-parity bit makes it odd. A single flipped bit is detected, but two flipped bits are not.</p>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L5 (BCD, Excess-3, ASCII, parity)</span>
+                </div>
+
+                <div class="example" id="v1-ex-3">
+                    <div class="block-title">Example: BCD Addition with the +6 Correction</div>
+                    <div class="problem">Add $8 + 5$ in BCD.</div>
+                    <div class="step"><strong>Step 1: Add the 4-bit groups in plain binary.</strong>
+                    $$1000 + 0101 = 1101$$</div>
+                    <div class="step"><strong>Step 2: Is the result a legal BCD digit?</strong> $1101_2$ is thirteen, which is greater than 9, so it is not a decimal digit.</div>
+                    <div class="step"><strong>Step 3: Add six to skip the six unused codes 1010 to 1111.</strong>
+                    $$1101 + 0110 = 1\,0011$$</div>
+                    <div class="step"><strong>Step 4: Read the result digit by digit.</strong> The carry becomes the tens digit 0001 and the group 0011 is the units digit 3.</div>
+                    <div class="answer"><strong>Answer:</strong> $$8 + 5 = 0001\;0011_{BCD} = 13$$</div>
+                    <span class="source-tag">Practice problem in the style of Major 1 code questions</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Adding Six Skips the Unused Patterns</div>
+                    <p>Four bits can count to 15, but BCD only uses 0 to 9, so six patterns are wasted. Binary addition does not know that, so when it lands in the wasted zone (or jumps past it with a carry) we add those six missing steps ourselves.</p>
+                    <p>After the +6, the 4-bit group wraps around exactly like a decimal digit wrapping from 9 back to 0.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>Which of these 4-bit groups can <strong>never</strong> appear in a valid BCD number?</p>
+                    <div class="options">
+                        <div>(A) 1001</div>
+                        <div>(B) 0000</div>
+                        <div>(C) 1010</div>
+                        <div>(D) 0111</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> 1010 is ten, and a single BCD digit only ranges from 0 (0000) to 9 (1001).</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAB -->
+        <div class="section-card concept-card" id="v1-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Base &amp; Code Converter</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Type a number such as 156.625 and watch all four bases update together. Then look at the BCD, Excess-3, Gray and parity rows and compare them with your hand work above.</p>
+                <p>Try 0.1 in decimal: you will see the binary fraction repeat forever, which is why some decimal fractions can never be stored exactly.</p>
+                <div class="coe-widget-card" data-widget="base-converter" data-title="Base &amp; Code Converter (Dec / Bin / Oct / Hex + BCD, XS-3, Gray, Parity)"></div>
+            </div>
+        </div>
+
+        <!-- FORMULAS -->
         <div class="section-card concept-card" id="v1-formulas">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Master Formulas</span>
@@ -60,32 +302,105 @@
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Master Formula Box</div>
-                    <p>Add full self-contained theorem and formula statements here.</p>
+                    <div class="block-title">Ranges and Digit Counts</div>
+                    <p>An $n$-bit unsigned binary number covers:</p>
+                    $$0 \le N \le 2^{n} - 1$$
+                    <p>The number of bits needed for a value $N$ is the smallest $n$ with $2^n > N$. One hex digit equals exactly 4 bits and one octal digit equals exactly 3 bits.</p>
+                    $$n_{\min} = \lceil \log_2 (N + 1) \rceil$$
+                    <span class="source-tag">Syllabus Week 1 &bull; Lecture L1</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Conversion Toolkit</div>
+                    <p><strong>Base r to decimal:</strong> sum of digit times power of $r$. <strong>Decimal to base r:</strong> divide the integer part (read remainders upward), multiply the fraction part (read carries downward).</p>
+                    <p><strong>Binary to octal or hex:</strong> group 3 or 4 bits outward from the radix point, padding with zeros at the far left and far right. <strong>Octal to hex:</strong> go through binary.</p>
+                    <span class="source-tag">Syllabus Week 1 &bull; Lectures L2–L3</span>
                 </div>
             </div>
         </div>
 
+        <!-- TRAPS -->
         <div class="section-card concept-card" id="v1-traps">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-pitfall">Exam Traps</span>
                 <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Reading division remainders top-down: 156 gives 00111001.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>The first remainder is the LSB, so read bottom-up: 10011100.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Grouping the fraction 0.101 from the right as 0.0101 for hex.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Fraction groups start at the point and pad on the right: 0.1010 is hex A.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Writing 13 in BCD as 1101 (that is pure binary).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>BCD encodes each digit: 13 is 0001 0011.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Forgetting the +6 correction when a BCD group sum carries out (for example 9 + 9 = 1 0010).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>A carry out also triggers +6: 0010 + 0110 = 1000, giving 1 8 = 18.</div>
+                </div>
             </div>
         </div>
 
+        <!-- WORKED EXAMPLES -->
         <div class="section-card question-card" id="v1-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
             </div>
             <div class="body-text lesson">
-                <p>Add structured .example blocks here.</p>
+                <div class="example" id="v1-ex-4">
+                    <div class="block-title">Example: Hex Fraction to Decimal</div>
+                    <div class="problem">Convert $3A.C_{16}$ to decimal.</div>
+                    <div class="step"><strong>Step 1: Write each digit with its weight.</strong> A is ten and C is twelve.
+                    $$3 \cdot 16^1 + 10 \cdot 16^0 + 12 \cdot 16^{-1}$$</div>
+                    <div class="step"><strong>Step 2: Evaluate each term.</strong>
+                    $$48 + 10 + 0.75$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$3A.C_{16} = 58.75_{10}$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v1-ex-5">
+                    <div class="block-title">Example: Find the Unknown Base</div>
+                    <div class="problem">Find the base $r$ for which the addition $25_r + 13_r = 41_r$ is correct.</div>
+                    <div class="step"><strong>Step 1: Expand every number with base r.</strong>
+                    $$(2r + 5) + (r + 3) = 4r + 1$$</div>
+                    <div class="step"><strong>Step 2: Solve the linear equation.</strong>
+                    $$3r + 8 = 4r + 1 \;\Rightarrow\; r = 7$$</div>
+                    <div class="step"><strong>Step 3: Check that every digit is legal in base 7.</strong> The largest digit used is 5, which is less than 7. In decimal: $19 + 10 = 29$ and $41_7 = 28 + 1 = 29$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$r = 7$$</div>
+                    <span class="source-tag">Practice problem (classic Major 1 unknown-base question)</span>
+                </div>
+
+                <div class="example" id="v1-ex-6">
+                    <div class="block-title">Example: Two-Digit BCD Addition</div>
+                    <div class="problem">Add $47 + 38$ in BCD and show every correction.</div>
+                    <div class="step"><strong>Step 1: Units digits.</strong> $0111 + 1000 = 1111$, which is fifteen, greater than 9.
+                    $$1111 + 0110 = 1\,0101 \;\Rightarrow\; \text{digit } 5, \text{ carry } 1$$</div>
+                    <div class="step"><strong>Step 2: Tens digits plus the carry.</strong>
+                    $$0100 + 0011 + 1 = 1000 \;(8 \le 9, \text{ no correction})$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$47 + 38 = 1000\;0101_{BCD} = 85$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v1-ex-7">
+                    <div class="block-title">Example: Bits Needed and Fast Regrouping</div>
+                    <div class="problem">How many bits are needed to store $1000_{10}$ unsigned? Give its binary, octal and hex forms.</div>
+                    <div class="step"><strong>Step 1: Find the smallest power of two above 1000.</strong> $2^9 = 512$ is too small and $2^{10} = 1024$ is enough, so 10 bits are needed.</div>
+                    <div class="step"><strong>Step 2: Build the binary pattern from the weights.</strong>
+                    $$1000 = 512 + 256 + 128 + 64 + 32 + 8 = 1111101000_2$$</div>
+                    <div class="step"><strong>Step 3: Regroup from the right.</strong>
+                    $$1\,111\,101\,000_2 = 1750_8$$
+                    $$11\,1110\,1000_2 = 3E8_{16}$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$10 \text{ bits}: \; 1111101000_2 = 1750_8 = 3E8_{16}$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
             </div>
         </div>
 
+        <!-- SUMMARY -->
         <div class="section-card exam-five-box" id="v1-summary">
             <div class="card-header rule-header">
                 <span class="tag-pill tag-rule">One-Screen Summary</span>
@@ -93,7 +408,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Key takeaway 1</li>
+                    <li>Value = sum of digit times power of the base; this one idea converts any base to decimal.</li>
+                    <li>Decimal to base r: divide the integer part (read remainders upward) and multiply the fraction part (read carries downward).</li>
+                    <li>Binary to octal or hex: group 3 or 4 bits outward from the point, padding zeros at the ends.</li>
+                    <li>BCD is per-digit; add 0110 whenever a group exceeds 9 or carries out.</li>
+                    <li>Parity counts the parity bit itself; Gray code changes one bit at a time using XOR of neighbours.</li>
                 </ol>
             </div>
         </div>

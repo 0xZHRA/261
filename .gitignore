@@ -22,3 +22,6 @@ Thumbs.db
 page_07.png
 submission_page.html
 react_props.json
+
+# Scan-mode previews of the Major 2 figures (check locally, never commit)
+figures/major2/_preview/
