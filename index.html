@@ -11143,10 +11143,12 @@ function handleYouTubePostMessage(e) {
 
 window.addEventListener("message", handleYouTubePostMessage);
 window.addEventListener("pagehide", () => {
+    savePortalStateImmediate();
     flushActiveVideoProgress(false);
     stopAllLessonVideos(null);
 });
 window.addEventListener("beforeunload", () => {
+    savePortalStateImmediate();
     flushActiveVideoProgress(false);
 });
 document.addEventListener("visibilitychange", () => {
