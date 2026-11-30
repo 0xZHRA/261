@@ -1,0 +1,101 @@
+<section class="topic-page-unit topic-page" id="page-v13" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch13</div>
+        <h1 class="page-title">Ch13. Verilog Part 3 — Sequential, FSM, Registers &amp; Counters</h1>
+        <p class="page-desc">Weeks 14–15 — Non-Blocking `&lt;=` vs `=`, Sync/Async Reset D-FFs, FSM Encoding &amp; Counters in Verilog</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v13-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v13-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v13-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch13. Verilog Part 3 — Sequential, FSM, Registers &amp; Counters</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v13-vtab-0" class="lv-tab-btn active" data-title="L38: Verilog Pt.3 — Latches, D-FFs Sync/Async &amp; FSMs" onclick="selectLessonVideo(this, 'fVMjPRhmb_Y', 0, 'v13-vm-0')">Video 1: L38: Verilog Pt.3 — Latches, D-FFs Sync/Async &amp; FSMs (45:27)</button><button type="button" id="v13-vtab-1" class="lv-tab-btn" data-title="L39: Verilog Pt.3 — Parallel Register, Shift Reg &amp; Counters" onclick="selectLessonVideo(this, 'VM1P385gjiI', 0, 'v13-vm-1')">Video 2: L39: Verilog Pt.3 — Parallel Register, Shift Reg &amp; Counters (17:00)</button><button type="button" id="v13-vtab-2" class="lv-tab-btn" data-title="L40: Comprehensive Final Review — Mealy FSM Synthesis" onclick="selectLessonVideo(this, 'F_hYCdBd_eM', 0, 'v13-vm-2')">Video 3: L40: Comprehensive Final Review — Mealy FSM Synthesis (48:54)</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'fVMjPRhmb_Y', 0)" aria-label="Play L38: Verilog Pt.3 — Latches, D-FFs Sync/Async &amp; FSMs">
+                    <img src="https://img.youtube.com/vi/fVMjPRhmb_Y/hqdefault.jpg" alt="L38: Verilog Pt.3 — Latches, D-FFs Sync/Async &amp; FSMs" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v13-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L38: Verilog Pt.3 — Latches, D-FFs Sync/Async &amp; FSMs</strong> (45:27) &mdash; Edge-triggered always blocks, blocking vs non-blocking assignments, resets, and Mealy/Moore FSM coding.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=fVMjPRhmb_Y" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v13-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L39: Verilog Pt.3 — Parallel Register, Shift Reg &amp; Counters</strong> (17:00) &mdash; Behavioral Verilog modeling of parallel registers, shift registers, and up/down counters.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=VM1P385gjiI" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v13-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L40: Comprehensive Final Review — Mealy FSM Synthesis</strong> (48:54) &mdash; End-to-end final review synthesizing Mealy FSMs from specification to Verilog.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=F_hYCdBd_eM" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v13-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Replace this section using verified textbook pages and instructor notes.</p>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v13-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch13 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Master Formula Box</div>
+                    <p>Add full self-contained theorem and formula statements here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v13-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v13-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add structured .example blocks here.</p>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v13-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Key takeaway 1</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

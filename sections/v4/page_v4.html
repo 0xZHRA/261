@@ -1,0 +1,101 @@
+<section class="topic-page-unit topic-page" id="page-v4" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch04</div>
+        <h1 class="page-title">Ch4. Gate Timing, Universal Gates &amp; XOR/Parity</h1>
+        <p class="page-desc">Week 4 — Propagation Delay, Hazards, Tri-State Buffers, Universal NAND/NOR &amp; XOR/XNOR Parity Trees</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v4-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v4-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch4. Gate Timing, Universal Gates &amp; XOR/Parity</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v4-vtab-0" class="lv-tab-btn active" data-title="L10: Propagation Delay &amp; Timing Diagrams" onclick="selectLessonVideo(this, 'eiNIfxmXAys', 0, 'v4-vm-0')">Video 1: L10: Propagation Delay &amp; Timing Diagrams</button><button type="button" id="v4-vtab-1" class="lv-tab-btn" data-title="L16: Universal NAND/NOR 2-Level &amp; Multilevel" onclick="selectLessonVideo(this, '2hvbQ-QkYvk', 0, 'v4-vm-1')">Video 2: L16: Universal NAND/NOR 2-Level &amp; Multilevel</button><button type="button" id="v4-vtab-2" class="lv-tab-btn" data-title="L17: XOR/XNOR, Odd/Even Functions &amp; Parity" onclick="selectLessonVideo(this, 'hBY3H3d2vEk', 0, 'v4-vm-2')">Video 3: L17: XOR/XNOR, Odd/Even Functions &amp; Parity</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'eiNIfxmXAys', 0)" aria-label="Play L10: Propagation Delay &amp; Timing Diagrams">
+                    <img src="https://img.youtube.com/vi/eiNIfxmXAys/hqdefault.jpg" alt="L10: Propagation Delay &amp; Timing Diagrams" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v4-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L10: Propagation Delay &amp; Timing Diagrams</strong> &mdash; Gate propagation delays, signal skew, and physical gate timing behavior.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=eiNIfxmXAys" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v4-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L16: Universal NAND/NOR 2-Level &amp; Multilevel</strong> &mdash; Implementing arbitrary logic using only NAND or only NOR gates (2-level and multilevel bubble pushing).</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=2hvbQ-QkYvk" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v4-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L17: XOR/XNOR, Odd/Even Functions &amp; Parity</strong> &mdash; XOR/XNOR properties, odd/even functions, and parity generation and checking.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=hBY3H3d2vEk" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v4-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Replace this section using verified textbook pages and instructor notes.</p>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch04 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Master Formula Box</div>
+                    <p>Add full self-contained theorem and formula statements here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v4-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add structured .example blocks here.</p>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v4-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Key takeaway 1</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

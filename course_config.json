@@ -1,0 +1,632 @@
+{
+  "course_code": "COE 202",
+  "course_title": "Digital Logic Design",
+  "exam_badge": "COMPREHENSIVE",
+  "exam_subtitle": "Full Syllabus + Exam Bank + Major 2 Review",
+  "storage_prefix": "coe202_portal",
+  "bank_js_file": "course_bank.js",
+  "bank_json_file": "course_bank.json",
+  "bank_version": "coe202_t261",
+  "kv_base_url": "",
+  "auth_enabled": false,
+  "topics": [
+    {
+      "vid": "v1",
+      "section": "Ch01",
+      "short_title": "1. Ch1 Number Systems",
+      "title": "Ch1. Number Systems, Arithmetic & Binary Codes",
+      "subtitle": "Weeks 1–2 — Weighted Systems, Base Conversions, Unsigned Arithmetic, BCD, Excess-3, ASCII & Parity",
+      "chapter_group": "M1",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L1: Intro & Weighted Number Systems",
+          "video_id": "TjVBJxnch9g",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Course introduction and positional weighted number systems (decimal, binary, octal, hexadecimal).",
+          "timestamps": []
+        },
+        {
+          "title": "L2: Number Systems & Base Conversions Pt.1",
+          "video_id": "bJHJQROELDw",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Integer and fractional conversions between decimal, binary, octal, and hexadecimal.",
+          "timestamps": []
+        },
+        {
+          "title": "L3: Number Base Conversions Pt.2",
+          "video_id": "wtfh9EbMVSU",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Direct binary-octal-hex grouping and fractional conversion precision.",
+          "timestamps": []
+        },
+        {
+          "title": "L4: Binary & Hex Arithmetic Pt.1",
+          "video_id": "JRzJrvIh4uc",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Binary and hexadecimal addition, subtraction, and multiplication.",
+          "timestamps": []
+        },
+        {
+          "title": "L5: Arithmetic, BCD, Excess-3, ASCII & Parity",
+          "video_id": "ZamV94fEfDw",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Binary codes (BCD 8421, Excess-3, Gray, ASCII) and error-detection parity bits.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v2",
+      "section": "Ch02",
+      "short_title": "2. Ch2 Boolean Algebra",
+      "title": "Ch2. Binary Logic & Boolean Algebra",
+      "subtitle": "Week 2 — Logic Gates, Truth Tables, Boolean Axioms, Duality, DeMorgan's Laws & Algebraic Simplification",
+      "chapter_group": "M1",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L6: Binary Logic, Gates & Truth Tables",
+          "video_id": "wfl1xeczV48",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Fundamental logic operations (AND, OR, NOT), truth tables, and gate timing waveforms.",
+          "timestamps": []
+        },
+        {
+          "title": "L7.1: Boolean Algebra, Duality & DeMorgan's",
+          "video_id": "MMATG4-YTB4",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Boolean postulates, theorems, principle of duality, and DeMorgan's theorem.",
+          "timestamps": []
+        },
+        {
+          "title": "L7.2: Algebraic Manipulation Pt.1",
+          "video_id": "sx6aEuvwPO8",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Simplifying Boolean expressions and finding complements algebraically.",
+          "timestamps": []
+        },
+        {
+          "title": "L8: Algebraic Manipulation Pt.2",
+          "video_id": "8SNMbrRcskQ",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Consensus theorem, absorption, and multi-step Boolean simplification practice.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v3",
+      "section": "Ch03",
+      "short_title": "3. Ch3 Canonical Forms",
+      "title": "Ch3. Canonical & Standard Forms",
+      "subtitle": "Week 3 — Minterms, Maxterms, Sum of Minterms, Product of Maxterms, SOP, POS & 2-Level Implementations",
+      "chapter_group": "M1",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L9: Canonical Forms, Minterms & Maxterms",
+          "video_id": "w1cmCSgzyoM",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Minterms, maxterms, canonical sum-of-minterms and product-of-maxterms representations.",
+          "timestamps": []
+        },
+        {
+          "title": "L10: Truth Tables to SOP/POS & 2-Level Gates",
+          "video_id": "eiNIfxmXAys",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Converting between canonical forms, standard SOP/POS, and two-level gate circuits.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v4",
+      "section": "Ch04",
+      "short_title": "4. Ch4 Timing & Other Gates",
+      "title": "Ch4. Gate Timing, Universal Gates & XOR/Parity",
+      "subtitle": "Week 4 — Propagation Delay, Hazards, Tri-State Buffers, Universal NAND/NOR & XOR/XNOR Parity Trees",
+      "chapter_group": "M1",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L10: Propagation Delay & Timing Diagrams",
+          "video_id": "eiNIfxmXAys",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Gate propagation delays, signal skew, and physical gate timing behavior.",
+          "timestamps": []
+        },
+        {
+          "title": "L16: Universal NAND/NOR 2-Level & Multilevel",
+          "video_id": "2hvbQ-QkYvk",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Implementing arbitrary logic using only NAND or only NOR gates (2-level and multilevel bubble pushing).",
+          "timestamps": []
+        },
+        {
+          "title": "L17: XOR/XNOR, Odd/Even Functions & Parity",
+          "video_id": "hBY3H3d2vEk",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "XOR/XNOR properties, odd/even functions, and parity generation and checking.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v5",
+      "section": "Ch05",
+      "short_title": "5. Ch5 Karnaugh Maps",
+      "title": "Ch5. Karnaugh Maps & Don't-Care Simplification",
+      "subtitle": "Week 5 — 2/3/4-Variable K-Maps, Prime & Essential Prime Implicants, POS & Don't-Care Conditions",
+      "chapter_group": "M1",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L12: K-Map Simplification Pt.1 — 2/3/4-Var",
+          "video_id": "cz4dYAa6yB4",
+          "duration": "24:12",
+          "start_sec": 0,
+          "summary": "Gray-code K-map structure and power-of-two grouping for 2, 3, and 4 variables.",
+          "timestamps": []
+        },
+        {
+          "title": "L13: K-Map Simplification Pt.2 — PI & EPI",
+          "video_id": "qqYExtmBESc",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Identifying Prime Implicants (PIs), Essential Prime Implicants (EPIs), and minimal covers.",
+          "timestamps": []
+        },
+        {
+          "title": "L14: K-Map Pt.3 — 4-Var & POS Simplification",
+          "video_id": "W9sDbygk0To",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Grouping 0s to derive minimal Product-of-Sums (POS) expressions from K-maps.",
+          "timestamps": []
+        },
+        {
+          "title": "L15: Don't-Care Conditions & K-Map Minimization",
+          "video_id": "WBo90hmwRSY",
+          "duration": "45:40",
+          "start_sec": 0,
+          "summary": "Leveraging don't-care (X) conditions without forming redundant pure-X groups.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v6",
+      "section": "Ch06",
+      "short_title": "6. Ch6 Verilog Pt.1",
+      "title": "Ch6. Verilog Part 1 — Structural & Dataflow Modeling",
+      "subtitle": "Week 6 — Module Syntax, Gate-Level Primitives, Continuous `assign`, `#delay` Timing & Testbenches",
+      "chapter_group": "M2",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L11: Intro to Verilog Pt.1 — Gate-Level & Assign",
+          "video_id": "LmavBcENjAg",
+          "duration": "45:39",
+          "start_sec": 0,
+          "summary": "Verilog module declarations, ports, wires, structural gate primitives, and continuous assign.",
+          "timestamps": []
+        },
+        {
+          "title": "L11.5: Verilog Delays, Hierarchy & Testbench",
+          "video_id": "VZfA4D6No18",
+          "duration": "48:16",
+          "start_sec": 0,
+          "summary": "Propagation delays (#delay), module instantiation, and writing simulation testbenches.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 53: Downloading, Installing & Using ModelSim",
+          "video_id": "R446mCMBoa4",
+          "duration": "36:59",
+          "start_sec": 0,
+          "summary": "ModelSim setup, compilation, and waveform simulation walkthrough.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v7",
+      "section": "Ch07",
+      "short_title": "7. Ch7 Comb. Design",
+      "title": "Ch7. Combinational Circuit Design Procedure",
+      "subtitle": "Week 7 — Systematic Design Flow, Code Converters (BCD-to-XS3), BCD-to-7-Segment & Iterative Logic",
+      "chapter_group": "M2",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L18: Combinational Design Procedure, Code Converters & 7-Seg",
+          "video_id": "2OCxsgVz1pM",
+          "duration": "45:44",
+          "start_sec": 0,
+          "summary": "Step-by-step combinational design workflow, code conversion, and 7-segment display logic.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v8",
+      "section": "Ch08",
+      "short_title": "8. Ch8 Arithmetic Circuits",
+      "title": "Ch8. Arithmetic Circuits, Signed Numbers & Delay",
+      "subtitle": "Weeks 7–8 — HA/FA, Ripple-Carry & Carry-Lookahead Adders, Comparators, Signed 2's Comp & Overflow",
+      "chapter_group": "M2",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L18: Half/Full Adders & RCA Delay Analysis",
+          "video_id": "2OCxsgVz1pM",
+          "duration": "45:44",
+          "start_sec": 0,
+          "summary": "Half adder, full adder, and ripple-carry adder critical-path delay.",
+          "timestamps": []
+        },
+        {
+          "title": "L19: Magnitude Comparators & Iterative Design Pt.1",
+          "video_id": "h6l-Je3NWXM",
+          "duration": "26:52",
+          "start_sec": 0,
+          "summary": "4-bit magnitude comparator equations and iterative cell architecture.",
+          "timestamps": []
+        },
+        {
+          "title": "L20: Iterative Combinational Design Pt.2",
+          "video_id": "6nH6pMBfmc0",
+          "duration": "48:41",
+          "start_sec": 0,
+          "summary": "Carry-lookahead adder (CLA) speedup and iterative circuit design.",
+          "timestamps": []
+        },
+        {
+          "title": "L21: Signed Numbers SM/1's/2's & Signed Arith",
+          "video_id": "UuFqO6HnwUM",
+          "duration": "48:06",
+          "start_sec": 0,
+          "summary": "Sign-magnitude, 1's complement, 2's complement representations and arithmetic rules.",
+          "timestamps": []
+        },
+        {
+          "title": "L22: Binary Adder-Subtractor & Overflow",
+          "video_id": "vV_t9Z34w6Y",
+          "duration": "47:09",
+          "start_sec": 0,
+          "summary": "Shared adder-subtractor hardware and signed overflow detection (V = Cn ^ Cn-1).",
+          "timestamps": []
+        },
+        {
+          "title": "L23: Arithmetic Design Examples & Contraction",
+          "video_id": "YCbcFNW_B-Q",
+          "duration": "50:48",
+          "start_sec": 0,
+          "summary": "Design by contraction (incrementers, decrementers, constant multipliers) and exam examples.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 45: Final T211 Q1 — Signed Arithmetic",
+          "video_id": "-e3ECmT8L3s",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Old exam walkthrough covering signed binary number arithmetic.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 46: Final T211 Q2 — Adder-Subtractor/Arith",
+          "video_id": "XDBCnDASR4Q",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Old exam problem on binary adder-subtractor and arithmetic circuits.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 47: Final T211 Q3 — Arithmetic Design",
+          "video_id": "R6qJBB0Pdf4",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Old exam problem on combinational arithmetic design.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v9",
+      "section": "Ch09",
+      "short_title": "9. Ch9 MSI Blocks",
+      "title": "Ch9. MSI Functional Blocks — Decoders, Encoders & MUX/DEMUX",
+      "subtitle": "Weeks 9–10 — Decoders, Decoder Trees, Priority Encoders, Multiplexers, Shannon Expansion & DEMUX",
+      "chapter_group": "M2",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L24: Decoders & Hierarchical Decoder Trees",
+          "video_id": "fuJZ7TvuETk",
+          "duration": "44:54",
+          "start_sec": 0,
+          "summary": "Binary decoders, enable inputs, active-low outputs, and building large decoders from smaller ones.",
+          "timestamps": []
+        },
+        {
+          "title": "L25: Function Impl with Decoders & Priority Encoders",
+          "video_id": "XxJEFydC-IY",
+          "duration": "42:01",
+          "start_sec": 0,
+          "summary": "Implementing Boolean functions with decoders + OR/NOR/NAND gates and priority encoders.",
+          "timestamps": []
+        },
+        {
+          "title": "L26: Multiplexers, MUX Trees & Shannon Expansion",
+          "video_id": "FRy4X3LKHUc",
+          "duration": "47:31",
+          "start_sec": 0,
+          "summary": "Multiplexers, MUX tree expansion, and implementing n-variable functions with smaller MUXes.",
+          "timestamps": []
+        },
+        {
+          "title": "L27: Demultiplexers & MSI Design Examples Pt.1",
+          "video_id": "yc_YjEBv_Nc",
+          "duration": "47:41",
+          "start_sec": 0,
+          "summary": "Demultiplexers, decoder equivalence, and combined MSI design problems.",
+          "timestamps": []
+        },
+        {
+          "title": "L28: MSI Design Examples Pt.2",
+          "video_id": "VYZIgxxgF18",
+          "duration": "43:34",
+          "start_sec": 0,
+          "summary": "Advanced MSI functional block design examples.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 44: Problem Session — Functional Blocks & MSI T212",
+          "video_id": "wU34Kd-kbqA",
+          "duration": "33:54",
+          "start_sec": 0,
+          "summary": "Solved MSI problem session from Term 212.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 48: Final T211 Q4 — MSI Design",
+          "video_id": "UEB5qotdZwc",
+          "duration": "",
+          "start_sec": 0,
+          "summary": "Old exam MSI decoder/MUX design solution.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v10",
+      "section": "Ch10",
+      "short_title": "10. Ch10 Verilog Pt.2",
+      "title": "Ch10. Verilog Part 2 — Behavioral Combinational Modeling",
+      "subtitle": "Weeks 11–13 — Operators, `always @(*)`, `if/else`, `case`, Inferred Latches, MUX, Encoders & ALU",
+      "chapter_group": "Final",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L29.1: Verilog Operators, Always Block & Behavioral Adder",
+          "video_id": "c89Sy0hZrhw",
+          "duration": "47:36",
+          "start_sec": 0,
+          "summary": "Verilog operators, precedence, always @(*) sensitivity, and behavioral combinational circuits.",
+          "timestamps": []
+        },
+        {
+          "title": "L29.2: If/Case, ALU, MUX, Encoders & 7-Segment",
+          "video_id": "TH5bpe28_84",
+          "duration": "38:04",
+          "start_sec": 0,
+          "summary": "Procedural if/else and case statements, avoiding inferred latches, and ALU/7-seg modeling.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v11",
+      "section": "Ch11",
+      "short_title": "11. Ch11 Sequential & FSMs",
+      "title": "Ch11. Sequential Circuits — Latches, FFs, Timing & FSM Design",
+      "subtitle": "Weeks 11–13 — SR/D Latches, Flip-Flops, Setup/Hold & f_max, Analysis, Mealy/Moore & State Reduction",
+      "chapter_group": "Final",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L30: Sequential Circuits — Latches & Flip-Flops",
+          "video_id": "Of4FgsaVli8",
+          "duration": "46:29",
+          "start_sec": 0,
+          "summary": "SR latches, gated D latch, edge-triggered D/JK/T flip-flops, and master-slave behavior.",
+          "timestamps": []
+        },
+        {
+          "title": "L31: Direct Set/Clr, Timing f_max, Seq Analysis & Mealy/Moore",
+          "video_id": "mLGKjrTOWCI",
+          "duration": "1:00:23",
+          "start_sec": 0,
+          "summary": "Asynchronous set/clear, setup/hold timing constraints, f_max, and Mealy vs Moore models.",
+          "timestamps": []
+        },
+        {
+          "title": "L32: Sequential Circuit Analysis & Design Procedure",
+          "video_id": "4p1c3o71PF4",
+          "duration": "50:15",
+          "start_sec": 0,
+          "summary": "Deriving state tables/diagrams from sequential circuits and systematic FSM synthesis.",
+          "timestamps": []
+        },
+        {
+          "title": "L33: Mealy vs Moore Machine Design & Sequence Detectors",
+          "video_id": "cpBMaWnUD0w",
+          "duration": "47:28",
+          "start_sec": 0,
+          "summary": "Designing overlapping/non-overlapping Mealy and Moore sequence detectors.",
+          "timestamps": []
+        },
+        {
+          "title": "L34: Sequential Design Examples — Serial Arith & FSMs",
+          "video_id": "KAnoo7m_wJk",
+          "duration": "56:38",
+          "start_sec": 0,
+          "summary": "Serial adders, state reduction, unused states, and state assignment.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 49: Prob Session 3 Pt.2 — Final T211 Q5-1 Seq Analysis",
+          "video_id": "NcimjDOOLMM",
+          "duration": "7:42",
+          "start_sec": 0,
+          "summary": "Final T211 sequential analysis problem walkthrough.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 50: Prob Session 3 Pt.3 — Final T211 Q5-2a State Table",
+          "video_id": "uEjStJb3MY4",
+          "duration": "6:14",
+          "start_sec": 0,
+          "summary": "Final T211 state table derivation walkthrough.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 51: Prob Session 3 Pt.4 — Final T211 Q5-2b Timing/Behavior",
+          "video_id": "eDCySXv1fw0",
+          "duration": "6:25",
+          "start_sec": 0,
+          "summary": "Final T211 sequential timing waveform analysis.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 52: Prob Session 4 — Final T211 Q6 & Q7 FSM/Counters",
+          "video_id": "OtoaJ6-7-QU",
+          "duration": "12:06",
+          "start_sec": 0,
+          "summary": "Final T211 FSM and counter design problem session.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v12",
+      "section": "Ch12",
+      "short_title": "12. Ch12 Registers & Counters",
+      "title": "Ch12. Registers & Counters",
+      "subtitle": "Weeks 14–15 — Parallel-Load & Universal Shift Registers, Ripple/Synchronous & Modulo-N Counters",
+      "chapter_group": "Final",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L35: Registers, Parallel-Load & Shift Registers",
+          "video_id": "-wjmAhCErdw",
+          "duration": "42:44",
+          "start_sec": 0,
+          "summary": "Parallel registers with load enable, SISO/SIPO/PISO/PIPO shift registers.",
+          "timestamps": []
+        },
+        {
+          "title": "L36: Universal Shift Regs & Ripple/Sync Counters",
+          "video_id": "3okIARxU5H0",
+          "duration": "46:41",
+          "start_sec": 0,
+          "summary": "Bidirectional universal shift registers, ripple counters, and synchronous binary counters.",
+          "timestamps": []
+        },
+        {
+          "title": "L37: Up-Down Counters, Load/Clr & Custom Modulo Counters",
+          "video_id": "ZpMvSYI8Acw",
+          "duration": "49:00",
+          "start_sec": 0,
+          "summary": "Up/down counters, synchronous vs asynchronous clear, and custom modulo-N counter design.",
+          "timestamps": []
+        },
+        {
+          "title": "Video 52: Prob Session 4 — Final T211 Q6 & Q7 Custom Counters",
+          "video_id": "OtoaJ6-7-QU",
+          "duration": "12:06",
+          "start_sec": 0,
+          "summary": "Old exam custom counter design walkthrough.",
+          "timestamps": []
+        }
+      ]
+    },
+    {
+      "vid": "v13",
+      "section": "Ch13",
+      "short_title": "13. Ch13 Verilog Pt.3",
+      "title": "Ch13. Verilog Part 3 — Sequential, FSM, Registers & Counters",
+      "subtitle": "Weeks 14–15 — Non-Blocking `<=` vs `=`, Sync/Async Reset D-FFs, FSM Encoding & Counters in Verilog",
+      "chapter_group": "Final",
+      "question_count": 0,
+      "videos": [
+        {
+          "title": "L38: Verilog Pt.3 — Latches, D-FFs Sync/Async & FSMs",
+          "video_id": "fVMjPRhmb_Y",
+          "duration": "45:27",
+          "start_sec": 0,
+          "summary": "Edge-triggered always blocks, blocking vs non-blocking assignments, resets, and Mealy/Moore FSM coding.",
+          "timestamps": []
+        },
+        {
+          "title": "L39: Verilog Pt.3 — Parallel Register, Shift Reg & Counters",
+          "video_id": "VM1P385gjiI",
+          "duration": "17:00",
+          "start_sec": 0,
+          "summary": "Behavioral Verilog modeling of parallel registers, shift registers, and up/down counters.",
+          "timestamps": []
+        },
+        {
+          "title": "L40: Comprehensive Final Review — Mealy FSM Synthesis",
+          "video_id": "F_hYCdBd_eM",
+          "duration": "48:54",
+          "start_sec": 0,
+          "summary": "End-to-end final review synthesizing Mealy FSMs from specification to Verilog.",
+          "timestamps": []
+        }
+      ]
+    }
+  ],
+  "section_groups": [
+    { "ch": "M1", "label": "Major 1 (W1–5)" },
+    { "ch": "M2", "label": "Major 2 (W6–10)" },
+    { "ch": "Final", "label": "Final (W11–15)" }
+  ],
+  "exam_terms": [
+    { "term": "T261", "group": "recent", "label": "Term 261 Exam 2", "count": 0 },
+    { "term": "T242", "group": "recent", "label": "Term 242 Final", "count": 0 },
+    { "term": "T241", "group": "recent", "label": "Term 241 Final", "count": 0 },
+    { "term": "T232", "group": "mid", "label": "Term 232 Final", "count": 0 },
+    { "term": "T231", "group": "mid", "label": "Term 231 Final", "count": 0 },
+    { "term": "T221", "group": "mid", "label": "Term 221 Exam", "count": 0 },
+    { "term": "T213", "group": "mid", "label": "Term 213 Exam", "count": 0 },
+    { "term": "T201", "group": "mid", "label": "Term 201 Exam", "count": 0 },
+    { "term": "T162", "group": "legacy", "label": "Term 162 Exam", "count": 0 },
+    { "term": "T161", "group": "legacy", "label": "Term 161 Exam", "count": 0 },
+    { "term": "T151", "group": "legacy", "label": "Term 151 Exam", "count": 0 },
+    { "term": "T142", "group": "legacy", "label": "Term 142 Exam", "count": 0 },
+    { "term": "T141", "group": "legacy", "label": "Term 141 Exam", "count": 0 },
+    { "term": "Verilog_L2", "group": "legacy", "label": "Verilog Lecture 2 Old Exams", "count": 0 },
+    { "term": "Practice", "group": "legacy", "label": "Chapter Practice Problems", "count": 0 }
+  ],
+  "term_groups": [
+    { "key": "recent", "label": "T261 / T24x", "terms": ["T261", "T242", "T241"] },
+    { "key": "mid", "label": "T20x–T23x", "terms": ["T232", "T231", "T221", "T213", "T201"] },
+    { "key": "legacy", "label": "Legacy & Practice", "terms": ["T162", "T161", "T151", "T142", "T141", "Verilog_L2", "Practice"] }
+  ]
+}

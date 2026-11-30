@@ -1,0 +1,101 @@
+<section class="topic-page-unit topic-page" id="page-v2" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch02</div>
+        <h1 class="page-title">Ch2. Binary Logic &amp; Boolean Algebra</h1>
+        <p class="page-desc">Week 2 — Logic Gates, Truth Tables, Boolean Axioms, Duality, DeMorgan&#x27;s Laws &amp; Algebraic Simplification</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v2-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-sec-1')">&sect;1 Core Concept</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v2-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch2. Binary Logic &amp; Boolean Algebra</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v2-vtab-0" class="lv-tab-btn active" data-title="L6: Binary Logic, Gates &amp; Truth Tables" onclick="selectLessonVideo(this, 'wfl1xeczV48', 0, 'v2-vm-0')">Video 1: L6: Binary Logic, Gates &amp; Truth Tables</button><button type="button" id="v2-vtab-1" class="lv-tab-btn" data-title="L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s" onclick="selectLessonVideo(this, 'MMATG4-YTB4', 0, 'v2-vm-1')">Video 2: L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s</button><button type="button" id="v2-vtab-2" class="lv-tab-btn" data-title="L7.2: Algebraic Manipulation Pt.1" onclick="selectLessonVideo(this, 'sx6aEuvwPO8', 0, 'v2-vm-2')">Video 3: L7.2: Algebraic Manipulation Pt.1</button><button type="button" id="v2-vtab-3" class="lv-tab-btn" data-title="L8: Algebraic Manipulation Pt.2" onclick="selectLessonVideo(this, '8SNMbrRcskQ', 0, 'v2-vm-3')">Video 4: L8: Algebraic Manipulation Pt.2</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'wfl1xeczV48', 0)" aria-label="Play L6: Binary Logic, Gates &amp; Truth Tables">
+                    <img src="https://img.youtube.com/vi/wfl1xeczV48/hqdefault.jpg" alt="L6: Binary Logic, Gates &amp; Truth Tables" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v2-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L6: Binary Logic, Gates &amp; Truth Tables</strong> &mdash; Fundamental logic operations (AND, OR, NOT), truth tables, and gate timing waveforms.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=wfl1xeczV48" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s</strong> &mdash; Boolean postulates, theorems, principle of duality, and DeMorgan&#x27;s theorem.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=MMATG4-YTB4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L7.2: Algebraic Manipulation Pt.1</strong> &mdash; Simplifying Boolean expressions and finding complements algebraically.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=sx6aEuvwPO8" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-3" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L8: Algebraic Manipulation Pt.2</strong> &mdash; Consensus theorem, absorption, and multi-step Boolean simplification practice.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=8SNMbrRcskQ" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>Replace this starter stub by running the lesson writer agent with prompts/01_LESSON_WRITER_PROMPT.md.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v2-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Core Concept Placeholder</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Replace this section using verified textbook pages and instructor notes.</p>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch02 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Master Formula Box</div>
+                    <p>Add full self-contained theorem and formula statements here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add WRONG vs. RIGHT trap comparison grids here.</p>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v2-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Textbook Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Add structured .example blocks here.</p>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v2-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Key takeaway 1</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
