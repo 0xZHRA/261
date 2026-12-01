@@ -77,62 +77,13 @@ Every decision must serve a struggling KFUPM COE 202 student trying to truly und
 
 ---
 
-## 3. Detailed Current Status Snapshot
+## 3. Current Status
 
-### What Is DONE and Verified
-1. **Milestone M1 (`index.html`, `course_config.json`, `.nojekyll`, `js/interactive_widgets.js`, `sections/v1..v13` scaffolds):**
-   - **Gate Result:** **PASS** (`docs/verification/m1_gate_status.md`, `docs/verification/m1_gate_handoff.md`).
-   - `course_config.json` maps **13 syllabus chapters (`v1..v13`)** and **53 verified YouTube lecture IDs** (`TjVBJxnch9g`, etc. from `COE202_Syllabus.md`).
-   - `index.html` (`423,615` bytes) includes `#scrollProgressBar`, `#btnMajor2` + `#major2View` (`<!-- MAJOR2_REVIEW_INJECT -->` splice point), all 5 themes (`light`, `sepia`, `dark`, `tokyo-night`, `gruvbox-dark`), YouTube single-playback pause + progress persistence (`storage_prefix: "coe202_portal"`), lazy Exam Bank loader, and `isValidTopicId()` bounds clamping (`v1..v13`).
-   - `js/interactive_widgets.js` (`144,424` bytes) implements **all 13 chapter simulators**, adversarially verified (14,284 Quine-McCluskey + Petrick checks, 200 Boolean AST fuzz trials, 0 `NaN`s, 0 console errors, mobile `docW === 390`).
-   - Scaffold files `sections/v1..v13/page_vK.html` and `video_block.html` exist ready for lesson content replacement + `assemble_portal.py`.
-2. **E2E Verification Suite (`tests/e2e/`):**
-   - **57 structured Playwright/unittest cases + 5 playground/syntax checks** (`57/57` passing in `--mock` mode).
-   - `e2e_reviewer_r2` = **APPROVE** (`docs/verification/e2e_reviewer_report.md`).
-   - `e2e_auditor_r2` = **CLEAN** (`docs/verification/e2e_auditor_report.md`).
-   - Only `e2e_challenger_r2` did not finish before quota end (optional to re-run once real portal is built).
-3. **Exhaustive Survey & Chapter Research (`docs/`):**
-   - **Survey:** Complete in `docs/survey/` (`syllabus_mapping.md`, `source_inventory.md`, `major2_inventory.md`, `blueprint_analysis.md`, `env_check.md`).
-   - **Completed Chapter Research Docs:**
-     - `v1`: `docs/research/v1_research.md`
-     - `v2`: `docs/research/v2_analysis.md`
-     - `v3`: `docs/research/v3_research.md`
-     - `v4`: `docs/research/v4_research.md`
-     - `v5`: `docs/research/v5_research.md`
-     - `v8`: `docs/research/v8_architecture_plan.md`
-     - `v9`: `docs/research/v9_research.md`
-     - `v10`: `docs/research/v10_analysis.md`
-     - `M4` helper scripts: `docs/research/m4_extract_scripts/extract_pdfs.py` & `scan_older_finals.py`
+All milestones M1–M6 are **done**: 13 chapter pages (`sections/v1..v13/page_vK.html`, each passing `verify_lesson.py`), the Exam Bank (72 questions, `tools/build_bank.py`), the Major 2 Review (`sections/major2_review.html`, `figures/major2/`), assembly into `index.html` (`tools/assemble.py`), the new "Studio" look (`css/studio.css`, `js/studio.js`, with a New look / classic switch), and the E2E suite (`tests/e2e/`, 57/57 + 5/5). The site is deployed from `main` with GitHub Pages.
 
-### What Remains To Do (M2 → M6 Roadmap)
-1. **M2 (`v1..v5`) Content Authoring:** Write rich, compliant lesson HTML into `sections/v1/page_v1.html` .. `sections/v5/page_v5.html` using `docs/research/v1_research.md`..`v5_research.md` and `docs/research/m2_scope.md`.
-2. **M3 (`v6..v10`) Research & Content Authoring:**
-   - Complete brief source reading for **`v6`** (`04-Verilog 1_3.pdf`, `Introduction to Verilog - Lecture1.ppt`, `coe202_exam2_bank.json` Unit 1) and **`v7`** (`07 - Combinational Circuits Design.pdf`, `Comb_Logic.pdf`, `261-COE202_Guide.pdf` L13).
-   - Author `sections/v6/page_v6.html` .. `sections/v10/page_v10.html` (note `v8`, `v9`, `v10` research docs are already done!).
-3. **M4 (`v11..v13`) Research & Content Authoring:**
-   - Extract/read PDFs for `11 - Sequential Circuits Analysis and Design.pdf`, `12 - Registers and Counters.pdf`, `13 - Introduction to Verilog - Lecture3.pdf`, `06_Lecture_Notes_&_Topic_Summaries\Seq_*.pdf`, `Flip_Flops.pdf`, `registers.pdf`, `counters.pdf`, `rip_counters.pdf`, `more_counter.pdf`, and Finals `T231`–`T242` (you can adapt `docs/research/m4_extract_scripts/*.py`).
-   - Author `sections/v11/page_v11.html` .. `sections/v13/page_v13.html`.
-4. **M5 (Exam Bank + `Major 2 Review`):**
-   - **Exam Bank (`course_bank.js`, `course_bank.json`, `figures/qbank/`):** Harvest and normalize the 111+ solved questions from `C:\Users\acer\Desktop\Studying\COE\coe202_exam2_bank.json`, `coe202_final_bank.json`, `qbank_assets/`, plus Major 1/2/Final/Verilog PDFs into `window.COURSE_BANK = [...]` covering all `v1..v13`. Make sure every `<img src="figures/qbank/...">` exists on disk.
-   - **Major 2 Review (`sections/major2_review.html`, `figures/major2/`):**
-     - Crop `page_08.png`..`page_18.png` from `C:\Users\acer\.gemini\antigravity\brain\25873e5b-14d6-432a-8f1f-ffe9fb5cf2ad\scratch\gradescope_audit\` using the exact percentages in `docs/survey/major2_inventory.md`.
-     - Draw **bold red boxes/circles** (`PIL.ImageDraw`) on the exact error areas verified visually on each crop (`major2_q1a.png`, `major2_q1b.png`, `major2_q2di.png`, `major2_q2d_ii_iii.png`, `major2_q3a.png`, `major2_q3b.png`, `major2_q4a.png`, `major2_q4b.png`, `major2_q5a.png`, `major2_q6.png`). **Inspect every cropped/annotated PNG visually** to guarantee the red box lands on the real error and no PII appears!
-     - Write `sections/major2_review.html` with `#major2Ledger` / summary table, missing-records note, student walkthroughs, `<img src="figures/major2/...">` crops, and step-by-step better solutions.
-5. **M6 (Final Assembly, Full Verification & Live Deploy):**
-   - Run `python C:\Users\acer\Desktop\Automation\Academic\playground\scripts\assemble_portal.py ...` to splice `sections/v1..v13/page_vK.html` into `index.html`. **Important:** Also splice `sections/major2_review.html` cleanly into `<!-- MAJOR2_REVIEW_INJECT -->` inside `#major2View` (don't leave the stub comment!).
-   - Run full verification:
-     - `python C:\Users\acer\Desktop\Automation\Academic\playground\scripts\verify_portal.py --portal index.html` (**without** `--skip-lesson-content`!)
-     - `python C:\Users\acer\Desktop\Automation\Academic\playground\scripts\verify_lesson.py` on every `sections/vK/page_vK.html`
-     - `node C:\Users\acer\Desktop\Automation\Academic\playground\scripts\test_video_progress.js --html index.html`
-     - `node C:\Users\acer\Desktop\Automation\Academic\playground\scripts\cdp_screenshot_audit.js --html index.html --out <temp_dir>` (delete `<temp_dir>` afterward!)
-     - `python tests\e2e\runner.py --portal-dir . --tier all --run-playground-scripts -v`
-   - Commit & push to `0xZHRA/COE202` `main` (author `0xZHRA <95636416+0xZHRA@users.noreply.github.com>`).
-   - Enable GitHub Pages (`gh api -X POST repos/0xZHRA/COE202/pages -f "source[branch]=main" -f "source[path]=/"` if not enabled yet) and verify live URL:
-     - `curl.exe -sI https://0xzhra.github.io/COE202/` -> `HTTP/2 200` (wait for Pages build workflow if 404 initially)
-     - `python tests\e2e\runner.py --url https://0xzhra.github.io/COE202/ --tier all -v`
-   - Delete any temporary working clone outside `C:\Users\acer\Desktop\Automation\Academic`.
+**Only open item:** replace the reconstructed Major 2 images with crops of the real scans on the student's computer (`python tools/major2_figures.py --scans <gradescope_audit> --preview`, check/tune `tools/major2_marks.json`, rerun without `--preview`, then `python tools/assemble.py`).
 
----
+To edit a chapter: change `sections/vK/page_vK.html` (keep its `#vK-video` block), run `verify_lesson.py` on it, then `python tools/assemble.py`.
 
 ## 4. Technical Contracts & Blueprint Rules (CRITICAL DETAILS)
 

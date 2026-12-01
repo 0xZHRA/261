@@ -58,16 +58,17 @@ COE202/
 │   ├── major2/                    # Red-annotated Major 2 answer figures (10)
 │   └── qbank/                     # Exam Bank question figures
 ├── tools/                         # build_bank.py, assemble.py, major2_figures.py (+ major2_marks.json)
+├── css/
+│   └── studio.css                 # New look ("Studio" UI)
 ├── js/
-│   └── interactive_widgets.js     # M1-verified engine for all 13 interactive chapter simulators
+│   ├── interactive_widgets.js     # Engine for all 13 interactive chapter simulators
+│   └── studio.js                  # New look: sidebar, progress, XP/streak, shortcuts
 ├── sections/
-│   ├── v1..v13/                   # Chapter lesson pages (page_vK.html) + lecture video blocks
+│   ├── v1..v13/                   # Chapter lesson pages (page_vK.html, lecture video block included)
 │   └── major2_review.html         # Major 2 Review content (spliced into #major2View)
 ├── tests/
 │   └── e2e/                       # Verified 57-test Playwright/unittest suite + mock_fixture
 └── docs/
     ├── specs/                     # ORIGINAL_REQUEST.md, PROJECT.md, TEST_INFRA.md
-    ├── survey/                    # syllabus_mapping.md, source_inventory.md, major2_inventory.md, env_check.md
-    ├── verification/              # M1 Gate PASS & E2E verification reports
-    └── research/                  # Chapter specs/handoffs (v1..v5, v8..v10) & M4 PDF extraction scripts
+    └── survey/                    # syllabus_mapping.md, source_inventory.md, major2_inventory.md
 ```
