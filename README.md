@@ -20,6 +20,10 @@ Personal, simplified, interactive study and exam-mastery portal for **KFUPM COE 
 
 Every chapter page has: what-you-already-know, 3 core concept cards (intuition, formula box, worked example, "why it works", quick checks), 3–6 inline SVG diagrams, the chapter's interactive widget, master formulas, wrong-vs-right exam traps, graduated worked exam problems, and a 5-point exam summary.
 
+### New look ("Studio" UI) and classic look
+The portal opens in the new look by default: a chapter sidebar with per-chapter progress, an overall progress ring, XP / levels / day streak, an "On this page" rail with reading checkmarks (wide screens), a chapter hero with progress and reading time, labelled lesson blocks (Worked example, Intuition, Key formula, Your turn), a bottom tab bar on phones and a slide-in chapter drawer on tablets. Shortcuts: `[` / `]` previous / next chapter, `F` focus mode, `Esc` closes the drawer.
+The **New look** switch in the top bar flips between the new and the classic look (remembered per device; `?ui=classic` or `?ui=studio` also works). It is a pure CSS/JS layer (`css/studio.css`, `js/studio.js`, no frameworks, no blur effects) on top of the same content, and progress is stored locally under `coe202_portal_studio_v1`.
+
 ### About the Major 2 paper images
 The Gradescope scans (`page_08.png`..`page_18.png`) live only on the student's own computer and were not available to the build machine, so `figures/major2/*.png` are **labelled reconstructions** of each answer region drawn from the Gradescope transcription in `docs/survey/major2_inventory.md`, with red boxes/circles on the exact errors. To replace them with real crops (cover page is never read):
 

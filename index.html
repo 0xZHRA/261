@@ -35,6 +35,18 @@
         document.documentElement.setAttribute('data-scheme', scheme);
         document.documentElement.style.colorScheme = scheme;
     })();
+    /* UI look: "studio" (new, default) or "classic"; ?ui=classic|studio overrides */
+    (function () {
+        var ui = 'studio';
+        try {
+            var q = (new URLSearchParams(window.location.search).get('ui') || '').toLowerCase();
+            var st = (localStorage.getItem('coe202_portal_ui') || '').toLowerCase();
+            var c = q || st;
+            if (c === 'classic' || c === 'studio') ui = c;
+            if (q) localStorage.setItem('coe202_portal_ui', ui);
+        } catch (e) {}
+        document.documentElement.setAttribute('data-ui', ui);
+    })();
     /* Instant Device Auth Gatekeeper Check (auto-passes when AUTH_ENABLED is false) */
     (function () {
         var authEnabled = false;
@@ -58,6 +70,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
 <script src="course_bank.js?v=coe202_t261"></script>
 <script src="js/interactive_widgets.js" defer></script>
+<script src="js/studio.js?v=1" defer></script>
 <style>
 /* ========================================================
    CONTAINER & BORDER CONTAINMENT RULES
@@ -3523,6 +3536,7 @@ div.choice-btn {
 
 .q-figure { display: block; max-width: 100%; max-height: 320px; margin: 12px auto; border-radius: 8px; border: 1px solid var(--border-subtle); background: #fff; padding: 6px; }
 </style>
+<link rel="stylesheet" href="css/studio.css?v=1" />
 </head>
 <body>
 <!-- Device Gatekeeper -->
@@ -3620,6 +3634,11 @@ div.choice-btn {
                 <strong class="profile-name" id="activeProfileLabel">pass</strong>
                 <span class="profile-sync-dot" aria-hidden="true"></span>
                 <span class="profile-sync-status profile-sync-text" id="profileSyncStatus" title="Cross-Device Cloud Sync Status">• synced</span>
+            </button>
+
+            <button type="button" class="ui-toggle" id="uiToggle" role="switch" aria-checked="true" onclick="if (window.toggleStudioUI) toggleStudioUI();" title="Switch between the new and classic look">
+                <span class="ui-toggle-long">New look</span><span class="ui-toggle-short">New</span>
+                <span class="ui-toggle-track" aria-hidden="true"><span class="ui-toggle-knob"></span></span>
             </button>
         </div>
     </div>
