@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Test & audit outputs
+*.log
+_qa_shots*/
+test_report.json
+review_report.json
+audit_report.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Never commit raw full-paper PDFs or cover sheet scans containing PII
+*graded_submission*
+page_07.png
+submission_page.html
+react_props.json
+
+# Scan-mode previews of the Major 2 figures (check locally, never commit)
+figures/major2/_preview/

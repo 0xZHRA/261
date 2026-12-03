@@ -1,0 +1,396 @@
+<section class="topic-page-unit topic-page" id="page-v6" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch06 &bull; MAJOR 2</div>
+        <h1 class="page-title">Ch6. Verilog Part 1 — Structural &amp; Dataflow Modeling</h1>
+        <p class="page-desc">Week 6 — Module Syntax, Gate-Level Primitives, Module Instantiation, Continuous assign, #delay Timing &amp; Testbenches</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v6-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-sec-1')">&sect;1 Module Anatomy</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-sec-2')">&sect;2 Gates &amp; Instantiation</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-sec-3')">&sect;3 assign, #delay &amp; Testbench</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v6-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v6-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch6. Verilog Part 1 — Structural &amp; Dataflow Modeling</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v6-vtab-0" class="lv-tab-btn active" data-title="L11: Intro to Verilog Pt.1 — Gate-Level &amp; Assign" onclick="selectLessonVideo(this, 'LmavBcENjAg', 0, 'v6-vm-0')">Video 1: L11: Intro to Verilog Pt.1 — Gate-Level &amp; Assign (45:39)</button><button type="button" id="v6-vtab-1" class="lv-tab-btn" data-title="L11.5: Verilog Delays, Hierarchy &amp; Testbench" onclick="selectLessonVideo(this, 'VZfA4D6No18', 0, 'v6-vm-1')">Video 2: L11.5: Verilog Delays, Hierarchy &amp; Testbench (48:16)</button><button type="button" id="v6-vtab-2" class="lv-tab-btn" data-title="Video 53: Downloading, Installing &amp; Using ModelSim" onclick="selectLessonVideo(this, 'R446mCMBoa4', 0, 'v6-vm-2')">Video 3: Video 53: Downloading, Installing &amp; Using ModelSim (36:59)</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'LmavBcENjAg', 0)" aria-label="Play L11: Intro to Verilog Pt.1 — Gate-Level &amp; Assign">
+                    <img src="https://img.youtube.com/vi/LmavBcENjAg/hqdefault.jpg" alt="L11: Intro to Verilog Pt.1 — Gate-Level &amp; Assign" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v6-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L11: Intro to Verilog Pt.1 — Gate-Level &amp; Assign</strong> (45:39) &mdash; Verilog module declarations, ports, wires, structural gate primitives, and continuous assign.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=LmavBcENjAg" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v6-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L11.5: Verilog Delays, Hierarchy &amp; Testbench</strong> (48:16) &mdash; Propagation delays (#delay), module instantiation, and writing simulation testbenches.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=VZfA4D6No18" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v6-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>Video 53: Downloading, Installing &amp; Using ModelSim</strong> (36:59) &mdash; ModelSim setup, compilation, and waveform simulation walkthrough.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=R446mCMBoa4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>You can already draw a gate circuit from an expression (Chapters 3 and 4) and you know every gate has a delay. Verilog is simply a precise text way of drawing that same circuit.</p>
+            <p>Important mindset: Verilog <em>describes hardware</em>, it is not a step-by-step program. Every line describes wires and gates that all exist and work at the same time.</p>
+            <p>The lecture notes for this week are short, so this page fills the gaps slowly, and it uses Major 2 Question 1 (the ABS1Bit circuit) as a running example.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v6-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Anatomy of a Verilog Module</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A <code>module</code> is a box with labelled pins. You declare which pins are inputs and outputs, declare any internal wires, and then describe what is inside the box.</p>
+                <p>Every internal connection that is not a port must be declared as a <code>wire</code>. Every statement ends with a semicolon, and the module ends with <code>endmodule</code> (no semicolon).</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="A module drawn as a box with input ports, an internal wire and output ports">
+                        <defs><marker id="v6-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                        <rect x="170" y="30" width="300" height="170" rx="12" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="320" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">module ABS1Bit</text>
+                        <g stroke="currentColor" stroke-width="1.8" fill="none">
+                            <line x1="80" y1="85" x2="170" y2="85" marker-end="url(#v6-arr1)"/><line x1="80" y1="125" x2="170" y2="125" marker-end="url(#v6-arr1)"/><line x1="80" y1="165" x2="170" y2="165" marker-end="url(#v6-arr1)"/>
+                            <line x1="470" y1="105" x2="560" y2="105" marker-end="url(#v6-arr1)"/><line x1="470" y1="155" x2="560" y2="155" marker-end="url(#v6-arr1)"/>
+                        </g>
+                        <path d="M230 125 C 290 125, 300 105, 360 105" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+                        <g font-size="13" fill="currentColor">
+                            <text x="40" y="90">Xi</text><text x="40" y="130">S</text><text x="40" y="170">Fin</text>
+                            <text x="570" y="110">Yi</text><text x="570" y="160">Fout</text>
+                            <text x="275" y="140" fill="#f59e0b">wire w1</text>
+                            <text x="190" y="190" font-size="12">input ports</text><text x="380" y="190" font-size="12">output ports</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Module boundary</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Internal wire (must be declared)</span>
+                    </div>
+                    <p class="svg-caption">A module is a box: ports are its pins and internal wires connect gates inside it.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Syntax Template: A Structural Module</div>
+<div class="code-block"><code>module name (input a, b, output y);
+    wire w1;            // every internal net is declared
+    and  g1 (w1, a, b); // primitive: OUTPUT first, then inputs
+    not  g2 (y, w1);
+endmodule</code></div>
+                    <p>Primitive gates (<code>and, or, not, nand, nor, xor, xnor</code>) list the output first, then any number of inputs. The instance name (g1, g2) is optional for primitives.</p>
+                    <span class="source-tag">Syllabus Week 6 &bull; Lecture L11 (Introduction to Verilog)</span>
+                </div>
+
+                <div class="example" id="v6-ex-1">
+                    <div class="block-title">Example: Half Adder in Structural Verilog</div>
+                    <div class="problem">Write a module <code>HA</code> with inputs <code>a, b</code> and outputs <code>s, c</code> where $s = a \oplus b$ and $c = ab$.</div>
+                    <div class="step"><strong>Step 1: Header with ports.</strong> <code>module HA (input a, b, output s, c);</code></div>
+                    <div class="step"><strong>Step 2: One primitive per gate, output first.</strong> <code>xor (s, a, b);</code> and <code>and (c, a, b);</code></div>
+                    <div class="step"><strong>Step 3: Close the module.</strong> No internal wires are needed because each gate drives a port directly.</div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>module HA (input a, b, output s, c);
+    xor (s, a, b);
+    and (c, a, b);
+endmodule</code></div></div>
+                    <span class="source-tag">Syllabus Week 6 &bull; Lecture L11</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Order of Lines Does Not Matter</div>
+                    <p>Swapping the <code>xor</code> and <code>and</code> lines gives exactly the same circuit. Each line is a physical gate, and gates sit side by side on the chip; nothing runs "first".</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>In <code>nand g5 (p, q, r);</code> which signal is the output?</p>
+                    <div class="options">
+                        <div>(A) g5</div>
+                        <div>(B) p</div>
+                        <div>(C) q</div>
+                        <div>(D) r</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> For primitive gates the first terminal is always the output; g5 is just the instance name.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v6-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Module Instantiation (Building Bigger Circuits)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Once a module exists, you can place copies of it inside another module, like placing chips on a board. Each copy needs a unique instance name and a list of wires plugged into its pins.</p>
+                <p>With <em>positional</em> connection the wires are matched to ports <strong>by order</strong>, so you must give exactly as many wires as the module has ports, in the same order as its header.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 240" role="img" aria-label="Two ABS1Bit instances chained through wire F1">
+                        <rect x="150" y="40" width="140" height="150" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <rect x="430" y="40" width="130" height="150" rx="10" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g font-size="13" fill="currentColor" text-anchor="middle"><text x="220" y="62" font-weight="700">M0</text><text x="495" y="62" font-weight="700">M1</text></g>
+                        <g font-size="11.5" fill="currentColor">
+                            <text x="156" y="90">Xi</text><text x="156" y="120">S</text><text x="156" y="160">Fin</text><text x="255" y="105">Yi</text><text x="248" y="160">Fout</text>
+                            <text x="436" y="90">Xi</text><text x="436" y="120">S</text><text x="436" y="160">Fin</text><text x="530" y="105">Yi</text><text x="522" y="160">Fout</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="80" y1="86" x2="150" y2="86"/><line x1="80" y1="116" x2="150" y2="116"/><line x1="80" y1="156" x2="150" y2="156"/>
+                            <line x1="290" y1="100" x2="330" y2="100"/>
+                            <line x1="390" y1="86" x2="430" y2="86"/><line x1="390" y1="116" x2="430" y2="116"/>
+                            <line x1="560" y1="100" x2="590" y2="100"/><line x1="560" y1="156" x2="590" y2="156"/>
+                        </g>
+                        <line x1="290" y1="156" x2="430" y2="156" stroke="#f59e0b" stroke-width="3"/>
+                        <g font-size="13" fill="currentColor">
+                            <text x="50" y="91">X0</text><text x="50" y="121">X1</text><text x="50" y="161">Fin</text>
+                            <text x="334" y="104">Y0</text><text x="392" y="80">X1</text><text x="392" y="110">X1</text>
+                            <text x="594" y="104">Y1</text><text x="594" y="160">Fout</text>
+                            <text x="335" y="176" fill="#f59e0b" font-weight="700">wire F1</text>
+                        </g>
+                        <text x="320" y="225" text-anchor="middle" font-size="12.5" fill="currentColor">each instance gets exactly 5 connections in header order: Xi, S, Fin, Yi, Fout</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Instance M0 (bit 0)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Instance M1 (bit 1)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Internal wire between instances</span>
+                    </div>
+                    <p class="svg-caption">Chaining two copies of a one-bit cell: the carry-like signal F1 is a new internal wire.</p>
+                </div>
+
+                <div class="example" id="v6-ex-2">
+                    <div class="block-title">Example: Major 2 Q1(b) &mdash; Instantiate ABS1Bit Twice</div>
+                    <div class="problem">Module <code>ABS1Bit (Xi, S, Fin, Yi, Fout)</code> is given. Build a 2-bit absolute-value circuit <code>ABS2Bit (X1, X0, Fin, Y1, Y0, Fout)</code> where the sign bit $X_1$ drives S of both cells and the "flag" passes from bit 0 to bit 1.</div>
+                    <div class="step"><strong>Step 1: Declare the internal chaining wire.</strong> The flag between the two cells is not a port, so <code>wire F1;</code> is required.</div>
+                    <div class="step"><strong>Step 2: Bit-0 cell, five connections in header order.</strong> Xi gets X0, S gets X1, Fin gets Fin, Yi gets Y0, Fout gets F1.</div>
+                    <div class="step"><strong>Step 3: Bit-1 cell.</strong> Xi gets X1, S gets X1, Fin gets F1, Yi gets Y1, Fout gets the module output Fout.</div>
+                    <div class="step"><strong>Step 4: Count before you finish.</strong> Each instance must list exactly 5 signals and end with a semicolon.</div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>wire F1;
+ABS1Bit M0 (X0, X1, Fin, Y0, F1);
+ABS1Bit M1 (X1, X1, F1,  Y1, Fout);</code></div></div>
+                    <span class="source-tag">T261 Exam 2, Q1(b) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Positional Ports Are Matched by Count and Order</div>
+                    <p>The compiler pairs the first wire in your list with the first port in the module header, the second with the second, and so on. One extra or missing wire shifts every later connection, so the circuit silently becomes wrong (or fails to compile).</p>
+                    <p>Named connection, such as <code>.Fin(F1)</code>, avoids this risk because each wire names its port explicitly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v6-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Continuous assign, #delay and Testbenches</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> <code>assign</code> describes a wire by an expression, like writing the Boolean equation directly. It is <em>continuous</em>: whenever any signal on the right changes, the left side is recomputed.</p>
+                <p>A delay <code>#2</code> means "the output follows the new value 2 time units later". Delays can be put on primitives too, for example <code>and #3 (w, a, b);</code>.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 200" role="img" aria-label="Waveform of assign #2 F equals A OR B">
+                        <g font-size="13" fill="currentColor"><text x="20" y="50">A</text><text x="20" y="100">B</text><text x="20" y="160">F</text></g>
+                        <polyline points="80,60 200,60 200,35 600,35" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="80,110 380,110 380,85 460,85 460,110 600,110" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="80,170 240,170 240,140 600,140" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g stroke="currentColor" stroke-dasharray="4 4" stroke-width="1"><line x1="200" y1="25" x2="200" y2="185"/><line x1="240" y1="25" x2="240" y2="185"/></g>
+                        <g font-size="11.5" fill="currentColor"><text x="190" y="195">t=10</text><text x="235" y="195">t=12</text><text x="380" y="195">B changes but F is already 1</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Inputs</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Output after the two-unit delay</span>
+                    </div>
+                    <p class="svg-caption">With a two-unit delay, F rises two time units after A rises; later input changes that do not change the OR result have no visible effect.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Dataflow Operators and Delay Syntax</div>
+<div class="code-block"><code>assign #2 F = (A &amp; B) | ~C;   // &amp; AND, | OR, ~ NOT
+assign    G = A ^ B;          // ^ XOR,  ~^ XNOR
+and   #3 (w, a, b);           // primitive with a 3-unit delay</code></div>
+                    <p>The delay is written right after <code>assign</code> (or right after the primitive name). Output time = time of the input change plus the delay.</p>
+                    <span class="source-tag">Syllabus Week 6 &bull; Lecture L11.5 (Delays &amp; continuous assignment)</span>
+                </div>
+
+                <div class="example" id="v6-ex-3">
+                    <div class="block-title">Example: Major 2 Q1(a) &mdash; Write ABS1Bit</div>
+                    <div class="problem">Write <code>ABS1Bit (Xi, S, Fin, Yi, Fout)</code> using gate primitives for $Y_i = X_i \oplus (S \cdot F_{in})$ and a continuous assignment with a delay of 2 for $F_{out} = F_{in} + X_i$.</div>
+                    <div class="step"><strong>Step 1: Declare the internal wire for the AND output.</strong> <code>wire w1;</code> (lower case, and use the same spelling everywhere: Verilog is case-sensitive).</div>
+                    <div class="step"><strong>Step 2: Gates, output first.</strong> <code>and (w1, S, Fin);</code> then <code>xor (Yi, Xi, w1);</code></div>
+                    <div class="step"><strong>Step 3: The assign with its delay.</strong> <code>assign #2 Fout = Fin | Xi;</code> &mdash; the <code>#2</code> is part of the required answer.</div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>module ABS1Bit (input Xi, S, Fin, output Yi, Fout);
+    wire w1;
+    and (w1, S, Fin);
+    xor (Yi, Xi, w1);
+    assign #2 Fout = Fin | Xi;
+endmodule</code></div></div>
+                    <span class="source-tag">T261 Exam 2, Q1(a) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: What ABS1Bit Actually Computes</div>
+                    <p>Fin means "a 1 has already been seen in a lower bit". When the number is negative (S = 1), every bit <em>after</em> the first 1 is flipped by the XOR, and bits up to and including the first 1 are copied.</p>
+                    <p>That is exactly the shortcut for taking a 2's complement by hand, which is why the chained cells produce the absolute value.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>With <code>assign #3 Y = A &amp; B;</code>, B is 1 and A rises at time 10. When does Y rise?</p>
+                    <div class="options">
+                        <div>(A) 3</div>
+                        <div>(B) 10</div>
+                        <div>(C) 13</div>
+                        <div>(D) 30</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> The delay is added to the time of the input change: $10 + 3 = 13$.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v6-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Structural Netlist vs. assign #delay Tracer</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Pick a preset and move the delay sliders. Watch how each <code>#delay</code> shifts the output waveform to the right, and how the structural version's delay equals the sum of the gates on the slowest path.</p>
+                <div class="coe-widget-card" data-widget="verilog1-tracer" data-title="Verilog 1: Structural Netlist &amp; assign #delay Tracer"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v6-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch06 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Instantiation Forms</div>
+<div class="code-block"><code>FA u1 (a, b, cin, s, cout);                       // positional
+FA u2 (.a(a), .b(b), .cin(c1), .s(s1), .cout(c2)); // named</code></div>
+                    <p>Positional connections must match the header order and count exactly; named connections may appear in any order.</p>
+                    <span class="source-tag">Syllabus Week 6 &bull; Lecture L11</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">A Minimal Testbench</div>
+<div class="code-block"><code>module tb;
+    reg a, b;  wire s, c;      // drive with reg, observe with wire
+    HA dut (a, b, s, c);
+    initial begin
+        a = 0; b = 0;
+        #10 a = 1;
+        #10 b = 1;
+        #10 &#36;finish;
+    end
+endmodule</code></div>
+                    <p>A testbench has no ports. Inputs to the circuit under test are <code>reg</code> because the initial block assigns them; outputs are <code>wire</code>.</p>
+                    <span class="source-tag">Syllabus Week 6 &bull; Video 53 (Testbench example)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v6-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span><code>assign Fout = Xi | Fin</code> when the question asks for a delay of 2 (and no semicolon).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span><code>assign #2 Fout = Fin | Xi;</code> (this cost 0.5 pt on Major 2 Q1a).</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span><code>ABS1Bit M0 (X0, X1, Fin, Y0, Y0, F1)</code> &mdash; six connections for a five-port module.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Count the ports: <code>ABS1Bit M0 (X0, X1, Fin, Y0, F1);</code> (Major 2 Q1b).</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Using <code>W1</code> in one line and <code>w1</code> in another, and never declaring it.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Declare <code>wire w1;</code> once and spell it identically: Verilog is case-sensitive.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Writing the output last in a primitive: <code>and (a, b, y);</code></div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Output first: <code>and (y, a, b);</code></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v6-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v6-ex-4">
+                    <div class="block-title">Example: Full Adder From Two Half Adders</div>
+                    <div class="problem">Using module <code>HA (a, b, s, c)</code>, write <code>FA (a, b, cin, s, cout)</code>.</div>
+                    <div class="step"><strong>Step 1: First HA adds a and b.</strong> Its sum and carry are internal: <code>wire s1, c1, c2;</code> then <code>HA h1 (a, b, s1, c1);</code></div>
+                    <div class="step"><strong>Step 2: Second HA adds the partial sum and cin.</strong> <code>HA h2 (s1, cin, s, c2);</code></div>
+                    <div class="step"><strong>Step 3: A carry occurs if either HA produced one.</strong> <code>or (cout, c1, c2);</code></div>
+                    <div class="answer"><strong>Answer:</strong>
+<div class="code-block"><code>module FA (input a, b, cin, output s, cout);
+    wire s1, c1, c2;
+    HA h1 (a, b, s1, c1);
+    HA h2 (s1, cin, s, c2);
+    or (cout, c1, c2);
+endmodule</code></div></div>
+                    <span class="source-tag">Syllabus Week 6 &bull; Lecture L11 (hierarchical design)</span>
+                </div>
+
+                <div class="example" id="v6-ex-5">
+                    <div class="block-title">Example: Trace Delays Through Gate Primitives</div>
+                    <div class="problem">Given <code>not #1 (na, a); and #2 (w, na, b); or #3 (y, w, c);</code> with $b = 1, c = 0$, input a falls from 1 to 0 at $t = 5$. When does y change and to what?</div>
+                    <div class="step"><strong>Step 1: NOT output.</strong> na rises at $5 + 1 = 6$.</div>
+                    <div class="step"><strong>Step 2: AND output.</strong> With $b = 1$, w follows na and rises at $6 + 2 = 8$.</div>
+                    <div class="step"><strong>Step 3: OR output.</strong> With $c = 0$, y follows w and rises at $8 + 3 = 11$.</div>
+                    <div class="answer"><strong>Answer:</strong> y changes from 0 to 1 at $t = 11$.</div>
+                    <span class="source-tag">Practice problem (Major 2 Verilog-delay style)</span>
+                </div>
+
+                <div class="example" id="v6-ex-6">
+                    <div class="block-title">Example: Trace ABS2Bit on a Negative Number</div>
+                    <div class="problem">Using the ABS2Bit circuit from Q1(b) with $F_{in} = 0$, find $Y_1 Y_0$ for input $X_1 X_0 = 11$ (which is $-1$ in 2's complement).</div>
+                    <div class="step"><strong>Step 1: Bit 0 cell.</strong> $S = 1$, $F_{in} = 0$, so $Y_0 = X_0 \oplus 0 = 1$ and $F_1 = 0 + 1 = 1$.</div>
+                    <div class="step"><strong>Step 2: Bit 1 cell.</strong> $S = 1$, $F_{in} = 1$, so $Y_1 = 1 \oplus 1 = 0$.</div>
+                    <div class="answer"><strong>Answer:</strong> $Y_1 Y_0 = 01$, which is $+1 = |-1|$.</div>
+                    <span class="source-tag">T261 Exam 2, Q1 &bull; extension of the official circuit</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v6-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Primitive gates: output first, then inputs; end every statement with a semicolon.</li>
+                    <li>Declare every internal net with wire and spell it identically (case-sensitive).</li>
+                    <li>Positional instantiation: same number of connections, same order as the header.</li>
+                    <li>assign #d means the output follows d time units after an input change; include the delay when asked.</li>
+                    <li>Testbench: no ports, reg for driven inputs, wire for observed outputs, initial block with # waits.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

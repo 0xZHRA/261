@@ -1,0 +1,346 @@
+<section class="topic-page-unit topic-page" id="page-v12" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch12 &bull; FINAL</div>
+        <h1 class="page-title">Ch12. Registers &amp; Counters</h1>
+        <p class="page-desc">Weeks 14–15 — Parallel-Load &amp; Universal Shift Registers, Ripple/Synchronous &amp; Modulo-N Counters</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v12-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-sec-1')">&sect;1 Registers &amp; Shift Registers</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-sec-2')">&sect;2 Ripple vs. Synchronous Counters</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-sec-3')">&sect;3 Modulo-N &amp; Custom Counters</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v12-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v12-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch12. Registers &amp; Counters</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v12-vtab-0" class="lv-tab-btn active" data-title="L35: Registers, Parallel-Load &amp; Shift Registers" onclick="selectLessonVideo(this, '-wjmAhCErdw', 0, 'v12-vm-0')">Video 1: L35: Registers, Parallel-Load &amp; Shift Registers (42:44)</button><button type="button" id="v12-vtab-1" class="lv-tab-btn" data-title="L36: Universal Shift Regs &amp; Ripple/Sync Counters" onclick="selectLessonVideo(this, '3okIARxU5H0', 0, 'v12-vm-1')">Video 2: L36: Universal Shift Regs &amp; Ripple/Sync Counters (46:41)</button><button type="button" id="v12-vtab-2" class="lv-tab-btn" data-title="L37: Up-Down Counters, Load/Clr &amp; Custom Modulo Counters" onclick="selectLessonVideo(this, 'ZpMvSYI8Acw', 0, 'v12-vm-2')">Video 3: L37: Up-Down Counters, Load/Clr &amp; Custom Modulo Counters (49:00)</button><button type="button" id="v12-vtab-3" class="lv-tab-btn" data-title="Video 52: Prob Session 4 — Final T211 Q6 &amp; Q7 Custom Counters" onclick="selectLessonVideo(this, 'OtoaJ6-7-QU', 0, 'v12-vm-3')">Video 4: Video 52: Prob Session 4 — Final T211 Q6 &amp; Q7 Custom Counters (12:06)</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), '-wjmAhCErdw', 0)" aria-label="Play L35: Registers, Parallel-Load &amp; Shift Registers">
+                    <img src="https://img.youtube.com/vi/-wjmAhCErdw/hqdefault.jpg" alt="L35: Registers, Parallel-Load &amp; Shift Registers" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v12-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L35: Registers, Parallel-Load &amp; Shift Registers</strong> (42:44) &mdash; Parallel registers with load enable, SISO/SIPO/PISO/PIPO shift registers.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=-wjmAhCErdw" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v12-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L36: Universal Shift Regs &amp; Ripple/Sync Counters</strong> (46:41) &mdash; Bidirectional universal shift registers, ripple counters, and synchronous binary counters.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=3okIARxU5H0" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v12-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L37: Up-Down Counters, Load/Clr &amp; Custom Modulo Counters</strong> (49:00) &mdash; Up/down counters, synchronous vs asynchronous clear, and custom modulo-N counter design.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=ZpMvSYI8Acw" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v12-vm-3" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>Video 52: Prob Session 4 — Final T211 Q6 &amp; Q7 Custom Counters</strong> (12:06) &mdash; Old exam custom counter design walkthrough.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=OtoaJ6-7-QU" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>A register is just several D flip-flops sharing one clock, and a counter is a state machine (Chapter 11) whose states happen to be 0, 1, 2, ... in order.</p>
+            <p>Most register features (load, shift, hold) are built by putting a multiplexer (Chapter 9) in front of each flip-flop. Keep that picture in mind and this chapter becomes much simpler.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v12-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Parallel-Load Registers and Shift Registers</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A plain register copies all its D inputs at each clock edge. To make it <em>hold</em> when Load = 0, a 2-to-1 MUX in front of each flip-flop feeds back the flip-flop's own Q; when Load = 1 the MUX passes the new data.</p>
+                <p>In a <strong>shift register</strong> each flip-flop's D comes from its neighbour, so every clock edge moves the whole pattern one place, like people shuffling along a bench.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Four-bit shift-right register receiving serial input 1, 0, 1, 1">
+                        <defs><marker id="v12-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2"><rect x="120" y="30" width="80" height="50" rx="6"/><rect x="240" y="30" width="80" height="50" rx="6"/><rect x="360" y="30" width="80" height="50" rx="6"/><rect x="480" y="30" width="80" height="50" rx="6"/></g>
+                        <g stroke="currentColor" stroke-width="1.6"><line x1="60" y1="55" x2="118" y2="55" marker-end="url(#v12-arr1)"/><line x1="200" y1="55" x2="238" y2="55" marker-end="url(#v12-arr1)"/><line x1="320" y1="55" x2="358" y2="55" marker-end="url(#v12-arr1)"/><line x1="440" y1="55" x2="478" y2="55" marker-end="url(#v12-arr1)"/><line x1="560" y1="55" x2="610" y2="55" marker-end="url(#v12-arr1)"/></g>
+                        <g font-size="13" fill="currentColor" text-anchor="middle"><text x="160" y="60">Q3</text><text x="280" y="60">Q2</text><text x="400" y="60">Q1</text><text x="520" y="60">Q0</text><text x="40" y="60">SI</text><text x="620" y="45">SO</text></g>
+                        <g font-family="ui-monospace, monospace" font-size="14" fill="currentColor" text-anchor="middle">
+                            <text x="40" y="115">start</text><text x="160" y="115">0</text><text x="280" y="115">0</text><text x="400" y="115">0</text><text x="520" y="115">0</text>
+                            <text x="40" y="140">SI=1</text><text x="160" y="140" fill="#10b981" font-weight="700">1</text><text x="280" y="140">0</text><text x="400" y="140">0</text><text x="520" y="140">0</text>
+                            <text x="40" y="165">SI=0</text><text x="160" y="165" fill="#10b981" font-weight="700">0</text><text x="280" y="165">1</text><text x="400" y="165">0</text><text x="520" y="165">0</text>
+                            <text x="40" y="190">SI=1</text><text x="160" y="190" fill="#10b981" font-weight="700">1</text><text x="280" y="190">0</text><text x="400" y="190">1</text><text x="520" y="190">0</text>
+                            <text x="40" y="215">SI=1</text><text x="160" y="215" fill="#10b981" font-weight="700">1</text><text x="280" y="215">1</text><text x="400" y="215">0</text><text x="520" y="215">1</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>D flip-flops sharing one clock</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Bit entering from the serial input</span>
+                    </div>
+                    <p class="svg-caption">Each clock edge moves every bit one place to the right while the serial input enters at the left.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Universal Shift Register (4-to-1 MUX per bit, select $S_1 S_0$)</div>
+                    $$\begin{aligned} 00 &amp;: Q_i^{+} = Q_i &amp;&amp; \text{hold} \\ 01 &amp;: Q_i^{+} = Q_{i+1} &amp;&amp; \text{shift right (MSB gets serial input)} \\ 10 &amp;: Q_i^{+} = Q_{i-1} &amp;&amp; \text{shift left (LSB gets serial input)} \\ 11 &amp;: Q_i^{+} = I_i &amp;&amp; \text{parallel load} \end{aligned}$$
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L35 (Registers &amp; shift registers)</span>
+                </div>
+
+                <div class="example" id="v12-ex-1">
+                    <div class="block-title">Example: Serial-to-Parallel Conversion</div>
+                    <div class="problem">A 4-bit shift-right register starts at 0000. The serial input is 1, 0, 1, 1 on four consecutive clocks. What is $Q_3 Q_2 Q_1 Q_0$ after each clock?</div>
+                    <div class="step"><strong>Step 1: Clock 1.</strong> SI = 1 enters Q3: 1000.</div>
+                    <div class="step"><strong>Step 2: Clock 2.</strong> Everything moves right, SI = 0 enters: 0100.</div>
+                    <div class="step"><strong>Step 3: Clock 3.</strong> SI = 1: 1010.</div>
+                    <div class="step"><strong>Step 4: Clock 4.</strong> SI = 1: 1101.</div>
+                    <div class="answer"><strong>Answer:</strong> 1000, 0100, 1010, 1101. After four clocks the four serial bits are available in parallel, the first one sent now in Q0.</div>
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L35</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: All Flip-Flops Sample Before Any Changes</div>
+                    <p>At the clock edge every flip-flop captures its D input at the same instant, then all outputs change together a moment later. So Q2 receives the <em>old</em> Q3, not the new one, and the bits never "smear" across the register.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v12-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Ripple (Asynchronous) vs. Synchronous Counters</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> In binary counting, a bit toggles exactly when all the bits below it are 1 (0111 to 1000). A <strong>ripple counter</strong> uses that by clocking each toggle flip-flop from the previous flip-flop's output, so changes ripple down the chain one delay at a time.</p>
+                <p>A <strong>synchronous counter</strong> clocks every flip-flop together and uses AND gates to decide who toggles: $T_i$ is the AND of all lower bits. It is faster and has no wrong in-between values.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Ripple counter outputs settling one flip-flop delay after another when going from 0111 to 1000">
+                        <g font-size="12.5" fill="currentColor"><text x="10" y="45">Clk</text><text x="10" y="90">Q0</text><text x="10" y="130">Q1</text><text x="10" y="170">Q2</text><text x="10" y="210">Q3</text></g>
+                        <polyline points="70,50 150,50 150,30 230,30 230,50 600,50" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <polyline points="70,75 230,75 270,95 600,95" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+                        <polyline points="70,115 270,115 310,135 600,135" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+                        <polyline points="70,155 310,155 350,175 600,175" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+                        <polyline points="70,215 350,215 390,195 600,195" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                        <rect x="236" y="66" width="152" height="156" rx="8" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
+                        <g font-size="11.5" fill="currentColor"><text x="398" y="40">0111 then 0110, 0100, 0000, 1000</text><text x="398" y="58" fill="#ef4444">wrong values for a short time</text><text x="400" y="225">settled after 4 flip-flop delays</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Bits that fall in turn</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>MSB finally rises</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Transient wrong counts</span>
+                    </div>
+                    <p class="svg-caption">In a ripple counter each bit waits for the bit below it, so the count passes through wrong values before it settles.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Counter Equations (4-bit up counter)</div>
+                    <p>Synchronous with T flip-flops (all on the same clock):</p>
+                    $$T_0 = 1, \quad T_1 = Q_0, \quad T_2 = Q_1 Q_0, \quad T_3 = Q_2 Q_1 Q_0$$
+                    <p>Ripple: every flip-flop has $T = 1$ and the clock of bit $i$ is driven by $Q_{i-1}$ (falling-edge flip-flops count up). Worst-case settling time:</p>
+                    $$t_{ripple} = n \cdot t_{pFF}$$
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L36 (Ripple &amp; synchronous counters)</span>
+                </div>
+
+                <div class="example" id="v12-ex-2">
+                    <div class="block-title">Example: Speed of Ripple vs. Synchronous</div>
+                    <div class="problem">Flip-flops have $t_{pFF} = 4$ ns, AND gates 2 ns, setup 1 ns. Compare a 4-bit ripple counter's settling time with a 4-bit synchronous counter's minimum clock period (AND gates in a single level).</div>
+                    <div class="step"><strong>Step 1: Ripple.</strong> The worst change (0111 to 1000, or 1111 to 0000) passes through all four flip-flops.
+                    $$4 \times 4 = 16 \text{ ns}$$</div>
+                    <div class="step"><strong>Step 2: Synchronous.</strong> One flip-flop delay, one AND level, one setup.
+                    $$T_{\min} = 4 + 2 + 1 = 7 \text{ ns}$$</div>
+                    <div class="answer"><strong>Answer:</strong> Ripple needs 16 ns to settle; the synchronous counter can run with a 7 ns period, and the gap grows with more bits.</div>
+                    <span class="source-tag">Practice problem (Final exam counter style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Toggle When Everything Below Is 1</div>
+                    <p>Adding 1 flips the lowest bit, and a carry moves up exactly through the run of trailing 1s. So bit $i$ flips if and only if bits 0 to $i - 1$ are all 1, which is precisely the AND in $T_i$.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>In a 3-bit synchronous up counter with T flip-flops, what is $T_2$?</p>
+                    <div class="options">
+                        <div>(A) 1</div>
+                        <div>(B) $Q_0$</div>
+                        <div>(C) $Q_1 Q_0$</div>
+                        <div>(D) $Q_2 Q_1 Q_0$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> Bit 2 toggles only when bits 1 and 0 are both 1 (011 to 100, 111 to 000).</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v12-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Modulo-N Counters, Up/Down and Custom Sequences</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A modulo-N counter counts 0 to $N - 1$ and wraps. You can either design it directly as a state machine (unused states are don't-cares) or take a binary counter and force it back to 0.</p>
+                <p>Forcing back with a <strong>synchronous</strong> load or clear acts on the next clock edge, so detect the last state ($N - 1$). Forcing back with an <strong>asynchronous</strong> clear acts immediately, so detect state $N$, which then appears for a brief glitch.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 200" role="img" aria-label="State cycle of a modulo-6 counter with unused states 6 and 7">
+                        <defs><marker id="v12-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2"><circle cx="70" cy="80" r="26"/><circle cx="160" cy="80" r="26"/><circle cx="250" cy="80" r="26"/><circle cx="340" cy="80" r="26"/><circle cx="430" cy="80" r="26"/><circle cx="520" cy="80" r="26"/></g>
+                        <g fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"><circle cx="250" cy="165" r="24"/><circle cx="340" cy="165" r="24"/></g>
+                        <g stroke="currentColor" stroke-width="1.5" fill="none"><line x1="96" y1="80" x2="132" y2="80" marker-end="url(#v12-arr2)"/><line x1="186" y1="80" x2="222" y2="80" marker-end="url(#v12-arr2)"/><line x1="276" y1="80" x2="312" y2="80" marker-end="url(#v12-arr2)"/><line x1="366" y1="80" x2="402" y2="80" marker-end="url(#v12-arr2)"/><line x1="456" y1="80" x2="492" y2="80" marker-end="url(#v12-arr2)"/><path d="M520 54 Q300 -10 76 54" marker-end="url(#v12-arr2)"/></g>
+                        <g font-family="ui-monospace, monospace" font-size="12" fill="currentColor" text-anchor="middle"><text x="70" y="84">000</text><text x="160" y="84">001</text><text x="250" y="84">010</text><text x="340" y="84">011</text><text x="430" y="84">100</text><text x="520" y="84">101</text><text x="250" y="169">110</text><text x="340" y="169">111</text></g>
+                        <text x="390" y="170" font-size="12" fill="currentColor">unused: don't-cares</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Counting states 0 to 5</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#94a3b8"></span>Unused codes</span>
+                    </div>
+                    <p class="svg-caption">A modulo-six counter cycles through six states; the two unused codes become don't-cares in the design.</p>
+                </div>
+
+                <div class="example" id="v12-ex-3">
+                    <div class="block-title">Example: Design a Synchronous Mod-6 Counter With D Flip-Flops</div>
+                    <div class="problem">Design $Q_2 Q_1 Q_0$ counting 0, 1, 2, 3, 4, 5, 0, ... using D flip-flops.</div>
+                    <div class="step"><strong>Step 1: Next-state table.</strong> 000 to 001, 001 to 010, 010 to 011, 011 to 100, 100 to 101, 101 to 000; states 110 and 111 are X.</div>
+                    <div class="step"><strong>Step 2: $D_0$.</strong> The LSB always flips: $D_0 = Q_0'$.</div>
+                    <div class="step"><strong>Step 3: $D_1$.</strong> $Q_1^{+} = 1$ for present states 1 and 2.
+                    $$D_1 = Q_1 Q_0' + Q_2' Q_1' Q_0$$</div>
+                    <div class="step"><strong>Step 4: $D_2$.</strong> $Q_2^{+} = 1$ for present states 3 and 4 (X at 6, 7).
+                    $$D_2 = Q_1 Q_0 + Q_2 Q_0'$$</div>
+                    <div class="step"><strong>Step 5: Verify state 5 (101).</strong> $D_2 = 0 + 0 = 0$, $D_1 = 0 + 0 = 0$, $D_0 = 0$, so the next state is 000. Correct.</div>
+                    <div class="answer"><strong>Answer:</strong> $$D_2 = Q_1Q_0 + Q_2Q_0', \; D_1 = Q_1Q_0' + Q_2'Q_1'Q_0, \; D_0 = Q_0'$$</div>
+                    <span class="source-tag">Practice problem (Final exam counter design style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Synchronous Reset Avoids the Glitch</div>
+                    <p>With an asynchronous clear driven by "count = N", the counter really does enter state N, the detector fires, and the clear pulls it back within a gate delay. With a synchronous clear driven by "count = N - 1", the counter simply goes to 0 at the next edge instead of to N, so no wrong state is ever visible.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>A 4-bit binary counter with an <strong>asynchronous</strong> clear is made into a mod-10 (BCD) counter. Which state should the clear detect?</p>
+                    <div class="options">
+                        <div>(A) 1001</div>
+                        <div>(B) 1010</div>
+                        <div>(C) 1111</div>
+                        <div>(D) 0000</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> An asynchronous clear acts immediately, so the counter must be allowed to show 1001 for a full cycle and is cleared the moment it reaches 1010. A NAND of $Q_3$ and $Q_1$ is enough because 1010 is the first state with both bits set.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v12-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Shift Register &amp; Modulo-N Counter Stepper</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Shift in the pattern 1, 0, 1, 1 and compare with Example 1. Then set the modulus to 6 and step the counter in synchronous and asynchronous modes: the asynchronous mode briefly shows the state 6 before clearing.</p>
+                <div class="coe-widget-card" data-widget="register-counter-sim" data-title="Shift Register &amp; Modulo-N Up/Down Counter Stepper"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v12-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch12 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Up/Down Synchronous Counter (T flip-flops, Up = 1 counts up)</div>
+                    $$T_0 = 1, \quad T_1 = Up\,Q_0 + Up'\,Q_0'$$
+                    $$T_2 = Up\,Q_1 Q_0 + Up'\,Q_1' Q_0'$$
+                    <p>Counting down, a bit toggles when all lower bits are 0 instead of 1.</p>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L37 (Up/down counters)</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Ring and Johnson Counters</div>
+                    <p>An $n$-bit ring counter (shift register with $Q_0$ fed back to the input, started at 1000) has $n$ states. A Johnson counter feeds back $Q_0'$ and has $2n$ states, so a 4-bit Johnson counter cycles through 8 patterns.</p>
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L35</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v12-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Asynchronous clear detecting $N - 1$ (counter shows only $N - 1$ states).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Asynchronous clear detects N; synchronous clear or load detects $N - 1$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Ripple counter delay equals one flip-flop delay.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Worst case is n flip-flop delays in series.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>In a shift trace, letting a new value pass through two flip-flops in one clock.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Each bit moves exactly one place per clock edge.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Setting unused counter states to 0 in the K-maps.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Mark them X, then check the counter cannot lock up in them.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v12-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v12-ex-4">
+                    <div class="block-title">Example: Lock-Up Check for the Mod-6 Counter</div>
+                    <div class="problem">If noise puts the mod-6 counter of Example 3 into state 110 or 111, where does it go next?</div>
+                    <div class="step"><strong>Step 1: State 110.</strong> $D_2 = 0 + 1 = 1$, $D_1 = 1 + 0 = 1$, $D_0 = 1$: next is 111.</div>
+                    <div class="step"><strong>Step 2: State 111.</strong> $D_2 = 1 + 0 = 1$, $D_1 = 0 + 0 = 0$, $D_0 = 0$: next is 100.</div>
+                    <div class="answer"><strong>Answer:</strong> 110 to 111 to 100, which re-enters the normal cycle, so the counter is self-correcting.</div>
+                    <span class="source-tag">Practice problem (Final exam counter style)</span>
+                </div>
+
+                <div class="example" id="v12-ex-5">
+                    <div class="block-title">Example: Counter With Parallel Load as BCD Counter</div>
+                    <div class="problem">A 4-bit synchronous counter has a synchronous active-high Load input with data 0000. Make it count 0 to 9.</div>
+                    <div class="step"><strong>Step 1: The load acts at the next edge.</strong> So detect the last wanted state, 9 = 1001.</div>
+                    <div class="step"><strong>Step 2: Detector.</strong> 1001 is the only state from 0 to 9 with both $Q_3$ and $Q_0$ equal to 1.
+                    $$Load = Q_3 Q_0$$</div>
+                    <div class="answer"><strong>Answer:</strong> Load = $Q_3 Q_0$ with data inputs 0000.</div>
+                    <span class="source-tag">Syllabus Week 15 &bull; Lecture L37 (Custom modulo counters)</span>
+                </div>
+
+                <div class="example" id="v12-ex-6">
+                    <div class="block-title">Example: Johnson Counter Sequence</div>
+                    <div class="problem">A 3-bit Johnson counter (shift right, $Q_0'$ fed into $Q_2$) starts at 000. List its states.</div>
+                    <div class="step"><strong>Step 1: Shift in the complement of the last bit each clock.</strong> 000, 100, 110, 111, 011, 001, then back to 000.</div>
+                    <div class="answer"><strong>Answer:</strong> 6 states, which is $2n$ for $n = 3$.</div>
+                    <span class="source-tag">Syllabus Week 14 &bull; Lecture L35</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v12-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Hold, load and shift are all a MUX in front of each D flip-flop.</li>
+                    <li>Shift registers move every bit one place per clock edge.</li>
+                    <li>Ripple counters are slow (n flip-flop delays) and glitch; synchronous counters use T_i equal to the AND of lower bits.</li>
+                    <li>Async clear detects N; sync clear or load detects N minus 1.</li>
+                    <li>Custom counters are FSM designs: next-state table, unused states as X, then check for lock-up.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

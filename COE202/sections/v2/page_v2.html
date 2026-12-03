@@ -1,0 +1,414 @@
+<section class="topic-page-unit topic-page" id="page-v2" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch02 &bull; MAJOR 1</div>
+        <h1 class="page-title">Ch2. Binary Logic &amp; Boolean Algebra</h1>
+        <p class="page-desc">Week 2 — Logic Gates, Truth Tables, Boolean Axioms, Duality, DeMorgan&#x27;s Laws &amp; Algebraic Simplification</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v2-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-sec-1')">&sect;1 Gates &amp; Truth Tables</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-sec-2')">&sect;2 Axioms &amp; Duality</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-sec-3')">&sect;3 DeMorgan</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v2-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v2-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch2. Binary Logic &amp; Boolean Algebra</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v2-vtab-0" class="lv-tab-btn active" data-title="L6: Binary Logic, Gates &amp; Truth Tables" onclick="selectLessonVideo(this, 'wfl1xeczV48', 0, 'v2-vm-0')">Video 1: L6: Binary Logic, Gates &amp; Truth Tables</button><button type="button" id="v2-vtab-1" class="lv-tab-btn" data-title="L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s" onclick="selectLessonVideo(this, 'MMATG4-YTB4', 0, 'v2-vm-1')">Video 2: L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s</button><button type="button" id="v2-vtab-2" class="lv-tab-btn" data-title="L7.2: Algebraic Manipulation Pt.1" onclick="selectLessonVideo(this, 'sx6aEuvwPO8', 0, 'v2-vm-2')">Video 3: L7.2: Algebraic Manipulation Pt.1</button><button type="button" id="v2-vtab-3" class="lv-tab-btn" data-title="L8: Algebraic Manipulation Pt.2" onclick="selectLessonVideo(this, '8SNMbrRcskQ', 0, 'v2-vm-3')">Video 4: L8: Algebraic Manipulation Pt.2</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'wfl1xeczV48', 0)" aria-label="Play L6: Binary Logic, Gates &amp; Truth Tables">
+                    <img src="https://img.youtube.com/vi/wfl1xeczV48/hqdefault.jpg" alt="L6: Binary Logic, Gates &amp; Truth Tables" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v2-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L6: Binary Logic, Gates &amp; Truth Tables</strong> &mdash; Fundamental logic operations (AND, OR, NOT), truth tables, and gate timing waveforms.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=wfl1xeczV48" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L7.1: Boolean Algebra, Duality &amp; DeMorgan&#x27;s</strong> &mdash; Boolean postulates, theorems, principle of duality, and DeMorgan&#x27;s theorem.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=MMATG4-YTB4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L7.2: Algebraic Manipulation Pt.1</strong> &mdash; Simplifying Boolean expressions and finding complements algebraically.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=sx6aEuvwPO8" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v2-vm-3" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L8: Algebraic Manipulation Pt.2</strong> &mdash; Consensus theorem, absorption, and multi-step Boolean simplification practice.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=8SNMbrRcskQ" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>From Chapter 1 you know that a bit is either 0 or 1. Boolean algebra is simply the arithmetic of those two values.</p>
+            <p>You also already reason this way in daily life: "I go out if it is sunny AND I am free" is an AND gate. This chapter gives that everyday logic a precise notation so we can simplify circuits on paper.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v2-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Logic Gates &amp; Truth Tables</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A gate is a tiny decision maker. AND outputs 1 only when <em>all</em> inputs are 1, OR outputs 1 when <em>at least one</em> input is 1, and NOT flips its single input.</p>
+                <p>A truth table lists every input combination and the output for each. With $n$ inputs there are $2^n$ rows, so a 3-input function has 8 rows.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Symbols for AND, OR, NOT, NAND, NOR and XOR gates">
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
+                            <path d="M40 40 h30 a22 22 0 0 1 0 44 h-30 z"/>
+                            <path d="M250 40 q18 22 0 44 q40 0 62 -22 q-22 -22 -62 -22 z"/>
+                            <path d="M460 40 l40 22 l-40 22 z"/><circle cx="505" cy="62" r="5"/>
+                            <path d="M40 140 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="97" cy="162" r="5"/>
+                            <path d="M250 140 q18 22 0 44 q40 0 62 -22 q-22 -22 -62 -22 z"/><circle cx="317" cy="162" r="5"/>
+                            <path d="M460 140 q18 22 0 44 q40 0 62 -22 q-22 -22 -62 -22 z"/><path d="M452 140 q18 22 0 44"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6">
+                            <line x1="15" y1="52" x2="40" y2="52"/><line x1="15" y1="72" x2="40" y2="72"/><line x1="92" y1="62" x2="115" y2="62"/>
+                            <line x1="225" y1="52" x2="254" y2="52"/><line x1="225" y1="72" x2="254" y2="72"/><line x1="312" y1="62" x2="335" y2="62"/>
+                            <line x1="435" y1="62" x2="460" y2="62"/><line x1="510" y1="62" x2="535" y2="62"/>
+                            <line x1="15" y1="152" x2="40" y2="152"/><line x1="15" y1="172" x2="40" y2="172"/><line x1="102" y1="162" x2="125" y2="162"/>
+                            <line x1="225" y1="152" x2="254" y2="152"/><line x1="225" y1="172" x2="254" y2="172"/><line x1="322" y1="162" x2="345" y2="162"/>
+                            <line x1="430" y1="152" x2="456" y2="152"/><line x1="430" y1="172" x2="456" y2="172"/><line x1="522" y1="162" x2="545" y2="162"/>
+                        </g>
+                        <g font-size="13" fill="currentColor" font-weight="700">
+                            <text x="125" y="58">AND</text><text x="125" y="76" font-weight="400">F = xy</text>
+                            <text x="345" y="58">OR</text><text x="345" y="76" font-weight="400">F = x + y</text>
+                            <text x="545" y="58">NOT</text><text x="545" y="76" font-weight="400">F = x'</text>
+                            <text x="135" y="158">NAND</text><text x="135" y="176" font-weight="400">F = (xy)'</text>
+                            <text x="355" y="158">NOR</text><text x="355" y="176" font-weight="400">F = (x + y)'</text>
+                            <text x="555" y="158">XOR</text><text x="555" y="176" font-weight="400">1 if inputs differ</text>
+                        </g>
+                        <text x="320" y="218" text-anchor="middle" font-size="12.5" fill="currentColor">a small circle (bubble) on an output always means NOT</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Gate body</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:currentColor"></span>Wires</span>
+                    </div>
+                    <p class="svg-caption">The six basic gate symbols; a bubble on the output inverts the result.</p>
+                </div>
+
+                <div class="example" id="v2-ex-1">
+                    <div class="block-title">Example: Build a Truth Table</div>
+                    <div class="problem">Build the truth table of $F = x y' + z$.</div>
+                    <div class="step"><strong>Step 1: List all 8 combinations of x, y, z in binary counting order.</strong> 000, 001, 010, 011, 100, 101, 110, 111.</div>
+                    <div class="step"><strong>Step 2: Add a helper column for the term.</strong> $x y'$ is 1 only when $x = 1$ and $y = 0$, which happens in rows 100 and 101.</div>
+                    <div class="step"><strong>Step 3: OR with z.</strong> F is 1 whenever $z = 1$ (rows 001, 011, 101, 111) or the helper is 1 (rows 100, 101).</div>
+                    <div class="answer"><strong>Answer:</strong> F is 1 in rows 1, 3, 4, 5, 7 and 0 in rows 0, 2, 6.
+                    $$F = 1 \text{ for } xyz \in \{001, 011, 100, 101, 111\}$$</div>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L6 (Binary logic &amp; gates)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Each Input Doubles the Rows</div>
+                    <p>Each input can be 0 or 1 independently. Adding one more input copies every existing row twice, once with the new input at 0 and once at 1.</p>
+                    <p>That doubling is why 1 input gives 2 rows, 2 inputs give 4, and 3 inputs give 8.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>A 2-input gate outputs 0 only when both inputs are 1. Which gate is it?</p>
+                    <div class="options">
+                        <div>(A) AND</div>
+                        <div>(B) NAND</div>
+                        <div>(C) NOR</div>
+                        <div>(D) XOR</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> NAND is "NOT of AND": AND gives 1 only for 11, so NAND gives 0 only for 11.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Boolean Axioms, Identities &amp; Duality</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Boolean algebra looks like normal algebra, but there are only two values, so some rules feel strange at first: $x + x = x$ and $x + 1 = 1$. Read "+" as OR and "multiply" as AND, and every rule becomes common sense.</p>
+                <p><strong>Duality</strong> is a free bonus: if an identity is true, swapping every AND with OR and every 0 with 1 gives another true identity. So you only need to memorise half the list.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Basic Identities (each line shows a rule and its dual)</div>
+                    $$\begin{aligned}
+                    x + 0 &amp;= x &amp; x \cdot 1 &amp;= x \\
+                    x + 1 &amp;= 1 &amp; x \cdot 0 &amp;= 0 \\
+                    x + x &amp;= x &amp; x \cdot x &amp;= x \\
+                    x + x' &amp;= 1 &amp; x \cdot x' &amp;= 0 \\
+                    x + xy &amp;= x &amp; x(x + y) &amp;= x \\
+                    x + x'y &amp;= x + y &amp; x(x' + y) &amp;= xy \\
+                    x + yz &amp;= (x+y)(x+z) &amp; x(y+z) &amp;= xy + xz
+                    \end{aligned}$$
+                    <p>The fifth line is <strong>absorption</strong>, and the last line shows that OR also distributes over AND, which ordinary algebra does not allow.</p>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lectures L7.1–L7.2 (Boolean algebra)</span>
+                </div>
+
+                <div class="example" id="v2-ex-2">
+                    <div class="block-title">Example: Prove the Shortcut x + x'y = x + y</div>
+                    <div class="problem">Show algebraically that $x + x'y = x + y$.</div>
+                    <div class="step"><strong>Step 1: Use OR-distributes-over-AND.</strong>
+                    $$x + x'y = (x + x')(x + y)$$</div>
+                    <div class="step"><strong>Step 2: Replace the complement pair.</strong> $x + x' = 1$.
+                    $$= 1 \cdot (x + y)$$</div>
+                    <div class="step"><strong>Step 3: Use the identity for AND with 1.</strong>
+                    $$= x + y$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$x + x'y = x + y$$</div>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L7.2</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Truth table proof that x plus x-bar y equals x plus y">
+                        <text x="320" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Proof by truth table: two columns that match in every row</text>
+                        <g font-family="ui-monospace, monospace" font-size="15" text-anchor="middle" fill="currentColor">
+                            <text x="120" y="56" font-weight="700">x</text><text x="180" y="56" font-weight="700">y</text><text x="260" y="56" font-weight="700">x' y</text><text x="380" y="56" font-weight="700">x + x' y</text><text x="510" y="56" font-weight="700">x + y</text>
+                            <text x="120" y="90">0</text><text x="180" y="90">0</text><text x="260" y="90">0</text><text x="380" y="90">0</text><text x="510" y="90">0</text>
+                            <text x="120" y="124">0</text><text x="180" y="124">1</text><text x="260" y="124">1</text><text x="380" y="124">1</text><text x="510" y="124">1</text>
+                            <text x="120" y="158">1</text><text x="180" y="158">0</text><text x="260" y="158">0</text><text x="380" y="158">1</text><text x="510" y="158">1</text>
+                            <text x="120" y="192">1</text><text x="180" y="192">1</text><text x="260" y="192">0</text><text x="380" y="192">1</text><text x="510" y="192">1</text>
+                        </g>
+                        <rect x="330" y="68" width="100" height="134" rx="8" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <rect x="460" y="68" width="100" height="134" rx="8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <line x1="90" y1="66" x2="580" y2="66" stroke="currentColor" stroke-width="1"/>
+                        <text x="320" y="222" text-anchor="middle" font-size="12.5" fill="currentColor">identical output columns mean identical functions</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Left-hand side</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Right-hand side</span>
+                    </div>
+                    <p class="svg-caption">The shortcut identity checked row by row; matching columns prove the two sides are equal.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Duality Comes From Symmetry</div>
+                    <p>Every axiom of Boolean algebra comes in a pair where AND and OR (and 0 and 1) swap roles. Any proof built from those axioms can therefore be "mirrored" step by step, giving a proof of the dual statement.</p>
+                    <p>Careful: duality swaps operators and constants only. It does <em>not</em> complement the variables; that is DeMorgan's job.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. DeMorgan's Laws &amp; Complementing a Function</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> "It is NOT true that (I am hungry AND tired)" means "I am not hungry OR I am not tired." Breaking a bar over a group flips the operator inside and complements each piece.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 200" role="img" aria-label="NAND equals OR with inverted inputs; NOR equals AND with inverted inputs">
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
+                            <path d="M50 30 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="107" cy="52" r="5"/>
+                            <path d="M370 30 q18 22 0 44 q40 0 62 -22 q-22 -22 -62 -22 z"/><circle cx="366" cy="42" r="5"/><circle cx="366" cy="62" r="5"/>
+                        </g>
+                        <g fill="none" stroke="#10b981" stroke-width="2.2">
+                            <path d="M50 120 q18 22 0 44 q40 0 62 -22 q-22 -22 -62 -22 z"/><circle cx="117" cy="142" r="5"/>
+                            <path d="M375 120 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="371" cy="132" r="5"/><circle cx="371" cy="152" r="5"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6">
+                            <line x1="25" y1="42" x2="50" y2="42"/><line x1="25" y1="62" x2="50" y2="62"/><line x1="112" y1="52" x2="135" y2="52"/>
+                            <line x1="335" y1="42" x2="361" y2="42"/><line x1="335" y1="62" x2="361" y2="62"/><line x1="432" y1="52" x2="455" y2="52"/>
+                            <line x1="25" y1="132" x2="56" y2="132"/><line x1="25" y1="152" x2="56" y2="152"/><line x1="122" y1="142" x2="145" y2="142"/>
+                            <line x1="340" y1="132" x2="366" y2="132"/><line x1="340" y1="152" x2="366" y2="152"/><line x1="427" y1="142" x2="450" y2="142"/>
+                        </g>
+                        <g font-size="14" fill="currentColor">
+                            <text x="150" y="57">(xy)'</text><text x="240" y="57" font-weight="700">=</text><text x="465" y="57">x' + y'</text>
+                            <text x="155" y="147">(x + y)'</text><text x="240" y="147" font-weight="700">=</text><text x="460" y="147">x' y'</text>
+                        </g>
+                        <text x="320" y="190" text-anchor="middle" font-size="12.5" fill="currentColor">move the bubble across the gate and the gate shape flips</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>NAND and its OR-with-bubbles twin</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>NOR and its AND-with-bubbles twin</span>
+                    </div>
+                    <p class="svg-caption">DeMorgan in pictures: a NAND is an OR with inverted inputs, and a NOR is an AND with inverted inputs.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">DeMorgan's Laws (any number of variables)</div>
+                    $$(x_1 x_2 \cdots x_n)' = x_1' + x_2' + \cdots + x_n'$$
+                    $$(x_1 + x_2 + \cdots + x_n)' = x_1' x_2' \cdots x_n'$$
+                    <p><strong>Complement of a function:</strong> take the dual of the expression and complement every literal. Keep the original grouping with parentheses.</p>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L8 (DeMorgan &amp; complements)</span>
+                </div>
+
+                <div class="example" id="v2-ex-3">
+                    <div class="block-title">Example: Complement a Function</div>
+                    <div class="problem">Find $F'$ for $F = x'yz' + x'y'z$.</div>
+                    <div class="step"><strong>Step 1: Put brackets around each product so the grouping is safe.</strong>
+                    $$F = (x'yz') + (x'y'z)$$</div>
+                    <div class="step"><strong>Step 2: The outer OR becomes AND.</strong>
+                    $$F' = (x'yz')' \cdot (x'y'z)'$$</div>
+                    <div class="step"><strong>Step 3: Inside each bracket, AND becomes OR and each literal flips.</strong>
+                    $$F' = (x + y' + z)(x + y + z')$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F' = (x + y' + z)(x + y + z')$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Check DeMorgan With Two Rows</div>
+                    <p>$(xy)'$ is 0 only when $x = y = 1$. $x' + y'$ is also 0 only when both $x'$ and $y'$ are 0, that is when $x = y = 1$.</p>
+                    <p>Two expressions that are 0 in exactly the same rows (and 1 in all others) are equal. Truth tables are always a valid proof.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>What is $(A + B')'$?</p>
+                    <div class="options">
+                        <div>(A) $A' + B$</div>
+                        <div>(B) $A'B$</div>
+                        <div>(C) $AB'$</div>
+                        <div>(D) $A' B'$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> OR becomes AND and each literal flips: $A$ becomes $A'$ and $B'$ becomes $B$.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Boolean Expression Evaluator</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Type $x + x'y$ and then $x + y$ into the evaluator. Their truth-table columns match row for row, which is a complete proof that they are equal.</p>
+                <p>Next, try a DeMorgan pair such as $(ab)'$ and $a' + b'$ and confirm the identity checker agrees.</p>
+                <div class="coe-widget-card" data-widget="boolean-evaluator" data-title="Boolean Expression Evaluator &amp; Identity Checker"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch02 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Simplification Toolkit</div>
+                    $$\begin{aligned}
+                    \text{Absorption: } &amp; x + xy = x \\
+                    \text{Shortcut: } &amp; x + x'y = x + y \\
+                    \text{Combining: } &amp; xy + xy' = x \\
+                    \text{Consensus: } &amp; xy + x'z + yz = xy + x'z
+                    \end{aligned}$$
+                    <p>The dual of consensus is also true: $(x+y)(x'+z)(y+z) = (x+y)(x'+z)$.</p>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L8 (Algebraic manipulation)</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Operator Precedence</div>
+                    <p>Evaluate in this order: parentheses, then NOT, then AND, then OR. So $x + yz'$ means $x + (y \cdot (z'))$.</p>
+                    <span class="source-tag">Syllabus Week 2 &bull; Lecture L6</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v2-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>$(xy)' = x'y'$ (just pushing the bar onto each letter).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>The operator must flip too: $(xy)' = x' + y'$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Dual of $x + 0 = x$ is $x' \cdot 1 = x'$ (complementing variables).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Duality swaps operators and constants only: $x \cdot 1 = x$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Complementing $xy + z$ as $x' + y' z'$ (losing the grouping).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Bracket first: $((xy) + z)' = (x' + y') z'$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Cancelling like normal algebra: $x + xy = x(1 + y)$ and then "stuck".</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>In Boolean algebra $1 + y = 1$, so $x(1 + y) = x$.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v2-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v2-ex-4">
+                    <div class="block-title">Example: Simplify a Three-Term Expression</div>
+                    <div class="problem">Simplify $F = xy'z + xyz + x'yz$ to the fewest literals.</div>
+                    <div class="step"><strong>Step 1: Combine the first two terms (they differ only in y).</strong>
+                    $$xy'z + xyz = xz(y' + y) = xz$$</div>
+                    <div class="step"><strong>Step 2: Factor z from what is left.</strong>
+                    $$F = xz + x'yz = z(x + x'y)$$</div>
+                    <div class="step"><strong>Step 3: Use the shortcut identity.</strong>
+                    $$z(x + x'y) = z(x + y) = xz + yz$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = xz + yz \;(4 \text{ literals})$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v2-ex-5">
+                    <div class="block-title">Example: The Consensus Theorem</div>
+                    <div class="problem">Prove $xy + x'z + yz = xy + x'z$.</div>
+                    <div class="step"><strong>Step 1: Multiply the redundant term by 1, written as a complement pair.</strong>
+                    $$yz = yz(x + x') = xyz + x'yz$$</div>
+                    <div class="step"><strong>Step 2: Regroup the terms.</strong>
+                    $$xy + xyz + x'z + x'yz = xy(1 + z) + x'z(1 + y)$$</div>
+                    <div class="step"><strong>Step 3: Simplify with the rule for OR with 1.</strong>
+                    $$= xy + x'z$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$xy + x'z + yz = xy + x'z$$</div>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L8</span>
+                </div>
+
+                <div class="example" id="v2-ex-6">
+                    <div class="block-title">Example: Distributive Law in Reverse</div>
+                    <div class="problem">Prove $(a + b)(a + c) = a + bc$ by expanding.</div>
+                    <div class="step"><strong>Step 1: Expand like normal algebra.</strong>
+                    $$(a + b)(a + c) = aa + ac + ab + bc$$</div>
+                    <div class="step"><strong>Step 2: Use idempotence, then absorption.</strong> $aa = a$, and $a + ac + ab = a$.
+                    $$= a + ac + ab + bc = a + bc$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$(a + b)(a + c) = a + bc$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v2-ex-7">
+                    <div class="block-title">Example: Dual and Complement Are Different</div>
+                    <div class="problem">For $F = x(y + z')$, write the dual $F^{d}$ and the complement $F'$.</div>
+                    <div class="step"><strong>Step 1: Dual swaps AND with OR only.</strong>
+                    $$F^{d} = x + yz'$$</div>
+                    <div class="step"><strong>Step 2: Complement = dual with every literal flipped.</strong>
+                    $$F' = x' + y'z$$</div>
+                    <div class="step"><strong>Step 3: Spot-check one row.</strong> With $x = 1, y = 0, z = 0$: $F = 1(0 + 1) = 1$ and $F' = 0 + 1 \cdot 0 = 0$, which is correct.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F^{d} = x + yz', \quad F' = x' + y'z$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v2-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>An n-input truth table has two-to-the-n rows; list them in binary counting order.</li>
+                    <li>Memorise one side of each identity; duality gives you the other side for free.</li>
+                    <li>DeMorgan flips the operator AND complements each piece; bracket the groups first.</li>
+                    <li>Key shortcuts: absorption, x plus x-bar y equals x plus y, combining, consensus.</li>
+                    <li>When unsure, a truth table comparison is always an acceptable proof.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

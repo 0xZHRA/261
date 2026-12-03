@@ -1,0 +1,393 @@
+<section class="topic-page-unit topic-page" id="page-v5" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch05 &bull; MAJOR 1</div>
+        <h1 class="page-title">Ch5. Karnaugh Maps &amp; Don&#x27;t-Care Simplification</h1>
+        <p class="page-desc">Week 5 — 2/3/4-Variable K-Maps, Prime &amp; Essential Prime Implicants, POS &amp; Don&#x27;t-Care Conditions</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v5-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-1')">&sect;1 Map Layout</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-2')">&sect;2 PIs &amp; EPIs</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-3')">&sect;3 Don't-Cares &amp; POS</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v5-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch5. Karnaugh Maps &amp; Don&#x27;t-Care Simplification</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v5-vtab-0" class="lv-tab-btn active" data-title="L12: K-Map Simplification Pt.1 — 2/3/4-Var" onclick="selectLessonVideo(this, 'cz4dYAa6yB4', 0, 'v5-vm-0')">Video 1: L12: K-Map Simplification Pt.1 — 2/3/4-Var (24:12)</button><button type="button" id="v5-vtab-1" class="lv-tab-btn" data-title="L13: K-Map Simplification Pt.2 — PI &amp; EPI" onclick="selectLessonVideo(this, 'qqYExtmBESc', 0, 'v5-vm-1')">Video 2: L13: K-Map Simplification Pt.2 — PI &amp; EPI</button><button type="button" id="v5-vtab-2" class="lv-tab-btn" data-title="L14: K-Map Pt.3 — 4-Var &amp; POS Simplification" onclick="selectLessonVideo(this, 'W9sDbygk0To', 0, 'v5-vm-2')">Video 3: L14: K-Map Pt.3 — 4-Var &amp; POS Simplification</button><button type="button" id="v5-vtab-3" class="lv-tab-btn" data-title="L15: Don&#x27;t-Care Conditions &amp; K-Map Minimization" onclick="selectLessonVideo(this, 'WBo90hmwRSY', 0, 'v5-vm-3')">Video 4: L15: Don&#x27;t-Care Conditions &amp; K-Map Minimization (45:40)</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'cz4dYAa6yB4', 0)" aria-label="Play L12: K-Map Simplification Pt.1 — 2/3/4-Var">
+                    <img src="https://img.youtube.com/vi/cz4dYAa6yB4/hqdefault.jpg" alt="L12: K-Map Simplification Pt.1 — 2/3/4-Var" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v5-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L12: K-Map Simplification Pt.1 — 2/3/4-Var</strong> (24:12) &mdash; Gray-code K-map structure and power-of-two grouping for 2, 3, and 4 variables.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=cz4dYAa6yB4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v5-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L13: K-Map Simplification Pt.2 — PI &amp; EPI</strong> &mdash; Identifying Prime Implicants (PIs), Essential Prime Implicants (EPIs), and minimal covers.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=qqYExtmBESc" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v5-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L14: K-Map Pt.3 — 4-Var &amp; POS Simplification</strong> &mdash; Grouping 0s to derive minimal Product-of-Sums (POS) expressions from K-maps.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=W9sDbygk0To" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v5-vm-3" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L15: Don&#x27;t-Care Conditions &amp; K-Map Minimization</strong> (45:40) &mdash; Leveraging don&#x27;t-care (X) conditions without forming redundant pure-X groups.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=WBo90hmwRSY" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>In Chapter 2 you used the combining rule $xy + xy' = x$ to shrink expressions, but it was hard to know which pairs to combine. In Chapter 3 you learned to list a function as $\sum m$.</p>
+            <p>A Karnaugh map is just the truth table redrawn so that every pair you can combine sits <em>next to each other</em>. Your eyes do the algebra for you.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v5-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Map Layout, Gray Order &amp; Grouping Rules</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> The rows and columns are labelled in Gray order (00, 01, 11, 10), so neighbouring cells differ in exactly one variable. Two neighbouring 1s can therefore merge and that one variable disappears.</p>
+                <p>The map also wraps around like a video game screen: the left edge touches the right edge and the top touches the bottom. That is why the four corners of a 4-variable map are all neighbours.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Four-variable K-map with cell indices and two groups">
+                        <g font-size="13" fill="currentColor" text-anchor="middle">
+                            <text x="120" y="40" font-weight="700">AB \ CD</text>
+                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
+                            <text x="120" y="88">00</text><text x="120" y="148">01</text><text x="120" y="208">11</text><text x="120" y="268">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="170" y="55" width="320" height="240"/>
+                            <line x1="250" y1="55" x2="250" y2="295"/><line x1="330" y1="55" x2="330" y2="295"/><line x1="410" y1="55" x2="410" y2="295"/>
+                            <line x1="170" y1="115" x2="490" y2="115"/><line x1="170" y1="175" x2="490" y2="175"/><line x1="170" y1="235" x2="490" y2="235"/>
+                        </g>
+                        <g font-size="10.5" fill="currentColor" opacity="0.75">
+                            <text x="176" y="68">0</text><text x="256" y="68">1</text><text x="336" y="68">3</text><text x="416" y="68">2</text>
+                            <text x="176" y="128">4</text><text x="256" y="128">5</text><text x="336" y="128">7</text><text x="416" y="128">6</text>
+                            <text x="176" y="188">12</text><text x="256" y="188">13</text><text x="336" y="188">15</text><text x="416" y="188">14</text>
+                            <text x="176" y="248">8</text><text x="256" y="248">9</text><text x="336" y="248">11</text><text x="416" y="248">10</text>
+                        </g>
+                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="210" y="92">1</text><text x="450" y="92">1</text><text x="290" y="152">1</text><text x="370" y="152">1</text>
+                            <text x="290" y="212">1</text><text x="370" y="212">1</text><text x="210" y="272">1</text><text x="450" y="272">1</text>
+                        </g>
+                        <rect x="258" y="122" width="144" height="106" rx="14" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                        <g fill="none" stroke="#ef4444" stroke-width="3">
+                            <path d="M170 62 h66 a10 10 0 0 1 10 10 v36"/><path d="M490 62 h-66 a10 10 0 0 0 -10 10 v36"/>
+                            <path d="M170 288 h66 a10 10 0 0 0 10 -10 v-36"/><path d="M490 288 h-66 a10 10 0 0 1 -10 -10 v-36"/>
+                        </g>
+                        <g font-size="13" fill="currentColor"><text x="505" y="160" fill="#3b82f6" font-weight="700">BD</text><text x="505" y="80" fill="#ef4444" font-weight="700">B'D' (corners)</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Centre quad BD</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Four corners B-bar D-bar (wrap-around)</span>
+                    </div>
+                    <p class="svg-caption">Rows and columns follow Gray order, so the four corners are adjacent through the wrap-around edges.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Grouping Rules</div>
+                    <p>Groups must be rectangles of size 1, 2, 4, 8 or 16 cells (a power of two), may wrap around the edges, and may overlap. A group of $2^k$ cells removes $k$ variables from the term.</p>
+                    $$\text{literals in term} = n - k \quad \text{for a group of } 2^k \text{ cells in an } n\text{-variable map}$$
+                    <span class="source-tag">Syllabus Week 5 &bull; Lectures L12–L13 (K-map simplification)</span>
+                </div>
+
+                <div class="example" id="v5-ex-1">
+                    <div class="block-title">Example: A 3-Variable Map</div>
+                    <div class="problem">Simplify $F(A,B,C) = \sum m(0, 2, 4, 5, 6)$.</div>
+                    <div class="step"><strong>Step 1: Place the 1s.</strong> In a map with rows A and columns BC (00, 01, 11, 10), the 1s are at 0 and 2 on row A=0, and 4, 5, 6 on row A=1.</div>
+                    <div class="step"><strong>Step 2: Biggest group first.</strong> Cells 0, 2, 4, 6 form a quad (columns 00 and 10 wrap together). In all four, C = 0, so the term is $C'$.</div>
+                    <div class="step"><strong>Step 3: Cover the leftover 1.</strong> Cell 5 pairs with cell 4 (A = 1, B = 0), giving $AB'$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = C' + AB'$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Neighbours Are the Combining Rule</div>
+                    <p>Two Gray-adjacent cells differ in one variable, say $x$. Their minterms look like $Px$ and $Px'$, and $Px + Px' = P$.</p>
+                    <p>A quad is two such pairs that are themselves adjacent, so two variables disappear. The K-map is simply that algebra done by eye.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>In a 4-variable map, a group of 8 cells produces a term with how many literals?</p>
+                    <div class="options">
+                        <div>(A) 1</div>
+                        <div>(B) 2</div>
+                        <div>(C) 3</div>
+                        <div>(D) 8</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (A).</strong> Eight cells is $2^3$, which removes 3 of the 4 variables, leaving a single literal.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v5-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Prime Implicants, Essential Prime Implicants &amp; the Procedure</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> An <em>implicant</em> is any legal group of 1s. A <em>prime implicant</em> (PI) is a group that cannot grow any bigger. An <em>essential</em> PI (EPI) is a prime implicant that is the <em>only</em> way to cover some 1-cell, so you are forced to take it.</p>
+                <p>The safe recipe: find all PIs, take every EPI, then cover any remaining 1s with as few extra PIs as possible.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Minimisation Procedure (SOP)</div>
+                    <ol>
+                        <li>Mark all 1s (and Xs) on the map.</li>
+                        <li>Circle every prime implicant (maximal group).</li>
+                        <li>A 1-cell covered by exactly one PI makes that PI essential; take all EPIs.</li>
+                        <li>Cover any remaining 1s using the fewest, largest PIs.</li>
+                        <li>Write one product per group, keeping only variables that stay constant inside it.</li>
+                    </ol>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L14 (PIs &amp; EPIs)</span>
+                </div>
+
+                <div class="example" id="v5-ex-2">
+                    <div class="block-title">Example: Find the EPIs</div>
+                    <div class="problem">Simplify the 4-variable function below.
+                    $$F(A,B,C,D) = \sum m(0,1,2,4,5,6,8,9,12,13,14)$$</div>
+                    <div class="step"><strong>Step 1: Look for an octet.</strong> Columns CD = 00 and CD = 01 are fully 1 (cells 0, 1, 4, 5, 12, 13, 8, 9). In all eight, C = 0, so this PI is $C'$.</div>
+                    <div class="step"><strong>Step 2: Cover cells 2, 6, 14.</strong> Cells 6 and 14 pair with 4 and 12 (column 00 wraps to 10), giving the quad $\{4, 6, 12, 14\}$, which is $BD'$.</div>
+                    <div class="step"><strong>Step 3: Cell 2 is still uncovered by a large group.</strong> Quad $\{0, 2, 4, 6\}$ (A = 0, D = 0) is $A'D'$.</div>
+                    <div class="step"><strong>Step 4: Check essentials.</strong> Cell 9 is covered only by $C'$, cell 14 only by $BD'$, and cell 2 only by $A'D'$, so all three are EPIs.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = C' + BD' + A'D'$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="K-map with an octet and two quads, all essential">
+                        <g font-size="13" fill="currentColor" text-anchor="middle">
+                            <text x="120" y="40" font-weight="700">AB \ CD</text>
+                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
+                            <text x="120" y="83">00</text><text x="120" y="133">01</text><text x="120" y="183">11</text><text x="120" y="233">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="170" y="55" width="320" height="200"/>
+                            <line x1="250" y1="55" x2="250" y2="255"/><line x1="330" y1="55" x2="330" y2="255"/><line x1="410" y1="55" x2="410" y2="255"/>
+                            <line x1="170" y1="105" x2="490" y2="105"/><line x1="170" y1="155" x2="490" y2="155"/><line x1="170" y1="205" x2="490" y2="205"/>
+                        </g>
+                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="210" y="87">1</text><text x="290" y="87">1</text><text x="370" y="87">0</text><text x="450" y="87">1</text>
+                            <text x="210" y="137">1</text><text x="290" y="137">1</text><text x="370" y="137">0</text><text x="450" y="137">1</text>
+                            <text x="210" y="187">1</text><text x="290" y="187">1</text><text x="370" y="187">0</text><text x="450" y="187">1</text>
+                            <text x="210" y="237">1</text><text x="290" y="237">1</text><text x="370" y="237">0</text><text x="450" y="237">0</text>
+                        </g>
+                        <rect x="176" y="60" width="148" height="190" rx="12" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                        <rect x="182" y="112" width="60" height="86" rx="12" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 4"/><rect x="418" y="112" width="64" height="86" rx="12" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 4"/>
+                        <rect x="188" y="64" width="52" height="86" rx="12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 4"/><rect x="422" y="64" width="56" height="86" rx="12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 4"/>
+                        <g font-size="13" font-weight="700"><text x="505" y="240" fill="#3b82f6">C' (octet)</text><text x="505" y="180" fill="#10b981">BD'</text><text x="505" y="85" fill="#f59e0b">A'D'</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Octet C-bar</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Quad B D-bar (columns 00 and 10 wrap)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Quad A-bar D-bar</span>
+                    </div>
+                    <p class="svg-caption">Three prime implicants, each the only cover for at least one cell, so all three are essential.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Essentials Are Forced Moves</div>
+                    <p>If a 1-cell lies in only one prime implicant, every correct answer must contain that PI, or that cell would be left uncovered. Taking the EPIs first is therefore never a mistake, and it often finishes the problem.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>$F(A,B,C) = \sum m(0,1,2,5,6,7)$ has a "ring" of 1s. Which statement is true?</p>
+                    <div class="options">
+                        <div>(A) F has exactly one minimal SOP</div>
+                        <div>(B) F has two different minimal SOPs with 3 terms each</div>
+                        <div>(C) F reduces to a single literal</div>
+                        <div>(D) F has no prime implicants</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> There are 6 pairs around the ring and no EPIs. Either $A'B' + BC' + AC$ or $A'C' + B'C + AB$ is minimal, and both are correct exam answers.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v5-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Don't-Care Conditions &amp; POS Simplification</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A <em>don't-care</em> (X) is a row whose output we never use, for example BCD inputs 10 to 15. You may treat each X as 1 if it helps make a bigger group, or as 0 otherwise.</p>
+                <p>For a POS answer, group the <strong>0s</strong> instead of the 1s. Each group of 0s gives a sum term (variables complemented where they are 1), and the answer is the AND of those sums.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Four-variable K-map with don't-cares used to enlarge groups">
+                        <g font-size="13" fill="currentColor" text-anchor="middle">
+                            <text x="120" y="40" font-weight="700">AB \ CD</text>
+                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
+                            <text x="120" y="83">00</text><text x="120" y="133">01</text><text x="120" y="183">11</text><text x="120" y="233">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="170" y="55" width="320" height="200"/>
+                            <line x1="250" y1="55" x2="250" y2="255"/><line x1="330" y1="55" x2="330" y2="255"/><line x1="410" y1="55" x2="410" y2="255"/>
+                            <line x1="170" y1="105" x2="490" y2="105"/><line x1="170" y1="155" x2="490" y2="155"/><line x1="170" y1="205" x2="490" y2="205"/>
+                        </g>
+                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="210" y="87" fill="#f59e0b">X</text><text x="290" y="87">1</text><text x="370" y="87">1</text><text x="450" y="87" fill="#f59e0b">X</text>
+                            <text x="210" y="137">0</text><text x="290" y="137" fill="#f59e0b">X</text><text x="370" y="137">1</text><text x="450" y="137">0</text>
+                            <text x="210" y="187">0</text><text x="290" y="187">0</text><text x="370" y="187">1</text><text x="450" y="187">0</text>
+                            <text x="210" y="237">0</text><text x="290" y="237">0</text><text x="370" y="237">1</text><text x="450" y="237">0</text>
+                        </g>
+                        <rect x="336" y="60" width="68" height="190" rx="12" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                        <rect x="176" y="62" width="300" height="36" rx="12" fill="none" stroke="#10b981" stroke-width="3"/>
+                        <g font-size="13" font-weight="700"><text x="505" y="160" fill="#3b82f6">CD</text><text x="505" y="85" fill="#10b981">A'B'</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Don't-care cells</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Column quad CD</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Row quad using two X cells</span>
+                    </div>
+                    <p class="svg-caption">Treating the top-row X cells as ones turns a small pair into a full row quad; the middle X is left as zero.</p>
+                </div>
+
+                <div class="example" id="v5-ex-3">
+                    <div class="block-title">Example: SOP and POS With Don't-Cares</div>
+                    <div class="problem">Simplify in SOP and in POS (variables A, B, C, D):
+                    $$F = \sum m(1, 3, 7, 11, 15) + d(0, 2, 5)$$</div>
+                    <div class="step"><strong>Step 1: SOP column quad.</strong> Column CD = 11 holds 3, 7, 15, 11, all 1s, giving $CD$.</div>
+                    <div class="step"><strong>Step 2: Cover cell 1 with help from X.</strong> Using X at 0 and 2, row AB = 00 becomes a quad: $A'B'$. The X at 5 is not needed, so it stays 0.</div>
+                    <div class="step"><strong>Step 3: POS: group the 0s.</strong> The 0s are cells 4, 6, 8, 9, 10, 12, 13, 14. Every cell with $D = 0$ (columns 00 and 10, using X at 0 and 2) forms an octet; constant variable $D = 0$ gives the sum term $D$.</div>
+                    <div class="step"><strong>Step 4: Cover the last 0s.</strong> Cells 9 and 13 join 8 and 12 in the quad $A = 1, C = 0$, giving the sum term $(A' + C)$.
+                    $$F = D\,(A' + C)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F_{SOP} = CD + A'B'$$ $$F_{POS} = D(A' + C)$$</div>
+                    <span class="source-tag">Practice problem (Major 1 don't-care style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: A Don't-Care Costs Nothing</div>
+                    <p>The specification promises that the X rows never happen, so whatever value our circuit produces there is acceptable. Choosing the value that makes groups bigger simply gives a cheaper circuit that still matches every row that matters.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v5-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: K-Map Solver (with Exact Prime Implicants)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Click cells to cycle 0, 1 and X. Enter the function from Example 3 and compare the solver's prime implicants and essential prime implicants with your own circles.</p>
+                <p>Then try the "ring" function from Quick Check 2: the solver will show more than one minimal cover.</p>
+                <div class="coe-widget-card" data-widget="kmap-solver" data-title="2/3/4-Variable K-Map Solver (PIs, EPIs, Don't-Cares)"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v5-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch05 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Cell Index Layout (4 variables, rows AB, columns CD)</div>
+                    $$\begin{matrix} 0 &amp; 1 &amp; 3 &amp; 2 \\ 4 &amp; 5 &amp; 7 &amp; 6 \\ 12 &amp; 13 &amp; 15 &amp; 14 \\ 8 &amp; 9 &amp; 11 &amp; 10 \end{matrix}$$
+                    <p>Notice that the last two rows and the last two columns are swapped compared with counting order; that is the Gray ordering.</p>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L12</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Reading a Group</div>
+                    <p>For SOP (groups of 1s): keep each variable that is constant in the group, plain if it is 1, primed if it is 0. For POS (groups of 0s): keep each constant variable, plain if it is 0, primed if it is 1, and OR them.</p>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L15 (POS &amp; don't-cares)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v5-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Labelling columns 00, 01, 10, 11 (binary order).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Gray order 00, 01, 11, 10 so neighbours differ by one bit.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Making a group of 6 or 3 cells.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Groups are always 1, 2, 4, 8 or 16 cells and rectangular.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Being forced to cover every X.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Use an X only if it enlarges a group; otherwise ignore it.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Numbering cells in the wrong variable order (for example treating C as the MSB). This exact slip cost marks on Major 2 Q5(a).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Write the index of every cell from the stated order $F(A,B,C,D)$ before placing 1s.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v5-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v5-ex-4">
+                    <div class="block-title">Example: The Four Corners</div>
+                    <div class="problem">Simplify the function below.
+                    $$F(A,B,C,D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$$</div>
+                    <div class="step"><strong>Step 1: Centre quad.</strong> Cells 5, 7, 13, 15 have $B = 1$ and $D = 1$: the term $BD$.</div>
+                    <div class="step"><strong>Step 2: Corner quad.</strong> Cells 0, 2, 8, 10 are the four corners; they all have $B = 0$ and $D = 0$: the term $B'D'$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = BD + B'D' = (B \oplus D)'$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v5-ex-5">
+                    <div class="block-title">Example: SOP and POS of the Same Function</div>
+                    <div class="problem">For $F(A,B,C,D) = \sum m(0,1,2,5,8,9,10)$ find the minimal SOP and minimal POS.</div>
+                    <div class="step"><strong>Step 1: SOP groups of 1s.</strong> Quad $\{0,1,8,9\}$ is $B'C'$; corner quad $\{0,2,8,10\}$ is $B'D'$; cell 5 pairs with 1 as $A'C'D$.
+                    $$F = B'C' + B'D' + A'C'D$$</div>
+                    <div class="step"><strong>Step 2: POS groups of 0s.</strong> The 0s are 3, 4, 6, 7, 11, 12, 13, 14, 15. Quad $\{4,6,12,14\}$ ($B = 1, D = 0$) gives $(B' + D)$; quad $\{12,13,14,15\}$ gives $(A' + B')$; quad $\{3,7,11,15\}$ gives $(C' + D')$.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F_{POS} = (B' + D)(A' + B')(C' + D')$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v5-ex-6">
+                    <div class="block-title">Example: No Essential Prime Implicants</div>
+                    <div class="problem">Simplify $F(A,B,C) = \sum m(1, 2, 3, 7)$.</div>
+                    <div class="step"><strong>Step 1: List the PIs.</strong> Pairs $\{1,3\} = A'C$, $\{2,3\} = A'B$, $\{3,7\} = BC$.</div>
+                    <div class="step"><strong>Step 2: Each 1 decides.</strong> Cell 1 is only in $A'C$, cell 2 only in $A'B$, cell 7 only in $BC$, so all three are essential.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = A'C + A'B + BC$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v5-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Label rows and columns in Gray order; edges and corners wrap around.</li>
+                    <li>Groups are power-of-two rectangles; make them as large as possible.</li>
+                    <li>Take every essential prime implicant first, then cover leftovers.</li>
+                    <li>Don't-cares are optional ones; use them only to enlarge groups.</li>
+                    <li>POS: group the zeros and write sum terms with inverted literal rules.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

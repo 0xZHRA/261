@@ -1,0 +1,369 @@
+<section class="topic-page-unit topic-page" id="page-v3" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch03 &bull; MAJOR 1</div>
+        <h1 class="page-title">Ch3. Canonical &amp; Standard Forms</h1>
+        <p class="page-desc">Week 3 — Minterms, Maxterms, Sum of Minterms, Product of Maxterms, SOP, POS &amp; 2-Level Implementations</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v3-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-sec-1')">&sect;1 Minterms &amp; Maxterms</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-sec-2')">&sect;2 Converting Forms</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-sec-3')">&sect;3 Two-Level Circuits</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v3-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v3-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch3. Canonical &amp; Standard Forms</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v3-vtab-0" class="lv-tab-btn active" data-title="L9: Canonical Forms, Minterms &amp; Maxterms" onclick="selectLessonVideo(this, 'w1cmCSgzyoM', 0, 'v3-vm-0')">Video 1: L9: Canonical Forms, Minterms &amp; Maxterms</button><button type="button" id="v3-vtab-1" class="lv-tab-btn" data-title="L10: Truth Tables to SOP/POS &amp; 2-Level Gates" onclick="selectLessonVideo(this, 'eiNIfxmXAys', 0, 'v3-vm-1')">Video 2: L10: Truth Tables to SOP/POS &amp; 2-Level Gates</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'w1cmCSgzyoM', 0)" aria-label="Play L9: Canonical Forms, Minterms &amp; Maxterms">
+                    <img src="https://img.youtube.com/vi/w1cmCSgzyoM/hqdefault.jpg" alt="L9: Canonical Forms, Minterms &amp; Maxterms" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v3-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L9: Canonical Forms, Minterms &amp; Maxterms</strong> &mdash; Minterms, maxterms, canonical sum-of-minterms and product-of-maxterms representations.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=w1cmCSgzyoM" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v3-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L10: Truth Tables to SOP/POS &amp; 2-Level Gates</strong> &mdash; Converting between canonical forms, standard SOP/POS, and two-level gate circuits.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=eiNIfxmXAys" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>In Chapter 2 you built truth tables and used identities like $x + x' = 1$. This chapter shows that <em>any</em> truth table can be turned into an expression mechanically, with no cleverness needed.</p>
+            <p>Think of a minterm as a "detector" that recognises exactly one row of the truth table. Glue detectors together with OR and you have the whole function.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v3-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Minterms and Maxterms</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A <em>minterm</em> is an AND of all variables that equals 1 in exactly one row. You write a variable plain where its bit is 1 and primed where its bit is 0.</p>
+                <p>A <em>maxterm</em> is the opposite: an OR of all variables that equals 0 in exactly one row. You write a variable plain where its bit is 0 and primed where its bit is 1.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 300" role="img" aria-label="Table of the eight minterms and maxterms of three variables">
+                        <g font-family="ui-monospace, monospace" font-size="14" fill="currentColor">
+                            <text x="40" y="30" font-weight="700">row</text><text x="100" y="30" font-weight="700">A B C</text><text x="220" y="30" font-weight="700" fill="#3b82f6">minterm (1 in this row)</text><text x="440" y="30" font-weight="700" fill="#ef4444">maxterm (0 in this row)</text>
+                            <line x1="30" y1="40" x2="620" y2="40" stroke="currentColor" stroke-width="1"/>
+                            <text x="48" y="66">0</text><text x="100" y="66">0 0 0</text><text x="220" y="66">m0 = A'B'C'</text><text x="440" y="66">M0 = A + B + C</text>
+                            <text x="48" y="96">1</text><text x="100" y="96">0 0 1</text><text x="220" y="96">m1 = A'B'C</text><text x="440" y="96">M1 = A + B + C'</text>
+                            <text x="48" y="126">2</text><text x="100" y="126">0 1 0</text><text x="220" y="126">m2 = A'BC'</text><text x="440" y="126">M2 = A + B' + C</text>
+                            <text x="48" y="156">3</text><text x="100" y="156">0 1 1</text><text x="220" y="156">m3 = A'BC</text><text x="440" y="156">M3 = A + B' + C'</text>
+                            <text x="48" y="186">4</text><text x="100" y="186">1 0 0</text><text x="220" y="186">m4 = AB'C'</text><text x="440" y="186">M4 = A' + B + C</text>
+                            <text x="48" y="216">5</text><text x="100" y="216">1 0 1</text><text x="220" y="216">m5 = AB'C</text><text x="440" y="216">M5 = A' + B + C'</text>
+                            <text x="48" y="246">6</text><text x="100" y="246">1 1 0</text><text x="220" y="246">m6 = ABC'</text><text x="440" y="246">M6 = A' + B' + C</text>
+                            <text x="48" y="276">7</text><text x="100" y="276">1 1 1</text><text x="220" y="276">m7 = ABC</text><text x="440" y="276">M7 = A' + B' + C'</text>
+                        </g>
+                        <rect x="210" y="48" width="200" height="238" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <rect x="430" y="48" width="190" height="238" rx="8" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Minterms: prime where the bit is 0</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Maxterms: prime where the bit is 1</span>
+                    </div>
+                    <p class="svg-caption">Each row index names one minterm and one maxterm, and the maxterm is always the complement of the minterm.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Definition: Canonical Sum of Minterms and Product of Maxterms</div>
+                    <p>A function is the OR of the minterms of its 1-rows, or equivalently the AND of the maxterms of its 0-rows:</p>
+                    $$F = \sum m(\text{rows where } F = 1) = \prod M(\text{rows where } F = 0)$$
+                    <p>The two index lists are complements of each other inside $\{0, \dots, 2^n - 1\}$, and $M_i = m_i'$.</p>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L9 (Canonical forms)</span>
+                </div>
+
+                <div class="example" id="v3-ex-1">
+                    <div class="block-title">Example: Truth Table to Both Canonical Forms</div>
+                    <div class="problem">$F(A,B,C)$ is 1 in rows 1, 3, 5, 6 and 0 elsewhere. Write $F$ as a sum of minterms and as a product of maxterms.</div>
+                    <div class="step"><strong>Step 1: Collect the 1-rows.</strong>
+                    $$F = \sum m(1, 3, 5, 6) = A'B'C + A'BC + AB'C + ABC'$$</div>
+                    <div class="step"><strong>Step 2: The 0-rows are the indices that are left over.</strong> From 0 to 7, the missing ones are 0, 2, 4, 7.</div>
+                    <div class="step"><strong>Step 3: Write the maxterms of the 0-rows.</strong>
+                    $$F = \prod M(0, 2, 4, 7)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = \sum m(1,3,5,6) = \prod M(0,2,4,7)$$</div>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L9</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: One Detector Per Row</div>
+                    <p>A minterm is 1 in its own row and 0 in every other row. ORing the minterms of the 1-rows therefore gives exactly 1 in those rows and 0 everywhere else.</p>
+                    <p>The maxterm version is the mirror image: each maxterm forces a 0 in its own row, and ANDing them leaves 1 everywhere else.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>If $F(A,B,C) = \sum m(1,3,5,7)$, what is $F$ as a product of maxterms?</p>
+                    <div class="options">
+                        <div>(A) $\prod M(1,3,5,7)$</div>
+                        <div>(B) $\prod M(0,2,4,6)$</div>
+                        <div>(C) $\prod M(0,1,2,3)$</div>
+                        <div>(D) $\prod M(4,5,6,7)$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> The maxterm list is everything that is not a minterm: 0, 2, 4, 6. (In fact this function is just $F = C$.)</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v3-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Standard SOP/POS and Expanding to Canonical Form</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Canonical forms are complete but long. A <em>standard</em> SOP (sum of products) or POS (product of sums) is any two-level form whose terms need not contain every variable, such as $A + B'C$.</p>
+                <p>To expand a short term to minterms, ask "which rows make this term 1?" A missing variable can be either 0 or 1, so each missing variable doubles the number of rows.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Rule: Expanding a Term With Missing Variables</div>
+                    <p>Multiply a product term by $(x + x')$ for each missing variable $x$, which is allowed because $x + x' = 1$. For a sum term, add $x x'$ instead, because $x x' = 0$.</p>
+                    $$A = A(B + B')(C + C') = AB'C' + AB'C + ABC' + ABC$$
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L9</span>
+                </div>
+
+                <div class="example" id="v3-ex-2">
+                    <div class="block-title">Example: Expand A + B'C to Canonical Form</div>
+                    <div class="problem">Write $F(A,B,C) = A + B'C$ as $\sum m$ and as $\prod M$.</div>
+                    <div class="step"><strong>Step 1: Rows where A is 1.</strong> $A = 1$ with B and C free gives rows 100, 101, 110, 111, which are 4, 5, 6, 7.</div>
+                    <div class="step"><strong>Step 2: Rows where B'C is 1.</strong> $B = 0$, $C = 1$ with A free gives 001 and 101, which are 1 and 5.</div>
+                    <div class="step"><strong>Step 3: Union the lists (row 5 appears once).</strong>
+                    $$F = \sum m(1, 4, 5, 6, 7)$$</div>
+                    <div class="step"><strong>Step 4: Leftover indices give the maxterms.</strong>
+                    $$F = \prod M(0, 2, 3)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$A + B'C = \sum m(1,4,5,6,7) = \prod M(0,2,3)$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 170" role="img" aria-label="Row-coverage strip for A plus B-bar C">
+                        <text x="320" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Which rows does each term cover?</text>
+                        <g font-family="ui-monospace, monospace" font-size="13" text-anchor="middle" fill="currentColor">
+                            <text x="140" y="50">0</text><text x="200" y="50">1</text><text x="260" y="50">2</text><text x="320" y="50">3</text><text x="380" y="50">4</text><text x="440" y="50">5</text><text x="500" y="50">6</text><text x="560" y="50">7</text>
+                            <text x="60" y="82">A</text><text x="60" y="122">B'C</text><text x="60" y="158" font-weight="700">F</text>
+                        </g>
+                        <g fill="#3b82f6" opacity="0.85"><rect x="360" y="64" width="40" height="26" rx="5"/><rect x="420" y="64" width="40" height="26" rx="5"/><rect x="480" y="64" width="40" height="26" rx="5"/><rect x="540" y="64" width="40" height="26" rx="5"/></g>
+                        <g fill="#f59e0b" opacity="0.85"><rect x="180" y="104" width="40" height="26" rx="5"/><rect x="420" y="104" width="40" height="26" rx="5"/></g>
+                        <g fill="#10b981"><rect x="180" y="140" width="40" height="26" rx="5"/><rect x="360" y="140" width="40" height="26" rx="5"/><rect x="420" y="140" width="40" height="26" rx="5"/><rect x="480" y="140" width="40" height="26" rx="5"/><rect x="540" y="140" width="40" height="26" rx="5"/></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Rows covered by A</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Rows covered by B-bar C</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Union: the 1-rows of F</span>
+                    </div>
+                    <p class="svg-caption">A short term covers several rows; the OR of terms is the union of their rows.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: A Missing Variable Means "Either Value"</div>
+                    <p>The term $A$ does not care about B or C, so it is 1 for all four combinations of B and C. Writing $A(B + B')(C + C')$ just lists those four combinations explicitly.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v3-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Two-Level Gate Implementations (AND-OR and OR-AND)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> An SOP expression maps directly to hardware: one AND gate per product term, all feeding one OR gate. A POS expression is the reverse: one OR gate per sum term, all feeding one AND gate.</p>
+                <p>Both have only two gate levels between input and output, which keeps the delay small and predictable.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 210" role="img" aria-label="Two-level AND-OR circuit for F equals AB plus C-bar D">
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
+                            <path d="M160 30 h30 a22 22 0 0 1 0 44 h-30 z"/>
+                            <path d="M160 120 h30 a22 22 0 0 1 0 44 h-30 z"/>
+                        </g>
+                        <path d="M330 72 q18 25 0 50 q44 0 70 -25 q-26 -25 -70 -25 z" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="70" y1="42" x2="160" y2="42"/><line x1="70" y1="62" x2="160" y2="62"/>
+                            <line x1="70" y1="132" x2="160" y2="132"/><line x1="70" y1="152" x2="160" y2="152"/>
+                            <polyline points="212,52 280,52 280,86 336,86"/><polyline points="212,142 280,142 280,108 336,108"/>
+                            <line x1="400" y1="97" x2="470" y2="97"/>
+                        </g>
+                        <g font-size="14" fill="currentColor">
+                            <text x="45" y="47">A</text><text x="45" y="67">B</text><text x="45" y="137">C'</text><text x="45" y="157">D</text>
+                            <text x="222" y="44">AB</text><text x="222" y="136">C'D</text><text x="480" y="102" font-weight="700">F = AB + C'D</text>
+                            <text x="160" y="196">level 1: AND gates</text><text x="330" y="160">level 2: OR gate</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>First level: one AND per product</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Second level: one OR</span>
+                    </div>
+                    <p class="svg-caption">An SOP expression is drawn as a row of AND gates feeding a single OR gate.</p>
+                </div>
+
+                <div class="example" id="v3-ex-3">
+                    <div class="block-title">Example: Count Gates for a Two-Level Circuit</div>
+                    <div class="problem">How many gates and gate inputs does the AND-OR circuit for $F = AB + C'D + E$ need, assuming complemented inputs are available?</div>
+                    <div class="step"><strong>Step 1: One AND per product with two or more literals.</strong> $AB$ and $C'D$ need two 2-input ANDs; the single literal $E$ goes straight to the OR.</div>
+                    <div class="step"><strong>Step 2: One OR gate with one input per term.</strong> Three terms give a 3-input OR.</div>
+                    <div class="step"><strong>Step 3: Total the gate inputs.</strong>
+                    $$2 + 2 + 3 = 7 \text{ gate inputs}$$</div>
+                    <div class="answer"><strong>Answer:</strong> 3 gates (two 2-input AND, one 3-input OR) with 7 gate inputs.</div>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L10 (Two-level implementation)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: SOP Is Literally "OR of ANDs"</div>
+                    <p>The algebra and the drawing are the same structure. Every "plus" in SOP is the final OR gate and every product is one AND gate, so reading the expression tells you the wiring.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>A POS expression $F = (A + B)(A' + C)(B + C')$ is implemented as:</p>
+                    <div class="options">
+                        <div>(A) Three AND gates feeding an OR gate</div>
+                        <div>(B) Three OR gates feeding an AND gate</div>
+                        <div>(C) One XOR gate</div>
+                        <div>(D) Three NOT gates only</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> Each bracket is a sum (an OR gate) and the brackets are multiplied (one AND gate at the output).</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v3-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Canonical Form Builder</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Click the output cells of the truth table to set rows 1, 4, 5, 6, 7 to 1. The builder will show the sum of minterms, the product of maxterms, and the two-level expressions.</p>
+                <p>Compare its output with Example 2 above: it should read the same lists.</p>
+                <div class="coe-widget-card" data-widget="canonical-builder" data-title="Truth Table to Canonical SOM / POM Builder"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v3-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch03 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Conversion Between Forms</div>
+                    $$\begin{aligned}
+                    F = \sum m(S) &amp;\iff F = \prod M(\overline{S}) \\
+                    F' = \sum m(\overline{S}) &amp;\iff F' = \prod M(S)
+                    \end{aligned}$$
+                    <p>Here $S$ is the set of 1-rows and $\overline{S}$ is every other index. So the complement just swaps the list into the other form.</p>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lectures L9–L10</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Building Each Term From Its Index</div>
+                    <p>Write the index in binary using the variable order given. For a minterm: bit 1 gives the plain variable and bit 0 the primed one. For a maxterm: bit 0 gives the plain variable and bit 1 the primed one.</p>
+                    <span class="source-tag">Syllabus Week 3 &bull; Lecture L9</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v3-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Writing maxterm $M_5$ as $A + B' + C$ (same priming as the minterm).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Row 101: prime where the bit is 1, so $M_5 = A' + B + C'$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>For $F(A,B) = \sum m(1,3)$, writing $F' = \prod M(0,2)$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>$F' = \sum m(0,2) = \prod M(1,3)$: the complement keeps or swaps the list, never both.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Using a different variable order than the question (writing C as the MSB).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>The first variable listed in $F(A,B,C)$ is the MSB of the index.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Counting a shared row twice when expanding several short terms.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Take the union of rows; each minterm appears once.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v3-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v3-ex-4">
+                    <div class="block-title">Example: POS Expression to Canonical Lists</div>
+                    <div class="problem">Express $F(A,B,C) = (A + B)(A' + C)$ in both canonical forms.</div>
+                    <div class="step"><strong>Step 1: Find the rows where the first bracket is 0.</strong> $A + B = 0$ needs $A = 0, B = 0$: rows 000 and 001, which are 0 and 1.</div>
+                    <div class="step"><strong>Step 2: Find the rows where the second bracket is 0.</strong> $A' + C = 0$ needs $A = 1, C = 0$: rows 100 and 110, which are 4 and 6.</div>
+                    <div class="step"><strong>Step 3: Those rows are the zeros of F.</strong>
+                    $$F = \prod M(0, 1, 4, 6)$$</div>
+                    <div class="step"><strong>Step 4: Leftover rows are the ones.</strong> Check row 5 (101): $(1 + 0)(0 + 1) = 1$, correct.
+                    $$F = \sum m(2, 3, 5, 7)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = \prod M(0,1,4,6) = \sum m(2,3,5,7)$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v3-ex-5">
+                    <div class="block-title">Example: Complement in Canonical Form</div>
+                    <div class="problem">Given $F(w,x,y) = \sum m(0, 2, 4, 7)$, write $F'$ as a sum of minterms and as a product of maxterms.</div>
+                    <div class="step"><strong>Step 1: The complement is 1 exactly where F is 0.</strong>
+                    $$F' = \sum m(1, 3, 5, 6)$$</div>
+                    <div class="step"><strong>Step 2: F' is 0 where F is 1.</strong>
+                    $$F' = \prod M(0, 2, 4, 7)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $$F' = \sum m(1,3,5,6) = \prod M(0,2,4,7)$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v3-ex-6">
+                    <div class="block-title">Example: Four-Variable Minterm Expansion</div>
+                    <div class="problem">Expand $F(A,B,C,D) = BD' + A'C'D$ into a sum of minterms.</div>
+                    <div class="step"><strong>Step 1: Term BD'.</strong> $B = 1, D = 0$ with A and C free: $x1x0$ gives 0100, 0110, 1100, 1110, which are 4, 6, 12, 14.</div>
+                    <div class="step"><strong>Step 2: Term A'C'D.</strong> $A = 0, C = 0, D = 1$ with B free: 0001 and 0101, which are 1 and 5.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = \sum m(1, 4, 5, 6, 12, 14)$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v3-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Minterm: prime the 0 bits; maxterm: prime the 1 bits.</li>
+                    <li>Sum of minterms uses the 1-rows; product of maxterms uses the 0-rows; the lists are complements.</li>
+                    <li>Expanding a short term: each missing variable doubles the rows it covers.</li>
+                    <li>The first variable in F(A,B,C) is the most significant bit of the row index.</li>
+                    <li>SOP is AND gates into one OR; POS is OR gates into one AND.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

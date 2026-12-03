@@ -1,0 +1,23 @@
+{
+  "course_code": "COE 202",
+  "course_title": "Digital Logic Design",
+  "storage_prefix": "coe202_t261",
+  "bank_js_file": "course_bank.js",
+  "bank_json_file": "course_bank.json",
+  "bank_version": "coe202_mock_v1",
+  "topics": [
+    { "id": "v1", "title": "1. Number Systems, Arithmetic & Codes", "short": "1. Number Systems", "widget": "base-converter" },
+    { "id": "v2", "title": "2. Binary Logic & Boolean Algebra", "short": "2. Boolean Algebra", "widget": "boolean-evaluator" },
+    { "id": "v3", "title": "3. Canonical & Standard Forms", "short": "3. Canonical Forms", "widget": "canonical-builder" },
+    { "id": "v4", "title": "4. Gate Timing, Universal Gates & XOR/Parity", "short": "4. Timing & Universal", "widget": "gate-timing-sim" },
+    { "id": "v5", "title": "5. Karnaugh Maps & Don't-Care Simplification", "short": "5. Karnaugh Maps", "widget": "kmap-solver" },
+    { "id": "v6", "title": "6. Verilog Part 1 — Structural & Dataflow", "short": "6. Verilog Part 1", "widget": "verilog1-tracer" },
+    { "id": "v7", "title": "7. Combinational Circuit Design Procedure", "short": "7. Comb. Design", "widget": "comb-7seg-lab" },
+    { "id": "v8", "title": "8. Arithmetic Circuits, Signed Numbers & Delay", "short": "8. Arithmetic & Delay", "widget": "arithmetic-rca-sim" },
+    { "id": "v9", "title": "9. MSI Functional Blocks — Decoders, Encoders, MUX", "short": "9. MSI Blocks", "widget": "msi-decoder-mux-sim" },
+    { "id": "v10", "title": "10. Verilog Part 2 — Behavioral Combinational", "short": "10. Verilog Part 2", "widget": "verilog2-behavioral-sim" },
+    { "id": "v11", "title": "11. Sequential Circuits — Latches, FFs, Timing & FSM", "short": "11. Sequential & FSM", "widget": "seq-fsm-timing-sim" },
+    { "id": "v12", "title": "12. Registers & Counters", "short": "12. Registers & Counters", "widget": "register-counter-sim" },
+    { "id": "v13", "title": "13. Verilog Part 3 — Sequential, FSM & Counters", "short": "13. Verilog Part 3", "widget": "verilog3-seq-tracer" }
+  ]
+}

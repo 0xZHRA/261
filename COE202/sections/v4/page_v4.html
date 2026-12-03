@@ -1,0 +1,401 @@
+<section class="topic-page-unit topic-page" id="page-v4" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch04 &bull; MAJOR 1</div>
+        <h1 class="page-title">Ch4. Gate Timing, Universal Gates &amp; XOR/Parity</h1>
+        <p class="page-desc">Week 4 — Propagation Delay, Hazards, Tri-State Buffers, Universal NAND/NOR &amp; XOR/XNOR Parity Trees</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v4-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-1')">&sect;1 Delay &amp; Timing</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-2')">&sect;2 NAND/NOR Universal</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-3')">&sect;3 XOR, Parity &amp; Tri-State</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v4-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch4. Gate Timing, Universal Gates &amp; XOR/Parity</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v4-vtab-0" class="lv-tab-btn active" data-title="L10: Propagation Delay &amp; Timing Diagrams" onclick="selectLessonVideo(this, 'eiNIfxmXAys', 0, 'v4-vm-0')">Video 1: L10: Propagation Delay &amp; Timing Diagrams</button><button type="button" id="v4-vtab-1" class="lv-tab-btn" data-title="L16: Universal NAND/NOR 2-Level &amp; Multilevel" onclick="selectLessonVideo(this, '2hvbQ-QkYvk', 0, 'v4-vm-1')">Video 2: L16: Universal NAND/NOR 2-Level &amp; Multilevel</button><button type="button" id="v4-vtab-2" class="lv-tab-btn" data-title="L17: XOR/XNOR, Odd/Even Functions &amp; Parity" onclick="selectLessonVideo(this, 'hBY3H3d2vEk', 0, 'v4-vm-2')">Video 3: L17: XOR/XNOR, Odd/Even Functions &amp; Parity</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), 'eiNIfxmXAys', 0)" aria-label="Play L10: Propagation Delay &amp; Timing Diagrams">
+                    <img src="https://img.youtube.com/vi/eiNIfxmXAys/hqdefault.jpg" alt="L10: Propagation Delay &amp; Timing Diagrams" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v4-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L10: Propagation Delay &amp; Timing Diagrams</strong> &mdash; Gate propagation delays, signal skew, and physical gate timing behavior.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=eiNIfxmXAys" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v4-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L16: Universal NAND/NOR 2-Level &amp; Multilevel</strong> &mdash; Implementing arbitrary logic using only NAND or only NOR gates (2-level and multilevel bubble pushing).</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=2hvbQ-QkYvk" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v4-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L17: XOR/XNOR, Odd/Even Functions &amp; Parity</strong> &mdash; XOR/XNOR properties, odd/even functions, and parity generation and checking.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=hBY3H3d2vEk" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>Until now, gates answered instantly on paper. Real gates are made of transistors, and transistors need a little time to switch.</p>
+            <p>This chapter adds the "when" to the "what". It also shows that a single gate type, NAND or NOR, can build every circuit you have seen so far. This idea of delay comes back in Chapter 8 (adders) and Chapter 11 (clocks), so it is worth getting comfortable now.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v4-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Propagation Delay, Timing Diagrams &amp; Hazards</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> Picture a row of dominoes. Pushing the first one does not knock down the last one at the same moment; the push has to travel. A signal travelling through gates is the same: every gate adds its own delay.</p>
+                <p>The <em>propagation delay</em> of a gate is the time from an input change to the resulting output change. The delay of a whole circuit is set by its slowest input-to-output path, called the <strong>critical path</strong>.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Timing diagram of an inverter showing propagation delay">
+                        <defs><marker id="v4-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker></defs>
+                        <g font-size="13" fill="currentColor"><text x="20" y="62">input A</text><text x="20" y="152">output A'</text><text x="560" y="210">time</text></g>
+                        <polyline points="100,80 200,80 200,40 400,40 400,80 600,80" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <polyline points="100,130 240,130 240,170 440,170 440,130 600,130" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <g stroke="currentColor" stroke-dasharray="4 4" stroke-width="1"><line x1="200" y1="30" x2="200" y2="185"/><line x1="240" y1="30" x2="240" y2="185"/><line x1="400" y1="30" x2="400" y2="185"/><line x1="440" y1="30" x2="440" y2="185"/></g>
+                        <line x1="202" y1="192" x2="238" y2="192" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr1)" marker-end="url(#v4-arr1)"/>
+                        <line x1="402" y1="192" x2="438" y2="192" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr1)" marker-end="url(#v4-arr1)"/>
+                        <g font-size="12" fill="#ef4444"><text x="196" y="210">tPHL</text><text x="396" y="210">tPLH</text></g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Input waveform</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Output waveform</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Propagation delay</span>
+                    </div>
+                    <p class="svg-caption">The output follows the input only after a delay, measured separately for the high-to-low and low-to-high changes.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Definition: Gate and Circuit Delay</div>
+                    <p>A gate's average propagation delay is the mean of its two transition delays:</p>
+                    $$t_{pd} = \frac{t_{PHL} + t_{PLH}}{2}$$
+                    <p>The delay of a path is the sum of the gate delays along it, and the circuit delay is the largest path delay:</p>
+                    $$t_{\text{circuit}} = \max_{\text{paths}} \sum_{\text{gates on path}} t_{pd}$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10 (Propagation delay &amp; timing diagrams)</span>
+                </div>
+
+                <div class="example" id="v4-ex-1">
+                    <div class="block-title">Example: Find the Critical Path</div>
+                    <div class="problem">$F = A'B + C$ is built from a NOT (1 ns), a 2-input AND (2 ns) and a 2-input OR (2 ns). Find the delay of every path and of the circuit.</div>
+                    <div class="step"><strong>Step 1: List every input-to-output path.</strong> A goes through NOT, AND, OR. B goes through AND, OR. C goes through OR only.</div>
+                    <div class="step"><strong>Step 2: Add the delays along each path.</strong>
+                    $$t_A = 1 + 2 + 2 = 5, \quad t_B = 2 + 2 = 4, \quad t_C = 2$$</div>
+                    <div class="step"><strong>Step 3: The slowest path wins.</strong> The output is only guaranteed correct after the longest path has settled.</div>
+                    <div class="answer"><strong>Answer:</strong> Critical path is A to F. $$t_{\text{circuit}} = 5 \text{ ns}$$</div>
+                    <span class="source-tag">Practice problem (Major 1 timing style)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Static-1 hazard glitch in F equals AB plus A-bar C">
+                        <g font-size="12.5" fill="currentColor"><text x="10" y="40">A</text><text x="10" y="80">A' (after NOT)</text><text x="10" y="120">AB</text><text x="10" y="160">A'C</text><text x="10" y="205">F</text></g>
+                        <polyline points="120,30 200,30 200,50 600,50" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="120,90 240,90 240,70 600,70" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="120,110 280,110 280,130 600,130" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="120,170 320,170 320,150 600,150" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <polyline points="120,190 360,190 360,215 400,215 400,190 600,190" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <rect x="352" y="182" width="56" height="42" rx="6" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                        <g font-size="11.5" fill="currentColor"><text x="190" y="242">t=0</text><text x="232" y="242">1</text><text x="272" y="242">2</text><text x="312" y="242">3</text><text x="352" y="242">4</text><text x="392" y="242">5 ns</text></g>
+                        <text x="420" y="212" font-size="12" fill="#ef4444">glitch: F should stay 1</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Internal signals (B and C held at 1)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Output F</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Static-1 hazard</span>
+                    </div>
+                    <p class="svg-caption">With B and C at one, the slow inverter path makes both product terms zero for a moment, so F dips briefly.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Hazards Come From Unequal Paths</div>
+                    <p>When A falls, the term $AB$ turns off after one AND delay, but $A'C$ turns on only after a NOT delay <em>plus</em> an AND delay. For that gap of one inverter delay neither term holds the OR gate at 1.</p>
+                    <p>The cure is to add the consensus term $BC$, which is 1 throughout the change and bridges the gap. It is logically redundant but electrically useful.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>A path passes through a NOT (1 ns), a NAND (3 ns) and an OR (4 ns). Another path passes through the NAND and the OR only. What is the circuit delay?</p>
+                    <div class="options">
+                        <div>(A) 4 ns</div>
+                        <div>(B) 7 ns</div>
+                        <div>(C) 8 ns</div>
+                        <div>(D) 15 ns</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> The paths take $1 + 3 + 4 = 8$ ns and $3 + 4 = 7$ ns. The circuit is only as fast as its slowest path, 8 ns; we never add the two paths together.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Universal Gates: NAND-NAND and NOR-NOR</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> NAND is "universal": with enough NANDs you can build NOT, AND and OR, and therefore anything. Chip makers love this because one gate type is cheaper and faster to manufacture.</p>
+                <p>The neat trick: an AND-OR (SOP) circuit becomes a NAND-NAND circuit just by replacing every gate with a NAND. The bubbles added at the AND outputs and the OR inputs cancel in pairs.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 210" role="img" aria-label="NAND-NAND implementation of F equals AB plus CD">
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
+                            <path d="M160 30 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="217" cy="52" r="5"/>
+                            <path d="M160 120 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="217" cy="142" r="5"/>
+                            <path d="M340 75 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="397" cy="97" r="5"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="70" y1="42" x2="160" y2="42"/><line x1="70" y1="62" x2="160" y2="62"/>
+                            <line x1="70" y1="132" x2="160" y2="132"/><line x1="70" y1="152" x2="160" y2="152"/>
+                            <polyline points="222,52 290,52 290,87 340,87"/><polyline points="222,142 290,142 290,107 340,107"/>
+                            <line x1="402" y1="97" x2="460" y2="97"/>
+                        </g>
+                        <g font-size="14" fill="currentColor">
+                            <text x="45" y="47">A</text><text x="45" y="67">B</text><text x="45" y="137">C</text><text x="45" y="157">D</text>
+                            <text x="226" y="44">(AB)'</text><text x="226" y="136">(CD)'</text><text x="470" y="102" font-weight="700">F = AB + CD</text>
+                        </g>
+                        <text x="320" y="196" text-anchor="middle" font-size="12.5" fill="currentColor">F = ((AB)' (CD)')' which DeMorgan turns back into AB + CD</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>All gates are NAND</span>
+                    </div>
+                    <p class="svg-caption">An SOP circuit rebuilt with NAND gates only; the inner bubbles cancel pairwise.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Rule: Two-Level NAND and NOR Conversions</div>
+                    $$F = AB + CD = \big((AB)'\,(CD)'\big)'$$
+                    $$F = (A + B)(C + D) = \big((A + B)' + (C + D)'\big)'$$
+                    <p>SOP maps to NAND-NAND and POS maps to NOR-NOR. A single literal that feeds the second level directly must be inverted first.</p>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16 (Universal gates)</span>
+                </div>
+
+                <div class="example" id="v4-ex-2">
+                    <div class="block-title">Example: Build NOT, AND and OR From NAND</div>
+                    <div class="problem">Show how 2-input NAND gates make NOT, AND and OR, and count the gates for each.</div>
+                    <div class="step"><strong>Step 1: NOT.</strong> Tie both inputs together: $(xx)' = x'$. That is 1 NAND.</div>
+                    <div class="step"><strong>Step 2: AND.</strong> A NAND followed by a NAND-inverter: $((xy)')' = xy$. That is 2 NANDs.</div>
+                    <div class="step"><strong>Step 3: OR.</strong> Invert both inputs, then NAND them, using DeMorgan.
+                    $$(x' y')' = x + y \quad (3 \text{ NANDs})$$</div>
+                    <div class="answer"><strong>Answer:</strong> NOT needs 1 NAND, AND needs 2, OR needs 3.</div>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Bubbles Cancel in Pairs</div>
+                    <p>Putting a bubble at the output of each AND and at the input of the OR changes nothing, because two NOTs in a row are no NOT at all. An AND with an output bubble is a NAND, and an OR with input bubbles is also a NAND (DeMorgan).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. XOR/XNOR, Odd Functions, Parity &amp; Tri-State Buffers</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> XOR is the "odd detector": a chain of XORs outputs 1 when an odd number of its inputs are 1. That makes it the natural parity generator and checker.</p>
+                <p>A <strong>tri-state buffer</strong> has an extra enable input. When enabled it passes its input through; when disabled its output floats (high impedance, written Z), so several buffers can share one wire as long as only one is enabled at a time.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 200" role="img" aria-label="Even parity generator and checker built from XOR gates">
+                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
+                            <path d="M120 30 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M113 30 q16 20 0 40"/>
+                            <path d="M230 55 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M223 55 q16 20 0 40"/>
+                        </g>
+                        <g fill="none" stroke="#10b981" stroke-width="2.2">
+                            <path d="M470 60 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M463 60 q16 20 0 40"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="60" y1="40" x2="118" y2="40"/><line x1="60" y1="60" x2="118" y2="60"/>
+                            <polyline points="176,50 200,50 200,65 228,65"/><line x1="60" y1="85" x2="228" y2="85"/>
+                            <line x1="286" y1="75" x2="340" y2="75"/>
+                            <line x1="400" y1="70" x2="468" y2="70"/><line x1="400" y1="90" x2="468" y2="90"/><line x1="526" y1="80" x2="580" y2="80"/>
+                        </g>
+                        <g font-size="13" fill="currentColor">
+                            <text x="40" y="45">x</text><text x="40" y="65">y</text><text x="40" y="90">z</text><text x="300" y="68">P (parity)</text>
+                            <text x="380" y="120">received x, y, z, P</text>
+                            <text x="586" y="85">C</text>
+                            <text x="60" y="150">Generator: P = x XOR y XOR z (makes the total number of 1s even)</text>
+                            <text x="60" y="175">Checker: C = x XOR y XOR z XOR P, so C = 1 means a single-bit error</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Sender (generator)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Receiver (checker, simplified)</span>
+                    </div>
+                    <p class="svg-caption">XOR gates count ones modulo two, so the same structure generates and checks even parity.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">XOR Properties</div>
+                    $$\begin{aligned}
+                    x \oplus y &amp;= x'y + xy' \\
+                    x \odot y = (x \oplus y)' &amp;= xy + x'y' \\
+                    x \oplus 0 = x, \quad x \oplus 1 &amp;= x' \\
+                    x \oplus x = 0, \quad x \oplus x' &amp;= 1
+                    \end{aligned}$$
+                    <p>XOR is commutative and associative, so a multi-input XOR can be built as any tree of 2-input XORs. It equals 1 when an odd number of inputs are 1 (an odd function); XNOR of the same inputs is the even function.</p>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L17 (XOR, parity)</span>
+                </div>
+
+                <div class="example" id="v4-ex-3">
+                    <div class="block-title">Example: Generate and Check Even Parity</div>
+                    <div class="problem">Data $xyz = 101$ is sent with an even-parity bit. During transmission y flips. Show what the checker sees.</div>
+                    <div class="step"><strong>Step 1: Generate P.</strong>
+                    $$P = 1 \oplus 0 \oplus 1 = 0$$</div>
+                    <div class="step"><strong>Step 2: The received word is 1 1 1 with P = 0.</strong></div>
+                    <div class="step"><strong>Step 3: Run the checker.</strong>
+                    $$C = 1 \oplus 1 \oplus 1 \oplus 0 = 1$$</div>
+                    <div class="answer"><strong>Answer:</strong> $C = 1$, so the receiver detects an error.</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: XOR Is Addition Without Carry</div>
+                    <p>XOR of two bits is their sum modulo 2. Chaining XORs therefore computes "number of ones, mod 2", which is exactly what parity means.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>What is $x \oplus x'$?</p>
+                    <div class="options">
+                        <div>(A) 0</div>
+                        <div>(B) 1</div>
+                        <div>(C) $x$</div>
+                        <div>(D) $x'$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> $x$ and $x'$ always differ, and XOR is 1 whenever its inputs differ.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Gate Delay &amp; Hazard Simulator</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Set the inverter delay slider to 0 and watch the hazard glitch vanish. Then raise it step by step: the glitch gets wider by exactly the extra inverter delay.</p>
+                <p>Switch to the NAND, NOR and XOR modes to see each gate's waveform with its own delay.</p>
+                <div class="coe-widget-card" data-widget="gate-timing-sim" data-title="Gate Delay Waveforms &amp; Static-1 Hazard Simulator"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch04 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Timing Summary</div>
+                    <p>Path delay is the sum along the path; circuit delay is the maximum over all paths. A static-1 hazard in an SOP circuit appears when two adjacent 1-cells are covered by different terms; adding the consensus term removes it.</p>
+                    $$AB + A'C \;\to\; AB + A'C + BC$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Universal-Gate Costs (2-input gates)</div>
+                    <p>NOT = 1 NAND, AND = 2 NANDs, OR = 3 NANDs. By duality: NOT = 1 NOR, OR = 2 NORs, AND = 3 NORs. A 2-input XOR can be built from 4 NANDs.</p>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lectures L16–L17</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v4-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Adding the delays of all gates in the circuit.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Only gates on the same path add; take the maximum path. This is the exact mistake behind adder-delay questions in Chapter 8.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Converting SOP to NAND-NAND but forgetting the single literal $E$ in $AB + E$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>A lone literal entering the output NAND must be fed as $E'$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Thinking even parity means "the parity bit is 0".</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Even parity means the total number of 1s, including P, is even.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Enabling two tri-state buffers on the same wire.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Exactly one buffer may drive the bus at a time; the others must be in Z.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v4-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v4-ex-4">
+                    <div class="block-title">Example: Time the Hazard Exactly</div>
+                    <div class="problem">In $F = AB + A'C$ with $B = C = 1$, the NOT takes 1 ns, each AND 2 ns and the OR 2 ns. A falls from 1 to 0 at $t = 0$. When does the glitch appear and how long is it?</div>
+                    <div class="step"><strong>Step 1: Term AB falls.</strong> A reaches the AND directly, so $AB$ falls at $t = 2$ ns.</div>
+                    <div class="step"><strong>Step 2: Term A'C rises.</strong> A' rises at $t = 1$, so $A'C$ rises at $t = 1 + 2 = 3$ ns.</div>
+                    <div class="step"><strong>Step 3: Both terms are 0 between 2 and 3 ns.</strong> The OR shows this gap 2 ns later.
+                    $$F = 0 \text{ for } 4 \le t \le 5 \text{ ns}$$</div>
+                    <div class="answer"><strong>Answer:</strong> A 1 ns glitch from 4 ns to 5 ns; adding $BC$ removes it.</div>
+                    <span class="source-tag">Practice problem (Major 1 timing style)</span>
+                </div>
+
+                <div class="example" id="v4-ex-5">
+                    <div class="block-title">Example: NOR-NOR From a POS Expression</div>
+                    <div class="problem">Implement $F = (A + B')(C + D)$ with NOR gates only.</div>
+                    <div class="step"><strong>Step 1: One NOR per sum term.</strong> These output $(A + B')'$ and $(C + D)'$.</div>
+                    <div class="step"><strong>Step 2: NOR the two results.</strong>
+                    $$\big((A + B')' + (C + D)'\big)' = (A + B')(C + D)$$</div>
+                    <div class="step"><strong>Step 3: Provide B' if only true inputs exist.</strong> One more NOR with both inputs tied to B gives B'.</div>
+                    <div class="answer"><strong>Answer:</strong> 3 NORs (4 if B' must be generated).</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+
+                <div class="example" id="v4-ex-6">
+                    <div class="block-title">Example: Odd Function From a Truth Table</div>
+                    <div class="problem">$F(A,B,C) = \sum m(1, 2, 4, 7)$. Write F with XOR gates.</div>
+                    <div class="step"><strong>Step 1: Count the ones in each listed row.</strong> 001, 010, 100 have one 1 and 111 has three 1s: every row has an odd count.</div>
+                    <div class="step"><strong>Step 2: The other rows (0, 3, 5, 6) all have an even count.</strong> So F is exactly the odd function.</div>
+                    <div class="answer"><strong>Answer:</strong> $$F = A \oplus B \oplus C$$</div>
+                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v4-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>Circuit delay is the maximum path delay, never the sum of all gates.</li>
+                    <li>Unequal path delays cause hazards; a consensus term covers the gap.</li>
+                    <li>SOP becomes NAND-NAND and POS becomes NOR-NOR by swapping every gate.</li>
+                    <li>XOR is 1 for an odd number of ones; it generates and checks parity.</li>
+                    <li>Only one tri-state driver may be enabled on a shared line.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,422 @@
+<section class="topic-page-unit topic-page" id="page-v8" style="display: none;">
+    <header class="page-header">
+        <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch08 &bull; MAJOR 2</div>
+        <h1 class="page-title">Ch8. Arithmetic Circuits, Signed Numbers &amp; Delay</h1>
+        <p class="page-desc">Weeks 7–8 — HA/FA, Ripple-Carry &amp; Carry-Lookahead Adders, Signed 2&#x27;s Complement &amp; Overflow, Design by Contraction &amp; Comparators</p>
+        <div class="teleport-strip">
+            <span class="teleport-label">Jump to section:</span>
+            <div class="teleport-chips">
+                <button class="teleport-chip" onclick="teleportTo('v8-video')">Lecture Video</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-sec-1')">&sect;1 Adders &amp; RCA Delay</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-sec-2')">&sect;2 Signed Numbers</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-sec-3')">&sect;3 Contraction &amp; Comparators</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-lab')">Interactive Lab</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-formulas')">Master Formulas</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-traps')">Exam Traps</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v8-summary')">5 Exam Takeaways</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-stream">
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="section-card lesson-video-block" id="v8-video">
+            <div class="lesson-video-header">
+                <div class="lesson-video-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Lecture Video &bull; Ch8. Arithmetic Circuits, Signed Numbers &amp; Delay</span>
+                </div>
+                <div class="lv-tabs-row"><button type="button" id="v8-vtab-0" class="lv-tab-btn active" data-title="L18: Half/Full Adders &amp; RCA Delay Analysis" onclick="selectLessonVideo(this, '2OCxsgVz1pM', 0, 'v8-vm-0')">Video 1: L18: Half/Full Adders &amp; RCA Delay Analysis (45:44)</button><button type="button" id="v8-vtab-1" class="lv-tab-btn" data-title="L19: Magnitude Comparators &amp; Iterative Design Pt.1" onclick="selectLessonVideo(this, 'h6l-Je3NWXM', 0, 'v8-vm-1')">Video 2: L19: Magnitude Comparators &amp; Iterative Design Pt.1 (26:52)</button><button type="button" id="v8-vtab-2" class="lv-tab-btn" data-title="L20: Iterative Combinational Design Pt.2" onclick="selectLessonVideo(this, '6nH6pMBfmc0', 0, 'v8-vm-2')">Video 3: L20: Iterative Combinational Design Pt.2 (48:41)</button><button type="button" id="v8-vtab-3" class="lv-tab-btn" data-title="L21: Signed Numbers SM/1&#x27;s/2&#x27;s &amp; Signed Arith" onclick="selectLessonVideo(this, 'UuFqO6HnwUM', 0, 'v8-vm-3')">Video 4: L21: Signed Numbers SM/1&#x27;s/2&#x27;s &amp; Signed Arith (48:06)</button><button type="button" id="v8-vtab-4" class="lv-tab-btn" data-title="L22: Binary Adder-Subtractor &amp; Overflow" onclick="selectLessonVideo(this, 'vV_t9Z34w6Y', 0, 'v8-vm-4')">Video 5: L22: Binary Adder-Subtractor &amp; Overflow (47:09)</button><button type="button" id="v8-vtab-5" class="lv-tab-btn" data-title="L23: Arithmetic Design Examples &amp; Contraction" onclick="selectLessonVideo(this, 'YCbcFNW_B-Q', 0, 'v8-vm-5')">Video 6: L23: Arithmetic Design Examples &amp; Contraction (50:48)</button><button type="button" id="v8-vtab-6" class="lv-tab-btn" data-title="Video 45: Final T211 Q1 — Signed Arithmetic" onclick="selectLessonVideo(this, '-e3ECmT8L3s', 0, 'v8-vm-6')">Video 7: Video 45: Final T211 Q1 — Signed Arithmetic</button><button type="button" id="v8-vtab-7" class="lv-tab-btn" data-title="Video 46: Final T211 Q2 — Adder-Subtractor/Arith" onclick="selectLessonVideo(this, 'XDBCnDASR4Q', 0, 'v8-vm-7')">Video 8: Video 46: Final T211 Q2 — Adder-Subtractor/Arith</button><button type="button" id="v8-vtab-8" class="lv-tab-btn" data-title="Video 47: Final T211 Q3 — Arithmetic Design" onclick="selectLessonVideo(this, 'R6qJBB0Pdf4', 0, 'v8-vm-8')">Video 9: Video 47: Final T211 Q3 — Arithmetic Design</button></div>
+            </div>
+            <div class="lesson-video-player">
+                <button type="button" class="lv-poster-btn" onclick="loadLessonVideoFrame(this.closest('.lesson-video-block'), '2OCxsgVz1pM', 0)" aria-label="Play L18: Half/Full Adders &amp; RCA Delay Analysis">
+                    <img src="https://img.youtube.com/vi/2OCxsgVz1pM/hqdefault.jpg" alt="L18: Half/Full Adders &amp; RCA Delay Analysis" loading="lazy" />
+                    <span class="lv-play-pill"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Lecture Here</span></span>
+                </button>
+            </div>
+            <div class="lesson-video-meta">
+                <div class="lv-meta-pane" id="v8-vm-0" style="display: block;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L18: Half/Full Adders &amp; RCA Delay Analysis</strong> (45:44) &mdash; Half adder, full adder, and ripple-carry adder critical-path delay.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=2OCxsgVz1pM" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-1" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L19: Magnitude Comparators &amp; Iterative Design Pt.1</strong> (26:52) &mdash; 4-bit magnitude comparator equations and iterative cell architecture.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=h6l-Je3NWXM" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-2" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L20: Iterative Combinational Design Pt.2</strong> (48:41) &mdash; Carry-lookahead adder (CLA) speedup and iterative circuit design.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=6nH6pMBfmc0" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-3" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L21: Signed Numbers SM/1&#x27;s/2&#x27;s &amp; Signed Arith</strong> (48:06) &mdash; Sign-magnitude, 1&#x27;s complement, 2&#x27;s complement representations and arithmetic rules.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=UuFqO6HnwUM" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-4" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L22: Binary Adder-Subtractor &amp; Overflow</strong> (47:09) &mdash; Shared adder-subtractor hardware and signed overflow detection (V = Cn ^ Cn-1).</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=vV_t9Z34w6Y" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-5" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>L23: Arithmetic Design Examples &amp; Contraction</strong> (50:48) &mdash; Design by contraction (incrementers, decrementers, constant multipliers) and exam examples.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=YCbcFNW_B-Q" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-6" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>Video 45: Final T211 Q1 — Signed Arithmetic</strong> &mdash; Old exam walkthrough covering signed binary number arithmetic.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=-e3ECmT8L3s" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-7" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>Video 46: Final T211 Q2 — Adder-Subtractor/Arith</strong> &mdash; Old exam problem on binary adder-subtractor and arithmetic circuits.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=XDBCnDASR4Q" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div><div class="lv-meta-pane" id="v8-vm-8" style="display: none;"><div class="lv-summary-row"><div class="lv-cover-line"><strong>Video 47: Final T211 Q3 — Arithmetic Design</strong> &mdash; Old exam problem on combinational arithmetic design.</div><a class="lv-yt-ext" href="https://www.youtube.com/watch?v=R6qJBB0Pdf4" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></div><div class="lv-no-ts-note">Full topic lecture (no chapter timestamp index provided).</div></div>
+            </div>
+        </div>
+
+        <div class="prior-knowledge-box lesson">
+            <h3>What You Already Know</h3>
+            <p>You added binary numbers column by column in Chapter 1 and you learned in Chapter 4 that circuit delay is the <em>slowest path</em>, not the sum of every gate. This chapter puts those two ideas together.</p>
+            <p>This is the most heavily examined Major 2 chapter (Questions 2, 3 and 6 of T261 Exam 2 live here). Go slowly through Section 1: the ripple-carry delay idea is explained three different ways on purpose.</p>
+        </div>
+
+        <div class="section-card concept-card" id="v8-sec-1">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
+                <h2 class="card-title section-title">1. Half/Full Adders and Ripple-Carry Delay</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> A <em>half adder</em> adds two bits; a <em>full adder</em> adds two bits plus a carry-in. Chaining $n$ full adders, each passing its carry to the next, gives an $n$-bit <strong>ripple-carry adder</strong> (RCA).</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 210" role="img" aria-label="Full adder built from two half adders and an OR gate">
+                        <rect x="150" y="40" width="110" height="80" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <rect x="330" y="70" width="110" height="80" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <path d="M480 150 q14 18 0 36 q34 0 52 -18 q-18 -18 -52 -18 z" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="80" y1="60" x2="150" y2="60"/><line x1="80" y1="100" x2="150" y2="100"/>
+                            <polyline points="260,60 300,60 300,90 330,90"/><line x1="80" y1="170" x2="310" y2="170"/><polyline points="310,170 310,130 330,130"/>
+                            <polyline points="260,100 280,100 280,195 470,195 470,178 484,178"/>
+                            <polyline points="440,130 460,130 460,158 484,158"/>
+                            <line x1="440" y1="90" x2="560" y2="90"/><line x1="532" y1="168" x2="580" y2="168"/>
+                        </g>
+                        <g font-size="13" fill="currentColor">
+                            <text x="205" y="85" text-anchor="middle" font-weight="700">HA 1</text><text x="385" y="115" text-anchor="middle" font-weight="700">HA 2</text>
+                            <text x="55" y="65">A</text><text x="55" y="105">B</text><text x="45" y="175">Cin</text>
+                            <text x="565" y="95">S</text><text x="585" y="172">Cout</text>
+                            <text x="265" y="52" font-size="11.5">A xor B</text><text x="200" y="135" font-size="11.5">AB</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Half adders</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>OR gate combining the two carries</span>
+                    </div>
+                    <p class="svg-caption">A full adder is two half adders in a row plus an OR gate for the carry.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Full Adder Equations</div>
+                    $$S = A \oplus B \oplus C_{in}$$
+                    $$C_{out} = AB + C_{in}(A \oplus B)$$
+                    <p>Notice that $A \oplus B$ and $AB$ need only A and B, so they can be computed <em>before</em> the carry arrives. Only the last XOR (for S) and the AND-OR (for $C_{out}$) wait for $C_{in}$.</p>
+                    <span class="source-tag">Syllabus Week 7 &bull; Lecture L19 (Half and full adders)</span>
+                </div>
+
+                <p><strong>Angle 1: the relay race.</strong> Imagine 8 runners standing on a track, one per bit. Every runner can stretch and tie their shoes (the pre-adder logic) at the same time; that happens in parallel and costs the time of one stretch, not eight.</p>
+                <p>What cannot happen in parallel is passing the baton (the carry). Runner 2 must wait for runner 1, runner 3 for runner 2, and so on. So the total time is "one stretch, plus one baton pass per stage, plus the final runner's finish".</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Timeline of a 3-bit ripple-carry adder showing parallel pre-logic and sequential carry chain">
+                        <g font-size="12.5" fill="currentColor"><text x="10" y="62">bit 0</text><text x="10" y="112">bit 1</text><text x="10" y="162">bit 2</text></g>
+                        <g fill="#3b82f6" opacity="0.85"><rect x="70" y="45" width="208" height="24" rx="4"/><rect x="70" y="95" width="208" height="24" rx="4"/><rect x="70" y="145" width="208" height="24" rx="4"/></g>
+                        <g fill="#f59e0b"><rect x="278" y="45" width="64" height="24" rx="4"/><rect x="342" y="95" width="64" height="24" rx="4"/></g>
+                        <rect x="406" y="145" width="80" height="24" rx="4" fill="#10b981"/>
+                        <g font-size="11.5" fill="#ffffff" font-weight="700"><text x="80" y="62">NOT+MUX+AND+XOR1 = 13</text><text x="80" y="112">same 13 ns, in parallel</text><text x="80" y="162">same 13 ns, in parallel</text><text x="284" y="62">+4</text><text x="348" y="112">+4</text><text x="414" y="162">XOR2 +5</text></g>
+                        <g stroke="currentColor" stroke-dasharray="4 4" stroke-width="1"><line x1="278" y1="35" x2="278" y2="200"/><line x1="342" y1="35" x2="342" y2="200"/><line x1="406" y1="35" x2="406" y2="200"/><line x1="486" y1="35" x2="486" y2="200"/></g>
+                        <g font-size="12" fill="currentColor"><text x="268" y="215">13</text><text x="330" y="215">17</text><text x="394" y="215">21</text><text x="476" y="215">26 ns</text></g>
+                        <g font-size="11.5" fill="currentColor"><text x="500" y="62">C0 ready at 17</text><text x="500" y="112">C1 ready at 21</text><text x="500" y="162">S2 ready at 26</text></g>
+                        <text x="320" y="240" text-anchor="middle" font-size="12" fill="currentColor">blue bars overlap in time; only the orange carry hand-offs and the final green XOR line up end to end</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Pre-adder logic (all bits in parallel)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Carry hand-off, four ns per stage</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Last sum XOR</span>
+                    </div>
+                    <p class="svg-caption">Only the carry chain is sequential; the timeline for the Major 2 adder is traced exactly in the example below.</p>
+                </div>
+
+                <div class="example" id="v8-ex-1">
+                    <div class="block-title">Example: Major 2 Q3(a) &mdash; Delay of a 3-Bit and an 8-Bit Adder Built From Bit Slices</div>
+                    <div class="problem">Each bit slice has pre-adder logic NOT (1 ns), MUX (5 ns), AND (2 ns), then the full adder's XOR1 (5 ns); the carry is produced by AND2 (2 ns) and OR (2 ns), and the sum by XOR2 (5 ns). Find the worst-case delay of a 3-bit and an 8-bit adder made of these slices.</div>
+                    <div class="step"><strong>Step 1: First slice (inputs to its carry-out).</strong> All pre-logic, then the carry gates.
+                    $$t_{C_0} = 1 + 5 + 2 + 5 + 2 + 2 = 17 \text{ ns}$$</div>
+                    <div class="step"><strong>Step 2: Every other slice did its pre-logic at the same time.</strong> By $t = 17$ its XOR1 output is long ready, so it only waits for the carry: AND2 + OR = 4 ns per middle slice.
+                    $$t_{C_{i}} = t_{C_{i-1}} + 4$$</div>
+                    <div class="step"><strong>Step 3: Last slice produces its sum from the arriving carry.</strong> XOR2 takes 5 ns, which is longer than its own carry-out (4 ns), so the sum is the final event.</div>
+                    <div class="step"><strong>Step 4: 3-bit total.</strong> One first slice, one middle slice, one last slice.
+                    $$t_3 = 17 + 4 + 5 = 26 \text{ ns}$$</div>
+                    <div class="step"><strong>Step 5: 8-bit total.</strong> One first slice, six middle slices, one last slice.
+                    $$t_8 = 17 + 6 \times 4 + 5 = 46 \text{ ns}$$</div>
+                    <div class="step"><strong>Step 6: Sanity check against the wrong method.</strong> Multiplying the full 22 ns slice delay by n gives 66 ns and 176 ns, which wrongly assumes slice 2 cannot start its pre-logic until slice 1 has completely finished.</div>
+                    <div class="answer"><strong>Answer:</strong> $$t_{3\text{-bit}} = 26 \text{ ns}, \quad t_{8\text{-bit}} = 46 \text{ ns}$$</div>
+                    <span class="source-tag">T261 Exam 2, Q3(a) &bull; official key</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Angle 3 &mdash; Trace One Real Addition</div>
+                    <p>Add $011 + 001$ with the worst carry pattern. Bit 0 produces a carry at 17 ns; bit 1 already has $A_1 \oplus B_1 = 1$ ready, so it just passes the carry on at 21 ns; bit 2's sum flips at 26 ns.</p>
+                    <p>At no point did bit 1 "redo" its NOT, MUX, AND and XOR1 after receiving the carry, because those gates never looked at the carry. That is the whole reason the delays do not multiply.</p>
+                    <span class="source-tag">Syllabus Week 8 &bull; Lecture L20 (Ripple-carry delay)</span>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 1</div>
+                    <p>A plain 4-bit RCA: inputs to the first carry-out take 4 ns, each later carry-in to carry-out takes 2 ns, and carry-in to sum takes 3 ns. What is the worst-case delay?</p>
+                    <div class="options">
+                        <div>(A) 10 ns</div>
+                        <div>(B) 11 ns</div>
+                        <div>(C) 16 ns</div>
+                        <div>(D) 36 ns</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> $C_0 = 4$, $C_1 = 6$, $C_2 = 8$ ns. The last bit's sum is ready at $8 + 3 = 11$ ns, later than its carry-out ($C_3 = 10$ ns), so the adder needs 11 ns.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v8-sec-2">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
+                <h2 class="card-title section-title">2. Signed Numbers, Overflow &amp; the Adder-Subtractor</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> There are three ways to store negative numbers in $n$ bits. Sign-magnitude uses the MSB as a sign; 1's complement flips every bit; 2's complement flips every bit and adds 1.</p>
+                <p>2's complement wins in hardware because ordinary binary addition just works on it, and there is only one zero. Its range is lopsided: one more negative value than positive.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Ranges and Overflow for n Bits</div>
+                    $$\text{2's complement: } -2^{n-1} \le N \le 2^{n-1} - 1$$
+                    $$\text{sign-magnitude and 1's: } -(2^{n-1} - 1) \le N \le 2^{n-1} - 1$$
+                    <p>Negation in 2's complement: $-N = N' + 1$. Overflow happens only when two numbers of the same sign give a result of the other sign; in hardware:</p>
+                    $$V = C_n \oplus C_{n-1}$$
+                    <span class="source-tag">Syllabus Week 8 &bull; Lectures L21–L22 (Signed numbers &amp; arithmetic)</span>
+                </div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Four-bit adder-subtractor with mode input M and XOR gates on B">
+                        <rect x="110" y="110" width="420" height="60" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                        <text x="320" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">4-bit ripple-carry adder</text>
+                        <g fill="none" stroke="#f59e0b" stroke-width="2">
+                            <path d="M150 50 q10 13 0 26 q26 0 40 -13 q-14 -13 -40 -13 z"/><path d="M145 50 q10 13 0 26"/>
+                            <path d="M250 50 q10 13 0 26 q26 0 40 -13 q-14 -13 -40 -13 z"/><path d="M245 50 q10 13 0 26"/>
+                            <path d="M350 50 q10 13 0 26 q26 0 40 -13 q-14 -13 -40 -13 z"/><path d="M345 50 q10 13 0 26"/>
+                            <path d="M450 50 q10 13 0 26 q26 0 40 -13 q-14 -13 -40 -13 z"/><path d="M445 50 q10 13 0 26"/>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                            <line x1="40" y1="30" x2="600" y2="30" stroke="#ef4444"/>
+                            <polyline points="140,30 140,57 148,57"/><polyline points="240,30 240,57 248,57"/><polyline points="340,30 340,57 348,57"/><polyline points="440,30 440,57 448,57"/>
+                            <line x1="190" y1="63" x2="190" y2="110"/><line x1="290" y1="63" x2="290" y2="110"/><line x1="390" y1="63" x2="390" y2="110"/><line x1="490" y1="63" x2="490" y2="110"/>
+                            <polyline points="600,30 600,140 530,140" stroke="#ef4444"/>
+                            <line x1="200" y1="170" x2="200" y2="200"/><line x1="300" y1="170" x2="300" y2="200"/><line x1="400" y1="170" x2="400" y2="200"/><line x1="500" y1="170" x2="500" y2="200"/>
+                            <line x1="110" y1="140" x2="70" y2="140"/>
+                        </g>
+                        <g font-size="12" fill="currentColor">
+                            <text x="20" y="34" fill="#ef4444" font-weight="700">M</text><text x="545" y="155" fill="#ef4444">Cin = M</text>
+                            <text x="125" y="70">B3</text><text x="225" y="70">B2</text><text x="325" y="70">B1</text><text x="425" y="70">B0</text>
+                            <text x="190" y="218">S3</text><text x="290" y="218">S2</text><text x="390" y="218">S1</text><text x="490" y="218">S0</text><text x="20" y="145">C4</text>
+                            <text x="120" y="100" font-size="11">A3 to A0 enter the adder directly</text>
+                        </g>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Mode M (0 add, 1 subtract)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>XOR on each B bit</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Ordinary adder</span>
+                    </div>
+                    <p class="svg-caption">When M is one, every B bit is inverted and the carry-in is one, so the adder computes A plus B-bar plus one, which is A minus B.</p>
+                </div>
+
+                <div class="example" id="v8-ex-2">
+                    <div class="block-title">Example: Detect Overflow</div>
+                    <div class="problem">Add $0110 + 0101$ as 4-bit 2's complement numbers. Is there overflow?</div>
+                    <div class="step"><strong>Step 1: Add.</strong> $6 + 5$ in binary gives $1011$, with carries $C_3 = 1$ (into the MSB) and $C_4 = 0$ (out of it).</div>
+                    <div class="step"><strong>Step 2: Apply the rule.</strong>
+                    $$V = C_4 \oplus C_3 = 0 \oplus 1 = 1$$</div>
+                    <div class="step"><strong>Step 3: Understand it.</strong> Two positives gave a pattern with MSB 1 (which reads as $-5$); the true answer 11 does not fit in the range $-8$ to $+7$.</div>
+                    <div class="answer"><strong>Answer:</strong> Overflow, $V = 1$.</div>
+                    <span class="source-tag">Practice problem (Major 2 style)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Subtracting Is Adding the Negative</div>
+                    <p>$A - B = A + (-B) = A + B' + 1$. The XOR gates produce $B'$ when $M = 1$ (because $b \oplus 1 = b'$) and pass B through when $M = 0$; feeding M into the carry-in supplies the "+1".</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 2</div>
+                    <p>What is the range of a 6-bit 2's complement number?</p>
+                    <div class="options">
+                        <div>(A) 0 to 63</div>
+                        <div>(B) $-31$ to $+31$</div>
+                        <div>(C) $-32$ to $+31$</div>
+                        <div>(D) $-64$ to $+63$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> $-2^{5}$ to $2^{5} - 1$. This is why Major 2 Q3(b), with results from $-17$ to $+18$, needs exactly 6 bits.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v8-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Design by Contraction, Carry-Lookahead &amp; Comparators</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Intuition.</strong> "Contraction" means starting from a general adder and deleting hardware that constant inputs make unnecessary. Multiplying by 4 is just shifting left by two places (two 0s at the bottom), and inverting those 0s gives 1s you can treat as constants.</p>
+                <p>A comparator can reuse a subtractor: compute $A - B$ with enough bits that it never overflows, and the sign bit tells you whether $A &lt; B$.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 210" role="img" aria-label="Bit alignment for Y equals A plus the one's complement of 4B in 6 bits">
+                        <g font-family="ui-monospace, monospace" font-size="16" text-anchor="middle" fill="currentColor">
+                            <text x="80" y="40" font-size="13" text-anchor="start">bit</text>
+                            <text x="200" y="40">5</text><text x="270" y="40">4</text><text x="340" y="40">3</text><text x="410" y="40">2</text><text x="480" y="40">1</text><text x="550" y="40">0</text>
+                            <text x="80" y="80" font-size="13" text-anchor="start">A ext</text>
+                            <text x="200" y="80">A2</text><text x="270" y="80">A2</text><text x="340" y="80">A2</text><text x="410" y="80">A2</text><text x="480" y="80">A1</text><text x="550" y="80">A0</text>
+                            <text x="80" y="120" font-size="13" text-anchor="start">(4B)'</text>
+                            <text x="200" y="120">B2'</text><text x="270" y="120">B2'</text><text x="340" y="120">B1'</text><text x="410" y="120">B0'</text><text x="480" y="120" fill="#10b981" font-weight="700">1</text><text x="550" y="120" fill="#10b981" font-weight="700">1</text>
+                            <line x1="170" y1="135" x2="580" y2="135" stroke="currentColor" stroke-width="1.5"/>
+                            <text x="80" y="165" font-size="13" text-anchor="start">Y</text>
+                            <text x="200" y="165">Y5</text><text x="270" y="165">Y4</text><text x="340" y="165">Y3</text><text x="410" y="165">Y2</text><text x="480" y="165">Y1</text><text x="550" y="165">Y0</text>
+                        </g>
+                        <rect x="455" y="98" width="120" height="32" rx="8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <rect x="175" y="58" width="270" height="32" rx="8" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4"/>
+                        <text x="320" y="200" text-anchor="middle" font-size="12.5" fill="currentColor">Y = A + (4B) inverted, carry-in 0; the constant ones simplify the two lowest cells</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Sign extension of A</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Inverted shift-in zeros become constant ones</span>
+                    </div>
+                    <p class="svg-caption">Four times B shifts B up two places; inverting it turns the two shifted-in zeros into ones.</p>
+                </div>
+
+                <div class="example" id="v8-ex-3">
+                    <div class="block-title">Example: Major 2 Q3(b) &mdash; Y = A &minus; 4B &minus; 1 With Minimum Hardware</div>
+                    <div class="problem">A and B are 3-bit 2's complement numbers. Design a circuit for $Y = A - 4B - 1$ using the fewest adder cells.</div>
+                    <div class="step"><strong>Step 1: Find the range of Y.</strong> Largest: $A = 3$, $B = -4$. Smallest: $A = -4$, $B = 3$.
+                    $$Y_{\max} = 3 + 16 - 1 = 18, \quad Y_{\min} = -4 - 12 - 1 = -17$$</div>
+                    <div class="step"><strong>Step 2: Choose the width.</strong> 5 bits cover only $-16$ to $+15$, so Y needs 6 bits ($-32$ to $+31$).</div>
+                    <div class="step"><strong>Step 3: Rewrite the arithmetic so the "-1" disappears.</strong> Since $-X = X' + 1$:
+                    $$A - 4B - 1 = A + (4B)' + 1 - 1 = A + (4B)'$$</div>
+                    <div class="step"><strong>Step 4: Build the operands in 6 bits.</strong> $4B$ is $B_2 B_2 B_1 B_0 0 0$ (keep all three B bits, sign-extend, shift left twice). Its inverse is $B_2' B_2' B_1' B_0' 1 1$, so you need inverters on the B bits.</div>
+                    <div class="step"><strong>Step 5: One adder, not two.</strong> Add $A_2 A_2 A_2 A_2 A_1 A_0$ and $B_2' B_2' B_1' B_0' 1 1$ with carry-in 0. Bit 0 adds a constant 1 with no carry-in (a half-adder-sized cell), and bits 1 to 5 are full adders.</div>
+                    <div class="answer"><strong>Answer:</strong> 6-bit result, $Y = A + (4B)'$, built from 1 HA + 5 FAs (or one 6-bit RCA with $C_{in} = 0$) plus inverters on B.</div>
+                    <span class="source-tag">T261 Exam 2, Q3(b) &bull; official key</span>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Carry-Lookahead (CLA) Equations</div>
+                    $$G_i = A_i B_i, \quad P_i = A_i \oplus B_i, \quad C_{i+1} = G_i + P_i C_i$$
+                    $$C_2 = G_1 + P_1 G_0 + P_1 P_0 C_0$$
+                    <p>Expanding every carry this way gives two-level logic for all carries at once, so the carry delay stops growing with n (at the cost of many more gates).</p>
+                    <span class="source-tag">Syllabus Week 8 &bull; Lecture L20 (Carry lookahead)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Extend by One Bit and Comparisons Never Overflow</div>
+                    <p>For 8-bit inputs, $A - B$ lies between $-255$ and $+255$. A 9-bit 2's complement result covers $-256$ to $+255$, so the subtraction can never overflow and the sign bit $S_8$ is a reliable "A is less than B" flag.</p>
+                    <p>The only difference between signed and unsigned is how you extend to 9 bits: unsigned extends with 0, signed copies the sign bit.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v8-lab">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Interactive Lab</span>
+                <h2 class="card-title section-title">Try It: Signed Arithmetic &amp; Ripple-Carry Delay Calculator</h2>
+            </div>
+            <div class="body-text lesson">
+                <p>Enter the Q3(a) gate delays (NOT 1, MUX 5, AND 2, XOR 5, OR 2) and set the width to 3 and then 8. The calculator separates the parallel pre-adder part from the sequential carry chain, and its totals should match 26 ns and 46 ns.</p>
+                <p>Then switch to signed mode and flip bits to see sign-magnitude, 1's and 2's complement values, including the overflow flag.</p>
+                <div class="coe-widget-card" data-widget="arithmetic-rca-sim" data-title="Signed Numbers &amp; Ripple-Carry Adder Delay Simulator"></div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v8-formulas">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Master Formulas</span>
+                <h2 class="card-title section-title">Section Ch08 Master Formulas</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="formula-box">
+                    <div class="block-title">Ripple-Carry Delay Template</div>
+                    $$t_{n} = t_{\text{first carry}} + (n - 2)\, t_{\text{carry stage}} + \max(t_{\text{last sum}},\, t_{\text{last carry}})$$
+                    <p>The first term contains all the parallel pre-logic once. Each middle bit adds only its carry-in to carry-out delay.</p>
+                    <span class="source-tag">Syllabus Week 8 &bull; Lecture L20</span>
+                </div>
+                <div class="formula-box">
+                    <div class="block-title">Universal 8-Bit Max/Min (Major 2 Q6)</div>
+                    $$A_8 = A_7 \cdot type, \quad B_8 = B_7 \cdot type$$
+                    $$S = A_{ext} + B_{ext}' + 1 \;(9 \text{ bits}), \quad S_8 = 1 \iff A &lt; B$$
+                    <p>Two 8-bit 2-to-1 MUXes select on $S_8$: max takes A when $S_8 = 0$ and B when $S_8 = 1$; min does the opposite.</p>
+                    <span class="source-tag">T261 Exam 2, Q6 &bull; official key</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card concept-card" id="v8-traps">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-pitfall">Exam Traps</span>
+                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>$22 \text{ ns} \times 3 = 66$ ns (full slice delay times the number of bits).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>$17 + 4 + 5 = 26$ ns: pre-logic once, then 4 ns per carry hand-off, then the final XOR.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Finding the minimum of $A - 4B - 1$ with $A = 0, B = 0$ ($-1$).</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Minimise A and maximise 4B: $-4 - 12 - 1 = -17$.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Writing $4B$ as $[B_0, 0, 0]$, dropping $B_1$ and the sign extension.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>$4B = B_2 B_2 B_1 B_0 0 0$ in 6 bits; every bit of B survives.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Comparing signed numbers by negating them and using an unsigned comparator.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Extend both to 9 bits (sign bit copied only when signed) and subtract; $S_8$ is the answer.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card question-card" id="v8-examples">
+            <div class="card-header q-header">
+                <span class="tag-pill tag-q">Worked Examples</span>
+                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+            </div>
+            <div class="body-text lesson">
+                <div class="example" id="v8-ex-4">
+                    <div class="block-title">Example: Three Signed Representations</div>
+                    <div class="problem">Write $-13$ in 8-bit sign-magnitude, 1's complement and 2's complement.</div>
+                    <div class="step"><strong>Step 1: Start from +13.</strong> $+13 = 00001101$.</div>
+                    <div class="step"><strong>Step 2: Sign-magnitude sets the MSB.</strong> $10001101$.</div>
+                    <div class="step"><strong>Step 3: 1's complement flips every bit.</strong> $11110010$.</div>
+                    <div class="step"><strong>Step 4: 2's complement adds one to that.</strong> $11110011$. Check: $-128 + 64 + 32 + 16 + 2 + 1 = -13$.</div>
+                    <div class="answer"><strong>Answer:</strong> SM $10001101$, 1's $11110010$, 2's $11110011$.</div>
+                    <span class="source-tag">Practice problem (Major 2 style)</span>
+                </div>
+
+                <div class="example" id="v8-ex-5">
+                    <div class="block-title">Example: Major 2 Q6 &mdash; Universal Signed/Unsigned Max-Min</div>
+                    <div class="problem">Design a circuit with 8-bit inputs A, B and a control <code>type</code> (0 unsigned, 1 signed) that outputs max(A, B) and min(A, B).</div>
+                    <div class="step"><strong>Step 1: Extend both inputs to 9 bits.</strong> The new MSB is $A_7 \cdot type$ and $B_7 \cdot type$: it is a copied sign bit for signed data and 0 for unsigned data.</div>
+                    <div class="step"><strong>Step 2: Subtract with one 9-bit adder.</strong> Invert the 9 bits of $B_{ext}$ (9 NOT gates) and set $C_{in} = 1$.
+                    $$S = A_{ext} - B_{ext}$$</div>
+                    <div class="step"><strong>Step 3: Read the sign.</strong> $S_8 = 1$ exactly when $A &lt; B$, for both signed and unsigned inputs, because the 9-bit result cannot overflow.</div>
+                    <div class="step"><strong>Step 4: Select with MUXes on the ORIGINAL A and B.</strong> max: $I_0 = A$, $I_1 = B$; min: $I_0 = B$, $I_1 = A$; both select lines are $S_8$.</div>
+                    <div class="step"><strong>Step 5: Spot check.</strong> Signed $A = +5$, $B = -3$: $5 - (-3) = 8 \ge 0$, so $S_8 = 0$, max = A = 5, min = B = $-3$. Correct.</div>
+                    <div class="answer"><strong>Answer:</strong> 9-bit adder computing $A_{ext} + B_{ext}' + 1$, then two 8-bit 2-to-1 MUXes driven by $S_8$.</div>
+                    <span class="source-tag">T261 Exam 2, Q6 &bull; official key</span>
+                </div>
+
+                <div class="example" id="v8-ex-6">
+                    <div class="block-title">Example: Bits Needed for a Signed Function Output</div>
+                    <div class="problem">A circuit outputs a signed value Z whose possible values are $-2$, $0$ and $+4$. How many bits does Z need in 2's complement?</div>
+                    <div class="step"><strong>Step 1: Check 3 bits.</strong> 3 bits cover $-4$ to $+3$, and $+4$ does not fit.</div>
+                    <div class="step"><strong>Step 2: Check 4 bits.</strong> 4 bits cover $-8$ to $+7$, which holds every value.</div>
+                    <div class="answer"><strong>Answer:</strong> 4 bits. (This is the reasoning behind Major 2 Q2(d)(i): get every Z value right first, then pick the width.)</div>
+                    <span class="source-tag">T261 Exam 2, Q2(d)(i) &bull; reasoning from the official key</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card exam-five-box" id="v8-summary">
+            <div class="card-header rule-header">
+                <span class="tag-pill tag-rule">One-Screen Summary</span>
+                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="body-text lesson">
+                <ol class="exam-five-list">
+                    <li>RCA delay: parallel pre-logic once, plus one carry stage per middle bit, plus the last sum. Never multiply the slice delay by n.</li>
+                    <li>n-bit 2's complement range is minus two-to-the-(n-1) up to two-to-the-(n-1) minus one; find min and max before choosing width.</li>
+                    <li>Overflow flag V is the XOR of the last two carries.</li>
+                    <li>A minus B equals A plus B-bar plus one; minus X minus one equals X-bar, which deletes a whole adder.</li>
+                    <li>Compare by subtracting in one extra bit; the sign bit tells you A is less than B.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>

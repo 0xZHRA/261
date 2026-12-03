@@ -1,0 +1,21 @@
+[
+  {
+    "id": "COE202-M1-V1",
+    "topicId": "v1",
+    "topicTitle": "Number Systems, Arithmetic & Codes",
+    "term": "T241 M1",
+    "number": "1",
+    "section": "1.1 Number Systems",
+    "topic": "Base Conversion & BCD",
+    "difficulty": "Easy",
+    "question": "Convert decimal $42_{10}$ into binary and hexadecimal.",
+    "choices": [
+      "A) $101010_2$ and $2A_{16}$",
+      "B) $101100_2$ and $2C_{16}$",
+      "C) $100110_2$ and $26_{16}$",
+      "D) $110010_2$ and $32_{16}$"
+    ],
+    "correct_answer": "A",
+    "solution": "<p>Divide $42$ by $2$ repeatedly: $42 = 32 + 8 + 2 = 101010_2$. Grouping nibbles gives $0010\\ 1010_2 = 2A_{16}$.</p>"
+  }
+]
