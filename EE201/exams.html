@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                var auth = (localStorage.getItem('ee201_device_auth') || '').trim().toLowerCase();
+                if (['pass', 'pine', 'full'].indexOf(auth) !== -1) {
+                    document.documentElement.classList.add('auth-passed');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <title>EE 201 Final &amp; Major 2 — Printable Exam Papers &amp; Answer Keys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='bold' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EEE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <style>
+        :root { --accent-primary: #2563EB; --bg-card: #FFFFFF; --bg-subtle: #EDF1F7; --paper-ink: #0F172A; --border-subtle: #E2E8F0; --font-sans: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; --font-mono: 'JetBrains Mono', monospace; --font-scale: 1; }
+        body { font-family: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; background: #F4F6F9; color: #0F172A; margin: 0; padding: 0; }
+
+/* Structured Exam Question & Sub-Part Layout */
+.q-card .badge-qnum,
+.badge-qnum {
+    background: var(--accent-primary) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--accent-primary) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+}
+.q-stem-setup {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    line-height: 1.65;
+    color: var(--paper-ink);
+    margin: 2px 0 12px 0;
+}
+.q-ask-prompt {
+    font-family: var(--font-sans);
+    font-size: calc(16.5px * var(--font-scale, 1));
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--paper-ink);
+    margin: 12px 0 12px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(37, 99, 235, 0.05);
+    border-inline-start: 3px solid var(--accent-primary);
+}
+[data-theme="dark"] .q-ask-prompt {
+    background: rgba(59, 130, 246, 0.11);
+}
+.exam-parts-box {
+    margin: 12px 0 14px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-subtle, #f4f6f9);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-parts-title {
+    font-size: calc(14px * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--accent-primary, #2563eb);
+    margin-bottom: 10px;
+}
+.exam-parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 16px;
+}
+.exam-part-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: calc(15.5px * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--paper-ink, #0f172a);
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+}
+.exam-part-badge {
+    font-weight: 800;
+    color: var(--accent-primary, #2563eb);
+    font-family: var(--font-mono, monospace);
+    font-size: calc(13.5px * var(--font-scale, 1));
+    flex: none;
+}
+.exam-part-body {
+    min-width: 0;
+    word-break: break-word;
+}
+.ans-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+.ans-part-chip {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: calc(14.5px * var(--font-scale, 1));
+    line-height: 1.5;
+}
+
+        .toolbar { position: sticky; top: 0; z-index: 20; background: #0F172A; color: #F8FAFC; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-family: 'Google Sans', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+        .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .btn { background: #1E293B; color: #fff; border: 1px solid #334155; padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: none; }
+        .btn.primary { background: #2563eb; border-color: #2563eb; }
+        select.btn { background: #1E293B; }
+        .sheet-wrap { max-width: 1000px; margin: 22px auto 60px; padding: 0 20px; }
+        .exam-cover { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; text-align: center; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+        .q-block { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 20px 24px; margin-bottom: 14px; break-inside: avoid; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+        .q-head { display: flex; justify-content: space-between; font-size: 12px; color: #475569; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 10px; }
+        .q-fig { background: #fff; text-align: center; margin: 10px 0; }
+        .q-fig img { max-width: 100%; max-height: 310px; object-fit: contain; }
+        .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 14px; margin-top: 10px; }
+        .workspace-box { height: 110px; border: 1px dashed #CBD5E1; border-radius: 10px; margin-top: 10px; padding: 6px 10px; font-size: 11px; color: #64748B; }
+        .print-page-break { page-break-before: always; break-before: page; margin-top: 28px; }
+        .key-sheet { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px 26px; }
+        table.key-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        table.key-table th, table.key-table td { border: 1px solid #CBD5E1; padding: 6px 10px; text-align: left; }
+        table.key-table th { background: #EDF1F7; }
+        @media print {
+            body { background: #fff; font-family: "Times New Roman", Georgia, serif; }
+            .toolbar { display: none !important; }
+            .sheet-wrap { margin: 0; max-width: 100%; padding: 0; }
+            .q-block, .exam-cover, .key-sheet { border-radius: 0; box-shadow: none; }
+            .print-page-break { page-break-before: always !important; break-before: page !important; margin-top: 0 !important; }
+        }
+        .auth-gate-screen { position: fixed; inset: 0; background: #f4f4f5; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        html.auth-passed .auth-gate-screen { display: none !important; }
+        .auth-gate-box { width: 100%; max-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: system-ui, sans-serif; }
+        .auth-input-wrapper { position: relative; width: 100%; }
+        .auth-gate-input { width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #d4d4d8; border-radius: 12px; padding: 14px 46px 14px 16px; font-size: 16px; outline: none; }
+        .auth-gate-submit-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #52525b; }
+        .auth-shake { animation: shake 0.35s ease; border-color: #ef4444 !important; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    </style>
+</head>
+<body>
+    <div id="deviceAuthGate" class="auth-gate-screen">
+        <div class="auth-gate-box">
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#52525b;">EE 201 · Printable Exam Sheets</div>
+            <form onsubmit="handleExamsAuth(event)" autocomplete="off" style="width:100%;">
+                <div class="auth-input-wrapper">
+                    <input type="password" id="gateKeyInput" class="auth-gate-input" placeholder="Access key" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus required />
+                    <button type="submit" class="auth-gate-submit-btn" title="Unlock" aria-label="Unlock">→</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <a href="index.html" class="btn">← Back to Portal</a>
+            <strong>KFUPM EE 201 · Printable Exam Builder</strong>
+        </div>
+        <div class="toolbar-group">
+            <select id="examPreset" class="btn" onchange="buildPrintable()">
+                <option value="blueprint">Term 261 Full Blueprint (10 MCQs + 5 Written Slots)</option>
+                <option value="final_ch8_10">Post-Major 2 Final Topics (Ch. 8 RLC, Ch. 9 AC &amp; Transformers, Ch. 10 Power)</option>
+                <option value="final_mock">KFUPM Official Old Finals Collection (Ch. 4–10)</option>
+                <option value="hw34">10 Core 80%: Term 261 HW3 &amp; HW4 Complete Paper</option>
+                <option value="hwgap">133 Remaining-20% Outside T261 HW3/HW4 Compendium</option>
+                <option value="recent">Recent Official KFUPM Majors &amp; Quizzes (T241–T261)</option>
+                <option value="all">All 231 Verified Questions (Master Archive)</option>
+            </select>
+            <label style="font-size:12.5px;"><input type="checkbox" id="chkScramble" onchange="buildPrintable()"> Scramble Choices</label>
+            <label style="font-size:12.5px;"><input type="checkbox" id="chkSol" checked onchange="buildPrintable()"> Detailed Solutions</label>
+            <button class="btn primary" onclick="window.print()">🖨 Print / Save PDF</button>
+        </div>
+    </div>
+
+    <div class="sheet-wrap" id="examSheetHost"></div>
+
+    <script src="ee201_exam2_bank.js"></script>
+    <script>
+
+        function stripComponentDumps(s) {
+            let out = '';
+            let i = 0;
+            let inMath = false;
+            while (i < s.length) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    out += s[i];
+                    i++;
+                    continue;
+                }
+                if (s[i] === '(' && !inMath) {
+                    let depth = 1;
+                    let j = i + 1;
+                    let innerDollars = 0;
+                    while (j < s.length && depth > 0) {
+                        if (s[j] === '$') innerDollars++;
+                        else if (s[j] === '(') depth++;
+                        else if (s[j] === ')') depth--;
+                        j++;
+                    }
+                    if (depth === 0) {
+                        const inner = s.slice(i + 1, j - 1);
+                        const sepCheck = inner.replace(/\\,/g, ' ');
+                        const hasSep = /[,;]|\\parallel|\[dot|\bwith\b/i.test(sepCheck);
+                        const hasComp = /\\Omega|\\text\{\s*(?:V|A|mA|H|mH|F|nF|mF|k?\\Omega)|\\mu\\text\{F\}|\\uparrow|\\downarrow|\\leftarrow|\\rightarrow|\\parallel|CCVS|CCCS|VCCS|VCVS|shunt|bottom wire|top arms/i.test(inner);
+                        const hasNumUnit = /\d[\d.,\s\\]*(?:\\Omega|k\\Omega|mA|mH|uF|nF|mF|\bV\b|\bA\b|\bH\b|\bF\b)/.test(sepCheck);
+                        const low = inner.trim().toLowerCase();
+                        const keep = /^(in |hint:|where |note |note:|make-before|version|\$\+\$|if |and doubling|passive sign|values in|given |both |all |check |across |pointing )/.test(low);
+                        if (!keep && innerDollars % 2 === 0 && inner.length > 16 && hasSep && (hasComp || hasNumUnit)) {
+                            i = j;
+                            continue;
+                        }
+                    }
+                }
+                out += s[i];
+                i++;
+            }
+            return out.replace(/\s+([,.:;?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+        }
+
+        function splitSentencesOutsideMath(s) {
+            const sents = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                const ch = s[i];
+                if (ch === '$') inMath = !inMath;
+                cur += ch;
+                if (!inMath && (ch === '.' || ch === '?') && i + 1 < s.length && s[i + 1] === ' ') {
+                    const tail = cur.slice(-5);
+                    if (!/(?:e\.g\.|i\.e\.|Eq\.|Ex\.|No\.|vs\.)$/.test(tail)) {
+                        sents.push(cur.trim());
+                        cur = '';
+                        i++;
+                    }
+                }
+            }
+            if (cur.trim()) sents.push(cur.trim());
+            return sents;
+        }
+
+        function findPartMarkersOutsideMath(s) {
+            const markers = [];
+            let inMath = false;
+            for (let i = 0; i < s.length; i++) {
+                if (s[i] === '$') {
+                    inMath = !inMath;
+                    continue;
+                }
+                if (!inMath && s[i] === '(' && (i === 0 || ' \t:;'.includes(s[i - 1]))) {
+                    const m = s.slice(i).match(/^\(([a-h]|[1-8]|iv|iii|ii|i)\)\s+/);
+                    if (m) {
+                        markers.push({ start: i, bodyStart: i + m[0].length, label: m[1] });
+                        i += m[0].length - 1;
+                    }
+                }
+            }
+            return markers;
+        }
+
+        function capExamWord(s) {
+            const trimmed = (s || '').trim();
+            if (/^[a-z]{2}/.test(trimmed)) {
+                return trimmed[0].toUpperCase() + trimmed.slice(1);
+            }
+            return trimmed;
+        }
+
+        function parseExamQuestion(q) {
+            let txt = (q.question || '').replace(/^Textbook (?:Syllabus )?(?:Problem|Example|Concept Check) [^:]+:\s*/, '').trim();
+            const hasFig = Boolean(q.figure);
+            if (hasFig) txt = stripComponentDumps(txt);
+
+            const markers = findPartMarkersOutsideMath(txt);
+            const seqSets = [
+                ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+                ['1', '2', '3', '4', '5', '6', '7', '8'],
+                ['i', 'ii', 'iii', 'iv']
+            ];
+            let chosen = null;
+            for (const seq of seqSets) {
+                const hits = [];
+                let want = 0;
+                for (const mk of markers) {
+                    if (want < seq.length && mk.label === seq[want]) {
+                        hits.push(mk);
+                        want++;
+                    }
+                }
+                if (hits.length >= 2) {
+                    chosen = hits;
+                    break;
+                }
+            }
+
+            if (chosen) {
+                const before = txt.slice(0, chosen[0].start).trim();
+                let setup = before;
+                let heading = 'Find each of the following:';
+                if (before.endsWith(':')) {
+                    const sents = splitSentencesOutsideMath(before);
+                    if (sents.length >= 2) {
+                        setup = sents.slice(0, -1).join(' ').trim();
+                        heading = sents[sents.length - 1].trim();
+                    } else {
+                        const mTail = before.match(/^(.*?,\s*)(find[^:]*:|observes:)$/i);
+                        if (mTail) {
+                            setup = mTail[1].replace(/,\s*$/, '').trim() + '.';
+                            heading = capExamWord(mTail[2]);
+                        } else if (/^(find|determine|calculate|write|derive)/i.test(before)) {
+                            setup = '';
+                            heading = capExamWord(before);
+                        } else if (/^(for|in|consider)\s/i.test(before)) {
+                            setup = before.replace(/:$/, '') + ', find:';
+                            heading = 'Required:';
+                        } else {
+                            setup = '';
+                            heading = before;
+                        }
+                    }
+                }
+                const parts = chosen.map((mk, idx) => {
+                    const end = idx + 1 < chosen.length ? chosen[idx + 1].start : txt.length;
+                    let body = txt.slice(mk.bodyStart, end).trim();
+                    body = body.replace(/[\s;,]*(?:,\s*and|;\s*and|\band\b)?\s*$/, '').trim();
+                    return { label: mk.label, body };
+                });
+
+                let ask = '';
+                const last = parts[parts.length - 1];
+                const lastSents = splitSentencesOutsideMath(last.body);
+                if (lastSents.length >= 2 && /[:?]$/.test(lastSents[lastSents.length - 1])) {
+                    last.body = lastSents.slice(0, -1).join(' ').replace(/[;.,\s]+$/, '');
+                    ask = lastSents[lastSents.length - 1];
+                } else {
+                    last.body = last.body.replace(/\.\s*$/, '');
+                }
+                parts.forEach(p => { p.body = capExamWord(p.body); });
+                return { setup, heading, parts, ask };
+            }
+
+            const sents = splitSentencesOutsideMath(txt);
+            if (sents.length >= 2 && hasFig) {
+                return { setup: sents.slice(0, -1).join(' '), heading: '', parts: [], ask: sents[sents.length - 1] };
+            }
+            return { setup: hasFig ? txt : '', heading: '', parts: [], ask: hasFig ? '' : txt };
+        }
+
+        function renderExamQuestionBodyHtml(q, figHtml) {
+            const p = parseExamQuestion(q);
+            const setupHtml = p.setup ? `<div class="q-stem-setup">${p.setup}</div>` : '';
+            let partsHtml = '';
+            if (p.parts && p.parts.length) {
+                const rows = p.parts.map(pt =>
+                    `<div class="exam-part-row"><span class="exam-part-badge">(${pt.label})</span><div class="exam-part-body">${pt.body}</div></div>`
+                ).join('');
+                partsHtml = `<div class="exam-parts-box"><div class="exam-parts-title">${p.heading}</div><div class="exam-parts-grid">${rows}</div></div>`;
+            }
+            const askHtml = p.ask ? `<div class="q-ask-prompt">${p.ask}</div>` : '';
+            return `${setupHtml}${figHtml || ''}${partsHtml}${askHtml}`;
+        }
+
+        function formatOfficialAnswerHtml(ans) {
+            const raw = String(ans || '').trim();
+            if (!raw) return '';
+            const chunks = [];
+            let cur = '';
+            let inMath = false;
+            for (let i = 0; i < raw.length; i++) {
+                const ch = raw[i];
+                if (ch === '$') inMath = !inMath;
+                if (!inMath && ch === ';') {
+                    chunks.push(cur.trim());
+                    cur = '';
+                    while (i + 1 < raw.length && /[\s\\quad]/.test(raw.slice(i + 1, i + 7))) {
+                        if (raw.startsWith('\\quad', i + 1)) { i += 5; continue; }
+                        if (/\s/.test(raw[i + 1])) { i++; continue; }
+                        break;
+                    }
+                    continue;
+                }
+                cur += ch;
+            }
+            if (cur.trim()) chunks.push(cur.trim());
+            const valid = chunks.length >= 2 && chunks.every(c => (c.match(/\$/g) || []).length % 2 === 0);
+            if (!valid) return raw;
+            return `<div class="ans-parts-list">${chunks.map(c => `<div class="ans-part-chip">${c}</div>`).join('')}</div>`;
+        }
+
+        let QS = [];
+        function renderMathNow(el) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(el, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false, strict: false
+                });
+            }
+        }
+        function scramble(choices, ans, enabled, seed) {
+            if (!choices || !choices.length) return { items: [], ans };
+            const orig = choices.map((t, i) => ({ letter: String.fromCharCode(65 + i), t }));
+            if (!enabled) return { items: orig, ans };
+            const arr = [...orig];
+            let s = seed * 9301 + 49297;
+            for (let i = arr.length - 1; i > 0; i--) {
+                s = (s * 9301 + 49297) % 233280;
+                const j = Math.floor((s / 233280) * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            let newAns = ans;
+            const out = arr.map((o, i) => {
+                const l = String.fromCharCode(65 + i);
+                if (o.letter === ans) newAns = l;
+                return { letter: l, t: o.t };
+            });
+            return { items: out, ans: newAns };
+        }
+        function buildPrintable() {
+            const mode = document.getElementById('examPreset').value;
+            const scram = document.getElementById('chkScramble').checked;
+            const showSol = document.getElementById('chkSol').checked;
+            let list = [];
+            let title = 'Term 261 Major Exam II Blueprint';
+            if (mode === 'blueprint') {
+                const mcqs = QS.filter(q => q.format === 'mcq').slice(0, 10);
+                const slots = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5'].map(sl => QS.find(q => q.written_slot === sl && q.format === 'written')).filter(Boolean);
+                list = [...mcqs, ...slots];
+            } else if (mode === 'final_ch8_10') {
+                list = QS.filter(q => ['v13','v14','v15','v16','v17','v18','v19','v20'].includes(q.view_id));
+                title = `Post-Major 2 Final Exam Material — Ch. 8, Ch. 9 &amp; Ch. 10 (${list.length} Problems)`;
+            } else if (mode === 'final_mock') {
+                list = QS.filter(q => ['212_FIN', 'ONL_FIN', '133_FIN', '131_FIN', '092_FIN', '082_FIN', '071_FIN'].includes(q.term));
+                title = `KFUPM Official Old Final Exams (${list.length} Problems)`;
+            } else if (mode === 'hw34') {
+                list = QS.filter(q => ['261_HW3', '261_HW4'].includes(q.term));
+                title = 'Term 261 Homework 3 &amp; Homework 4 — 80% Core Complete Solution Paper (10 Problems)';
+            } else if (mode === 'hwgap') {
+                list = QS.filter(q => q.hw_gap);
+                title = 'Remaining 20% Concepts Outside Term 261 HW3 &amp; HW4 (133 Questions)';
+            } else if (mode === 'recent') {
+                list = QS.filter(q => ['253', '253_E1', '253_Q3', '252', '241', '261_HW3', '261_HW4'].includes(q.term));
+                title = 'Recent Official KFUPM Papers (Term 241 – Term 261)';
+            } else {
+                list = QS;
+                title = 'Master Verified Archive (All 231 Questions)';
+            }
+            const prep = list.map((q, i) => ({ q, n: i + 1, res: scramble(q.choices, q.correct_answer, scram, i + 11) }));
+            const qHtml = prep.map(({ q, n, res }) => {
+                const fig = q.figure ? `<div class="q-fig"><img src="${q.figure}" alt="${q.id}"></div>` : '';
+                const examBody = renderExamQuestionBodyHtml(q, fig);
+                return `
+                <div class="q-block">
+                    <div class="q-head">
+                        <span><strong>Question ${n}</strong> · ${q.id} (${q.term} · ${q.source_type})</span>
+                        <span>Sec ${q.section} · ${q.format.toUpperCase()}</span>
+                    </div>
+                    ${examBody}
+                    ${q.format === 'mcq'
+                        ? `<div class="choices">${res.items.map(c => `<div><strong>(${c.letter})</strong> ${c.t}</div>`).join('')}</div>`
+                        : `<div class="workspace-box">Work Space — Show all node equations / initial &amp; final values</div>`
+                    }
+                </div>`;
+            }).join('');
+
+            const keyRows = prep.map(({ q, n, res }) => `
+                <tr>
+                    <td><strong>Q${n}</strong> (${q.id})</td>
+                    <td>Sec ${q.section}</td>
+                    <td><strong>${res.ans}</strong></td>
+                    <td>${q.book_reference.section} (${q.book_reference.example})</td>
+                </tr>`).join('');
+
+            const solHtml = showSol ? prep.map(({ q, n, res }) => `
+                <div style="border-bottom:1px solid #e4e4e7; padding:10px 0;">
+                    <div><strong>Q${n} (${q.id}) — Answer: ${res.ans}</strong></div>
+                    <div style="font-size:13px; margin-top:4px;">${q.solution}</div>
+                </div>`).join('') : '';
+
+            const host = document.getElementById('examSheetHost');
+            host.innerHTML = `
+                <div class="exam-cover">
+                    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">King Fahd University of Petroleum &amp; Minerals · Electrical Engineering Department</div>
+                    <h2 style="margin:6px 0;">EE 201: Electric Circuits I — Major Exam II</h2>
+                    <div style="font-size:14px; margin-bottom:10px;">${title}</div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px solid #a1a1aa; padding-top:8px; font-size:13px;">
+                        <span>Name: __________________________________</span>
+                        <span>ID: __________________</span>
+                        <span>Section: 06</span>
+                    </div>
+                </div>
+                ${qHtml}
+                <div class="print-page-break">
+                    <div class="key-sheet">
+                        <h2 style="margin-top:0;">Official Answer Key &amp; Textbook Cross-Reference</h2>
+                        <table class="key-table">
+                            <thead><tr><th>Question</th><th>Section</th><th>Verified Answer</th><th>Nilsson &amp; Riedel 10th Ed Ref</th></tr></thead>
+                            <tbody>${keyRows}</tbody>
+                        </table>
+                        ${showSol ? `<h3 style="margin-top:22px;">Step-by-Step Worked Solutions</h3>${solHtml}` : ''}
+                    </div>
+                </div>`;
+            renderMathNow(host);
+        }
+        function handleExamsAuth(e) {
+            if (e) e.preventDefault();
+            const inp = document.getElementById('gateKeyInput');
+            if (!inp) return;
+            const val = (inp.value || '').trim().toLowerCase();
+            if (['pass', 'pine', 'full'].includes(val)) {
+                try { localStorage.setItem('ee201_device_auth', val); } catch (err) {}
+                document.documentElement.classList.add('auth-passed');
+                const gate = document.getElementById('deviceAuthGate');
+                if (gate) gate.style.display = 'none';
+            } else {
+                inp.classList.add('auth-shake');
+                inp.value = '';
+                setTimeout(() => inp.classList.remove('auth-shake'), 400);
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            QS = window.EE201_BANK || [];
+            buildPrintable();
+        });
+    </script>
+</body>
+</html>
