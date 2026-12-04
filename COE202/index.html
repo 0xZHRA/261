@@ -68,7 +68,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
-<script src="course_bank.js?v=coe202_t261"></script>
+<script src="course_bank.js?v=coe202_t261_v2"></script>
 <script src="js/interactive_widgets.js" defer></script>
 <script src="js/studio.js?v=1" defer></script>
 <style>
@@ -3585,7 +3585,7 @@ div.choice-btn {
         <div class="nav-right-controls">
             <div class="tab-switch">
                 <button class="tab-btn active" id="btnNotes" onclick="switchTab('notes')">Notes</button>
-                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">72 Qs</span></button>
+                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">156 Qs</span></button>
                 <button class="tab-btn" id="btnMajor2" onclick="switchTab('major2')">Major 2 Review</button>
             </div>
 
@@ -4454,6 +4454,62 @@ div.choice-btn {
 }
 .lesson-nav-btn-practice:hover { opacity: 0.92; background: var(--accent-primary); }
 
+.concept-practice-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 14px; margin-top: 1.35rem; padding: 11px 14px;
+  border-radius: 10px; border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--accent, #2563eb) 6%, var(--bg-subtle));
+}
+.concept-practice-hint {
+  font-size: 12.5px; font-weight: 600; color: var(--text-secondary); min-width: 0;
+}
+.concept-exam-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--bg-card); color: var(--accent-primary);
+  border: 1.5px solid var(--border-strong); border-radius: 8px;
+  padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s ease; white-space: nowrap; max-width: 100%;
+}
+.concept-exam-btn:hover {
+  background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-fg);
+}
+.concept-exam-count {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; background: var(--bg-subtle); color: var(--text-primary);
+}
+.concept-exam-btn:hover .concept-exam-count {
+  background: rgba(255, 255, 255, 0.2); color: var(--accent-fg);
+}
+
+.concept-filter-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 16px; margin: 0 0 14px; padding: 13px 16px;
+  background: color-mix(in srgb, var(--accent, #2563eb) 8%, var(--bg-card));
+  border: 1.5px solid color-mix(in srgb, var(--accent, #2563eb) 42%, var(--border-subtle));
+  border-radius: 12px; box-shadow: var(--shadow-sm);
+}
+.concept-banner-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 240px; }
+.concept-banner-eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent, var(--accent-primary));
+}
+.concept-banner-title { font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+.concept-banner-meta { font-size: 12.5px; color: var(--text-secondary); }
+.concept-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.concept-banner-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-card); color: var(--text-primary);
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  padding: 7px 12px; font-size: 12.5px; font-weight: 650; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.concept-banner-btn:hover { border-color: var(--accent, var(--border-strong)); background: var(--bg-subtle); }
+.concept-banner-btn-primary {
+  background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-fg);
+}
+.concept-banner-btn-primary:hover { opacity: 0.92; background: var(--accent-primary); color: var(--accent-fg); }
+.concept-banner-close { padding: 7px 10px; font-size: 14px; line-height: 1; }
+
 @media (max-width: 640px) {
   .quick-check .options { grid-template-columns: 1fr; gap: .6rem; }
   .lesson .example, .lesson .why, .lesson .formula-box, .lesson .quick-check {
@@ -4463,6 +4519,10 @@ div.choice-btn {
   .katex-display { font-size: .92em; }
   .lesson-footer-nav { flex-direction: column; align-items: stretch; }
   .lesson-nav-btn { justify-content: center; }
+  .concept-practice-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .concept-exam-btn { justify-content: center; }
+  .concept-filter-banner { flex-direction: column; align-items: stretch; padding: 12px 13px; }
+  .concept-banner-actions { justify-content: flex-start; }
 }
 
 .lv-progress-track {
@@ -18457,6 +18517,17 @@ end</code></div></div>
                     <div class="fx-rows" id="sectionsChipsContainer"></div>
                 </div>
 
+                <div class="fx-block" id="conceptsFilterBlock" style="display: none;">
+                    <div class="fx-block-head">
+                        <span class="fx-title">Concepts</span>
+                        <span class="fx-badge" id="conceptsSelectedBadge">All</span>
+                        <div class="fx-links">
+                            <button type="button" class="fx-link active" id="presetConceptAll" onclick="clearConceptFilter(true)">All in section</button>
+                        </div>
+                    </div>
+                    <div class="fx-rows fx-rows-inline" id="conceptsChipsContainer"></div>
+                </div>
+
                 <div class="fx-block">
                     <div class="fx-block-head">
                         <span class="fx-title">Exams</span>
@@ -18490,6 +18561,7 @@ end</code></div></div>
             </div>
 
             <!-- Pagination Bar (Top) -->
+            <div class="concept-filter-banner" id="conceptFilterBanner" style="display: none;" role="region" aria-label="Active concept filter"></div>
             <div class="pagination-container" id="paginationTop"></div>
 
             <!-- Question Cards Container -->
@@ -20523,9 +20595,141 @@ function updateActiveTeleportChip() {
     chips.forEach((c, i) => c.classList.toggle('active', i === activeIdx));
 }
 
+function escConceptHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getLiveBankList() {
+    if (typeof APP !== 'undefined' && Array.isArray(APP.questions) && APP.questions.length) return APP.questions;
+    if (typeof window !== 'undefined' && Array.isArray(window.COURSE_BANK)) return window.COURSE_BANK;
+    return [];
+}
+
+let conceptIndexCache = null;
+function getConceptIndex() {
+    const qs = getLiveBankList();
+    if (conceptIndexCache && conceptIndexCache.len === qs.length) return conceptIndexCache;
+    const byId = {};
+    const bySec = {};
+    const counts = {};
+    for (const q of qs) {
+        if (Array.isArray(q.conceptIds)) {
+            for (const cid of q.conceptIds) {
+                counts[cid] = (counts[cid] || 0) + 1;
+            }
+        }
+    }
+    if (typeof document !== 'undefined') {
+        for (let i = 1; i <= TOPIC_COUNT; i++) {
+            const vid = 'v' + i;
+            const info = TOPIC_TO_SECTION[vid];
+            const page = document.getElementById('page-' + vid);
+            if (!page || !info) continue;
+            const sec = info.sec;
+            bySec[sec] = bySec[sec] || [];
+            page.querySelectorAll('.section-card[id*="-sec-"]').forEach(card => {
+                const cid = card.id;
+                const titleEl = card.querySelector('.card-title');
+                const fullTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : cid;
+                const shortTitle = fullTitle.replace(/^\d+\.\s*/, '');
+                const count = counts[cid] || 0;
+                const entry = { id: cid, label: fullTitle, shortLabel: shortTitle, sec, vid, count };
+                byId[cid] = entry;
+                bySec[sec].push(entry);
+            });
+        }
+    }
+    conceptIndexCache = { len: qs.length, byId, bySec, counts };
+    return conceptIndexCache;
+}
+
+function getConceptQuestions(conceptId) {
+    return getLiveBankList().filter(q => Array.isArray(q.conceptIds) && q.conceptIds.includes(conceptId));
+}
+
+function getSectionQuestionCount(secCode) {
+    return getLiveBankList().filter(q => q.section === secCode).length;
+}
+
+function practiceConceptInBank(conceptId, conceptLabel, secCode, vid) {
+    if (!conceptId) return;
+    initExamBank();
+    const idxEntry = getConceptIndex().byId[conceptId];
+    const resolvedSec = secCode || (idxEntry && idxEntry.sec) || (TOPIC_TO_SECTION[vid] && TOPIC_TO_SECTION[vid].sec);
+    const resolvedVid = vid || (idxEntry && idxEntry.vid) || conceptId.split('-')[0];
+    const resolvedLabel = conceptLabel || (idxEntry && idxEntry.label) || conceptId;
+    if (!resolvedSec) return;
+    APP.activeConcept = { id: conceptId, label: resolvedLabel, sec: resolvedSec, vid: resolvedVid };
+    APP.lastConcept = APP.activeConcept;
+    APP.selectedSections = new Set([resolvedSec]);
+    APP.selectedTerms = new Set(ALL_EXAM_TERMS);
+    APP.status = 'ALL';
+    APP.search = '';
+    APP.page = 1;
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+    document.querySelectorAll('.status-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.status === 'ALL');
+    });
+    if (typeof renderSectionChips === 'function') renderSectionChips();
+    if (typeof renderConceptChips === 'function') renderConceptChips();
+    if (typeof renderTermChips === 'function') renderTermChips();
+    if (typeof applyFilters === 'function') applyFilters();
+    if (typeof saveFilterState === 'function') saveFilterState();
+    if (typeof renderPracticeView === 'function') renderPracticeView();
+    if (typeof syncFilterDrawerState === 'function') syncFilterDrawerState(true);
+    portalState.exambankScroll = 0;
+    switchTab('exambank');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectConceptChip(conceptId) {
+    const entry = getConceptIndex().byId[conceptId];
+    if (!entry) return;
+    if (APP.activeConcept && APP.activeConcept.id === conceptId) {
+        APP.activeConcept = null;
+    } else {
+        APP.activeConcept = { id: entry.id, label: entry.label, sec: entry.sec, vid: entry.vid };
+        APP.lastConcept = APP.activeConcept;
+        APP.selectedSections = new Set([entry.sec]);
+    }
+    APP.page = 1;
+    renderSectionChips();
+    renderConceptChips();
+    applyFilters();
+    saveFilterState();
+    renderPracticeView();
+}
+
+function clearConceptFilter(keepSection) {
+    const prevSec = APP.activeConcept && APP.activeConcept.sec;
+    APP.activeConcept = null;
+    if (!keepSection && prevSec) {
+        APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+        renderSectionChips();
+    }
+    APP.page = 1;
+    if (typeof renderConceptChips === 'function') renderConceptChips();
+    applyFilters();
+    saveFilterState();
+    renderPracticeView();
+}
+
+function returnToSourceConcept() {
+    const target = APP.activeConcept || APP.lastConcept;
+    switchTab('notes');
+    if (target && target.vid && typeof switchTopic === 'function') {
+        switchTopic(target.vid);
+        if (target.id && typeof teleportTo === 'function') {
+            setTimeout(() => teleportTo(target.id), 60);
+        }
+    }
+}
+
 function practiceSectionInBank(secCode) {
     if (!secCode) return;
     initExamBank();
+    APP.activeConcept = null;
     APP.selectedSections = new Set([secCode]);
     APP.selectedTerms = new Set(ALL_EXAM_TERMS);
     APP.status = 'ALL';
@@ -20537,6 +20741,7 @@ function practiceSectionInBank(secCode) {
         btn.classList.toggle('active', btn.dataset.status === 'ALL');
     });
     if (typeof renderSectionChips === 'function') renderSectionChips();
+    if (typeof renderConceptChips === 'function') renderConceptChips();
     if (typeof renderTermChips === 'function') renderTermChips();
     if (typeof applyFilters === 'function') applyFilters();
     if (typeof saveFilterState === 'function') saveFilterState();
@@ -20615,22 +20820,53 @@ function enhanceLessonInteractivity() {
         });
     });
 
-    // 2. Connect each lesson header + footer cleanly to neighboring topics and section Exam Bank Qs
+    // 2. Connect each lesson header, footer, and concept card cleanly to Exam Bank Qs
+    const cIndex = getConceptIndex();
     for (let i = 1; i <= TOPIC_COUNT; i++) {
         const vid = 'v' + i;
         const page = document.getElementById('page-' + vid);
         if (!page || page.dataset.navEnhanced === '1') continue;
         page.dataset.navEnhanced = '1';
         const info = TOPIC_TO_SECTION[vid];
+        const liveSecCount = info ? (getSectionQuestionCount(info.sec) || info.count) : 0;
         const chipsWrap = page.querySelector('.teleport-chips');
         if (chipsWrap && info && !chipsWrap.querySelector('.teleport-chip-practice')) {
             const pChip = document.createElement('button');
             pChip.type = 'button';
             pChip.className = 'teleport-chip teleport-chip-practice';
-            pChip.textContent = `Practice ${info.sec} (${info.count} Qs) \u2192`;
+            pChip.textContent = `Practice ${info.sec} (${liveSecCount} Qs) \u2192`;
             pChip.onclick = () => practiceSectionInBank(info.sec);
             chipsWrap.appendChild(pChip);
         }
+
+        // Per-concept filtered exam practice buttons inside every concept card
+        if (info) {
+            page.querySelectorAll('.section-card[id*="-sec-"]').forEach(card => {
+                if (card.dataset.conceptPracticeEnhanced === '1') return;
+                const cid = card.id;
+                const entry = cIndex.byId[cid];
+                const n = entry ? entry.count : getConceptQuestions(cid).length;
+                if (n <= 0) return;
+                card.dataset.conceptPracticeEnhanced = '1';
+                const titleEl = card.querySelector('.card-title');
+                const cLabel = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : cid;
+                const bar = document.createElement('div');
+                bar.className = 'concept-practice-bar';
+                bar.innerHTML =
+                    `<span class="concept-practice-hint">Done with this concept? Practice its filtered exam questions:</span>` +
+                    `<button type="button" class="concept-exam-btn" data-concept-id="${escConceptHtml(cid)}" aria-label="Practice ${n} filtered exam questions for ${escConceptHtml(cLabel)}">` +
+                        `<span>Practice Exam Questions</span>` +
+                        `<span class="concept-exam-count">${n} ${n === 1 ? 'Q' : 'Qs'}</span>` +
+                        `<span aria-hidden="true">\u2192</span>` +
+                    `</button>`;
+                bar.querySelector('.concept-exam-btn').addEventListener('click', () => {
+                    practiceConceptInBank(cid, cLabel, info.sec, vid);
+                });
+                const host = card.querySelector('.body-text.lesson') || card;
+                host.appendChild(bar);
+            });
+        }
+
         const stream = page.querySelector('.page-stream');
         if (stream && !stream.querySelector('.lesson-footer-nav')) {
             const footer = document.createElement('nav');
@@ -20655,7 +20891,7 @@ function enhanceLessonInteractivity() {
             midBtn.type = 'button';
             midBtn.className = 'lesson-nav-btn lesson-nav-btn-practice';
             if (info) {
-                midBtn.textContent = `Practice ${info.sec} in Exam Bank (${info.count} Qs)`;
+                midBtn.textContent = `Practice ${info.sec} in Exam Bank (${liveSecCount} Qs)`;
                 midBtn.onclick = () => practiceSectionInBank(info.sec);
             }
 
@@ -21052,6 +21288,8 @@ function initExamBank() {
             filtered: [],
             term: 'ALL',
             section: 'ALL',
+            activeConcept: null,
+            lastConcept: null,
             status: 'ALL',
             search: '',
             page: 1,
@@ -21152,7 +21390,7 @@ function initExamBank() {
             }
 
             // Auto-detect and asynchronously hot-swap if stale cached data is detected from browser disk cache
-            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_t261' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
+            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_t261_v2' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
             if (hasStaleBoilerplate) {
                 fetch('course_bank.json?t=' + Date.now())
                     .then(res => res.json())
@@ -21161,11 +21399,19 @@ function initExamBank() {
                             APP.questions = freshBank.all_questions;
                             window.COURSE_BANK = freshBank.all_questions;
                             window.COURSE_EXAM_BANK = freshBank;
+                            conceptIndexCache = null;
+                            const badge = document.querySelector('#btnExams .exam-bank-badge');
+                            if (badge) badge.textContent = `${APP.questions.length} Qs`;
                             applyFilters();
                             renderPracticeView();
                         }
                     })
                     .catch(() => {});
+            }
+
+            const badge = document.querySelector('#btnExams .exam-bank-badge');
+            if (badge && APP.questions.length) {
+                badge.textContent = `${APP.questions.length} Qs`;
             }
 
             const prof = getCurrentProfile();
@@ -21311,6 +21557,7 @@ function initExamBank() {
                 const state = {
                     selectedTerms: Array.from(APP.selectedTerms || []),
                     selectedSections: Array.from(APP.selectedSections || []),
+                    activeConcept: APP.activeConcept || null,
                     status: APP.status || 'ALL',
                     search: APP.search || '',
                     pageSizeSetting: pageSizeSetting,
@@ -21331,6 +21578,13 @@ function initExamBank() {
                     }
                     if (Array.isArray(parsed.selectedSections) && parsed.selectedSections.length > 0) {
                         APP.selectedSections = new Set(parsed.selectedSections.filter(s => ALL_EXAM_SECTIONS.some(x => x.sec === s)));
+                    }
+                    if (parsed.activeConcept && parsed.activeConcept.id) {
+                        const cEntry = getConceptIndex().byId[parsed.activeConcept.id];
+                        if (cEntry && cEntry.count > 0) {
+                            APP.activeConcept = { id: cEntry.id, label: cEntry.label, sec: cEntry.sec, vid: cEntry.vid };
+                            APP.lastConcept = APP.activeConcept;
+                        }
                     }
                     if (parsed.status && ['ALL', 'UNATTEMPTED', 'BOOKMARKED', 'CORRECT', 'INCORRECT'].includes(parsed.status)) {
                         APP.status = parsed.status;
@@ -21368,6 +21622,7 @@ function initExamBank() {
             });
 
             renderSectionChips();
+            renderConceptChips();
             renderTermChips();
         }
 
@@ -21475,6 +21730,66 @@ function initExamBank() {
 
             container.innerHTML = html;
             updateSectionsBadge();
+            if (typeof renderConceptChips === 'function') renderConceptChips();
+        }
+
+        function renderConceptChips() {
+            const block = document.getElementById('conceptsFilterBlock');
+            const container = document.getElementById('conceptsChipsContainer');
+            const badge = document.getElementById('conceptsSelectedBadge');
+            const allBtn = document.getElementById('presetConceptAll');
+            if (!block || !container) return;
+
+            const activeSec = (APP.selectedSections && APP.selectedSections.size === 1)
+                ? Array.from(APP.selectedSections)[0]
+                : (APP.activeConcept ? APP.activeConcept.sec : null);
+
+            const idx = getConceptIndex();
+            const list = activeSec ? (idx.bySec[activeSec] || []) : [];
+            if (!activeSec || !list.length) {
+                block.style.display = 'none';
+                container.innerHTML = '';
+                return;
+            }
+
+            block.style.display = 'block';
+            let html = '';
+            for (const c of list) {
+                const on = Boolean(APP.activeConcept && APP.activeConcept.id === c.id);
+                const chipName = c.shortLabel.length > 42 ? (c.shortLabel.slice(0, 40).trim() + '\u2026') : c.shortLabel;
+                html += `<button type="button" class="filter-chip${on ? ' active' : ''}" data-concept="${escConceptHtml(c.id)}" aria-pressed="${on}" onclick="selectConceptChip('${escConceptHtml(c.id)}')" title="${escConceptHtml(c.label)} · ${c.count} questions">` +
+                    `<span class="chip-name">${escConceptHtml(chipName)}</span><span class="chip-sub">${c.count}</span></button>`;
+            }
+            container.innerHTML = html;
+            if (typeof renderMathOnElement === 'function') renderMathOnElement(container);
+            if (badge) badge.textContent = APP.activeConcept ? '1/' + list.length : 'All (' + list.length + ')';
+            if (allBtn) allBtn.classList.toggle('active', !APP.activeConcept);
+        }
+
+        function renderConceptBanner() {
+            const banner = document.getElementById('conceptFilterBanner');
+            if (!banner) return;
+            if (!APP.activeConcept || !APP.activeConcept.id) {
+                banner.style.display = 'none';
+                banner.innerHTML = '';
+                return;
+            }
+            const c = APP.activeConcept;
+            const n = APP.filtered ? APP.filtered.length : 0;
+            const sec = c.sec || 'Section';
+            banner.style.display = 'flex';
+            banner.innerHTML =
+                `<div class="concept-banner-info">` +
+                    `<span class="concept-banner-eyebrow">Filtered by Concept &bull; ${escConceptHtml(sec)}</span>` +
+                    `<span class="concept-banner-title">${escConceptHtml(c.label)}</span>` +
+                    `<span class="concept-banner-meta">${n} matching exam ${n === 1 ? 'question' : 'questions'}</span>` +
+                `</div>` +
+                `<div class="concept-banner-actions">` +
+                    `<button type="button" class="concept-banner-btn concept-banner-btn-primary" onclick="returnToSourceConcept()">\u2190 Back to Concept</button>` +
+                    `<button type="button" class="concept-banner-btn" onclick="clearConceptFilter(true)">All ${escConceptHtml(sec)} Qs</button>` +
+                    `<button type="button" class="concept-banner-btn concept-banner-close" onclick="clearConceptFilter(true)" aria-label="Clear concept filter" title="Clear concept filter">&times;</button>` +
+                `</div>`;
+            if (typeof renderMathOnElement === 'function') renderMathOnElement(banner);
         }
 
         function updateSectionsBadge() {
@@ -21501,6 +21816,7 @@ function initExamBank() {
                 chapSecs.forEach(sec => APP.selectedSections.add(sec));
             }
 
+            APP.activeConcept = null;
             APP.page = 1;
             renderSectionChips();
             applyFilters();
@@ -21519,6 +21835,7 @@ function initExamBank() {
                 }
             }
 
+            APP.activeConcept = null;
             APP.page = 1;
             renderSectionChips();
             applyFilters();
@@ -21533,6 +21850,7 @@ function initExamBank() {
                 APP.selectedSections = new Set();
             }
 
+            APP.activeConcept = null;
             APP.page = 1;
             renderSectionChips();
             applyFilters();
@@ -21676,6 +21994,7 @@ function initExamBank() {
         function resetAllFilters() {
             APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
             APP.selectedTerms = new Set(ALL_EXAM_TERMS);
+            APP.activeConcept = null;
             APP.status = 'ALL';
             APP.search = '';
 
@@ -21704,6 +22023,11 @@ function initExamBank() {
 
                 // 2. Multi-Section Filter
                 if (!APP.selectedSections.has(q.section)) return false;
+
+                // 2b. Concept Filter
+                if (APP.activeConcept && APP.activeConcept.id) {
+                    if (!Array.isArray(q.conceptIds) || !q.conceptIds.includes(APP.activeConcept.id)) return false;
+                }
 
                 // 3. Status Filter
                 const qProg = APP.progress[q.id];
@@ -21739,6 +22063,7 @@ function initExamBank() {
             const isFiltered = (
                 APP.selectedTerms.size !== ALL_EXAM_TERMS.length ||
                 APP.selectedSections.size !== ALL_EXAM_SECTIONS.length ||
+                Boolean(APP.activeConcept && APP.activeConcept.id) ||
                 APP.status !== 'ALL' ||
                 Boolean(APP.search)
             );
@@ -21749,6 +22074,10 @@ function initExamBank() {
                     const sc = APP.selectedSections.size;
                     const tc = APP.selectedTerms.size;
                     if (sc !== ALL_EXAM_SECTIONS.length) tags.push(`${sc} section${sc === 1 ? '' : 's'}`);
+                    if (APP.activeConcept && APP.activeConcept.label) {
+                        const shortC = APP.activeConcept.label.replace(/^\d+\.\s*/, '');
+                        tags.push(`Concept: ${shortC.length > 32 ? shortC.slice(0, 30).trim() + '\u2026' : shortC}`);
+                    }
                     if (tc !== ALL_EXAM_TERMS.length) tags.push(`${tc} exam${tc === 1 ? '' : 's'}`);
                     if (APP.status !== 'ALL') tags.push(APP.status.charAt(0) + APP.status.slice(1).toLowerCase());
                     if (APP.search) tags.push(`“${APP.search}”`);
@@ -21761,6 +22090,7 @@ function initExamBank() {
             if (resetBtn) {
                 resetBtn.style.display = isFiltered ? 'inline-block' : 'none';
             }
+            if (typeof renderConceptBanner === 'function') renderConceptBanner();
         }
 
         function renderPracticeView() {
