@@ -5,7 +5,7 @@ Personal, simplified, interactive study and exam-mastery portal for **KFUPM COE 
 > **AI Agent Picking Up This Repository?**
 > Read **[`HANDOFF.md`](./HANDOFF.md)** first. It preserves the exact user vision, non-negotiable pedagogy/design goals, current build status, local source file locations, interface contracts, verification commands, and step-by-step continuation instructions.
 
-**Live site:** https://0xzhra.github.io/COE202/
+**Live site:** https://0xzhra.github.io/261/COE202/
 
 ## Current Milestone Status
 
@@ -39,7 +39,7 @@ python tools/build_bank.py        # course_bank.js/.json, figures/qbank/*, per-c
 python tools/assemble.py          # splice sections/v1..v13 + sections/major2_review.html into index.html
 python <playground>/scripts/verify_portal.py --portal index.html
 python tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts --playground-dir <playground>
-python tests/e2e/runner.py --url https://0xzhra.github.io/COE202/ --tier all
+python tests/e2e/runner.py --url https://0xzhra.github.io/261/COE202/ --tier all
 ```
 
 ## Repository Structure

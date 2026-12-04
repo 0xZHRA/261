@@ -10,7 +10,7 @@ All my KFUPM Term 261 course study portals in one repository, published with Git
 
 The home page (`index.html`) links to each course. Every course is self-contained in its own folder and only loads its own files, so adding courses does not slow any of them down.
 
-Each folder keeps its full commit history from its original repository (`0xZHRA/COE202`, `0xZHRA/Math201`, `0xZHRA/EE201`). Course-specific docs live inside each folder (for example `COE202/README.md` and `COE202/HANDOFF.md`).
+Each folder keeps the full commit history of the course's original repository (the separate COE202, Math201 and EE201 repos have been merged in here and retired). Course-specific docs live inside each folder (for example `COE202/README.md` and `COE202/HANDOFF.md`).
 
 Run the COE 202 test suite from the repo root with:
 

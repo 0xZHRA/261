@@ -1,6 +1,6 @@
 # EE 201 Final Exam & Major Exam 2 — Zero-to-Ready Complete Study Guide & Hands-On Roadmap
 
-> **Interactive Portal (Passwords: `pass`, `pine`, `full`):** https://0xzhra.github.io/EE201/
+> **Interactive Portal (Passwords: `pass`, `pine`, `full`):** https://0xzhra.github.io/261/EE201/
 > **Core 80% + Final Exam Ch. 8–10 Method:** Anchored around the **10 Core Term 261 Homework 3 &amp; Homework 4 Problems** + every remaining 20% exam trap across Sections 4.9–7.5 PLUS all **Final Exam Chapters 8–10 (Sec 8.1–8.4, 9.1–9.11, 10.1–10.6)**, with **zero skipped algebra/circuit steps** and **3 progressive hands-on drill stages** (Warm-Up -> Core -> Challenge Traps).
 > After completing every stage in a chapter inside the portal, click **Launch Timed Mini-Quiz** to verify speed under pressure or **Advance to Next Chapter** until all 20 chapters unlock the **Full Final Exam Simulator**.
 
@@ -85,7 +85,7 @@ Read this once before touching Section 4.9. Nothing in Ch. 4, 6, or 7 is magic�
 
 ## Chapter 1/20 — Section 4.9: Source Transformation (`v1`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v1
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v1
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.9 (pp. 113–115), Example 4.8, Problems 4.59–4.61
 - **Prerequisite Toolkit Link:** Uses: Ohm's Law ($V = I R$), Series/Parallel Resistor Reduction, and Source Combination (adding series batteries or parallel current arrows).
 - **80/20 Term 261 HW3 & HW4 Audit:** Not a standalone problem in Term 261 HW3/HW4 (remaining 20% speed-up tool that simplifies messy loops before Nodal/Thévenin)
@@ -139,7 +139,7 @@ $$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$
 
 ## Chapter 2/20 — Section 4.10–4.11: Thévenin & Norton Equivalents (`v2`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v2
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v2
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.10–4.11 (pp. 116–122), Examples 4.10 & 4.11
 - **Prerequisite Toolkit Link:** Uses: Open-Circuit ($i=0$), Short-Circuit ($v=0$), Nodal Analysis (supernodes for floating batteries), or Mesh Analysis + Dependent-Source Test Source ($V_T / I_T$).
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P1 ($V_{oc}/i_{sc}$ with $2i_X$) + HW4 P2/P4 (test-source $I_T$ with dependent sources)! Remaining 20% Gap: Two-load modeling, $V_{Th}=0$ pure-dependent loops & floating $b$-$c$ ports.
@@ -211,7 +211,7 @@ Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \f
 
 ## Chapter 3/20 — Section 4.12: Maximum Power Transfer (Written Slot 2) (`v3`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v3
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v3
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.12 (pp. 123–125), Example 4.12, Problems 4.78–4.85
 - **Prerequisite Toolkit Link:** Uses: Sec 4.10–4.11 Thévenin Equivalent ($V_{Th}, R_{Th}$), Voltage Divider $v_L = V_{Th}\frac{R_L}{R_{Th}+R_L}$, and Power $P = I^2 R = V^2 / R$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P1 (V_Th=24 V, R_Th=20/3 Ohm, v_X/p_X table, R_X=R_Th, P_max=21.6 W)! Remaining 20% Gap: Source efficiency eta at P_max trap (M2 201 Q9) & bounded R_L.
@@ -277,7 +277,7 @@ $$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{T
 
 ## Chapter 4/20 — Section 4.13: Superposition Theorem (Written Slot 1) (`v4`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v4
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v4
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 4.13 (pp. 125–128), Example 4.13, Problems 4.86–4.91
 - **Prerequisite Toolkit Link:** Uses: Independent source deactivation (V-source $\to$ Short wire, I-source $\to$ Open gap), VDR, CDR, and Keeping Dependent Diamond Sources Active.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P2 (10 V, 6 V, 3 A + active dependent CCCS v_x + Supernode {T, R})! Remaining 20% Gap: Black-box scaling y = k1*a + k2*b (M2 201 Q3) & why power cannot superpose!
@@ -345,7 +345,7 @@ See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $
 
 ## Chapter 5/20 — Section 6.1: The Inductor (6.1) (`v5`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v5
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v5
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.1 (pp. 176–180), Examples 6.1–6.2, Problems 6.1–6.10
 - **Prerequisite Toolkit Link:** Uses: Slope of a line = Rise/Run ($\Delta i / \Delta t$), Area of Rectangle ($b \cdot h$) & Triangle ($\frac{1}{2} b \cdot h$), and Unit Prefixes ($\text{mH} = 10^{-3}\text{ H}$, $\text{ms} = 10^{-3}\text{ s}$).
 - **80/20 Term 261 HW3 & HW4 Audit:** Not standalone in Term 261 HW3/HW4 (remaining 20% topic — master all 9 derivative, area-integral & energy drills below!)
@@ -405,7 +405,7 @@ $$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$
 
 ## Chapter 6/20 — Section 6.2: The Capacitor (6.2) (`v6`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v6
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v6
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.2 (pp. 180–185), Examples 6.3–6.4, Problems 6.11–6.19
 - **Prerequisite Toolkit Link:** Uses: Exact dual of Inductor (swap $v \leftrightarrow i$ and $L \leftrightarrow C$), Slope = $\Delta v / \Delta t$, Trapezoid Area = $\frac{y_1 + y_2}{2}\Delta t$, and Energy $w_C = \frac{1}{2}Cv^2$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P3 ($C=2\text{ F}$, $v_C(0)=-10\text{ V}$, $i_C=90e^{-3t}$, $v_C, p, w$, zero-energy $t=0.366\text{ s}$, plot)! Remaining 20% Gap: Piecewise graphical area integration & $i_C=C\,dv_C/dt$ slopes.
@@ -464,7 +464,7 @@ $w(t) = \frac{1}{2}(2)(5 - 15e^{-3t})^2 = \mathbf{25 - 150e^{-3t} + 225e^{-6t}\t
 
 ## Chapter 7/20 — Section 6.3: Series-Parallel L/C & DC Steady State (6.3) (`v7`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v7
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v7
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.3 (pp. 185–189), Example 6.5, Problems 6.20–6.30
 - **Prerequisite Toolkit Link:** Uses: Node Labeling (tracing every connected wire with the same letter before reducing), Resistor Series/Parallel intuition, and DC steady state ($L \to$ short, $C \to$ open).
 - **80/20 Term 261 HW3 & HW4 Audit:** DC steady state ($L \to$ short, $C \to$ open) is practiced inside every Term 261 HW4 problem (P1–P4)! Standalone $C_{\text{eq}}/L_{\text{eq}}$ bridges & shorted-arm reductions are the remaining 20%.
@@ -525,7 +525,7 @@ When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 
 
 ## Chapter 8/20 — Section 6.4–6.5: Mutual Inductance & Dot Convention (Written Slot 3) (`v8`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v8
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v8
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 6.4–6.5 (pp. 189–197), Example 6.6, Problems 6.39–6.52
 - **Prerequisite Toolkit Link:** Uses: Mesh KVL, Derivative of exponential/polynomial functions ($t^2, e^{-2t}$), and Right-Hand Grip Rule on physical core windings.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW3 P4 (3-Mesh $M=8\text{ H}$) & HW3 P5 (4-Mesh dual couplings $M_1=8\text{ H}, M_2=7\text{ H}$)! Remaining 20% Gap: Numeric $M=k\sqrt{L_1L_2}$, coupled energy $W$, 3-coil series & parallel $L_{\text{eq}}$.
@@ -592,7 +592,7 @@ So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!
 
 ## Chapter 9/20 — Section 7.1: Natural Response of an RL Circuit (7.1) (`v9`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v9
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v9
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.1 (pp. 213–219), Examples 7.1–7.2, Problems 7.1–7.18
 - **Prerequisite Toolkit Link:** Uses: DC Steady State ($L \to$ Short Wire for $t < 0$), $R_{Th}$ looking into inductor port ($t > 0$), and $e^{-t/\tau}$ exponential decay.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P1 ($54\text{ V}, 0.27\text{ H}, i_1=3e^{-100t}, i_2\text{ jump}, 66.7\%$ energy, $t_{1/2}=3.47\text{ ms}$)! Remaining 20% Gap: Inverse R-L from waveforms & delayed $5\tau$ settling.
@@ -659,7 +659,7 @@ Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}}
 
 ## Chapter 10/20 — Section 7.2: Natural Response of an RC Circuit (7.2) (`v10`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v10
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v10
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.2 (pp. 219–224), Examples 7.3–7.4, Problems 7.19–7.32
 - **Prerequisite Toolkit Link:** Uses: DC Steady State ($C \to$ Open Gap for $t < 0$), $R_{Th}$ looking into capacitor port ($t > 0$), $\tau = R_{Th} C$, and VDR for output voltages.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P2 ($0.5\,\mu\text{F}$ + dependent $15{,}000\,i_\Delta$ branch $= 20\text{ k}\Omega$, dependent energy split $1:3$, $75\%$ energy decay time)! Remaining 20% Gap: Inverse R-C waveform extraction.
@@ -723,7 +723,7 @@ Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}
 
 ## Chapter 11/20 — Section 7.3–7.4: Step & General First-Order Response (Written Slot 4) (`v11`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v11
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v11
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.3–7.4 (pp. 224–238), Examples 7.5–7.10, Problems 7.33–7.71
 - **Prerequisite Toolkit Link:** Uses: Sections 7.1–7.2 PLUS $t = 0^+$ Snapshot Rule (freeze $C$ as a fixed battery $v_C(0^+)$, freeze $L$ as a fixed current source $i_L(0^+)$) and DC Steady State as $t \to \infty$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P3 (RL Step) & HW4 P4 (RC Step with dependent $0.5\,i_\Delta$ Thévenin)! Remaining 20% Gap: Inverse waveform extraction (T253 M2 P2a) & switch-current KCL (M2 222 Q18).
@@ -788,7 +788,7 @@ Suppose a switch changes at $t = 0$, and the question asks for a **resistor volt
 
 ## Chapter 12/20 — Section 7.5: Sequential Switching (Written Slot 5) (`v12`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v12
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v12
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 7.5 (pp. 238–244), Examples 7.11–7.12, Problems 7.72–7.84
 - **Prerequisite Toolkit Link:** Uses: Everything in Section 7.3–7.4 repeated end-to-end, carefully shifting the exponent to $e^{-(t - t_1)/\tau_2}$ at each switch click $t_1$!
 - **80/20 Term 261 HW3 & HW4 Audit:** Core 80% Blueprint = Term 261 HW4 P5 (Make-before-break RL sequential with $10i_L$ dependent source)! Remaining 20% Gap: Sequential RC switching, 3-position/floating-C hold (P7.80), multi-interval energy & pulse response (P7.83).
@@ -868,7 +868,7 @@ For -∞ < t < 0
 
 ## Chapter 13/20 — Section 8.1–8.2: Natural Response of Parallel RLC & Damping Cases (`v13`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v13
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v13
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 8.1–8.2 (pp. 266–278), Examples 8.1–8.5, Problems 8.1–8.28
 - **Prerequisite Toolkit Link:** Uses: DC Steady State ($L \to$ Short, $C \to$ Open at $t=0^-$), Continuity ($v_C(0^+)=v_C(0^-),\ i_L(0^+)=i_L(0^-)$), Quadratic roots $s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 10 (Final Exam): Parallel RLC natural response, critical/over/under-damping ($\alpha = \frac{1}{2RC}$), and finding initial derivatives $dv(0^+)/dt$ via KCL.
@@ -939,7 +939,7 @@ Thus $v(t) = 1500\bigl(e^{-80t} - e^{-20t}\bigr)\text{ V}$!
 
 ## Chapter 14/20 — Section 8.3–8.4: Series RLC & Step Response of 2nd-Order Circuits (`v14`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v14
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v14
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 8.3–8.4 (pp. 279–293), Examples 8.6–8.10, Problems 8.29–8.58
 - **Prerequisite Toolkit Link:** Uses: Section 8.1–8.2 + Series KVL ($R i_L + L\frac{di_L}{dt} + v_C = V_s$ so $L\frac{di_L(0^+)}{dt} = V_{\text{after}} - v_C(0^+) - R i_L(0^+)$).
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 10 (Final Exam): Series RLC ($\alpha = \frac{R}{2L}$), Step response $x(t) = x_f + \text{transient}$, and inverse parameter extraction from roots $s_1, s_2$.
@@ -998,7 +998,7 @@ Plug into $i(t) = A_1(e^{-4000t} - e^{-6000t})$ (since $A_1 + A_2 = 0$): $2000 A
 
 ## Chapter 15/20 — Section 9.1–9.4: Sinusoids, Complex Numbers & Phasor Domain (`v15`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v15
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v15
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.1–9.4 & App. B (pp. 306–319), Examples 9.1–9.4
 - **Prerequisite Toolkit Link:** Uses: Euler's identity $e^{j\theta} = \cos\theta + j\sin\theta$, Rectangular $a + jb \leftrightarrow$ Polar $M\angle\theta$, and DEG vs RAD calculator care!
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 11–12 (Final Exam): $\sin \leftrightarrow \cos$ conversion ($-90^\circ$), App. B complex arithmetic, and $Z_R = R,\ Z_L = j\omega L,\ Z_C = -j/(\omega C)$.
@@ -1061,7 +1061,7 @@ $\mathbf{X} = M\angle\theta \implies x(t) = M\cos(\omega t + \theta)$!
 
 ## Chapter 16/20 — Section 9.5–9.7: AC Impedance, Thévenin & AC/DC Superposition (`v16`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v16
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v16
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.5–9.7 (pp. 320–329), Examples 9.5–9.10
 - **Prerequisite Toolkit Link:** Uses: Sec 9.1–9.4 Phasor domain + Ch. 4 Source Trans / Thévenin / Superposition rules generalized to complex numbers $Z$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 12 (Final Exam): Series/Parallel impedances (**Delta-to-Wye EXCLUDED** on Term 261 syllabus), AC Source Trans & Thévenin, and Multi-Frequency / AC+DC Superposition.
@@ -1133,7 +1133,7 @@ $i(t) = -20 + 7.071\cos(10t - 45^\circ)\text{ A}$. At $t = 1\text{ s}$, $10\text
 
 ## Chapter 17/20 — Section 9.8–9.9: Phasor Node-Voltage & Mesh-Current Analysis (`v17`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v17
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v17
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.8–9.9 (pp. 329–333), Examples 9.11–9.12, Problems 9.53–9.73
 - **Prerequisite Toolkit Link:** Uses: Sec 9.4–9.6 Complex Impedances + Ch. 4 Nodal/Mesh Rules + Cramer's Rule / Complex Matrix Inversion.
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 12 (Final Exam): Full complex Nodal (supernodes) and Mesh (supermeshes) systems on multi-source AC networks with dependent sources.
@@ -1194,7 +1194,7 @@ $V_1 = 82.77\angle 45.44^\circ\text{ V} \implies \mathbf{v_1(t) = 82.77\cos(200t
 
 ## Chapter 18/20 — Section 9.10–9.11: Linear & Ideal Transformers (`v18`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v18
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v18
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 9.10–9.11 (pp. 333–342), Examples 9.13–9.14, AP 9.14–9.15, P9.74–9.82
 - **Prerequisite Toolkit Link:** Uses: Sec 6.4–6.5 Mutual Inductance & Dot Convention ($\pm j\omega M$) + Sec 9.5–9.9 Phasor Mesh Analysis & Conjugate $Z_{22}^*$.
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Week 13 (Term 261 Syllabus Topic!): Linear Transformer reflected impedance $Z_r$ (Sec 9.10) & Ideal Transformer dot-polarity signs + $Z_{\text{IN}} = Z_L/a^2$ matching (Sec 9.11).
@@ -1265,7 +1265,7 @@ Ideal
 
 ## Chapter 19/20 — Section 10.1–10.3: Instantaneous, Average (P), Reactive (Q) & RMS Power (`v19`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v19
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v19
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 10.1–10.3 (pp. 360–368), Examples 10.1–10.4, AP 10.1–10.3
 - **Prerequisite Toolkit Link:** Uses: Sec 9.3–9.4 Peak phasors $V_m\angle\theta_v,\ I_m\angle\theta_i$, Cosine-before-angle rule, and Passive Sign Convention.
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 13–14 (Final Exam): Instantaneous power $p(t)$, average $P$ & reactive $Q$ power, passive sign convention, RMS effective values, and lagging vs. leading power factor.
@@ -1330,7 +1330,7 @@ rms
 
 ## Chapter 20/20 — Section 10.4–10.6: Complex Power, PF Correction & Max AC Power Transfer (`v20`)
 
-- **Direct Interactive Chapter Link:** https://0xzhra.github.io/EE201/?view=v20
+- **Direct Interactive Chapter Link:** https://0xzhra.github.io/261/EE201/?view=v20
 - **Textbook Reference:** Nilsson & Riedel 10th Ed, Sec 10.4–10.6 (pp. 368–384), Examples 10.5–10.11, AP 10.4–10.7
 - **Prerequisite Toolkit Link:** Uses: Sec 9.7 AC Thévenin ($V_{Th}, Z_{Th}$), Sec 9.11 Ideal Transformer ($Z_{\text{IN}} = Z_L/a^2$), and Sec 10.2–10.3 Power Triangle ($P, Q, |S|, \theta$).
 - **80/20 Term 261 HW3 & HW4 Audit:** Post-Major 2 Weeks 14–16 (Final Exam High-Yield Finale!): $S = V_{\text{rms}} I_{\text{rms}}^* = P + jQ$, Load A+B balance, Shunt PF correction capacitor $C$, and $Z_L = Z_{Th}^*$ (+ Transformer matching!).

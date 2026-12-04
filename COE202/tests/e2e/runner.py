@@ -106,7 +106,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--base-url",
         dest="url",
         type=str,
-        help="Live HTTP/HTTPS URL of the deployed portal (e.g. https://0xzhra.github.io/COE202/)",
+        help="Live HTTP/HTTPS URL of the deployed portal (e.g. https://0xzhra.github.io/261/COE202/)",
     )
     target_grp.add_argument(
         "--mock",

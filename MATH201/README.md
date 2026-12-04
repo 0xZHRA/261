@@ -1,10 +1,10 @@
 # KFUPM MATH 201 — Major 2 Study Portal
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Portal-38bdf8?style=for-the-badge&logo=github)](https://0xzhra.github.io/Math201/)
-[![Course](https://img.shields.io/badge/Course-KFUPM%20MATH%20201-10b981?style=for-the-badge)](https://0xzhra.github.io/Math201/)
-[![Status](https://img.shields.io/badge/Status-Complete%20%26%20Verified-a855f7?style=for-the-badge)](https://0xzhra.github.io/Math201/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Portal-38bdf8?style=for-the-badge&logo=github)](https://0xzhra.github.io/261/MATH201/)
+[![Course](https://img.shields.io/badge/Course-KFUPM%20MATH%20201-10b981?style=for-the-badge)](https://0xzhra.github.io/261/MATH201/)
+[![Status](https://img.shields.io/badge/Status-Complete%20%26%20Verified-a855f7?style=for-the-badge)](https://0xzhra.github.io/261/MATH201/)
 
-> **Live Interactive Portal**: [https://0xzhra.github.io/Math201/](https://0xzhra.github.io/Math201/)
+> **Live Interactive Portal**: [https://0xzhra.github.io/261/MATH201/](https://0xzhra.github.io/261/MATH201/)
 
 A high-performance, minimalist, mobile-first web study portal engineered for KFUPM Calculus III (MATH 201) students preparing for Major 2 exams. 
 
@@ -46,8 +46,8 @@ A high-performance, minimalist, mobile-first web study portal engineered for KFU
 Because this portal is built with vanilla web technologies, simply clone and open `index.html` in any browser:
 
 ```bash
-git clone https://github.com/0xZHRA/Math201.git
-cd Math201
+git clone https://github.com/0xZHRA/261.git
+cd 261/MATH201
 # Open index.html in your default browser:
 start index.html
 ```

@@ -1,6 +1,6 @@
 # COE 202 Study Portal — AI Agent Continuation & Handoff Guide
 
-> **Status update (2026-11-30): M2–M6 are complete.** All 13 chapter pages pass `verify_lesson.py`, the full `verify_portal.py` (without `--skip-lesson-content`) passes, the Exam Bank has 72 questions (T261 Exam 2 items + labelled practice), the Major 2 Review is assembled into `#major2View`, and `tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts` passes 57/57 + 5/5. The site is deployed with GitHub Pages at https://0xzhra.github.io/COE202/.
+> **Status update (2026-11-30): M2–M6 are complete.** All 13 chapter pages pass `verify_lesson.py`, the full `verify_portal.py` (without `--skip-lesson-content`) passes, the Exam Bank has 72 questions (T261 Exam 2 items + labelled practice), the Major 2 Review is assembled into `#major2View`, and `tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts` passes 57/57 + 5/5. The site is deployed with GitHub Pages at https://0xzhra.github.io/261/COE202/.
 >
 > **One open item for the student's own computer:** the Gradescope scans were not reachable from the build machine, so `figures/major2/*.png` are clearly labelled reconstructions. Run `python tools/major2_figures.py --scans <gradescope_audit> --preview`, check/tune `tools/major2_marks.json`, then rerun without `--preview`, `python tools/assemble.py`, and push. Rebuild tools live in `tools/` (see README).
 
@@ -70,9 +70,9 @@ Every decision must serve a struggling KFUPM COE 202 student trying to truly und
   3. Quick-Jump links back to the corresponding lesson chapters (e.g., `Q1a/b -> v6`, `Q2d/Q3a/Q3b/Q6 -> v8`, `Q4a/b/Q5a -> v9`).
 
 ### R6 — Clean Public GitHub Repo & Live Deployment
-- Commit and push cleanly to `https://github.com/0xZHRA/COE202.git` (`main`) using Git author:
+- Commit and push cleanly to `https://github.com/0xZHRA/261.git` (`main`, folder `COE202/`) using Git author:
   `0xZHRA <95636416+0xZHRA@users.noreply.github.com>`
-- Deploy live via **GitHub Pages** (`https://0xzhra.github.io/COE202/`) — or Vercel if authenticated — and verify the live URL returns **HTTP 200** and passes `tests/e2e/runner.py --url <live_url> --tier all`.
+- Deploy live via **GitHub Pages** (`https://0xzhra.github.io/261/COE202/`) — or Vercel if authenticated — and verify the live URL returns **HTTP 200** and passes `tests/e2e/runner.py --url <live_url> --tier all`.
 - **Workspace hygiene:** Never leave a permanent clone inside `C:\Users\acer\Desktop\Automation\Academic`. Work in a scratch/temp folder and delete any temporary clone after pushing & verifying live.
 
 ---
@@ -139,7 +139,7 @@ Place `<div class="coe-widget-card" data-widget="<id>" data-title="<title>"></di
 
 ## 5. Local Machine Source Locations & Public-Repo Safety
 
-Because **`https://github.com/0xZHRA/COE202` is a PUBLIC GitHub repository**, **DO NOT** commit raw student submission PDFs, cover page scans (`page_07.png` containing student ID/email), raw Gradescope HTML/JSON (`submission_page.html`, `react_props.json`), or multi-megabyte raw text dumps. Read them locally from these paths when building M2–M5:
+Because **`https://github.com/0xZHRA/261` (which contains this course) is a PUBLIC GitHub repository**, **DO NOT** commit raw student submission PDFs, cover page scans (`page_07.png` containing student ID/email), raw Gradescope HTML/JSON (`submission_page.html`, `react_props.json`), or multi-megabyte raw text dumps. Read them locally from these paths when building M2–M5:
 
 | Local Path | Contents |
 |---|---|
