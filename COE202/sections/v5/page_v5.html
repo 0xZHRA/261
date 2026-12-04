@@ -2,14 +2,17 @@
     <header class="page-header">
         <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch05 &bull; MAJOR 1</div>
         <h1 class="page-title">Ch5. Karnaugh Maps &amp; Don&#x27;t-Care Simplification</h1>
-        <p class="page-desc">Week 5 — 2/3/4-Variable K-Maps, Prime &amp; Essential Prime Implicants, POS &amp; Don&#x27;t-Care Conditions</p>
+        <p class="page-desc">Week 5 &mdash; Gray-Code Map Layouts, Power-of-2 Grouping, Implicants/PIs/EPIs, POS From 0-Loops, Don&#x27;t-Cares &amp; Two-Level NAND/NOR</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v5-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v5-sec-1')">&sect;1 Map Layout</button>
-                <button class="teleport-chip" onclick="teleportTo('v5-sec-2')">&sect;2 PIs &amp; EPIs</button>
-                <button class="teleport-chip" onclick="teleportTo('v5-sec-3')">&sect;3 Don't-Cares &amp; POS</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-1')">&sect;1 Gray Code &amp; Layout</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-2')">&sect;2 Grouping &amp; Cancellation</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-3')">&sect;3 PIs &amp; EPIs</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-4')">&sect;4 POS From 0-Loops</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-5')">&sect;5 Don&#x27;t-Care Wildcards</button>
+                <button class="teleport-chip" onclick="teleportTo('v5-sec-6')">&sect;6 Edge Cases &amp; NAND/NOR</button>
                 <button class="teleport-chip" onclick="teleportTo('v5-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v5-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v5-traps')">Exam Traps</button>
@@ -41,339 +44,1035 @@
         </div>
 
         <div class="prior-knowledge-box lesson">
-            <h3>What You Already Know</h3>
-            <p>In Chapter 2 you used the combining rule $xy + xy' = x$ to shrink expressions, but it was hard to know which pairs to combine. In Chapter 3 you learned to list a function as $\sum m$.</p>
-            <p>A Karnaugh map is just the truth table redrawn so that every pair you can combine sits <em>next to each other</em>. Your eyes do the algebra for you.</p>
+            <h3>What You Already Know &amp; Why We Need K-Maps</h3>
+            <p>In Chapter 2 you simplified Boolean formulas using identities like $xy + xy' = x$ and the Consensus Theorem. In Chapter 3 you wrote functions systematically as canonical sums of minterms ($\sum m$) and products of maxterms ($\prod M$).</p>
+            <p>Dr. Al-Suwaiyan starts Lecture L12 by asking a fair question: if Boolean algebra already works, why learn Karnaugh maps? Algebraic manipulation is <em>not systematic</em>, depends on guessing which terms to pair, and gives you zero guarantee that you reached the minimum number of literals.</p>
+            <p>A <strong>Karnaugh map (K-map)</strong> adds no new mathematics at all &mdash; it is simply <strong>a truth table in disguise</strong>, rearranged into a grid so your eyes spot every combining pair immediately. Note that throughout this chapter, both $A'$ and $\bar{A}$ mean the exact same complement of $A$.</p>
         </div>
 
+        <!-- SECTION 1 -->
         <div class="section-card concept-card" id="v5-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Map Layout, Gray Order &amp; Grouping Rules</h2>
+                <h2 class="card-title section-title">1. Why Gray-Code Ordering Makes Adjacent Cells Differ by 1 Bit (L12)</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> The rows and columns are labelled in Gray order (00, 01, 11, 10), so neighbouring cells differ in exactly one variable. Two neighbouring 1s can therefore merge and that one variable disappears.</p>
-                <p>The map also wraps around like a video game screen: the left edge touches the right edge and the top touches the bottom. That is why the four corners of a 4-variable map are all neighbours.</p>
+                <p><strong>What "adjacent" really means in digital logic.</strong> Two truth-table rows can merge via $Px + Px' = P$ only when their input patterns differ in <strong>exactly one bit</strong> (one literal). On a regular top-to-bottom truth table, combining rows like $000$ and $100$ sit far apart, so your eyes miss them.</p>
+                <p>A K-map rearranges those same truth-table cells into a rectangle so physically neighboring squares always differ by one bit. In a <strong>2-variable map</strong> ($2^2 = 4$ squares), variable $A$ runs down the rows ($0, 1$) and $B$ runs across the columns ($0, 1$).</p>
+                <p>Notice why diagonal squares in that $2 \times 2$ grid ($00$ and $11$, or $01$ and $10$) are <strong>never</strong> adjacent. Moving diagonally flips <em>both</em> $A$ and $B$ at the same time (2 bits change), so no variable can cancel.</p>
+
+                <p><strong>Why 3- and 4-variable maps use Gray code (<code>00, 01, 11, 10</code>).</strong> When we put two variables across four columns (like $BC$ in a 3-variable map), binary counting order $00, 01, 10, 11$ breaks adjacency between column $01$ and column $10$. Going from $01$ to $10$ changes <em>two</em> bits ($B$ flips $0 \to 1$ and $C$ flips $1 \to 0$).</p>
+                <p>Swapping the last two columns gives <strong>Gray-code order</strong>: $00 \to 01 \to 11 \to 10$. Check each step from left to right: first $C$ flips, then $B$ flips, then $C$ flips &mdash; only 1 bit ever changes per step!</p>
+                <p>Even better, compare the far-left column ($00$) and the far-right column ($10$): only the left bit changes ($0$ vs $1$). That means the left edge and right edge wrap around and touch each other!</p>
+
+                <p><strong>The 4-variable "donut" (torus) and corner wrapping.</strong> In a 4-variable map ($2^4 = 16$ squares), <em>both</em> the rows ($AB$) and the columns ($CD$) use Gray order $00, 01, 11, 10$. Because top-to-bottom also differs by 1 bit ($00$ vs $10$ flips only $A$), the top row touches the bottom row too.</p>
+                <p>Dr. Al-Suwaiyan compares this to folding a sheet of paper twice into a <strong>torus (donut)</strong>: fold top to bottom into a tube, then bend left to right into a ring. Once folded into a donut, the four corner squares $m_0$ ($0000$), $m_2$ ($0010$), $m_8$ ($1000$), and $m_{10}$ ($1010$) meet together as one $2 \times 2$ block!</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 300" role="img" aria-label="Four-variable K-map with cell indices and two groups">
-                        <g font-size="13" fill="currentColor" text-anchor="middle">
-                            <text x="120" y="40" font-weight="700">AB \ CD</text>
-                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
-                            <text x="120" y="88">00</text><text x="120" y="148">01</text><text x="120" y="208">11</text><text x="120" y="268">10</text>
+                    <svg viewBox="0 0 640 270" role="img" aria-label="2-variable, 3-variable, and 4-variable K-map layouts showing Gray-code ordering and wrap-around edges">
+                        <defs>
+                            <marker id="v5-arr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#10b981"/>
+                            </marker>
+                        </defs>
+                        <!-- Panel 1: 2-Variable K-Map -->
+                        <text x="82" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">2-Var (4 cells)</text>
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="32" y="54">A \ B</text>
+                            <text x="72" y="54">0</text><text x="122" y="54">1</text>
+                            <text x="32" y="92">0</text><text x="32" y="142">1</text>
                         </g>
-                        <g fill="none" stroke="currentColor" stroke-width="1.2">
-                            <rect x="170" y="55" width="320" height="240"/>
-                            <line x1="250" y1="55" x2="250" y2="295"/><line x1="330" y1="55" x2="330" y2="295"/><line x1="410" y1="55" x2="410" y2="295"/>
-                            <line x1="170" y1="115" x2="490" y2="115"/><line x1="170" y1="175" x2="490" y2="175"/><line x1="170" y1="235" x2="490" y2="235"/>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="48" y="64" width="100" height="100"/>
+                            <line x1="98" y1="64" x2="98" y2="164"/>
+                            <line x1="48" y1="114" x2="148" y2="114"/>
                         </g>
-                        <g font-size="10.5" fill="currentColor" opacity="0.75">
-                            <text x="176" y="68">0</text><text x="256" y="68">1</text><text x="336" y="68">3</text><text x="416" y="68">2</text>
-                            <text x="176" y="128">4</text><text x="256" y="128">5</text><text x="336" y="128">7</text><text x="416" y="128">6</text>
-                            <text x="176" y="188">12</text><text x="256" y="188">13</text><text x="336" y="188">15</text><text x="416" y="188">14</text>
-                            <text x="176" y="248">8</text><text x="256" y="248">9</text><text x="336" y="248">11</text><text x="416" y="248">10</text>
+                        <g font-size="11" fill="currentColor" text-anchor="middle">
+                            <text x="72" y="88" font-weight="700">00</text><text x="72" y="104" opacity="0.75">m0</text>
+                            <text x="122" y="88" font-weight="700">01</text><text x="122" y="104" opacity="0.75">m1</text>
+                            <text x="72" y="138" font-weight="700">10</text><text x="72" y="154" opacity="0.75">m2</text>
+                            <text x="122" y="138" font-weight="700">11</text><text x="122" y="154" opacity="0.75">m3</text>
                         </g>
-                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
-                            <text x="210" y="92">1</text><text x="450" y="92">1</text><text x="290" y="152">1</text><text x="370" y="152">1</text>
-                            <text x="290" y="212">1</text><text x="370" y="212">1</text><text x="210" y="272">1</text><text x="450" y="272">1</text>
+                        <!-- Diagonal not adjacent -->
+                        <line x1="80" y1="96" x2="114" y2="132" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+                        <text x="84" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Diag 00-11: 2 bits flip</text>
+                        <text x="84" y="201" text-anchor="middle" font-size="10.5" fill="#ef4444">(NOT adjacent)</text>
+
+                        <!-- Panel 2: 3-Variable K-Map -->
+                        <text x="276" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">3-Var (8 cells)</text>
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="176" y="54">A \ BC</text>
+                            <text x="218" y="54" fill="#3b82f6">00</text>
+                            <text x="258" y="54" fill="#3b82f6">01</text>
+                            <text x="298" y="54" fill="#ef4444">11</text>
+                            <text x="338" y="54" fill="#ef4444">10</text>
+                            <text x="176" y="94">0</text><text x="176" y="144">1</text>
                         </g>
-                        <rect x="258" y="122" width="144" height="106" rx="14" fill="none" stroke="#3b82f6" stroke-width="3"/>
-                        <g fill="none" stroke="#ef4444" stroke-width="3">
-                            <path d="M170 62 h66 a10 10 0 0 1 10 10 v36"/><path d="M490 62 h-66 a10 10 0 0 0 -10 10 v36"/>
-                            <path d="M170 288 h66 a10 10 0 0 0 10 -10 v-36"/><path d="M490 288 h-66 a10 10 0 0 1 -10 -10 v-36"/>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="198" y="64" width="160" height="100"/>
+                            <line x1="238" y1="64" x2="238" y2="164"/>
+                            <line x1="278" y1="64" x2="278" y2="164"/>
+                            <line x1="318" y1="64" x2="318" y2="164"/>
+                            <line x1="198" y1="114" x2="358" y2="114"/>
                         </g>
-                        <g font-size="13" fill="currentColor"><text x="505" y="160" fill="#3b82f6" font-weight="700">BD</text><text x="505" y="80" fill="#ef4444" font-weight="700">B'D' (corners)</text></g>
+                        <g font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="218" y="94">0</text><text x="258" y="94">1</text><text x="298" y="94">3</text><text x="338" y="94">2</text>
+                            <text x="218" y="144">4</text><text x="258" y="144">5</text><text x="298" y="144">7</text><text x="338" y="144">6</text>
+                        </g>
+                        <!-- Left-right wrap arc -->
+                        <path d="M218,168 Q278,205 338,168" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#v5-arr-1)"/>
+                        <text x="278" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10b981">00 &lt;-&gt; 10 wrap (1 bit)</text>
+                        <text x="278" y="222" text-anchor="middle" font-size="10.5" fill="#3b82f6">Gray swap: 11 before 10</text>
+
+                        <!-- Panel 3: 4-Variable Torus Map -->
+                        <text x="515" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">4-Var Torus (16 cells)</text>
+                        <g font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="410" y="54">AB \ CD</text>
+                            <text x="454" y="54" fill="#3b82f6">00</text><text x="494" y="54" fill="#3b82f6">01</text>
+                            <text x="534" y="54" fill="#ef4444">11</text><text x="574" y="54" fill="#ef4444">10</text>
+                            <text x="412" y="84">00</text><text x="412" y="124">01</text>
+                            <text x="412" y="164">11</text><text x="412" y="204">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="434" y="64" width="160" height="160"/>
+                            <line x1="474" y1="64" x2="474" y2="224"/>
+                            <line x1="514" y1="64" x2="514" y2="224"/>
+                            <line x1="554" y1="64" x2="554" y2="224"/>
+                            <line x1="434" y1="104" x2="594" y2="104"/>
+                            <line x1="434" y1="144" x2="594" y2="144"/>
+                            <line x1="434" y1="184" x2="594" y2="184"/>
+                        </g>
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="454" y="88">0</text><text x="494" y="88">1</text><text x="534" y="88">3</text><text x="574" y="88">2</text>
+                            <text x="454" y="128">4</text><text x="494" y="128">5</text><text x="534" y="128">7</text><text x="574" y="128">6</text>
+                            <text x="454" y="168">12</text><text x="494" y="168">13</text><text x="534" y="168">15</text><text x="574" y="168">14</text>
+                            <text x="454" y="208">8</text><text x="494" y="208">9</text><text x="534" y="208">11</text><text x="574" y="208">10</text>
+                        </g>
+                        <!-- 4 corner wraps -->
+                        <g fill="none" stroke="#f59e0b" stroke-width="2.6">
+                            <path d="M434,70 h28 a8,8 0 0 1 8,8 v22"/>
+                            <path d="M594,70 h-28 a8,8 0 0 0 -8,8 v22"/>
+                            <path d="M434,218 h28 a8,8 0 0 0 8,-8 v-22"/>
+                            <path d="M594,218 h-28 a8,8 0 0 1 -8,-8 v-22"/>
+                        </g>
+                        <!-- Top-bottom wrap arrow -->
+                        <path d="M598,84 Q632,144 598,204" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#v5-arr-1)"/>
+                        <text x="514" y="250" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f59e0b">4 corners {0,2,8,10} touch as one quad!</text>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Centre quad BD</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Four corners B-bar D-bar (wrap-around)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>First two Gray labels (00, 01)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Swapped Gray labels (11, 10) / non-adjacent diagonal</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Edge wrap-around adjacency</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Four-corner wrap-around quad</span>
                     </div>
-                    <p class="svg-caption">Rows and columns follow Gray order, so the four corners are adjacent through the wrap-around edges.</p>
+                    <p class="svg-caption">Gray-code ordering swaps eleven before ten so every horizontal, vertical, and wrap-around neighbor differs by one bit.</p>
                 </div>
 
                 <div class="formula-box">
-                    <div class="block-title">Grouping Rules</div>
-                    <p>Groups must be rectangles of size 1, 2, 4, 8 or 16 cells (a power of two), may wrap around the edges, and may overlap. A group of $2^k$ cells removes $k$ variables from the term.</p>
-                    $$\text{literals in term} = n - k \quad \text{for a group of } 2^k \text{ cells in an } n\text{-variable map}$$
-                    <span class="source-tag">Syllabus Week 5 &bull; Lectures L12–L13 (K-map simplification)</span>
-                </div>
-
-                <div class="example" id="v5-ex-1">
-                    <div class="block-title">Example: A 3-Variable Map</div>
-                    <div class="problem">Simplify $F(A,B,C) = \sum m(0, 2, 4, 5, 6)$.</div>
-                    <div class="step"><strong>Step 1: Place the 1s.</strong> In a map with rows A and columns BC (00, 01, 11, 10), the 1s are at 0 and 2 on row A=0, and 4, 5, 6 on row A=1.</div>
-                    <div class="step"><strong>Step 2: Biggest group first.</strong> Cells 0, 2, 4, 6 form a quad (columns 00 and 10 wrap together). In all four, C = 0, so the term is $C'$.</div>
-                    <div class="step"><strong>Step 3: Cover the leftover 1.</strong> Cell 5 pairs with cell 4 (A = 1, B = 0), giving $AB'$.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F = C' + AB'$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                    <div class="block-title">How to Address Any Cell Index Without Memorizing</div>
+                    <p>To find the minterm index of a cell for $F(A,B,C,D)$ with rows $AB$ and columns $CD$, glue the row bits in front of the column bits in exact stated order and convert from binary:</p>
+                    $$\text{index}(AB, CD) = (A B C D)_2 = 8A + 4B + 2C + D$$
+                    <p>For instance, row $AB = 11$ and column $CD = 10$ gives binary $1110_2 = 14$, so cell $(11, 10)$ is always $m_{14}$.</p>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L12 (03:58&ndash;23:31) &amp; Slides 3&ndash;9</span>
                 </div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: Neighbours Are the Combining Rule</div>
-                    <p>Two Gray-adjacent cells differ in one variable, say $x$. Their minterms look like $Px$ and $Px'$, and $Px + Px' = P$.</p>
-                    <p>A quad is two such pairs that are themselves adjacent, so two variables disappear. The K-map is simply that algebra done by eye.</p>
+                    <div class="block-title">Why It Works: Why Group Sizes MUST Be Powers of Two ($1, 2, 4, 8, 16$)</div>
+                    <p>Suppose you try to circle <strong>three</strong> adjacent <code>1</code>s, such as $\{m_0, m_1, m_2\}$ in a 2-variable map or $\{m_2, m_{10}, m_{14}\}$ in a 4-variable map. Pairing $m_0$ and $m_1$ cancels one variable via $A'B' + A'B = A'(B' + B) = A'$, leaving $m_2 = AB'$ as a leftover orphan that does not share that same pair!</p>
+                    <p>Every doubling ($1 \to 2 \to 4 \to 8 \to 16$) matches every cell in the current half with its exact 1-bit-flipped twin in the adjacent half so one variable cancels cleanly across the entire rectangle. Because a single product term eliminates variables one binary dimension at a time, only $2^k$ rectangular cells ever collapse into one product term.</p>
+                </div>
+
+                <div class="example" id="v5-ex-1">
+                    <div class="block-title">Example 1: Dr. Al-Suwaiyan&#x27;s 2-Var &amp; 3-Var Warm-Ups With Algebraic Proof</div>
+                    <div class="problem">(a) Simplify $F_1(A,B) = \sum m(0, 1, 2)$ on a 2-variable K-map and verify with Boolean algebra. (b) Simplify $F_2(A,B,C) = \sum m(0, 1, 5, 7)$ on a 3-variable K-map and explain why $\{m_1, m_5\}$ must NOT be added.</div>
+                    <div class="step"><strong>Step 1: Solve part (a) on the $2 \times 2$ map.</strong> Place <code>1</code>s at $m_0$ ($00$), $m_1$ ($01$), and $m_2$ ($10$). You cannot circle all three cells because $3$ is neither rectangular nor a power of two!</div>
+                    <div class="step"><strong>Step 2: Cover the 2-variable <code>1</code>s with two overlapping pairs.</strong> Pair $\{m_0, m_1\}$ holds $A=0$ constant while $B$ flips ($0 \to 1$), giving $A'$. Pair $\{m_0, m_2\}$ holds $B=0$ constant while $A$ flips ($0 \to 1$), giving $B'$.</div>
+                    <div class="step"><strong>Step 3: Validate part (a) algebraically.</strong>
+                        $$F_1 = A'B' + A'B + AB' = A'(B' + B) + AB' = A' + AB' = A' + B'$$
+                    </div>
+                    <div class="step"><strong>Step 4: Solve part (b) on the 3-variable map.</strong> Place <code>1</code>s at $0$ ($000$), $1$ ($001$), $5$ ($101$), and $7$ ($111$). Pair $\{0, 1\}$ has $A=0, B=0$ ($C$ flips), giving $A'B'$; pair $\{5, 7\}$ has $A=1, C=1$ ($B$ flips), giving $AC$.</div>
+                    <div class="step"><strong>Step 5: Spot the consensus trap in part (b).</strong> Pair $\{1, 5\}$ ($B'C$) is legal, yet every <code>1</code> inside it is already covered by $A'B'$ and $AC$. In Boolean algebra, $B'C$ is the redundant <em>consensus term</em> of $A'B'$ and $AC$, so adding it creates a non-minimal circuit!</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$F_1(A,B) = A' + B'$$
+                        $$F_2(A,B,C) = A'B' + AC$$
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L12 (15:38&ndash;23:31) &amp; Lecture L13 (00:45&ndash;08:04)</span>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 1</div>
-                    <p>In a 4-variable map, a group of 8 cells produces a term with how many literals?</p>
+                    <p>Which set of minterms forms a <strong>valid</strong> 4-cell K-map group for $F(A,B,C,D)$?</p>
                     <div class="options">
-                        <div>(A) 1</div>
-                        <div>(B) 2</div>
-                        <div>(C) 3</div>
-                        <div>(D) 8</div>
+                        <div>(A) $\{m_0, m_1, m_2, m_4\}$</div>
+                        <div>(B) $\{m_0, m_2, m_8, m_{10}\}$</div>
+                        <div>(C) $\{m_0, m_5, m_{10}, m_{15}\}$</div>
+                        <div>(D) $\{m_4, m_5, m_6\}$</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (A).</strong> Eight cells is $2^3$, which removes 3 of the 4 variables, leaving a single literal.</p>
+                            <p><strong>Answer: (B).</strong> Cells $0, 2, 8, 10$ are the four corners of the 4-variable torus, forming a valid $2 \times 2$ wrap-around rectangle ($B'D'$). Option (A) is L-shaped (not a rectangle), (C) is a diagonal, and (D) has 3 cells (not a power of two).</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 2 -->
         <div class="section-card concept-card" id="v5-sec-2">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
-                <h2 class="card-title section-title">2. Prime Implicants, Essential Prime Implicants &amp; the Procedure</h2>
+                <h2 class="card-title section-title">2. Power-of-2 Grouping &amp; Eliminating Variables Step by Step (L12&ndash;L13)</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> An <em>implicant</em> is any legal group of 1s. A <em>prime implicant</em> (PI) is a group that cannot grow any bigger. An <em>essential</em> PI (EPI) is a prime implicant that is the <em>only</em> way to cover some 1-cell, so you are forced to take it.</p>
-                <p>The safe recipe: find all PIs, take every EPI, then cover any remaining 1s with as few extra PIs as possible.</p>
+                <p><strong>Dr. Al-Suwaiyan&#x27;s 3 Golden Rules of Grouping.</strong> Every valid K-map simplification obeys three rules simultaneously across maps of any size:</p>
+                <ol>
+                    <li><strong>Rule 1 (Rectangle):</strong> The shape of the grouped cells MUST be rectangular (squares count as rectangles!).</li>
+                    <li><strong>Rule 2 (Power of Two):</strong> The number of cells in the group MUST be $1, 2, 4, 8,$ or $16$ ($2^k$).</li>
+                    <li><strong>Rule 3 (Maximal):</strong> The rectangle MUST NOT be completely contained inside a larger rectangle that satisfies Rules 1 and 2.</li>
+                </ol>
+                <p>Wait &mdash; why does Rule 3 forbid smaller sub-groups? In $F(A,B,C) = \sum m(0,1,2,3,5,7)$, cells $\{5,7\}$ sit inside the larger 4-cell square $\{1,3,5,7\}$. Even though sharing $\{1,3\}$ causes overlap, taking $\{1,3,5,7\} = C$ instead of $\{5,7\} = AC$ eliminates literal $A$!</p>
 
-                <div class="formula-box">
-                    <div class="block-title">Minimisation Procedure (SOP)</div>
-                    <ol>
-                        <li>Mark all 1s (and Xs) on the map.</li>
-                        <li>Circle every prime implicant (maximal group).</li>
-                        <li>A 1-cell covered by exactly one PI makes that PI essential; take all EPIs.</li>
-                        <li>Cover any remaining 1s using the fewest, largest PIs.</li>
-                        <li>Write one product per group, keeping only variables that stay constant inside it.</li>
-                    </ol>
-                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L14 (PIs &amp; EPIs)</span>
-                </div>
-
-                <div class="example" id="v5-ex-2">
-                    <div class="block-title">Example: Find the EPIs</div>
-                    <div class="problem">Simplify the 4-variable function below.
-                    $$F(A,B,C,D) = \sum m(0,1,2,4,5,6,8,9,12,13,14)$$</div>
-                    <div class="step"><strong>Step 1: Look for an octet.</strong> Columns CD = 00 and CD = 01 are fully 1 (cells 0, 1, 4, 5, 12, 13, 8, 9). In all eight, C = 0, so this PI is $C'$.</div>
-                    <div class="step"><strong>Step 2: Cover cells 2, 6, 14.</strong> Cells 6 and 14 pair with 4 and 12 (column 00 wraps to 10), giving the quad $\{4, 6, 12, 14\}$, which is $BD'$.</div>
-                    <div class="step"><strong>Step 3: Cell 2 is still uncovered by a large group.</strong> Quad $\{0, 2, 4, 6\}$ (A = 0, D = 0) is $A'D'$.</div>
-                    <div class="step"><strong>Step 4: Check essentials.</strong> Cell 9 is covered only by $C'$, cell 14 only by $BD'$, and cell 2 only by $A'D'$, so all three are EPIs.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F = C' + BD' + A'D'$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
-                </div>
+                <p><strong>How to read any loop algebraically without ever guessing.</strong> To translate a group of $2^k$ cells into its product term, test each variable one by one across every cell in your loop. Any variable that takes <em>both</em> $0$ and $1$ inside the loop cancels ($x + x' = 1$) and disappears!</p>
+                <p>Variables that stay <strong>constant</strong> inside every cell of the loop survive: write $x$ if the variable stays $1$, and write $x'$ if it stays $0$. Because each doubling removes $1$ variable, a group of $2^k$ cells in an $n$-variable map always leaves exactly $n - k$ literals.</p>
+                <p><strong>Dr. Suwaiyan&#x27;s border-bracket trick (L13):</strong> Draw brackets outside the map marking the $A=1$ half (bottom 2 rows), $B=1$ half (middle 2 rows), $C=1$ half (right 2 columns), and $D=1$ half (middle 2 columns). Then just look at your loop: completely inside $B$ writes $B$, completely outside $B$ writes $B'$, and crossing the boundary drops $B$!</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 280" role="img" aria-label="K-map with an octet and two quads, all essential">
-                        <g font-size="13" fill="currentColor" text-anchor="middle">
-                            <text x="120" y="40" font-weight="700">AB \ CD</text>
-                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
-                            <text x="120" y="83">00</text><text x="120" y="133">01</text><text x="120" y="183">11</text><text x="120" y="233">10</text>
+                    <svg viewBox="0 0 640 265" role="img" aria-label="4-variable K-map with A, B, C, D region brackets illustrating algebraic variable cancellation in a quad and an octet">
+                        <!-- Region brackets around 4x4 K-map -->
+                        <text x="155" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Region Brackets Show Which Variables Stay Constant</text>
+                        <!-- C bracket (top cols 11, 10) -->
+                        <path d="M210,44 v-8 h78 v8" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+                        <text x="249" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8b5cf6">C = 1</text>
+                        <!-- Column labels -->
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="95" y="56">AB \ CD</text>
+                            <text x="150" y="56">00</text><text x="190" y="56">01</text>
+                            <text x="230" y="56">11</text><text x="270" y="56">10</text>
+                            <text x="108" y="88">00</text><text x="108" y="128">01</text>
+                            <text x="108" y="168">11</text><text x="108" y="208">10</text>
                         </g>
-                        <g fill="none" stroke="currentColor" stroke-width="1.2">
-                            <rect x="170" y="55" width="320" height="200"/>
-                            <line x1="250" y1="55" x2="250" y2="255"/><line x1="330" y1="55" x2="330" y2="255"/><line x1="410" y1="55" x2="410" y2="255"/>
-                            <line x1="170" y1="105" x2="490" y2="105"/><line x1="170" y1="155" x2="490" y2="155"/><line x1="170" y1="205" x2="490" y2="205"/>
+                        <!-- A bracket (left rows 11, 10) -->
+                        <path d="M84,148 h-8 v78 h8" fill="none" stroke="#ef4444" stroke-width="2"/>
+                        <text x="64" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">A=1</text>
+                        <!-- B bracket (right rows 01, 11) -->
+                        <path d="M300,108 h8 v78 h-8" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <text x="325" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">B=1</text>
+                        <!-- D bracket (bottom cols 01, 11) -->
+                        <path d="M170,228 v8 h78 v-8" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="209" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">D = 1</text>
+
+                        <!-- 4x4 grid -->
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="130" y="64" width="160" height="160"/>
+                            <line x1="170" y1="64" x2="170" y2="224"/>
+                            <line x1="210" y1="64" x2="210" y2="224"/>
+                            <line x1="250" y1="64" x2="250" y2="224"/>
+                            <line x1="130" y1="104" x2="290" y2="104"/>
+                            <line x1="130" y1="144" x2="290" y2="144"/>
+                            <line x1="130" y1="184" x2="290" y2="184"/>
                         </g>
-                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
-                            <text x="210" y="87">1</text><text x="290" y="87">1</text><text x="370" y="87">0</text><text x="450" y="87">1</text>
-                            <text x="210" y="137">1</text><text x="290" y="137">1</text><text x="370" y="137">0</text><text x="450" y="137">1</text>
-                            <text x="210" y="187">1</text><text x="290" y="187">1</text><text x="370" y="187">0</text><text x="450" y="187">1</text>
-                            <text x="210" y="237">1</text><text x="290" y="237">1</text><text x="370" y="237">0</text><text x="450" y="237">0</text>
+                        <!-- Cell indices -->
+                        <g font-size="9" fill="currentColor" opacity="0.65">
+                            <text x="134" y="75">0</text><text x="174" y="75">1</text><text x="214" y="75">3</text><text x="254" y="75">2</text>
+                            <text x="134" y="115">4</text><text x="174" y="115">5</text><text x="214" y="115">7</text><text x="254" y="115">6</text>
+                            <text x="134" y="155">12</text><text x="174" y="155">13</text><text x="214" y="155">15</text><text x="254" y="155">14</text>
+                            <text x="134" y="195">8</text><text x="174" y="195">9</text><text x="214" y="195">11</text><text x="254" y="195">10</text>
                         </g>
-                        <rect x="176" y="60" width="148" height="190" rx="12" fill="none" stroke="#3b82f6" stroke-width="3"/>
-                        <rect x="182" y="112" width="60" height="86" rx="12" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 4"/><rect x="418" y="112" width="64" height="86" rx="12" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 4"/>
-                        <rect x="188" y="64" width="52" height="86" rx="12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 4"/><rect x="422" y="64" width="56" height="86" rx="12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 4"/>
-                        <g font-size="13" font-weight="700"><text x="505" y="240" fill="#3b82f6">C' (octet)</text><text x="505" y="180" fill="#10b981">BD'</text><text x="505" y="85" fill="#f59e0b">A'D'</text></g>
+                        <!-- 1s in octet (D=1) and wrap quad (4,6,12,14) -->
+                        <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="190" y="90">1</text><text x="230" y="90">1</text>
+                            <text x="150" y="130">1</text><text x="190" y="130">1</text><text x="230" y="130">1</text><text x="270" y="130">1</text>
+                            <text x="150" y="170">1</text><text x="190" y="170">1</text><text x="230" y="170">1</text><text x="270" y="170">1</text>
+                            <text x="190" y="210">1</text><text x="230" y="210">1</text>
+                        </g>
+                        <!-- Octet D -->
+                        <rect x="174" y="68" width="72" height="152" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.8"/>
+                        <!-- Wrap quad BD' {4,6,12,14} -->
+                        <path d="M130,109 h32 a6,6 0 0 1 6,6 v58 a6,6 0 0 1 -6,6 h-32" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                        <path d="M290,109 h-32 a6,6 0 0 0 -6,6 v58 a6,6 0 0 0 6,6 h32" fill="none" stroke="#10b981" stroke-width="2.8"/>
+
+                        <!-- Right Panel: Cancellation Breakdown -->
+                        <rect x="360" y="34" width="268" height="202" rx="10" fill="none" stroke="#64748b" stroke-width="1.3"/>
+                        <text x="494" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Bit-by-Bit Cancellation Trace</text>
+                        <text x="374" y="84" font-size="12" font-weight="700" fill="#3b82f6">Blue Octet {1,3,5,7,13,15,9,11}:</text>
+                        <text x="382" y="103" font-size="11" fill="currentColor">A flips (0,1), B flips (0,1), C flips (0,1)</text>
+                        <text x="382" y="120" font-size="11.5" font-weight="700" fill="#3b82f6">Only D=1 stays constant -&gt; D (4 - 3 = 1 lit)</text>
+
+                        <line x1="374" y1="138" x2="614" y2="138" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+                        <text x="374" y="160" font-size="12" font-weight="700" fill="#10b981">Green Quad {4,6,12,14} (wraps):</text>
+                        <text x="382" y="179" font-size="11" fill="currentColor">Inside B=1; outside D (so D=0)</text>
+                        <text x="382" y="196" font-size="11" fill="currentColor">A flips (0,1) and C flips (0,1) -&gt; drop A, C</text>
+                        <text x="382" y="216" font-size="11.5" font-weight="700" fill="#10b981">Surviving term -&gt; B D&#x27; (4 - 2 = 2 literals)</text>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Octet C-bar</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Quad B D-bar (columns 00 and 10 wrap)</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Quad A-bar D-bar</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Octet inside D=1 region (3 variables cancel)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Wrap quad inside B=1, outside D=1 (2 variables cancel)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>A=1 bottom half</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#8b5cf6"></span>C=1 right half</span>
                     </div>
-                    <p class="svg-caption">Three prime implicants, each the only cover for at least one cell, so all three are essential.</p>
+                    <p class="svg-caption">Region brackets let you read surviving literals on sight: inside a bracket keeps the variable, outside complements it, straddling drops it.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Group Size vs. Eliminated &amp; Surviving Literals ($n$ Variables)</div>
+                    $$2^k \text{ cells in group} \implies k \text{ variables cancel} \implies (n - k) \text{ literals remain}$$
+                    <div class="coe-w-scroll">
+                        <table class="coe-widget-table">
+                            <thead>
+                                <tr><th>Group Size</th><th>Power $2^k$</th><th>Variables Dropped ($k$)</th><th>Literals Kept in 3-Var</th><th>Literals Kept in 4-Var</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1 cell (single <code>1</code>)</td><td>$2^0$</td><td>$0$</td><td>$3$</td><td>$4$</td></tr>
+                                <tr><td>2 cells (pair)</td><td>$2^1$</td><td>$1$</td><td>$2$</td><td>$3$</td></tr>
+                                <tr><td>4 cells (quad)</td><td>$2^2$</td><td>$2$</td><td>$1$</td><td>$2$</td></tr>
+                                <tr><td>8 cells (octet)</td><td>$2^3$</td><td>$3$</td><td>$0$ (constant $1$)</td><td>$1$</td></tr>
+                                <tr><td>16 cells (full map)</td><td>$2^4$</td><td>$4$</td><td>&mdash;</td><td>$0$ (constant $1$)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L13 (08:43&ndash;28:28)</span>
                 </div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: Essentials Are Forced Moves</div>
-                    <p>If a 1-cell lies in only one prime implicant, every correct answer must contain that PI, or that cell would be left uncovered. Taking the EPIs first is therefore never a mistake, and it often finishes the problem.</p>
+                    <div class="block-title">Why It Works: Why Overlapping Loops Is Allowed (and Sometimes Required)</div>
+                    <p>In Lecture L13, students frequently ask: if we overlap two rectangles, won&#x27;t we break the circuit? Remember Boolean idempotence from Chapter 2: $x + x = x$!</p>
+                    <p>When a minterm $m_1$ sits inside two loops, the OR gate simply evaluates $m_1 + m_1 = m_1$. You should <strong>gladly overlap</strong> whenever sharing an already-covered <code>1</code> lets a neighbor grow into a larger rectangle (cutting literals!), and <strong>never overlap</strong> merely to add a redundant loop whose <code>1</code>s are already fully covered.</p>
+                </div>
+
+                <div class="example" id="v5-ex-2">
+                    <div class="block-title">Example 2: 4-Var Torus Octet &amp; Plotting Non-Canonical SOP Directly</div>
+                    <div class="problem">(a) Simplify the 4-variable function below and explain why grouping just the four corners fails:
+                        $$F(A,B,C,D) = \sum m(0,1,2,3,5,7,8,9,10,11,13,15)$$
+                        (b) Plot and minimize $G = AB + AB'C' + A'BD + AC'D$ without expanding into minterms first.</div>
+                    <div class="step"><strong>Step 1: Plot and inspect part (a).</strong> Middle two columns ($CD = 01, 11$) are all <code>1</code>s: cells $\{1,3,5,7,13,15,9,11\}$ form an <strong>8-cell octet</strong>. Inside this octet $A, B, C$ all flip ($0$ and $1$) while $D = 1$ everywhere, leaving just $D$.</div>
+                    <div class="step"><strong>Step 2: Cover the remaining <code>1</code>s ($0, 2, 8, 10$) legally.</strong> A common mistake is circling only the four corners $\{0,2,8,10\}$ ($B'D'$). That violates <strong>Rule 3</strong> because row $AB=00$ ($0,1,3,2$) and row $AB=10$ ($8,9,11,10$) wrap top-to-bottom into an <strong>8-cell octet</strong>!</div>
+                    <div class="step"><strong>Step 3: Read the wrap-around octet.</strong> Across rows $00$ and $10$, $A$ flips, $C$ flips, and $D$ flips, while $B = 0$ stays constant everywhere, giving $B'$ instead of $B'D'$.</div>
+                    <div class="step"><strong>Step 4: Plot part (b) using region intersections.</strong> Intersect Dr. Suwaiyan&#x27;s $A, B, C, D$ regions: $AB$ fills row $11$ ($\{12,13,15,14\}$); $AB'C'$ fills $\{8,9\}$; $A'BD$ fills $\{5,7\}$; and $AC'D$ lands on $\{9,13\}$, which are already <code>1</code> (immediately exposing $AC'D$ as redundant!).</div>
+                    <div class="step"><strong>Step 5: Regroup part (b) maximally.</strong> Cells $\{5,7,13,15\}$ merge into quad $BD$, cells $\{8,9,12,13\}$ merge into quad $AC'$, and row $11$ ($\{12,13,15,14\}$) stays as quad $AB$.</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$F = B' + D$$
+                        $$G = AB + AC' + BD$$
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L13 (18:32&ndash;45:52) &amp; Slides 9, 11</span>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 2</div>
-                    <p>$F(A,B,C) = \sum m(0,1,2,5,6,7)$ has a "ring" of 1s. Which statement is true?</p>
+                    <p>In a 4-variable K-map for $F(A,B,C,D)$, you form the wrap-around quad $\{m_0, m_1, m_8, m_9\}$. Which product term does this quad represent?</p>
                     <div class="options">
-                        <div>(A) F has exactly one minimal SOP</div>
-                        <div>(B) F has two different minimal SOPs with 3 terms each</div>
-                        <div>(C) F reduces to a single literal</div>
-                        <div>(D) F has no prime implicants</div>
+                        <div>(A) $B'C'$</div>
+                        <div>(B) $A'C'$</div>
+                        <div>(C) $B'D'$</div>
+                        <div>(D) $C'$</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (B).</strong> There are 6 pairs around the ring and no EPIs. Either $A'B' + BC' + AC$ or $A'C' + B'C + AB$ is minimal, and both are correct exam answers.</p>
+                            <p><strong>Answer: (A).</strong> In binary, $\{0,1,8,9\}$ are $\{0000, 0001, 1000, 1001\}$. Notice $A$ flips ($0,1$) and $D$ flips ($0,1$), while $B=0$ and $C=0$ stay fixed, giving $B'C'$ ($4 - 2 = 2$ literals).</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 3 -->
         <div class="section-card concept-card" id="v5-sec-3">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
-                <h2 class="card-title section-title">3. Don't-Care Conditions &amp; POS Simplification</h2>
+                <h2 class="card-title section-title">3. Implicants, Prime Implicants (PIs) &amp; Essential Prime Implicants (EPIs) (L13&ndash;L14)</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> A <em>don't-care</em> (X) is a row whose output we never use, for example BCD inputs 10 to 15. You may treat each X as 1 if it helps make a bigger group, or as 0 otherwise.</p>
-                <p>For a POS answer, group the <strong>0s</strong> instead of the 1s. Each group of 0s gives a sum term (variables complemented where they are 1), and the answer is the AND of those sums.</p>
+                <p><strong>Three nested concepts that every Major 1 tests.</strong> In Lecture L14, Dr. Al-Suwaiyan gives precise definitions so you never mix up PIs and EPIs on short-answer questions:</p>
+                <ul>
+                    <li><strong>Implicant:</strong> Any product term whose minterms all belong to $F$. Visually, any group satisfying <strong>Rules 1 and 2 only</strong> (rectangular, power-of-2 size) &mdash; for $F(A,B) = A$, the implicants are $\{A, AB, AB'\}$.</li>
+                    <li><strong>Prime Implicant (PI):</strong> An implicant that is <em>not completely covered by any larger implicant</em>. Visually, a <strong>maximal</strong> legal group satisfying Rules 1, 2, and 3 that cannot stretch any further.</li>
+                    <li><strong>Essential Prime Implicant (EPI):</strong> A PI that covers <em>at least one minterm (<code>1</code>) NOT covered by any other PI</em>.</li>
+                </ul>
+                <p>Notice the nested subset hierarchy:</p>
+                $$\text{EPIs} \subseteq \text{PIs} \subseteq \text{Implicants}$$
+                <p>That means <strong>every EPI is automatically a PI</strong>! When an exam asks you to list "all Prime Implicants," forgetting to copy your EPIs into the PI list costs full marks on that set.</p>
+
+                <p><strong>Dr. Al-Suwaiyan&#x27;s Asterisk (<code>*</code>) Visual Test.</strong> Never guess which PIs are essential! Walk through every <code>1</code>-cell on the K-map one by one and ask: <em>"How many maximal legal loops (PIs) pass through this <code>1</code>?"</em></p>
+                <p>Whenever a <code>1</code>-cell lies inside <strong>ONLY ONE</strong> Prime Implicant, mark that lonely cell with an asterisk (<code>*</code>). The single PI covering that <code>*</code> cell is an <strong>Essential Prime Implicant (EPI)</strong> and MUST be locked into your final minimal SOP first!</p>
+                <p><strong>Handling leftover <code>1</code>s and cyclic maps:</strong> After selecting all EPIs, check which <code>1</code>s are still uncovered. If none remain, the minimal SOP is unique; if some remain (or if a "ring" map has zero EPIs!), pick the fewest remaining PIs that cover the leftovers &mdash; ties produce multiple valid minimal SOPs!</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 280" role="img" aria-label="Four-variable K-map with don't-cares used to enlarge groups">
-                        <g font-size="13" fill="currentColor" text-anchor="middle">
-                            <text x="120" y="40" font-weight="700">AB \ CD</text>
-                            <text x="210" y="40">00</text><text x="290" y="40">01</text><text x="370" y="40">11</text><text x="450" y="40">10</text>
-                            <text x="120" y="83">00</text><text x="120" y="133">01</text><text x="120" y="183">11</text><text x="120" y="233">10</text>
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Nested sets of Implicants, Prime Implicants, and Essential PIs beside Dr. Suwaiyan asterisk test on a 3-variable map">
+                        <!-- Left: Nested Venn Sets (Slide 15) -->
+                        <text x="122" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Nested Hierarchy (Slide 15)</text>
+                        <ellipse cx="122" cy="136" rx="108" ry="88" fill="none" stroke="#64748b" stroke-width="2"/>
+                        <text x="122" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Implicants (Rules 1 &amp; 2)</text>
+                        <ellipse cx="122" cy="150" rx="84" ry="60" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+                        <text x="122" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">Prime Implicants (+ Rule 3)</text>
+                        <ellipse cx="122" cy="168" rx="52" ry="30" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                        <text x="122" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Essential PIs</text>
+                        <text x="122" y="182" text-anchor="middle" font-size="10" fill="#10b981">(Every EPI is a PI!)</text>
+
+                        <!-- Right: F(A,B,C) = sum m(2,3,4,5,6) Asterisk Test (Slide 14) -->
+                        <text x="444" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Asterisk (*) Test: F(A,B,C) = sum m(2,3,4,5,6)</text>
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="278" y="56">A \ BC</text>
+                            <text x="330" y="56">00</text><text x="390" y="56">01</text>
+                            <text x="450" y="56">11</text><text x="510" y="56">10</text>
+                            <text x="278" y="96">0</text><text x="278" y="152">1</text>
                         </g>
-                        <g fill="none" stroke="currentColor" stroke-width="1.2">
-                            <rect x="170" y="55" width="320" height="200"/>
-                            <line x1="250" y1="55" x2="250" y2="255"/><line x1="330" y1="55" x2="330" y2="255"/><line x1="410" y1="55" x2="410" y2="255"/>
-                            <line x1="170" y1="105" x2="490" y2="105"/><line x1="170" y1="155" x2="490" y2="155"/><line x1="170" y1="205" x2="490" y2="205"/>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="300" y="66" width="240" height="112"/>
+                            <line x1="360" y1="66" x2="360" y2="178"/>
+                            <line x1="420" y1="66" x2="420" y2="178"/>
+                            <line x1="480" y1="66" x2="480" y2="178"/>
+                            <line x1="300" y1="122" x2="540" y2="122"/>
                         </g>
-                        <g font-size="18" font-weight="700" fill="currentColor" text-anchor="middle">
-                            <text x="210" y="87" fill="#f59e0b">X</text><text x="290" y="87">1</text><text x="370" y="87">1</text><text x="450" y="87" fill="#f59e0b">X</text>
-                            <text x="210" y="137">0</text><text x="290" y="137" fill="#f59e0b">X</text><text x="370" y="137">1</text><text x="450" y="137">0</text>
-                            <text x="210" y="187">0</text><text x="290" y="187">0</text><text x="370" y="187">1</text><text x="450" y="187">0</text>
-                            <text x="210" y="237">0</text><text x="290" y="237">0</text><text x="370" y="237">1</text><text x="450" y="237">0</text>
+                        <!-- Cell numbers -->
+                        <g font-size="9.5" fill="currentColor" opacity="0.65">
+                            <text x="305" y="79">0</text><text x="365" y="79">1</text><text x="425" y="79">3</text><text x="485" y="79">2</text>
+                            <text x="305" y="135">4</text><text x="365" y="135">5</text><text x="425" y="135">7</text><text x="485" y="135">6</text>
                         </g>
-                        <rect x="336" y="60" width="68" height="190" rx="12" fill="none" stroke="#3b82f6" stroke-width="3"/>
-                        <rect x="176" y="62" width="300" height="36" rx="12" fill="none" stroke="#10b981" stroke-width="3"/>
-                        <g font-size="13" font-weight="700"><text x="505" y="160" fill="#3b82f6">CD</text><text x="505" y="85" fill="#10b981">A'B'</text></g>
+                        <!-- 1s and asterisks -->
+                        <g font-size="16" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="450" y="100">1</text><text x="510" y="100">1</text>
+                            <text x="330" y="156">1</text><text x="390" y="156">1</text><text x="510" y="156">1</text>
+                        </g>
+                        <text x="466" y="92" font-size="15" font-weight="700" fill="#ef4444">*</text>
+                        <text x="406" y="148" font-size="15" font-weight="700" fill="#ef4444">*</text>
+
+                        <!-- Loops -->
+                        <!-- EPI 1: A'B {3,2} -->
+                        <rect x="426" y="72" width="108" height="44" rx="8" fill="none" stroke="#3b82f6" stroke-width="2.6"/>
+                        <!-- EPI 2: AB' {4,5} -->
+                        <rect x="306" y="128" width="108" height="44" rx="8" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                        <!-- Non-EPI 1: BC' {2,6} -->
+                        <rect x="488" y="76" width="40" height="92" rx="8" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 3"/>
+                        <!-- Non-EPI 2: AC' {4,6} wrap -->
+                        <path d="M300,134 h28 a6,6 0 0 1 6,6 v24 a6,6 0 0 1 -6,6 h-28" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="3 3"/>
+                        <path d="M540,134 h-24 a6,6 0 0 0 -6,6 v24 a6,6 0 0 0 6,6 h24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="3 3"/>
+
+                        <!-- Results labels -->
+                        <text x="548" y="98" font-size="11.5" font-weight="700" fill="#3b82f6">A&#x27;B (EPI)</text>
+                        <text x="548" y="128" font-size="11.5" font-weight="700" fill="#f59e0b">BC&#x27; (PI)</text>
+                        <text x="548" y="156" font-size="11.5" font-weight="700" fill="#ef4444">AC&#x27; (PI)</text>
+                        <text x="360" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">AB&#x27; (EPI covers m5*)</text>
+                        <text x="444" y="218" text-anchor="middle" font-size="11" fill="currentColor">EPIs = {A&#x27;B, AB&#x27;} | PIs = {A&#x27;B, AB&#x27;, BC&#x27;, AC&#x27;}</text>
+                        <text x="444" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">m6 is uncovered -&gt; pick EITHER BC&#x27; OR AC&#x27; (2 answers!)</text>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Don't-care cells</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Column quad CD</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Row quad using two X cells</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>EPI A-bar B (sole cover of m3*)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>EPI A B-bar (sole cover of m5*)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Optional PI B C-bar</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Optional wrap PI A C-bar</span>
                     </div>
-                    <p class="svg-caption">Treating the top-row X cells as ones turns a small pair into a full row quad; the middle X is left as zero.</p>
-                </div>
-
-                <div class="example" id="v5-ex-3">
-                    <div class="block-title">Example: SOP and POS With Don't-Cares</div>
-                    <div class="problem">Simplify in SOP and in POS (variables A, B, C, D):
-                    $$F = \sum m(1, 3, 7, 11, 15) + d(0, 2, 5)$$</div>
-                    <div class="step"><strong>Step 1: SOP column quad.</strong> Column CD = 11 holds 3, 7, 15, 11, all 1s, giving $CD$.</div>
-                    <div class="step"><strong>Step 2: Cover cell 1 with help from X.</strong> Using X at 0 and 2, row AB = 00 becomes a quad: $A'B'$. The X at 5 is not needed, so it stays 0.</div>
-                    <div class="step"><strong>Step 3: POS: group the 0s.</strong> The 0s are cells 4, 6, 8, 9, 10, 12, 13, 14. Every cell with $D = 0$ (columns 00 and 10, using X at 0 and 2) forms an octet; constant variable $D = 0$ gives the sum term $D$.</div>
-                    <div class="step"><strong>Step 4: Cover the last 0s.</strong> Cells 9 and 13 join 8 and 12 in the quad $A = 1, C = 0$, giving the sum term $(A' + C)$.
-                    $$F = D\,(A' + C)$$</div>
-                    <div class="answer"><strong>Answer:</strong> $$F_{SOP} = CD + A'B'$$ $$F_{POS} = D(A' + C)$$</div>
-                    <span class="source-tag">Practice problem (Major 1 don't-care style)</span>
+                    <p class="svg-caption">Minterms three and five each lie inside only one maximal loop, forcing both essential prime implicants before choosing one optional loop for minterm six.</p>
                 </div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: A Don't-Care Costs Nothing</div>
-                    <p>The specification promises that the X rows never happen, so whatever value our circuit produces there is acceptable. Choosing the value that makes groups bigger simply gives a cheaper circuit that still matches every row that matters.</p>
+                    <div class="block-title">Why It Works: Essential PIs Are Forced Moves</div>
+                    <p>Suppose minterm $m_3$ sits inside only one Prime Implicant ($A'B$). Every valid Boolean expression for $F$ must somehow produce $1$ when $m_3$ occurs.</p>
+                    <p>If your answer omitted $A'B$, the only way to cover $m_3$ would be with the smaller 1-cell minterm $A'BC$, which costs more literals! Therefore, <strong>every minimal SOP must include every EPI</strong> &mdash; selecting them first can never be a mistake.</p>
+                </div>
+
+                <div class="example" id="v5-ex-3">
+                    <div class="block-title">Example 3: Dr. Al-Suwaiyan&#x27;s 4-Variable PI/EPI &amp; Two-Minimal-Covers Problem</div>
+                    <div class="problem">For the 4-variable function below, list (a) all Prime Implicants, (b) all Essential Prime Implicants, and (c) all minimal SOP expressions:
+                        $$F(A,B,C,D) = \sum m(1,3,4,6,9,11,12,13,14,15)$$
+                    </div>
+                    <div class="step"><strong>Step 1: Find every maximal legal loop (all PIs).</strong>
+                        <p>Column $CD=01$ wraps with $CD=11$? No &mdash; only rows $00$ and $10$ have <code>1</code>s in cols $01, 11$, forming the top-bottom wrap quad $\{1,3,9,11\} = B'D$.</p>
+                        <p>Rows $01$ and $11$ in outer columns $00, 10$ wrap left-right into quad $\{4,6,12,14\} = BD'$. Row $11$ is full ($\{12,13,15,14\} = AB$), and middle-bottom $2 \times 2$ block $\{9,11,13,15\} = AD$.</p>
+                    </div>
+                    <div class="step"><strong>Step 2: Run the asterisk (<code>*</code>) test on every <code>1</code>-cell.</strong>
+                        <p>Cells $1$ and $3$ sit ONLY inside $B'D$ ($\star$), so $B'D$ is an <strong>EPI</strong>. Cells $4$ and $6$ sit ONLY inside $BD'$ ($\star$), so $BD'$ is also an <strong>EPI</strong>.</p>
+                        <p>Now check the remaining cells: $12$ and $14$ are covered by both $BD'$ and $AB$; $9$ and $11$ by both $B'D$ and $AD$; and $13$ and $15$ by both $AB$ and $AD$! None of those give an EPI.</p>
+                    </div>
+                    <div class="step"><strong>Step 3: Lock in the EPIs and cover the leftover <code>1</code>s.</strong> Selecting $B'D$ and $BD'$ covers $\{1,3,4,6,9,11,12,14\}$, leaving only $\{13, 15\}$ uncovered. You can cover $\{13, 15\}$ with <strong>either</strong> quad $AB$ or quad $AD$ (never both!).</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$\text{PIs} = \{B'D,\; BD',\; AB,\; AD\}$$
+                        $$\text{EPIs} = \{B'D,\; BD'\}$$
+                        $$F = B'D + BD' + AB$$
+                        $$F = B'D + BD' + AD$$
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L14 (19:59&ndash;26:45) &amp; Slide 16</span>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 3</div>
+                    <p>The cyclic "ring" function $F(A,B,C) = \sum m(0,1,2,5,6,7)$ has six <code>1</code>s arranged around the map with zero quads. Which statement is true?</p>
+                    <div class="options">
+                        <div>(A) $F$ has 3 EPIs and 1 minimal SOP</div>
+                        <div>(B) $F$ has 0 EPIs and 2 different 3-term minimal SOPs</div>
+                        <div>(C) $F$ simplifies to a single quad plus a pair</div>
+                        <div>(D) $F$ has no Prime Implicants at all</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> Around the ring, there are 6 pairs ($A'B', A'C', B'C, BC', AC, AB$), and every <code>1</code> belongs to two pairs, so there are <strong>0 EPIs</strong>! Taking alternating pairs gives either $A'B' + BC' + AC$ or $A'C' + B'C + AB$ (both minimal with 3 terms and 6 literals).</p>
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 4 -->
+        <div class="section-card concept-card" id="v5-sec-4">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;4</span>
+                <h2 class="card-title section-title">4. Product-of-Sums (POS) Simplification From 0-Loops (L14)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Why learn POS on K-maps too?</strong> Sometimes a truth table has many <code>1</code>s and only a few <code>0</code>s, so grouping the <code>0</code>s produces a simpler circuit with fewer literals and gates. Just as important, POS maps directly onto two-level <strong>NOR-NOR</strong> hardware!</p>
+                <p>Dr. Al-Suwaiyan shows two completely equivalent ways to obtain minimal POS from a K-map. Both methods circle the exact same maximal power-of-2 rectangles of <strong><code>0</code>s</strong> (ignoring <code>1</code>s except to check boundaries).</p>
+
+                <p><strong>Method A (Zero-Confusion DeMorgan Method): Group <code>0</code>s &rarr; Read $F'$ as SOP &rarr; Flip by DeMorgan.</strong> First, group the <code>0</code>s using your familiar SOP polarity ($1 \to x$, $0 \to x'$) to write a minimal SOP for the <em>complement</em> function $F'$. Then apply DeMorgan&#x27;s Law $(F')' = F$: replace every $+$ with $\cdot$, every $\cdot$ with $+$, and flip every literal ($x \leftrightarrow x'$).</p>
+                <p><strong>Method B (Direct Maxterm Method): Read Sum Terms Directly From <code>0</code>-Loops.</strong> Circle maximal power-of-2 rectangles of <code>0</code>s, drop variables that change inside the loop, and keep constant variables with <strong>maxterm polarity</strong>: <strong>$0 \to x$ (uncomplemented)</strong> and <strong>$1 \to x'$ (complemented)</strong>! OR the surviving literals inside each loop into a sum term, then AND all sum terms together.</p>
+
+                <p><strong>Choosing between SOP and POS on an exam.</strong> Whenever an exam simply asks for a "minimal circuit" (or lets you pick SOP vs POS), simplify <em>both</em> the <code>1</code>s (SOP) and the <code>0</code>s (POS). Compare total literals (gate inputs) and total gates (one gate per multi-literal term plus one output gate) to see which wins!</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="3-variable K-map showing 0-loops and two equivalent ways to derive minimal POS">
+                        <defs>
+                            <marker id="v5-arr-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/>
+                            </marker>
+                        </defs>
+                        <!-- Left: 3-var K-map for F = AB + A'C + BC (Slide 18) -->
+                        <text x="148" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Group the 0s (F = AB + A&#x27;C + BC)</text>
+                        <g font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="38" y="56">A \ BC</text>
+                            <text x="90" y="56">00</text><text x="144" y="56">01</text>
+                            <text x="198" y="56">11</text><text x="252" y="56">10</text>
+                            <text x="38" y="96">0</text><text x="38" y="152">1</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="63" y="66" width="216" height="112"/>
+                            <line x1="117" y1="66" x2="117" y2="178"/>
+                            <line x1="171" y1="66" x2="171" y2="178"/>
+                            <line x1="225" y1="66" x2="225" y2="178"/>
+                            <line x1="63" y1="122" x2="279" y2="122"/>
+                        </g>
+                        <!-- Cell indices -->
+                        <g font-size="9.5" fill="currentColor" opacity="0.65">
+                            <text x="68" y="79">0</text><text x="122" y="79">1</text><text x="176" y="79">3</text><text x="230" y="79">2</text>
+                            <text x="68" y="135">4</text><text x="122" y="135">5</text><text x="176" y="135">7</text><text x="230" y="135">6</text>
+                        </g>
+                        <!-- 0s and 1s -->
+                        <g font-size="16" font-weight="700" text-anchor="middle">
+                            <text x="90" y="100" fill="#ef4444">0</text><text x="144" y="100" opacity="0.3" fill="currentColor">1</text>
+                            <text x="198" y="100" opacity="0.3" fill="currentColor">1</text><text x="252" y="100" fill="#ef4444">0</text>
+                            <text x="90" y="156" fill="#ef4444">0</text><text x="144" y="156" fill="#ef4444">0</text>
+                            <text x="198" y="156" opacity="0.3" fill="currentColor">1</text><text x="252" y="156" opacity="0.3" fill="currentColor">1</text>
+                        </g>
+                        <!-- Loop 1: {4, 5} -->
+                        <rect x="69" y="128" width="96" height="44" rx="8" fill="none" stroke="#3b82f6" stroke-width="2.6"/>
+                        <!-- Loop 2: {0, 2} wrap -->
+                        <path d="M63,72 h32 a6,6 0 0 1 6,6 v30 a6,6 0 0 1 -6,6 h-32" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                        <path d="M279,72 h-32 a6,6 0 0 0 -6,6 v30 a6,6 0 0 0 6,6 h32" fill="none" stroke="#10b981" stroke-width="2.6"/>
+                        <!-- Redundant consensus {0, 4} -->
+                        <rect x="74" y="76" width="32" height="90" rx="6" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+                        <text x="168" y="200" text-anchor="middle" font-size="10.5" fill="#64748b">Gray dashed {0,4} is redundant consensus (B+C)</text>
+
+                        <!-- Right: Two Paths to POS -->
+                        <rect x="304" y="34" width="324" height="94" rx="10" fill="none" stroke="#3b82f6" stroke-width="1.6"/>
+                        <text x="466" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">Method A: Group 0s -&gt; F&#x27; (SOP) -&gt; DeMorgan</text>
+                        <text x="318" y="78" font-size="11.5" fill="currentColor">1. Read 0-loops like normal SOP: F&#x27; = A B&#x27; + A&#x27; C&#x27;</text>
+                        <text x="318" y="98" font-size="11.5" fill="currentColor">2. Invert everything by DeMorgan: F = (A B&#x27; + A&#x27; C&#x27;)&#x27;</text>
+                        <text x="318" y="117" font-size="12" font-weight="700" fill="#3b82f6">   -&gt; F = (A&#x27; + B)(A + C)</text>
+
+                        <rect x="304" y="140" width="324" height="94" rx="10" fill="none" stroke="#10b981" stroke-width="1.6"/>
+                        <text x="466" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">Method B: Direct 0-Loop Sum Reading (Slide 17)</text>
+                        <text x="318" y="184" font-size="11.5" fill="currentColor">Rule: keep constants with 0 -&gt; x, 1 -&gt; x&#x27;, and OR</text>
+                        <text x="318" y="203" font-size="11.5" fill="currentColor">Blue {4,5} (A=1, B=0) -&gt; (A&#x27; + B); Green {0,2} (A=0, C=0) -&gt; (A + C)</text>
+                        <text x="318" y="222" font-size="12" font-weight="700" fill="#10b981">   -&gt; F = (A&#x27; + B)(A + C)  [exact match!]</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Zero cells (targets for POS)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Blue 0-pair and Method A (F-bar then DeMorgan)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Green wrap 0-pair and Method B (direct maxterm polarity)</span>
+                    </div>
+                    <p class="svg-caption">Grouping the zeros and inverting via DeMorgan gives the exact same minimal product-of-sums as reading maxterm polarity directly.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">SOP (<code>1</code>-Loops) vs. POS (<code>0</code>-Loops) Polarity Reference</div>
+                    <div class="coe-w-scroll">
+                        <table class="coe-widget-table">
+                            <thead>
+                                <tr><th>Goal</th><th>Cells Circled</th><th>If Constant $= 0$</th><th>If Constant $= 1$</th><th>Combine Literals Inside Loop</th><th>Combine All Loops</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Minimal SOP</strong></td><td><code>1</code>s</td><td>Write $x'$</td><td>Write $x$</td><td>AND (product term)</td><td>OR ($+$)</td></tr>
+                                <tr><td><strong>Minimal POS (Direct)</strong></td><td><code>0</code>s</td><td>Write $x$</td><td>Write $x'$</td><td>OR (sum term)</td><td>AND ($\cdot$)</td></tr>
+                                <tr><td><strong>Minimal POS (via $F'$)</strong></td><td><code>0</code>s</td><td>Read $F'$ SOP ($x'$)</td><td>Read $F'$ SOP ($x$)</td><td>Build SOP for $F'$</td><td>Apply DeMorgan $(F')'$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L14 (27:27&ndash;37:06) &amp; Slides 17&ndash;18</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Why 0-Loops Flip <code>0 &rarr; x</code> and <code>1 &rarr; x'</code></div>
+                    <p>Suppose a <code>0</code>-loop sits where $A = 1$ and $B = 0$ everywhere. Because you grouped <code>0</code>s (where $F = 0$, meaning $F' = 1$), that rectangle represents the product term $AB'$ inside $F'$!</p>
+                    <p>Now complement $F'$ using DeMorgan&#x27;s Law: $(AB')' = A' + B$. Every uncomplemented $1$-variable becomes complemented ($A'$), every complemented $0$-variable becomes uncomplemented ($B$), and the product turns into a sum &mdash; which is Method B&#x27;s direct rule!</p>
+                </div>
+
+                <div class="example" id="v5-ex-4">
+                    <div class="block-title">Example 4: Dr. Al-Suwaiyan&#x27;s 4-Var POS Map (Slide 17) Solved Both Ways</div>
+                    <div class="problem">Find the minimal POS expression for the 4-variable function below (Slide 17). Verify both Method A ($F'$ + DeMorgan) and Method B (direct <code>0</code>-loop reading), and check why one non-EPI <code>0</code>-loop loses to a quad:
+                        $$F(A,B,C,D) = \prod M(1, 2, 5, 7, 9, 10, 11, 13, 15)$$
+                    </div>
+                    <div class="step"><strong>Step 1: Mark all nine <code>0</code>s and find all maximal <code>0</code>-loops (PIs of <code>0</code>s).</strong>
+                        <p>Column $CD=01$ is all <code>0</code>s: quad $\{1, 5, 13, 9\}$. Center-right block $\{5, 7, 13, 15\}$ is a <code>0</code>-quad; bottom block $\{9, 11, 13, 15\}$ is a <code>0</code>-quad; wrap pair $\{2, 10\}$ is a <code>0</code>-pair; and bottom pair $\{10, 11\}$ is also a <code>0</code>-pair.</p>
+                    </div>
+                    <div class="step"><strong>Step 2: Run the asterisk test on the <code>0</code>s!</strong>
+                        <p>Zero $1$ is covered ONLY by $\{1,5,13,9\}$, zero $7$ ONLY by $\{5,7,13,15\}$, and zero $2$ ONLY by $\{2,10\}$, making those three loops Essential PIs of <code>0</code>s.</p>
+                        <p>Only zero $11$ remains uncovered! Between quad $\{9,11,13,15\}$ (2 literals) and pair $\{10,11\}$ (3 literals), the quad is strictly cheaper, so we take $\{9,11,13,15\}$.</p>
+                    </div>
+                    <div class="step"><strong>Step 3: Solve via Method A ($F'$ SOP then DeMorgan).</strong>
+                        $$F' = C'D + BD + AD + B'CD'$$
+                        <p>Complementing every operation and literal via DeMorgan flips $+$ to $\cdot$ and flips every prime:</p>
+                        $$F = (C + D')(B' + D')(A' + D')(B + C' + D)$$
+                    </div>
+                    <div class="step"><strong>Step 4: Cross-check directly with Method B (<code>0</code> &rarr; $x$, <code>1</code> &rarr; $x'$).</strong>
+                        <p>Loop $\{1,5,13,9\}$ has $C=0, D=1 \implies (C + D')$, and $\{5,7,13,15\}$ has $B=1, D=1 \implies (B' + D')$.</p>
+                        <p>Loop $\{9,11,13,15\}$ has $A=1, D=1 \implies (A' + D')$, while wrap pair $\{2,10\}$ has $B=0, C=1, D=0$:</p>
+                        $$\{2,10\} \implies (B + C' + D)$$
+                    </div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$F_{\text{POS}} = (C + D')(B' + D')(A' + D')(B + C' + D)$$
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L14 (28:08&ndash;33:00) &amp; Slide 17</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-card concept-card" id="v5-sec-5">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;5</span>
+                <h2 class="card-title section-title">5. Don&#x27;t-Care (X) Conditions &mdash; Why They Are Wildcards, Not Targets (L15)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Where do don&#x27;t-cares come from in real hardware?</strong> Suppose a circuit expects a 4-bit <strong>BCD 8421</strong> digit ($0000_2 = 0$ through $1001_2 = 9$). The remaining six 4-bit codes ($1010_2 = 10$ through $1111_2 = 15$) will <em>never</em> occur at the input during valid operation.</p>
+                <p>Because those rows never happen, we write <strong><code>X</code></strong> (a <em>don&#x27;t-care</em>) in the truth table and K-map, written algebraically as $+ \sum d(\dots)$. We are completely free to make our circuit output $1$ or $0$ on an <code>X</code> cell, whichever produces fewer literals and gates!</p>
+
+                <p><strong>The Wildcard Law: Why <code>X</code> is a helper, NEVER a target.</strong></p>
+                <ul>
+                    <li><strong>In SOP (<code>1</code>-loops):</strong> You MUST cover every <code>1</code>. Include an <code>X</code> inside a loop <strong>only</strong> if it enlarges a loop containing at least one <code>1</code>; otherwise leave that <code>X</code> untouched as <code>0</code>!</li>
+                    <li><strong>In POS (<code>0</code>-loops):</strong> You MUST cover every <code>0</code>. Include an <code>X</code> inside a <code>0</code>-loop <strong>only</strong> if it enlarges a loop containing at least one <code>0</code>; otherwise leave that <code>X</code> untouched as <code>1</code>!</li>
+                    <li><strong>Never circle a pure-<code>X</code> group:</strong> A rectangle containing only <code>X</code>s covers zero required <code>1</code>s (or <code>0</code>s) and adds useless gates to your chip!</li>
+                </ul>
+
+                <p><strong>Critical exam nuance for PIs &amp; EPIs with don&#x27;t-cares:</strong> A Prime Implicant (PI) for SOP is a maximal legal rectangle of <code>1</code>s and <code>X</code>s (containing at least one <code>1</code>). However, when running the <strong>asterisk (<code>*</code>) test for EPIs</strong>, test <em>ONLY actual <code>1</code>s</em> &mdash; never put an asterisk on an <code>X</code>, because you are never required to cover an <code>X</code>!</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 265" role="img" aria-label="BCD 8421 odd parity generator K-map showing how don't-cares 10 through 15 enlarge loops while 10 and 12 stay unused">
+                        <text x="172" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">BCD Odd-Parity P(Y3,Y2,Y1,Y0) [L15 Design]</text>
+                        <g font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="58" y="54">Y3Y2 \ Y1Y0</text>
+                            <text x="128" y="54">00</text><text x="180" y="54">01</text>
+                            <text x="232" y="54">11</text><text x="284" y="54">10</text>
+                            <text x="72" y="90">00</text><text x="72" y="136">01</text>
+                            <text x="72" y="182">11</text><text x="72" y="228">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="102" y="64" width="208" height="184"/>
+                            <line x1="154" y1="64" x2="154" y2="248"/>
+                            <line x1="206" y1="64" x2="206" y2="248"/>
+                            <line x1="258" y1="64" x2="258" y2="248"/>
+                            <line x1="102" y1="110" x2="310" y2="110"/>
+                            <line x1="102" y1="156" x2="310" y2="156"/>
+                            <line x1="102" y1="202" x2="310" y2="202"/>
+                        </g>
+                        <!-- Indices -->
+                        <g font-size="9" fill="currentColor" opacity="0.65">
+                            <text x="106" y="75">0</text><text x="158" y="75">1</text><text x="210" y="75">3</text><text x="262" y="75">2</text>
+                            <text x="106" y="121">4</text><text x="158" y="121">5</text><text x="210" y="121">7</text><text x="262" y="121">6</text>
+                            <text x="106" y="167">12</text><text x="158" y="167">13</text><text x="210" y="167">15</text><text x="262" y="167">14</text>
+                            <text x="106" y="213">8</text><text x="158" y="213">9</text><text x="210" y="213">11</text><text x="262" y="213">10</text>
+                        </g>
+                        <!-- Values -->
+                        <g font-size="15" font-weight="700" text-anchor="middle">
+                            <text x="128" y="94" fill="currentColor">1</text><text x="180" y="94" opacity="0.3" fill="currentColor">0</text>
+                            <text x="232" y="94" fill="currentColor">1</text><text x="284" y="94" opacity="0.3" fill="currentColor">0</text>
+                            <text x="128" y="140" opacity="0.3" fill="currentColor">0</text><text x="180" y="140" fill="currentColor">1</text>
+                            <text x="232" y="140" opacity="0.3" fill="currentColor">0</text><text x="284" y="140" fill="currentColor">1</text>
+                            <text x="128" y="186" fill="#64748b">X</text><text x="180" y="186" fill="#f59e0b">X</text>
+                            <text x="232" y="186" fill="#f59e0b">X</text><text x="284" y="186" fill="#f59e0b">X</text>
+                            <text x="128" y="232" opacity="0.3" fill="currentColor">0</text><text x="180" y="232" fill="currentColor">1</text>
+                            <text x="232" y="232" fill="#f59e0b">X</text><text x="284" y="232" fill="#64748b">X</text>
+                        </g>
+                        <!-- Loops -->
+                        <!-- Isolated m0 -->
+                        <rect x="108" y="70" width="40" height="34" rx="7" fill="none" stroke="#8b5cf6" stroke-width="2.4"/>
+                        <!-- Quad {9,11,13,15} = Y3 Y0 -->
+                        <rect x="160" y="162" width="92" height="80" rx="10" fill="none" stroke="#3b82f6" stroke-width="2.6"/>
+                        <!-- Pair {5,13} = Y2 Y1' Y0 -->
+                        <rect x="166" y="116" width="32" height="78" rx="8" fill="none" stroke="#10b981" stroke-width="2.3" stroke-dasharray="6 3"/>
+                        <!-- Pair {6,14} = Y2 Y1 Y0' -->
+                        <rect x="266" y="116" width="36" height="78" rx="8" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+                        <!-- Wrap pair {3,11} = Y2' Y1 Y0 -->
+                        <path d="M214,64 v36 a6,6 0 0 0 6,6 h24 a6,6 0 0 0 6,-6 v-36" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+                        <path d="M214,248 v-36 a6,6 0 0 1 6,-6 h24 a6,6 0 0 1 6,6 v36" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+
+                        <!-- Right Summary Box -->
+                        <rect x="336" y="40" width="292" height="206" rx="10" fill="none" stroke="#64748b" stroke-width="1.3"/>
+                        <text x="482" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">How X Wildcards Shrink the Circuit</text>
+                        <text x="350" y="90" font-size="11.5" fill="currentColor">Without X: 5 isolated 1s = 5 x 4 = 20 literals!</text>
+                        <text x="350" y="114" font-size="11.5" font-weight="700" fill="#3b82f6">Quad {9, 11*, 13*, 15*} -&gt; Y3 Y0 (uses 3 Xs)</text>
+                        <text x="350" y="135" font-size="11.5" font-weight="700" fill="#10b981">Pair {5, 13*} -&gt; Y2 Y1&#x27; Y0 (uses X at 13)</text>
+                        <text x="350" y="156" font-size="11.5" font-weight="700" fill="#f59e0b">Pair {6, 14*} -&gt; Y2 Y1 Y0&#x27; (uses X at 14)</text>
+                        <text x="350" y="177" font-size="11.5" font-weight="700" fill="#ef4444">Wrap {3, 11*} -&gt; Y2&#x27; Y1 Y0 (uses X at 11)</text>
+                        <text x="350" y="198" font-size="11.5" font-weight="700" fill="#8b5cf6">Cell {0} has NO adjacent 1/X -&gt; Y3&#x27; Y2&#x27; Y1&#x27; Y0&#x27;</text>
+                        <text x="350" y="226" font-size="11.5" font-weight="700" fill="#64748b">Cells 10 and 12 stay 0 (NEVER circle pure X!)</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Used X cells (treated as 1)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#64748b"></span>Unused X cells (10, 12 left as 0)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Blue quad Y3 Y0</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Top-bottom wrap pair {3, 11}</span>
+                    </div>
+                    <p class="svg-caption">Four don-t-care cells merge isolated ones into a quad and three pairs, while unused don-t-care cells ten and twelve remain zero.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Why Minimal SOP and Minimal POS Can Disagree on <code>X</code> Cells</div>
+                    <p>Suppose cell $m_0$ is a don&#x27;t-care (X). When finding minimal SOP you might set $m_0 = 1$ to expand a <code>1</code>-quad, whereas when finding minimal POS you might set $m_0 = 0$ to expand a <code>0</code>-octet!</p>
+                    <p>That does NOT mean your algebra is broken! Because <code>X</code> rows never arrive in operation, both circuits still agree on every real input (<code>0</code> and <code>1</code> rows) &mdash; they only differ on the forbidden rows that never happen.</p>
+                </div>
+
+                <div class="example" id="v5-ex-5">
+                    <div class="block-title">Example 5: BCD Odd-Parity Generator (L15) &amp; Major 2 Q2(d) Sign-Bit Minimization</div>
+                    <div class="problem">(a) Complete Dr. Al-Suwaiyan&#x27;s Lecture L15 design: build the odd-parity bit $P(Y_3,Y_2,Y_1,Y_0)$ for a 4-bit BCD 8421 input, and count the two-level gates needed. (b) In T261 Major 2 Q2(d), a signed 3-bit 2&#x27;s complement input $X = (x_2 x_1 x_0)$ is guaranteed $-2 \le X \le +2$, and $Z = X^2 - 5X + 4$ has negative sign ($S = 1$) at $X = +2$ ($010_2$) and $X = -2$ ($110_2$). Find the minimal SOP for $S(x_2, x_1, x_0)$.</div>
+                    <div class="step"><strong>Step 1: Build the BCD odd-parity table for part (a).</strong> An odd parity bit makes the total number of <code>1</code>s in $(Y_3, Y_2, Y_1, Y_0, P)$ odd. Checking decimals $0..9$: $0000$ (0 ones $\to P=1$), $0011$ (2 ones $\to P=1$), $0101$ (2 ones $\to P=1$), $0110$ (2 ones $\to P=1$), and $1001$ (2 ones $\to P=1$). All other valid BCD digits have 1 or 3 ones ($P=0$), and $10..15$ are <code>X</code>:
+                        $$P(Y_3, Y_2, Y_1, Y_0) = \sum m(0, 3, 5, 6, 9) + \sum d(10, 11, 12, 13, 14, 15)$$
+                    </div>
+                    <div class="step"><strong>Step 2: Group <code>1</code>s with helpful <code>X</code>s from the map above.</strong> Quad $\{9,11,13,15\} = Y_3 Y_0$; pair $\{6,14\} = Y_2 Y_1 Y_0'$; pair $\{5,13\} = Y_2 Y_1' Y_0$; wrap pair $\{3,11\} = Y_2' Y_1 Y_0$; and $m_0$ has no <code>1</code> or <code>X</code> neighbors ($m_1=m_2=m_4=m_8=0$), staying $Y_3'Y_2'Y_1'Y_0'$.</div>
+                    <div class="step"><strong>Step 3: Count two-level AND-OR hardware for $P$.</strong> Five product terms need <strong>5 AND gates</strong> feeding <strong>one 5-input OR gate</strong> (total 14 literals instead of 20 without don&#x27;t-cares!). Notice <code>X</code> cells $10$ and $12$ stay $0$.</div>
+                    <div class="step"><strong>Step 4: Solve T261 Major 2 Q2(d) sign bit in part (b).</strong> Since $-2 \le X \le +2$, the 3-bit 2&#x27;s complement patterns $011$ ($+3$), $100$ ($-4$), and $101$ ($-3$) never occur! Thus:
+                        $$S(x_2, x_1, x_0) = \sum m(2, 6) + \sum d(3, 4, 5)$$
+                    </div>
+                    <div class="step"><strong>Step 5: Minimize $S$ on the 3-variable K-map.</strong> Notice $m_2$ ($010$) and $m_6$ ($110$) sit directly atop each other in column $x_1 x_0 = 10$! Even though $\{2,3\}$ ($x_2'x_1$) and $\{4,5,6\}$ ($m_4,m_5$ don&#x27;t pair <code>6</code> into a quad because $m_7=0$) exist as PIs, the single pair $\{2, 6\}$ covers <strong>both</strong> required <code>1</code>s in just <strong>1 term / 2 literals</strong>: $x_1 x_0'$!</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$P = Y_3 Y_0 + Y_2 Y_1 Y_0' + Y_2 Y_1' Y_0 + Y_2' Y_1 Y_0 + Y_3' Y_2' Y_1' Y_0'$$
+                        $$S(x_2, x_1, x_0) = x_1 x_0'$$
+                    </div>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L15 (04:36&ndash;22:29) &amp; T261 Major 2 Q2(d) Official Key</span>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 4</div>
+                    <p>In a K-map with don&#x27;t-cares, suppose minterm $m_{13}$ is a <strong>don&#x27;t-care (X)</strong> covered by only ONE Prime Implicant $BD$. Does $m_{13}$ make $BD$ an Essential Prime Implicant (EPI)?</p>
+                    <div class="options">
+                        <div>(A) Yes, because only one PI covers cell 13</div>
+                        <div>(B) No, because only required <code>1</code> cells (never <code>X</code> cells) can force a PI to be essential</div>
+                        <div>(C) Yes, unless $m_{13}$ is paired with another <code>X</code></div>
+                        <div>(D) Only when simplifying in POS form</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> An <code>X</code> cell does not have to be covered at all! Essentiality checks only whether a required <code>1</code> (for SOP) or required <code>0</code> (for POS) is covered by a single PI.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="section-card concept-card" id="v5-sec-6">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;6</span>
+                <h2 class="card-title section-title">6. Exam Edge Cases, 5-Variable Intuition &amp; Two-Level NAND/NOR Implementation (L14&ndash;L15)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Edge Case 1: Variable-order traps (Major 2 Q5a lesson).</strong> On T261 Major 2 Q5(a), a student drew a 3-variable map for $F(A,B,C)$ with $A, B$ on the columns and $C$ on the rows, then accidentally filled minterm numbers in <code>CAB</code> order (<code>0,1,3,2</code> on row <code>C'</code>; <code>4,5,7,6</code> on row <code>C</code>) instead of <code>ABC</code> order! Always check the stated order $F(A,B,C)$ and compute each cell&#x27;s binary address $(A B C)_2$ before placing a single <code>1</code>.</p>
+
+                <p><strong>Edge Case 2: 5-variable K-maps via two mirrored layers (L15 reference).</strong> Dr. Al-Suwaiyan notes in Lecture L15 that 5- and 6-variable maps are too tedious for hand exams (a 6-var map has 64 cells!), yet the <strong>5-variable</strong> idea is beautifully simple. Split $f(a,b,c,d,e)$ into two 4-variable layers side by side: a top/left layer for <strong>$a = 0$</strong> ($m_0..m_{15}$) and a bottom/right layer for <strong>$a = 1$</strong> ($m_{16}..m_{31}$).</p>
+                <p>Every square now has <strong>five neighbors</strong>: its 4 standard neighbors inside its own layer, plus <strong>one twin</strong> at the exact same row and column on the other layer ($m_k \leftrightarrow m_{k+16}$). Any matching loop in both layers merges into one cross-layer group and drops variable $a$!</p>
+
+                <p><strong>Edge Case 3: Going straight from K-map to 2-level NAND-NAND or NOR-NOR.</strong> Remember Chapter 4: an SOP AND-OR circuit converts directly into a <strong>2-level NAND-NAND</strong> circuit, while a POS OR-AND circuit converts directly into a <strong>2-level NOR-NOR</strong> circuit.</p>
+                <p>Watch one sneaky detail when a K-map gives a <strong>single-literal term</strong>! For SOP $F = A + BC$ in NAND-NAND, pass $A'$ (complemented!) into the final NAND gate because $((A')' \cdot (BC)')' = A + BC$; symmetrically, for POS $F = D(A'+C)$ in NOR-NOR, pass $D'$ into the final NOR gate!</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 270" role="img" aria-label="Five-variable two-layer K-map beside two-level NAND-NAND from SOP and NOR-NOR from POS gate diagrams">
+                        <defs>
+                            <marker id="v5-arr-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- Left: 5-var K-Map (Slide 23) -->
+                        <text x="176" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">5-Var Map: f(a,b,c,d,e) = c&#x27;d&#x27; + ab&#x27;cd</text>
+                        <!-- Layer a=0 -->
+                        <text x="95" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">Layer a = 0 (m0..m15)</text>
+                        <g font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="20" y="64">bc\de</text>
+                            <text x="53" y="64">00</text><text x="81" y="64">01</text><text x="109" y="64">11</text><text x="137" y="64">10</text>
+                            <text x="24" y="84">00</text><text x="24" y="112">01</text><text x="24" y="140">11</text><text x="24" y="168">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="39" y="70" width="112" height="112"/>
+                            <line x1="67" y1="70" x2="67" y2="182"/><line x1="95" y1="70" x2="95" y2="182"/><line x1="123" y1="70" x2="123" y2="182"/>
+                            <line x1="39" y1="98" x2="151" y2="98"/><line x1="39" y1="126" x2="151" y2="126"/><line x1="39" y1="154" x2="151" y2="154"/>
+                        </g>
+                        <g font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="53" y="89">1</text><text x="81" y="89">1</text>
+                            <text x="53" y="173">1</text><text x="81" y="173">1</text>
+                        </g>
+                        <!-- Layer a=1 -->
+                        <text x="268" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Layer a = 1 (m16..m31)</text>
+                        <g font-size="10" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="193" y="64">bc\de</text>
+                            <text x="226" y="64">00</text><text x="254" y="64">01</text><text x="282" y="64">11</text><text x="310" y="64">10</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.2">
+                            <rect x="212" y="70" width="112" height="112"/>
+                            <line x1="240" y1="70" x2="240" y2="182"/><line x1="268" y1="70" x2="268" y2="182"/><line x1="296" y1="70" x2="296" y2="182"/>
+                            <line x1="212" y1="98" x2="324" y2="98"/><line x1="212" y1="126" x2="324" y2="126"/><line x1="212" y1="154" x2="324" y2="154"/>
+                        </g>
+                        <g font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="226" y="89">1</text><text x="254" y="89">1</text>
+                            <text x="282" y="117">1</text><text x="310" y="117">1</text>
+                            <text x="226" y="173">1</text><text x="254" y="173">1</text>
+                        </g>
+                        <!-- Cross-layer c'd' wrap -->
+                        <path d="M43,96 v-22 h48 v22" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                        <path d="M43,156 v22 h48 v-22" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                        <path d="M216,96 v-22 h48 v22" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                        <path d="M216,156 v22 h48 v-22" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                        <line x1="91" y1="74" x2="216" y2="74" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <line x1="91" y1="178" x2="216" y2="178" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <!-- Pair ab'cd -->
+                        <rect x="272" y="102" width="48" height="20" rx="6" fill="none" stroke="#10b981" stroke-width="2.4"/>
+                        <text x="176" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">8-cell cross-layer octet -&gt; c&#x27;d&#x27; (a drops!)</text>
+                        <text x="176" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">Green pair {22,23} only in a=1 -&gt; ab&#x27;cd</text>
+                        <text x="176" y="248" text-anchor="middle" font-size="10.5" fill="currentColor">Every square touches 4 same-layer + 1 other-layer twin</text>
+
+                        <!-- Right: 2-Level NAND-NAND & NOR-NOR -->
+                        <rect x="350" y="14" width="280" height="240" rx="10" fill="none" stroke="#64748b" stroke-width="1.3"/>
+                        <text x="490" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Direct 2-Level Gate Mapping</text>
+
+                        <!-- Top: SOP -> NAND-NAND -->
+                        <text x="364" y="56" font-size="11" font-weight="700" fill="#3b82f6">1-Loops (SOP) -&gt; NAND-NAND</text>
+                        <g fill="none" stroke="#3b82f6" stroke-width="1.8">
+                            <path d="M406,66 h16 a12,12 0 0 1 0,24 h-16 z"/><circle cx="438" cy="78" r="3.5"/>
+                            <path d="M406,102 h16 a12,12 0 0 1 0,24 h-16 z"/><circle cx="438" cy="114" r="3.5"/>
+                            <path d="M512,84 h16 a12,12 0 0 1 0,24 h-16 z"/><circle cx="544" cy="96" r="3.5"/>
+                            <polyline points="442,78 480,78 480,90 512,90"/>
+                            <polyline points="442,114 480,114 480,102 512,102"/>
+                        </g>
+                        <line x1="368" y1="73" x2="406" y2="73" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="83" x2="406" y2="83" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="109" x2="406" y2="109" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="119" x2="406" y2="119" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="548" y1="96" x2="588" y2="96" stroke="#3b82f6" stroke-width="2" marker-end="url(#v5-arr-6)"/>
+                        <text x="594" y="100" font-size="11.5" font-weight="700" fill="#3b82f6">F</text>
+                        <text x="490" y="140" text-anchor="middle" font-size="10" fill="currentColor">(Single literal L feeds as L&#x27; into final NAND)</text>
+
+                        <line x1="362" y1="150" x2="618" y2="150" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+
+                        <!-- Bottom: POS -> NOR-NOR -->
+                        <text x="364" y="168" font-size="11" font-weight="700" fill="#f59e0b">0-Loops (POS) -&gt; NOR-NOR</text>
+                        <g fill="none" stroke="#f59e0b" stroke-width="1.8">
+                            <path d="M402,176 Q410,188 402,200 Q424,200 434,188 Q424,176 402,176 Z"/><circle cx="438" cy="188" r="3.5"/>
+                            <path d="M402,210 Q410,222 402,234 Q424,234 434,222 Q424,210 402,210 Z"/><circle cx="438" cy="222" r="3.5"/>
+                            <path d="M508,193 Q516,205 508,217 Q530,217 540,205 Q530,193 508,193 Z"/><circle cx="544" cy="205" r="3.5"/>
+                            <polyline points="442,188 480,188 480,199 511,199"/>
+                            <polyline points="442,222 480,222 480,211 511,211"/>
+                        </g>
+                        <line x1="368" y1="183" x2="405" y2="183" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="193" x2="405" y2="193" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="217" x2="405" y2="217" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="368" y1="227" x2="405" y2="227" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="548" y1="205" x2="588" y2="205" stroke="#f59e0b" stroke-width="2" marker-end="url(#v5-arr-6)"/>
+                        <text x="594" y="209" font-size="11.5" font-weight="700" fill="#f59e0b">F</text>
+                        <text x="490" y="246" text-anchor="middle" font-size="10" fill="currentColor">(Single literal L feeds as L&#x27; into final NOR)</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Cross-layer five-variable octet (a=0 and a=1)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Single-layer pair inside a=1</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Two-level NAND-NAND from minimal SOP</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Two-level NOR-NOR from minimal POS</span>
+                    </div>
+                    <p class="svg-caption">Matching loops across the two layers of a five-variable map drop the fifth variable, while SOP and POS maps translate directly into NAND-NAND and NOR-NOR hardware.</p>
+                </div>
+
+                <div class="example" id="v5-ex-6">
+                    <div class="block-title">Example 6: KFUPM Quiz 3 T151 &mdash; 2-Level NOR-NOR &amp; NAND-NAND From K-Maps With Don&#x27;t-Cares</div>
+                    <div class="problem">Assuming all variables and their complements are available, minimize and state the 2-level universal-gate implementations for: (a) $F$ using <strong>only NOR gates</strong>, and (b) $G$ using <strong>only NAND gates</strong>:
+                        $$F(A,B,C,D) = \sum m(4,5,6,10,12,13) + d(3,7,9)$$
+                        $$G(A,B,C,D) = \sum m(0,2,8,11,13,15) + d(3,6,7,9,12)$$
+                    </div>
+                    <div class="step"><strong>Step 1: For part (a) (NOR-NOR), circle the <code>0</code>s of $F$!</strong>
+                        <p>The required <code>0</code>s sit at $\{0, 1, 2, 8, 11, 14, 15\}$ while don&#x27;t-cares <code>X</code> sit at $\{3, 7, 9\}$. Row $AB=00$ ($\{0,1,3,2\}$) is an essential <code>0</code>-quad giving $(A + B)$, and wrap quad $\{0,1,8,9\}$ (using $m_9 = X$) is an essential <code>0</code>-quad giving $(B + C)$.</p>
+                        <p>Zero $m_{14}$ pairs only with $m_{15}$ as an essential <code>0</code>-pair $\{14, 15\} \implies (A'+B'+C')$. Only zero $m_{11}$ remains uncovered, and it can be covered either by <code>0</code>-quad $\{3,7,11,15\} \implies (C' + D')$ or by wrap <code>0</code>-quad $\{1,3,9,11\} \implies (B + D')$!</p>
+                    </div>
+                    <div class="step"><strong>Step 2: Map $F_{\text{POS}}$ into 2-level NOR-NOR gates.</strong> Taking $(A+B)(B+C)(A'+B'+C')(C'+D')$ (or replacing the last factor with $(B+D')$), implement each sum with a first-level NOR gate (<code>2, 2, 3, 2</code> inputs) and combine all four outputs into one 4-input NOR gate!</div>
+                    <div class="step"><strong>Step 3: For part (b) (NAND-NAND), circle the <code>1</code>s of $G$!</strong>
+                        <p>Place <code>1</code>s at $\{0,2,8,11,13,15\}$ and <code>X</code>s at $\{3,6,7,9,12\}$. Notice there are <strong>zero EPIs</strong> among the six Prime Implicants:</p>
+                        $$\text{PIs}(G) = \{AD,\; A'B'D',\; B'C'D',\; A'C,\; AC',\; CD\}$$
+                    </div>
+                    <div class="step"><strong>Step 4: Select a minimum 3-term cover for $G$ and map to NAND-NAND.</strong> Choosing $AD$ ($\{9,11,13,15\}$), $A'B'D'$ ($\{0,2\}$), and $AC'$ ($\{8,9,12,13\}$) &mdash; or $AD + B'C'D' + A'C$ &mdash; covers every <code>1</code> with 3 first-level NAND gates feeding one 3-input second-level NAND gate!</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$F_{\text{NOR-NOR}} = (A+B)(B+C)(A'+B'+C')(C'+D')$$
+                        $$F_{\text{NOR-NOR, alt}} = (A+B)(B+C)(A'+B'+C')(B+D')$$
+                        $$G_{\text{NAND-NAND}} = AD + A'B'D' + AC'$$
+                        $$G_{\text{NAND-NAND, alt}} = AD + B'C'D' + A'C$$
+                    </div>
+                    <span class="source-tag">KFUPM COE 202 Quiz 3 (Term 151) &bull; Official Key</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LAB -->
         <div class="section-card concept-card" id="v5-lab">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Interactive Lab</span>
                 <h2 class="card-title section-title">Try It: K-Map Solver (with Exact Prime Implicants)</h2>
             </div>
             <div class="body-text lesson">
-                <p>Click cells to cycle 0, 1 and X. Enter the function from Example 3 and compare the solver's prime implicants and essential prime implicants with your own circles.</p>
-                <p>Then try the "ring" function from Quick Check 2: the solver will show more than one minimal cover.</p>
+                <p>Click cells to cycle 0, 1 and X. Enter the BCD odd-parity function from Example 5 or the quiz function from Example 7 and compare the solver&#x27;s prime implicants and essential prime implicants with your own loops.</p>
+                <p>Then try the "ring" function from Quick Check 3 ($F(A,B,C) = \sum m(0,1,2,5,6,7)$): the solver will confirm zero EPIs and more than one minimal cover.</p>
                 <div class="coe-widget-card" data-widget="kmap-solver" data-title="2/3/4-Variable K-Map Solver (PIs, EPIs, Don't-Cares)"></div>
             </div>
         </div>
 
+        <!-- MASTER FORMULAS -->
         <div class="section-card concept-card" id="v5-formulas">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Master Formulas</span>
-                <h2 class="card-title section-title">Section Ch05 Master Formulas</h2>
+                <h2 class="card-title section-title">Section Ch05 Master Formulas &amp; Procedure</h2>
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Cell Index Layout (4 variables, rows AB, columns CD)</div>
+                    <div class="block-title">Cell Index Layout (4 Variables, Rows $AB$, Columns $CD$) &amp; 5-Var Twin Rule</div>
                     $$\begin{matrix} 0 &amp; 1 &amp; 3 &amp; 2 \\ 4 &amp; 5 &amp; 7 &amp; 6 \\ 12 &amp; 13 &amp; 15 &amp; 14 \\ 8 &amp; 9 &amp; 11 &amp; 10 \end{matrix}$$
-                    <p>Notice that the last two rows and the last two columns are swapped compared with counting order; that is the Gray ordering.</p>
-                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L12</span>
+                    <p>Notice that both row $11$ and column $11$ sit <em>before</em> $10$ (Gray ordering). In a 5-variable map $f(a,b,c,d,e)$, each cell $m_k$ in the $a=0$ layer is adjacent to $m_{k+16}$ in the exact same position of the $a=1$ layer.</p>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lectures L12 &amp; L15</span>
                 </div>
                 <div class="formula-box">
-                    <div class="block-title">Reading a Group</div>
-                    <p>For SOP (groups of 1s): keep each variable that is constant in the group, plain if it is 1, primed if it is 0. For POS (groups of 0s): keep each constant variable, plain if it is 0, primed if it is 1, and OR them.</p>
-                    <span class="source-tag">Syllabus Week 5 &bull; Lecture L15 (POS &amp; don't-cares)</span>
+                    <div class="block-title">Dr. Al-Suwaiyan&#x27;s Complete 6-Step Minimization Checklist</div>
+                    <ol>
+                        <li><strong>Verify variable order</strong> ($A$ MSB vs LSB) before placing <code>1</code>s, <code>0</code>s, and <code>X</code>s into cells.</li>
+                        <li><strong>Target the right bits:</strong> circle <code>1</code>s for SOP / NAND-NAND, or circle <code>0</code>s for POS / NOR-NOR.</li>
+                        <li><strong>Find ALL Prime Implicants (PIs):</strong> largest legal power-of-2 rectangles (Rule 1 + Rule 2 + Rule 3), including wrap-around edges and corners, using <code>X</code>s only to enlarge groups that contain at least one target bit.</li>
+                        <li><strong>Asterisk (<code>*</code>) test for EPIs:</strong> any target <code>1</code> (or <code>0</code>) covered by only ONE PI marks that PI as essential; lock in all EPIs first.</li>
+                        <li><strong>Cover leftovers minimally:</strong> if any target <code>1</code> (or <code>0</code>) remains uncovered, add the fewest, largest remaining PIs (ties give multiple valid minimal answers).</li>
+                        <li><strong>Read literals cleanly:</strong> SOP keeps $1 \to x, 0 \to x'$; POS keeps $0 \to x, 1 \to x'$ (or reads $F'$ SOP and applies DeMorgan).</li>
+                    </ol>
+                    <span class="source-tag">Syllabus Week 5 &bull; Lectures L13&ndash;L15</span>
                 </div>
             </div>
         </div>
 
+        <!-- EXAM TRAPS -->
         <div class="section-card concept-card" id="v5-traps">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-pitfall">Exam Traps</span>
-                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+                <h2 class="card-title section-title">6 Classic Exam Traps (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Labelling columns 00, 01, 10, 11 (binary order).</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Gray order 00, 01, 11, 10 so neighbours differ by one bit.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Labelling rows or columns in binary counting order <code>00, 01, 10, 11</code>.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Use Gray order <code>00, 01, 11, 10</code> so every neighbor and wrap-around edge differs by 1 bit.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Making a group of 6 or 3 cells.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Groups are always 1, 2, 4, 8 or 16 cells and rectangular.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Circling 3 cells, 6 cells, an L-shape, or a diagonal pair.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Every group must be a rectangle of size $1, 2, 4, 8,$ or $16$ (Rule 1 + Rule 2).</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Being forced to cover every X.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Use an X only if it enlarges a group; otherwise ignore it.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Circling a sub-group (or corners alone when a full 8-cell wrap octet exists), OR adding an extra loop whose <code>1</code>s are all already covered.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Always stretch to maximal rectangles (Rule 3), and never add a redundant consensus loop.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Numbering cells in the wrong variable order (for example treating C as the MSB). This exact slip cost marks on Major 2 Q5(a).</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Write the index of every cell from the stated order $F(A,B,C,D)$ before placing 1s.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Omitting EPIs from the "All PIs" list, OR letting an <code>X</code> cell create a fake EPI.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Every EPI is a PI ($\text{EPI} \subseteq \text{PI}$), and only required <code>1</code>s (or <code>0</code>s) test essentiality.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Circling a pure-<code>X</code> group, or feeling forced to cover every <code>X</code> cell.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Include <code>X</code> only when it makes a real target group larger; ignore unused <code>X</code>s completely.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Swapping variable order (e.g., numbering cells in <code>CAB</code> order on Major 2 Q5a), or using SOP polarity on <code>0</code>-loops.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Number every cell from stated $F(A,B,C,D)$ order; for POS, read $F'$ via SOP then apply DeMorgan (or $0 \to x, 1 \to x'$).</div>
                 </div>
             </div>
         </div>
 
+        <!-- WORKED EXAMPLES -->
         <div class="section-card question-card" id="v5-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+                <h2 class="card-title section-title">Comprehensive KFUPM Exam Problems</h2>
             </div>
             <div class="body-text lesson">
-                <div class="example" id="v5-ex-4">
-                    <div class="block-title">Example: The Four Corners</div>
-                    <div class="problem">Simplify the function below.
-                    $$F(A,B,C,D) = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$$</div>
-                    <div class="step"><strong>Step 1: Centre quad.</strong> Cells 5, 7, 13, 15 have $B = 1$ and $D = 1$: the term $BD$.</div>
-                    <div class="step"><strong>Step 2: Corner quad.</strong> Cells 0, 2, 8, 10 are the four corners; they all have $B = 0$ and $D = 0$: the term $B'D'$.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F = BD + B'D' = (B \oplus D)'$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                <div class="example" id="v5-ex-7">
+                    <div class="block-title">Example 7: KFUPM Quiz 4 T201 &mdash; PIs, EPIs, All Minimal SOPs &amp; Minimal POS With Don&#x27;t-Cares</div>
+                    <div class="problem">Given $g(a,b,c,d)$ with <code>1</code>s at $\{0, 2, 9, 12, 13\}$ and don&#x27;t-cares at $\{4, 5, 6, 7, 8, 10\}$ (exact K-map below), find: (i) all Prime Implicants of $g$, (ii) all Essential PIs of $g$, (iii) ALL minimum SOP expressions of $g$, and (iv) ALL minimum POS expressions of $g$.
+                        <div class="coe-w-scroll">
+                            <table class="coe-widget-table">
+                                <thead>
+                                    <tr><th>$ab \backslash cd$</th><th>$00$</th><th>$01$</th><th>$11$</th><th>$10$</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th>$00$</th><td>$1$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr>
+                                    <tr><th>$01$</th><td>$X$</td><td>$X$</td><td>$X$</td><td>$X$</td></tr>
+                                    <tr><th>$11$</th><td>$1$</td><td>$1$</td><td>$0$</td><td>$0$</td></tr>
+                                    <tr><th>$10$</th><td>$X$</td><td>$1$</td><td>$0$</td><td>$X$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="step"><strong>Step 1: List every maximal <code>1</code>+<code>X</code> rectangle (all PIs).</strong>
+                        <p>Note: we ignore the all-<code>X</code> row $01$ because it contains zero <code>1</code>s! Scanning the five <code>1</code>s gives five maximal quads: $\{8,9,12,13\} = ac'$, $\{4,5,12,13\} = bc'$, $\{0,4,8,12\} = c'd'$, $\{0,2,4,6\} = a'd'$, and the four corners $\{0,2,8,10\} = b'd'$.</p>
+                    </div>
+                    <div class="step"><strong>Step 2: Run the asterisk (<code>*</code>) test ONLY on actual <code>1</code>s $\{0,2,9,12,13\}$.</strong>
+                        <p>Look at $m_9$ ($ab=10, cd=01$): its only <code>1</code>/<code>X</code> neighbors are $m_8$ ($X$) and $m_{13}$ ($1$), so the <em>only</em> PI covering $m_9$ is $\{8,9,12,13\} = ac'$! Meanwhile, $m_{12}$ and $m_{13}$ are also covered by $ac'$, $m_0$ lies in three PIs ($c'd', a'd', b'd'$), and $m_2$ lies in two PIs ($a'd', b'd'$).</p>
+                    </div>
+                    <div class="step"><strong>Step 3: Cover the remaining <code>1</code>s for minimal SOP.</strong> Taking EPI $ac'$ covers $\{9, 12, 13\}$, leaving $\{0, 2\}$ uncovered. Either quad $b'd'$ OR quad $a'd'$ covers both $0$ and $2$ in a single 2-literal term, giving <strong>two</strong> minimal SOPs!</div>
+                    <div class="step"><strong>Step 4: Find minimal POS by grouping the five <code>0</code>s $\{1, 3, 11, 14, 15\}$.</strong>
+                        <p>Cells $m_1$ and $m_3$ combine with don&#x27;t-cares $\{5, 7\}$ into the essential <code>0</code>-quad $\{1,3,5,7\} \implies (a + d')$ (forced by $m_1$).</p>
+                        <p>The remaining <code>0</code>s $\{11, 14, 15\}$ all combine with $m_{10}(X)$ into one <code>0</code>-quad $\{10,11,14,15\}$, because choosing $\{6,7,14,15\}$ would miss $m_{11}$:</p>
+                        $$\{10,11,14,15\} \implies (a' + c')$$
+                    </div>
+                    <div class="answer"><strong>Answer:</strong>
+                        <p>(i) Prime Implicants and (ii) Essential Prime Implicant:</p>
+                        $$\text{PIs} = \{ac',\; bc',\; c'd',\; a'd',\; b'd'\}$$
+                        $$\text{EPIs} = \{ac'\}$$
+                        <p>(iii) Two minimal SOPs:</p>
+                        $$g = ac' + b'd'$$
+                        $$g = ac' + a'd'$$
+                        <p>(iv) Unique minimal POS:</p>
+                        $$g = (a' + c')(a + d')$$
+                    </div>
+                    <span class="source-tag">KFUPM COE 202 Quiz 4 (Term 201) &bull; Official Key</span>
                 </div>
 
-                <div class="example" id="v5-ex-5">
-                    <div class="block-title">Example: SOP and POS of the Same Function</div>
-                    <div class="problem">For $F(A,B,C,D) = \sum m(0,1,2,5,8,9,10)$ find the minimal SOP and minimal POS.</div>
-                    <div class="step"><strong>Step 1: SOP groups of 1s.</strong> Quad $\{0,1,8,9\}$ is $B'C'$; corner quad $\{0,2,8,10\}$ is $B'D'$; cell 5 pairs with 1 as $A'C'D$.
-                    $$F = B'C' + B'D' + A'C'D$$</div>
-                    <div class="step"><strong>Step 2: POS groups of 0s.</strong> The 0s are 3, 4, 6, 7, 11, 12, 13, 14, 15. Quad $\{4,6,12,14\}$ ($B = 1, D = 0$) gives $(B' + D)$; quad $\{12,13,14,15\}$ gives $(A' + B')$; quad $\{3,7,11,15\}$ gives $(C' + D')$.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F_{POS} = (B' + D)(A' + B')(C' + D')$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
-                </div>
-
-                <div class="example" id="v5-ex-6">
-                    <div class="block-title">Example: No Essential Prime Implicants</div>
-                    <div class="problem">Simplify $F(A,B,C) = \sum m(1, 2, 3, 7)$.</div>
-                    <div class="step"><strong>Step 1: List the PIs.</strong> Pairs $\{1,3\} = A'C$, $\{2,3\} = A'B$, $\{3,7\} = BC$.</div>
-                    <div class="step"><strong>Step 2: Each 1 decides.</strong> Cell 1 is only in $A'C$, cell 2 only in $A'B$, cell 7 only in $BC$, so all three are essential.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F = A'C + A'B + BC$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                <div class="example" id="v5-ex-8">
+                    <div class="block-title">Example 8: SOP vs. POS Literal Cost Duel &amp; The Four-Corners Complement Identity</div>
+                    <div class="problem">(a) Derive both minimal SOP and minimal POS for $F_1$ below, and determine which costs fewer literals:
+                        $$F_1(A,B,C,D) = \sum m(0,1,2,5,8,9,10)$$
+                        (b) Simplify $F_2$ below and identify its compact XNOR gate equivalent:
+                        $$F_2(A,B,C,D) = \sum m(0,2,5,7,8,10,13,15)$$
+                    </div>
+                    <div class="step"><strong>Step 1: Minimal SOP of $F_1$.</strong> Wrap quad $\{0,1,8,9\} = B'C'$; four corners $\{0,2,8,10\} = B'D'$; leftover $m_5$ pairs only with $m_1$ into $\{1,5\} = A'C'D$. That gives <strong>7 literals</strong> (4 gates):
+                        $$F_{1,\text{SOP}} = B'C' + B'D' + A'C'D$$
+                    </div>
+                    <div class="step"><strong>Step 2: Minimal POS of $F_1$ from its nine <code>0</code>s $\{3,4,6,7,11,12,13,14,15\}$.</strong>
+                        <p>Bottom <code>0</code>-quad $\{4,6,12,14\}$ ($B=1, D=0$) gives $(B' + D)$; third-row <code>0</code>-quad $\{12,13,14,15\}$ ($A=1, B=1$) gives $(A' + B')$; and column-<code>11</code> <code>0</code>-quad $\{3,7,11,15\}$ ($C=1, D=1$) gives $(C' + D')$.</p>
+                        <p>All three are essential quads, totaling only <strong>6 literals</strong> (instead of 7 in SOP!), so POS is strictly cheaper in literals!</p>
+                    </div>
+                    <div class="step"><strong>Step 3: Solve $F_2$ using center and corner quads.</strong> Center square $\{5,7,13,15\}$ keeps $B=1, D=1 \implies BD$. The four corners $\{0,2,8,10\}$ keep $B=0, D=0 \implies B'D'$. Notice $BD + B'D'$ is the XNOR (equivalence) of $B$ and $D$!</div>
+                    <div class="answer"><strong>Answer:</strong>
+                        $$F_{1,\text{SOP}} = B'C' + B'D' + A'C'D \quad (7\text{ literals})$$
+                        $$F_{1,\text{POS}} = (B' + D)(A' + B')(C' + D') \quad (6\text{ literals &mdash; cheaper!})$$
+                        $$F_2 = BD + B'D' = (B \oplus D)'$$
+                    </div>
+                    <span class="source-tag">Practice Problem &bull; Major 1 Cost Comparison &amp; Four-Corners Style</span>
                 </div>
             </div>
         </div>
 
+        <!-- ONE-SCREEN SUMMARY -->
         <div class="section-card exam-five-box" id="v5-summary">
             <div class="card-header rule-header">
                 <span class="tag-pill tag-rule">One-Screen Summary</span>
@@ -381,11 +1080,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Label rows and columns in Gray order; edges and corners wrap around.</li>
-                    <li>Groups are power-of-two rectangles; make them as large as possible.</li>
-                    <li>Take every essential prime implicant first, then cover leftovers.</li>
-                    <li>Don't-cares are optional ones; use them only to enlarge groups.</li>
-                    <li>POS: group the zeros and write sum terms with inverted literal rules.</li>
+                    <li><strong>Gray Order &amp; Torus Wrap:</strong> Label both axes <code>00, 01, 11, 10</code> in stated variable order so edges and all four corners touch with 1-bit difference.</li>
+                    <li><strong>Three Grouping Rules:</strong> Every group must be a rectangle (Rule 1) of $2^k$ cells (Rule 2) not inside any larger valid rectangle (Rule 3), leaving $n - k$ literals.</li>
+                    <li><strong>PIs, EPIs &amp; Asterisk Test:</strong> Remember $\text{EPI} \subseteq \text{PI}$; mark every target <code>1</code> covered by only ONE PI (<code>*</code>), take all EPIs first, then cover leftovers with minimum extra PIs.</li>
+                    <li><strong>POS From <code>0</code>-Loops:</strong> Group <code>0</code>s maximally and either read $F'$ as SOP then apply DeMorgan, or write sum terms directly with $0 \to x$ and $1 \to x'$ (maps straight to NOR-NOR!).</li>
+                    <li><strong>Don&#x27;t-Cares Are Wildcards:</strong> Use <code>X</code>s only to enlarge real <code>1</code>-groups (SOP) or <code>0</code>-groups (POS); never circle pure-<code>X</code> loops and never let an <code>X</code> make a PI essential.</li>
                 </ol>
             </div>
         </div>
