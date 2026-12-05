@@ -1,19 +1,23 @@
 <section class="topic-page-unit topic-page" id="page-v11" style="display: none;">
     <header class="page-header">
         <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch11 &bull; FINAL</div>
-        <h1 class="page-title">Ch11. Sequential Circuits — Latches, FFs, Timing &amp; FSM Design</h1>
-        <p class="page-desc">Weeks 11–13 — SR/D Latches, Flip-Flops, Setup/Hold &amp; f_max, Analysis, Mealy/Moore &amp; State Reduction</p>
+        <h1 class="page-title">Ch11. Sequential Circuits &mdash; Latches, FFs, Timing &amp; FSM Design</h1>
+        <p class="page-desc">Weeks 11&ndash;13 &mdash; SR/D Latches, Master-Slave &amp; Edge-Triggered Flip-Flops, Timing &amp; f_max, Analysis, Mealy/Moore Design, State Reduction &amp; Serial FSMs</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
-                <button class="teleport-chip" onclick="teleportTo('v11-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v11-sec-1')">&sect;1 Latches &amp; Flip-Flops</button>
-                <button class="teleport-chip" onclick="teleportTo('v11-sec-2')">&sect;2 Timing &amp; f_max</button>
-                <button class="teleport-chip" onclick="teleportTo('v11-sec-3')">&sect;3 Analysis &amp; FSM Design</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-video')">Lecture Videos</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-1')">&sect;1 Memory &amp; Latches</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-2')">&sect;2 D Latch vs. D Flip-Flop</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-3')">&sect;3 D/JK/T &amp; Async Inputs</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-4')">&sect;4 Timing &amp; f_max</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-5')">&sect;5 Circuit Analysis</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-6')">&sect;6 FSM Design</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-sec-7')">&sect;7 Reduction &amp; Serial FSMs</button>
                 <button class="teleport-chip" onclick="teleportTo('v11-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v11-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v11-traps')">Exam Traps</button>
-                <button class="teleport-chip" onclick="teleportTo('v11-examples')">Worked Examples</button>
+                <button class="teleport-chip" onclick="teleportTo('v11-examples')">Exam Examples</button>
                 <button class="teleport-chip" onclick="teleportTo('v11-summary')">5 Exam Takeaways</button>
             </div>
         </div>
@@ -42,324 +46,908 @@
 
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Every circuit so far was combinational: same inputs, same outputs. A sequential circuit adds <em>memory</em>, so its output also depends on what happened before.</p>
-            <p>The memory element is the flip-flop. The design method reuses everything you know: once you write a <em>state table</em>, each flip-flop input is just another truth-table column for a K-map.</p>
+            <p>Every circuit from Chapters 2&ndash;10 was <strong>combinational</strong>: it had zero memory, so the same inputs right now always produced the exact same outputs. A <strong>sequential circuit</strong> adds memory elements so outputs depend on <em>both</em> the current inputs and what happened earlier.</p>
+            <p>Everything you already mastered still applies here! Once you build a <strong>state table</strong>, each memory input is just a combinational truth-table column that you simplify using the exact same Chapter 4 K-maps.</p>
         </div>
 
+        <!-- SECTION 1 -->
         <div class="section-card concept-card" id="v11-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. SR Latch, D Latch and the Edge-Triggered D Flip-Flop</h2>
+                <h2 class="card-title section-title">1. Why Memory Exists &amp; Building the SR Latch From Scratch</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> Two NOR gates feeding each other form a loop that can "hold" a 0 or a 1, like a light switch that stays where you left it. That loop is the SR latch: S sets it to 1, R resets it to 0, and with S = R = 0 it remembers.</p>
-                <p>A <em>D latch</em> adds an enable so it copies D only while the enable is high (transparent). A <em>D flip-flop</em> copies D only at the clock edge, which makes every flip-flop in a system update at the same instant.</p>
+                <p><strong>What is a "state"?</strong> Imagine pausing a loop in C: <code>while (i &lt; 10) { s = s + i; i++; }</code>. If you freeze the program at $i = 5$, knowing the values of $i$ and $s$ tells you <em>everything</em> about where the program stands.</p>
+                <p>In hardware, those stored bits are the circuit's <strong>present state</strong>. A combinational cloud reads the present state plus external inputs, computes external outputs, and prepares the <strong>next state</strong> to overwrite memory on command.</p>
+                <p><strong>Synchronous vs. Asynchronous.</strong> In an <em>asynchronous</em> circuit, memory can flip at any instant, which makes timing race-prone and hard to design. In a <strong>synchronous (clocked)</strong> sequential circuit, every memory element obeys one shared periodic <strong>clock signal</strong> ($Clk$) with period $T$ and frequency $f = 1/T$.</p>
+
+                <p><strong>How two ordinary gates remember 1 bit.</strong> Take two inverters and wire the output of each into the input of the other. If $Q = 1$, the second inverter outputs $Q' = 0$, which forces the first inverter to keep outputting $Q = 1$ forever.</p>
+                <p>That back-to-back inverter loop stores 1 bit, but it has no handle to change the value. To add control pins without breaking the loop, replace each inverter with a <strong>2-input NOR gate</strong>.</p>
+                <p>Recall how NOR behaves: if an input is $0$, then $(0 + A)' = A'$ (it acts just like an inverter!). If an input is $1$, then $(1 + A)' = 0$ (a $1$ immediately forces the NOR output to $0$ regardless of the other wire).</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 240" role="img" aria-label="Waveforms comparing a D latch and a rising-edge D flip-flop">
-                        <g font-size="12.5" fill="currentColor"><text x="10" y="45">Clk / En</text><text x="10" y="105">D</text><text x="10" y="160">Q latch</text><text x="10" y="215">Q flip-flop</text></g>
-                        <polyline points="90,55 140,55 140,30 220,30 220,55 300,55 300,30 380,30 380,55 460,55 460,30 540,30 540,55 600,55" fill="none" stroke="currentColor" stroke-width="2"/>
-                        <polyline points="90,115 120,115 120,90 250,90 250,115 330,115 330,90 480,90 480,115 600,115" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-                        <polyline points="90,170 140,170 140,145 300,145 300,170 330,170 330,145 480,145 480,170 600,170" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-                        <polyline points="90,225 140,225 140,200 300,200 300,225 460,225 460,200 600,200" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                        <g stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.2"><line x1="140" y1="20" x2="140" y2="235"/><line x1="300" y1="20" x2="300" y2="235"/><line x1="460" y1="20" x2="460" y2="235"/></g>
-                        <text x="470" y="20" font-size="11.5" fill="#ef4444">rising edges</text>
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Evolution from back-to-back inverters to NOR SR latch and active-low NAND SR-bar latch">
+                        <defs>
+                            <marker id="v11-arr-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- Panel 1: Inverters -->
+                        <rect x="8" y="10" width="176" height="230" rx="10" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+                        <text x="96" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1) Inverter Loop</text>
+                        <polygon points="62,62 62,98 96,80" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="101" cy="80" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <polygon points="122,142 122,178 88,160" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="83" cy="160" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <polyline points="106,80 144,80 144,160 122,160" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#v11-arr-s1)"/>
+                        <polyline points="78,160 40,160 40,80 62,80" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#v11-arr-s1)"/>
+                        <text x="148" y="72" font-size="12" font-weight="700" fill="#10b981">Q = 1</text>
+                        <text x="16" y="182" font-size="12" font-weight="700" fill="#f59e0b">Q' = 0</text>
+                        <text x="96" y="212" text-anchor="middle" font-size="11" fill="currentColor">Holds 1 bit forever,</text>
+                        <text x="96" y="227" text-anchor="middle" font-size="11" fill="currentColor">but no Set/Reset pin</text>
+
+                        <!-- Panel 2: NOR SR Latch -->
+                        <rect x="196" y="10" width="212" height="230" rx="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+                        <text x="302" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2) NOR SR Latch (Active-High)</text>
+                        <!-- Top NOR (R) -->
+                        <path d="M262,55 Q274,73 262,91 Q296,91 312,73 Q296,55 262,55 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="317" cy="73" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <!-- Bottom NOR (S) -->
+                        <path d="M262,145 Q274,163 262,181 Q296,181 312,163 Q296,145 262,145 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="317" cy="163" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <!-- Inputs R, S -->
+                        <line x1="218" y1="64" x2="265" y2="64" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="206" y="68" font-size="12" font-weight="700" fill="#ef4444">R</text>
+                        <line x1="218" y1="172" x2="265" y2="172" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="206" y="176" font-size="12" font-weight="700" fill="#10b981">S</text>
+                        <!-- Outputs Q, Q' and Cross-coupling -->
+                        <line x1="322" y1="73" x2="375" y2="73" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="380" y="77" font-size="12" font-weight="700" fill="currentColor">Q</text>
+                        <line x1="322" y1="163" x2="375" y2="163" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="380" y="167" font-size="12" font-weight="700" fill="currentColor">Q'</text>
+                        <polyline points="346,73 346,104 244,132 244,154 265,154" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+                        <polyline points="346,163 346,132 244,104 244,82 265,82" fill="none" stroke="#10b981" stroke-width="1.6"/>
+                        <circle cx="346" cy="73" r="2.8" fill="currentColor"/>
+                        <circle cx="346" cy="163" r="2.8" fill="currentColor"/>
+                        <text x="302" y="212" text-anchor="middle" font-size="11" fill="currentColor">1 forces output 0</text>
+                        <text x="302" y="227" text-anchor="middle" font-size="11" fill="currentColor">00 = Hold  |  11 = Forbidden</text>
+
+                        <!-- Panel 3: NAND S'-R' Latch -->
+                        <rect x="420" y="10" width="212" height="230" rx="10" fill="none" stroke="#10b981" stroke-width="1.5"/>
+                        <text x="526" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3) NAND S'-R' Latch (Active-Low)</text>
+                        <!-- Top NAND (S') -->
+                        <path d="M488,55 L512,55 A18,18 0 0 1 512,91 L488,91 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="535" cy="73" r="4.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <!-- Bottom NAND (R') -->
+                        <path d="M488,145 L512,145 A18,18 0 0 1 512,181 L488,181 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="535" cy="163" r="4.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <!-- Inputs S', R' -->
+                        <line x1="444" y1="64" x2="488" y2="64" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="428" y="68" font-size="12" font-weight="700" fill="#10b981">S'</text>
+                        <line x1="444" y1="172" x2="488" y2="172" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="428" y="176" font-size="12" font-weight="700" fill="#ef4444">R'</text>
+                        <!-- Outputs Q, Q' and Cross-coupling -->
+                        <line x1="540" y1="73" x2="596" y2="73" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="602" y="77" font-size="12" font-weight="700" fill="currentColor">Q</text>
+                        <line x1="540" y1="163" x2="596" y2="163" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="602" y="167" font-size="12" font-weight="700" fill="currentColor">Q'</text>
+                        <polyline points="566,73 566,104 466,132 466,154 488,154" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+                        <polyline points="566,163 566,132 466,104 466,82 488,82" fill="none" stroke="#10b981" stroke-width="1.6"/>
+                        <circle cx="566" cy="73" r="2.8" fill="currentColor"/>
+                        <circle cx="566" cy="163" r="2.8" fill="currentColor"/>
+                        <text x="526" y="212" text-anchor="middle" font-size="11" fill="currentColor">0 forces output 1</text>
+                        <text x="526" y="227" text-anchor="middle" font-size="11" fill="currentColor">11 = Hold  |  00 = Forbidden</text>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Latch: follows D whenever enable is high</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Flip-flop: samples D only at rising edges</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Active-high NOR latch (R on Q side, S on Q' side)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Active-low NAND latch (S' on Q side, R' on Q' side)</span>
                     </div>
-                    <p class="svg-caption">The latch is transparent during the whole high phase, while the flip-flop changes only at the instant of each rising clock edge.</p>
+                    <p class="svg-caption">Cross-coupling turns two inverters into a 1-bit memory loop, while NOR and NAND latches add Set and Reset pins with opposite active levels.</p>
                 </div>
 
-                <div class="formula-box">
-                    <div class="block-title">Characteristic Equations</div>
-                    $$\text{SR latch: } Q^{+} = S + R'Q \;(SR = 0 \text{ required})$$
-                    $$\text{D flip-flop: } Q^{+} = D$$
-                    $$\text{JK: } Q^{+} = JQ' + K'Q, \quad \text{T: } Q^{+} = T \oplus Q$$
-                    <p>$Q^{+}$ means "Q just after the next clock edge". Asynchronous (direct) clear and preset inputs override the clock and act immediately.</p>
-                    <span class="source-tag">Syllabus Week 11 &bull; Lectures L30–L31 (Latches &amp; flip-flops)</span>
-                </div>
-
-                <div class="example" id="v11-ex-1">
-                    <div class="block-title">Example: Trace an SR Latch</div>
-                    <div class="problem">A NOR SR latch starts with Q = 0. Apply SR = 10, then 00, then 01, then 00. What is Q after each step?</div>
-                    <div class="step"><strong>Step 1: SR = 10 sets.</strong> Q becomes 1.</div>
-                    <div class="step"><strong>Step 2: SR = 00 holds.</strong> Q stays 1, because $Q^{+} = S + R'Q = 0 + 1 \cdot 1 = 1$.</div>
-                    <div class="step"><strong>Step 3: SR = 01 resets.</strong> Q becomes 0.</div>
-                    <div class="step"><strong>Step 4: SR = 00 holds again.</strong> Q stays 0.</div>
-                    <div class="answer"><strong>Answer:</strong> Q = 1, 1, 0, 0. (SR = 11 is forbidden: both outputs would be forced to 0.)</div>
-                    <span class="source-tag">Syllabus Week 11 &bull; Lecture L30</span>
-                </div>
+                <p><strong>Tracing the NOR SR Latch bit by bit.</strong> Watch carefully where $R$ and $S$ sit: $R$ feeds the top NOR whose output is $Q$, while $S$ feeds the bottom NOR whose output is $Q'$.</p>
+                <div class="step"><strong>Case 1: Set ($S = 1, R = 0$).</strong> Because $S = 1$ enters the bottom NOR, $Q' = (1 + Q)' = 0$ immediately. That $0$ wraps around to the top NOR, which now sees $(R=0, Q'=0)$ and outputs $Q = (0 + 0)' = 1$.</div>
+                <div class="step"><strong>Case 2: Hold ($S = 0, R = 0$) after Set.</strong> Both external inputs drop to $0$, which is silent for NOR. Top NOR outputs $(0 + Q')' = Q = 1$, and bottom NOR outputs $(0 + Q)' = Q' = 0$, so the bit stays locked.</div>
+                <div class="step"><strong>Case 3: Reset ($S = 0, R = 1$).</strong> Because $R = 1$ enters the top NOR, $Q = (1 + Q')' = 0$ immediately. That $0$ feeds the bottom NOR, which sees $(0 + 0)' = 1$, giving $Q' = 1$. Returning to $S = R = 0$ now holds $Q = 0, Q' = 1$.</div>
+                <div class="step"><strong>Case 4: Forbidden ($S = 1, R = 1$).</strong> Both NOR gates see a $1$, so both force $Q = 0$ and $Q' = 0$ at the same time! That breaks the rule that $Q'$ must be the complement of $Q$.</div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: Edges Stop Signals Racing Around Loops</div>
-                    <p>In a system, flip-flop outputs feed logic that feeds flip-flop inputs. With latches, a change could race all the way around the loop while the enable is still high; an edge-triggered flip-flop samples once and then ignores its input until the next edge.</p>
+                    <div class="block-title">Why It Works: What Breaks When S = R = 1 Returns to 00?</div>
+                    <p>Suppose both $Q$ and $Q'$ are stuck at $0$ under $S = R = 1$, and you drop both $S$ and $R$ to $0$ simultaneously. Now both NOR gates see $(0, 0)$ and try to jump to $1$ at the exact same instant.</p>
+                    <p>Once both outputs jump to $1$, both NOR gates see a $1$ fed back and drop back to $0$, creating an unstable oscillation or an unpredictable race depending on which gate is a picosecond faster. Never allow $S = R = 1$.</p>
+                </div>
+
+                <p><strong>The NAND $\bar{S}\bar{R}$ Latch (Active-Low).</strong> Build the same loop with NAND gates instead of NOR gates. Remember NAND's rule: $0$ forces output $1$, while $1$ lets the other input invert ($1 \cdot A' = A'$).</p>
+                <p>Because $0$ is now the active trigger, we put bubbles or bars on the inputs and call them $\bar{S}$ and $\bar{R}$ (or $S'$ and $R'$). Notice the pin swap too: $\bar{S}$ feeds the $Q$ gate, because $\bar{S} = 0$ immediately forces $Q = 1$!</p>
+
+                <div class="coe-w-scroll">
+                    <table class="coe-widget-table">
+                        <thead>
+                            <tr><th colspan="4">NOR $SR$ Latch (Active-High)</th><th colspan="4">NAND $\bar{S}\bar{R}$ Latch (Active-Low)</th></tr>
+                            <tr><th>$S$</th><th>$R$</th><th>$Q^+$</th><th>Action</th><th>$\bar{S}$</th><th>$\bar{R}$</th><th>$Q^+$</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>0</td><td>$Q$</td><td>Hold (No Change)</td><td>1</td><td>1</td><td>$Q$</td><td>Hold (No Change)</td></tr>
+                            <tr><td>1</td><td>0</td><td>1</td><td>Set ($Q=1, Q'=0$)</td><td>0</td><td>1</td><td>1</td><td>Set ($Q=1, Q'=0$)</td></tr>
+                            <tr><td>0</td><td>1</td><td>0</td><td>Reset ($Q=0, Q'=1$)</td><td>1</td><td>0</td><td>0</td><td>Reset ($Q=0, Q'=1$)</td></tr>
+                            <tr><td>1</td><td>1</td><td>0 ($Q'=0$)</td><td>Forbidden!</td><td>0</td><td>0</td><td>1 ($Q'=1$)</td><td>Forbidden!</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Adding an Enable Input ($C$) &mdash; The Gated SR Latch.</strong> Place two steering NAND gates in front of a NAND $\bar{S}\bar{R}$ latch: top steering NAND computes $\bar{S} = (S \cdot C)'$, bottom computes $\bar{R} = (R \cdot C)'$.</p>
+                <p>When $C = 0$, both steering NANDs output $1$, so $(\bar{S}, \bar{R}) = (1, 1)$ and the latch freezes in Hold mode regardless of $S$ and $R$. When $C = 1$, $\bar{S} = S'$ and $\bar{R} = R'$, so active-high $S$ and $R$ command Set ($10$), Reset ($01$), or Hold ($00$).</p>
+
+                <div class="example" id="v11-ex-1">
+                    <div class="block-title">Example 1: Trace Both a NOR $SR$ Latch and a NAND $\bar{S}\bar{R}$ Latch</div>
+                    <div class="problem">A NOR $SR$ latch starts at $Q = 0, Q' = 1$. Apply $(S,R) = 10, 00, 01, 00, 11$. Then trace a NAND $\bar{S}\bar{R}$ latch starting at $Q = 1, Q' = 0$ with $(\bar{S},\bar{R}) = 10, 11, 01, 00$.</div>
+                    <div class="step"><strong>Step 1: NOR latch $(S,R) = 10 \to 00 \to 01 \to 00$.</strong> With $10$, $S=1$ sets $Q=1, Q'=0$. With $00$, both inputs are $0$ so $Q$ holds $1$. With $01$, $R=1$ resets $Q=0, Q'=1$. With $00$, $Q$ holds $0$.</div>
+                    <div class="step"><strong>Step 2: NOR latch $(S,R) = 11$.</strong> Both NOR gates see a $1$, forcing $Q = 0$ and $Q' = 0$ simultaneously (invalid!).</div>
+                    <div class="step"><strong>Step 3: NAND latch $(\bar{S},\bar{R}) = 10$ (start $Q=1, Q'=0$).</strong> Here $\bar{R}=0$ is active! Bottom NAND outputs $Q' = 1$, and top NAND sees $(\bar{S}=1, Q'=1)$ to give $Q = 0$.</div>
+                    <div class="step"><strong>Step 4: NAND latch $11 \to 01 \to 00$.</strong> With $11$, both inputs are inactive $1$s so $Q$ holds $0$. With $01$, $\bar{S}=0$ sets $Q=1, Q'=0$. With $00$, both NANDs force $Q = 1$ and $Q' = 1$ (invalid!).</div>
+                    <div class="answer"><strong>Answer:</strong> NOR $Q = 1, 1, 0, 0, \text{invalid}$. NAND $Q = 0, 0, 1, \text{invalid}$.</div>
+                    <span class="source-tag">Syllabus Week 11 &bull; Lecture L30 (SR &amp; S'-R' Latches)</span>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 1</div>
-                    <p>For a JK flip-flop with $J = K = 1$, what happens at the clock edge?</p>
+                    <p>A NAND $\bar{S}\bar{R}$ latch currently stores $Q = 0, Q' = 1$ with $\bar{S} = \bar{R} = 1$. You then set $\bar{S} = 0, \bar{R} = 1$. What are $(Q, Q')$?</p>
                     <div class="options">
-                        <div>(A) Q holds</div>
-                        <div>(B) Q resets to 0</div>
-                        <div>(C) Q sets to 1</div>
-                        <div>(D) Q toggles</div>
+                        <div>(A) $(0, 1)$ &mdash; stays reset</div>
+                        <div>(B) $(1, 0)$ &mdash; sets to 1</div>
+                        <div>(C) $(1, 1)$ &mdash; forbidden</div>
+                        <div>(D) $(0, 0)$ &mdash; forbidden</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (D).</strong> $Q^{+} = 1 \cdot Q' + 0 \cdot Q = Q'$, so the output toggles.</p>
+                            <p><strong>Answer: (B).</strong> For a NAND $\bar{S}\bar{R}$ latch, $0$ is the active level. Setting $\bar{S}=0$ immediately forces $Q = 1$, and then bottom NAND sees $(\bar{R}=1, Q=1)$ to output $Q' = 0$.</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 2 -->
         <div class="section-card concept-card" id="v11-sec-2">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
-                <h2 class="card-title section-title">2. Setup, Hold, Propagation Delay and Maximum Clock Frequency</h2>
+                <h2 class="card-title section-title">2. The D Latch, the Transparency Trap &amp; Edge-Triggered D Flip-Flops</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> A flip-flop is like a camera: D must hold still a little <em>before</em> the shutter (setup time) and a little <em>after</em> it (hold time), or the photo blurs. After the edge, Q needs its own propagation delay to show the new value.</p>
-                <p>In one clock period a signal must leave one flip-flop, travel through the logic, and arrive at the next flip-flop early enough to meet setup. That sets the shortest safe period.</p>
+                <p><strong>Eliminating the forbidden state with one wire.</strong> Look back at the gated SR latch: to Set you apply $(S,R) = (1,0)$, and to Reset you apply $(0,1)$. In both valid commands, $R$ is simply $S'$.</p>
+                <p>If we feed a single input $D$ to $S$ and its inverted copy $D'$ to $R$, then $S$ and $R$ can <em>never</em> both be $1$ at the same time! That creates the <strong>Gated D Latch</strong>: when $C = 0$ it holds $Q$; when $C = 1$ it is <strong>transparent</strong> and copies $Q = D$ continuously.</p>
+
+                <p><strong>Dr. Al-Suwaiyan's Transparency Trap.</strong> Suppose you build a 1-bit toggle loop using a gated D latch: feed $Q$ through an XOR gate with $X = 1$ back into $D$, so $D = Q \oplus 1 = Q'$.</p>
+                <p>While the clock is high ($C = 1$), suppose $Q = 0$. Immediately $D$ becomes $1$, passes straight through the open latch so $Q = 1$, which makes $D = 0$, which flips $Q$ back to $0$ over and over during the whole high pulse!</p>
+                <p>When $C$ drops to $0$, the final value of $Q$ depends on the exact width of the clock pulse and gate delays. Because of that race uncertainty, <strong>level-sensitive latches must NOT be used as state elements in clocked sequential circuits</strong>.</p>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Master-Slave Sampling Captures Only One Instant</div>
+                    <p>To prevent a signal from racing all the way around a feedback loop while $C=1$, you need an airlock with two doors that never open at the same time. One latch opens while $C=0$ to accept $D$, and the second latch opens only when $C$ jumps to $1$ while the first door slams shut.</p>
+                </div>
+
+                <p><strong>Building an Edge-Triggered D Flip-Flop (Master-Slave).</strong> Connect two gated D latches in series: the <strong>Master</strong> receives external $D$ and outputs $Q_M$, and the <strong>Slave</strong> receives $Q_M$ and outputs the external $Q$.</p>
+                <div class="step"><strong>Phase 1 ($C = 0$).</strong> An inverter drives the Master with $C' = 1$, so the Master is open and copies external $D$ into $Q_M$. Meanwhile the Slave sees $C = 0$, so its door is locked and external $Q$ stays frozen.</div>
+                <div class="step"><strong>Transition ($C: 0 \to 1$, Rising Edge).</strong> The instant $C$ rises from $0$ to $1$, $C'$ drops to $0$ and freezes $Q_M$ at the exact value $D$ held at that edge. At the same instant, $C = 1$ opens the Slave, copying the frozen $Q_M$ out to $Q$.</div>
+                <div class="step"><strong>Phase 2 ($C = 1$).</strong> Now $D$ can wobble all it wants, and the closed Master ignores it. Moving the clock inverter from Master to Slave flips the active edge to a <strong>negative (falling) edge-triggered D flip-flop</strong>!</div>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 220" role="img" aria-label="Timing budget of one clock period: flip-flop delay, logic delay and setup time">
-                        <defs><marker id="v11-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-                        <polyline points="40,70 80,70 80,30 250,30 250,70 420,70 420,30 590,30 590,70" fill="none" stroke="currentColor" stroke-width="2"/>
-                        <g stroke="#ef4444" stroke-dasharray="4 4"><line x1="80" y1="20" x2="80" y2="200"/><line x1="420" y1="20" x2="420" y2="200"/></g>
-                        <rect x="80" y="100" width="90" height="34" rx="5" fill="#3b82f6"/>
-                        <rect x="170" y="100" width="170" height="34" rx="5" fill="#f59e0b"/>
-                        <rect x="340" y="100" width="80" height="34" rx="5" fill="#10b981"/>
-                        <g font-size="12" fill="#ffffff" font-weight="700"><text x="90" y="122">t pFF = 3</text><text x="190" y="122">t comb = 5</text><text x="346" y="122">t setup = 2</text></g>
-                        <line x1="82" y1="165" x2="418" y2="165" stroke="currentColor" stroke-width="1.5" marker-start="url(#v11-arr1)" marker-end="url(#v11-arr1)"/>
-                        <text x="250" y="185" text-anchor="middle" font-size="13" fill="currentColor">minimum period = 3 + 5 + 2 = 10 ns, so f max = 100 MHz</text>
-                        <g font-size="12" fill="currentColor"><text x="60" y="15">edge 1</text><text x="400" y="15">edge 2</text></g>
+                    <svg viewBox="0 0 640 315" role="img" aria-label="Master-Slave D flip-flop block diagram and waveforms comparing D latch, rising-edge D flip-flop, and falling-edge D flip-flop">
+                        <defs>
+                            <marker id="v11-arr-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- Top half: Master-Slave Schematic -->
+                        <text x="14" y="20" font-size="12.5" font-weight="700" fill="currentColor">A) Master-Slave Positive-Edge D Flip-Flop (Two D Latches)</text>
+                        <rect x="110" y="34" width="120" height="62" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="170" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#f59e0b">Master D Latch</text>
+                        <text x="122" y="54" font-size="11" fill="currentColor">D</text>
+                        <text x="122" y="84" font-size="11" fill="currentColor">C</text>
+                        <text x="218" y="54" text-anchor="end" font-size="11" fill="currentColor">Q</text>
+
+                        <rect x="310" y="34" width="120" height="62" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <text x="370" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#10b981">Slave D Latch</text>
+                        <text x="322" y="54" font-size="11" fill="currentColor">D</text>
+                        <text x="322" y="84" font-size="11" fill="currentColor">C</text>
+                        <text x="418" y="54" text-anchor="end" font-size="11" fill="currentColor">Q</text>
+
+                        <line x1="56" y1="50" x2="108" y2="50" stroke="#3b82f6" stroke-width="2" marker-end="url(#v11-arr-s2)"/>
+                        <text x="38" y="54" font-size="12" font-weight="700" fill="#3b82f6">D</text>
+                        <line x1="230" y1="50" x2="308" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#v11-arr-s2)"/>
+                        <text x="269" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Q_M</text>
+                        <line x1="430" y1="50" x2="478" y2="50" stroke="#10b981" stroke-width="2" marker-end="url(#v11-arr-s2)"/>
+                        <text x="488" y="54" font-size="12" font-weight="700" fill="#10b981">Q</text>
+
+                        <!-- Clock + Inverter -->
+                        <line x1="56" y1="112" x2="292" y2="112" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="22" y="116" font-size="12" font-weight="700" fill="currentColor">Clk</text>
+                        <polyline points="292,112 292,80 308,80" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="84" cy="112" r="2.8" fill="currentColor"/>
+                        <line x1="84" y1="112" x2="84" y2="92" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="75,92 93,92 84,78" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+                        <circle cx="96" cy="80" r="4" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+                        <line x1="100" y1="80" x2="110" y2="80" stroke="currentColor" stroke-width="1.8"/>
+
+                        <!-- Annotation box -->
+                        <rect x="506" y="34" width="124" height="72" rx="6" fill="none" stroke="currentColor" stroke-width="1"/>
+                        <text x="568" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f59e0b">C=0: Master open</text>
+                        <text x="568" y="67" text-anchor="middle" font-size="10.5" fill="currentColor">Slave frozen</text>
+                        <text x="568" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10b981">C: 0 to 1 edge:</text>
+                        <text x="568" y="100" text-anchor="middle" font-size="10.5" fill="currentColor">Master locks, Q=Q_M</text>
+
+                        <!-- Divider -->
+                        <line x1="12" y1="130" x2="628" y2="130" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+
+                        <!-- Bottom half: Waveforms -->
+                        <text x="14" y="148" font-size="12.5" font-weight="700" fill="currentColor">B) Same Input D: Latch vs Rising-Edge FF vs Falling-Edge FF</text>
+                        <g font-size="11.5" font-weight="700" fill="currentColor">
+                            <text x="14" y="182">Clk</text>
+                            <text x="14" y="216" fill="#3b82f6">D</text>
+                            <text x="14" y="250" fill="#f59e0b">Q latch</text>
+                            <text x="14" y="282" fill="#10b981">Q pos-FF</text>
+                            <text x="14" y="308" fill="#8b5cf6">Q neg-FF</text>
+                        </g>
+                        <!-- Clock: rising at 140, 300, 460; falling at 220, 380, 540 -->
+                        <polyline points="80,186 140,186 140,162 220,162 220,186 300,186 300,162 380,162 380,186 460,186 460,162 540,162 540,186 610,186" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <!-- D: high [110..180], high [340..560] -->
+                        <polyline points="80,220 110,220 110,196 180,196 180,220 340,220 340,196 560,196 560,220 610,220" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <!-- Q latch: copies during [140..220] (high until 180, low after), [300..380] (low until 340, high from 340), [460..540] (high) -->
+                        <polyline points="80,254 140,254 140,232 180,232 180,254 340,254 340,232 610,232" fill="none" stroke="#f59e0b" stroke-width="2.3"/>
+                        <!-- Q pos-FF: samples at 140 (D=1 -> 1), 300 (D=0 -> 0), 460 (D=1 -> 1) -->
+                        <polyline points="80,285 144,285 144,265 304,265 304,285 464,285 464,265 610,265" fill="none" stroke="#10b981" stroke-width="2.3"/>
+                        <!-- Q neg-FF: samples at 220 (D=0 -> 0), 380 (D=1 -> 1), 540 (D=1 -> 1) -->
+                        <polyline points="80,310 384,310 384,292 610,292" fill="none" stroke="#8b5cf6" stroke-width="2.3"/>
+                        <!-- Dashed edges -->
+                        <g stroke="#ef4444" stroke-dasharray="3 3" stroke-width="1">
+                            <line x1="140" y1="156" x2="140" y2="290"/>
+                            <line x1="300" y1="156" x2="300" y2="290"/>
+                            <line x1="460" y1="156" x2="460" y2="290"/>
+                        </g>
+                        <g stroke="#8b5cf6" stroke-dasharray="3 3" stroke-width="1">
+                            <line x1="220" y1="156" x2="220" y2="314"/>
+                            <line x1="380" y1="156" x2="380" y2="314"/>
+                            <line x1="540" y1="156" x2="540" y2="314"/>
+                        </g>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Clock-to-Q delay</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Worst combinational path</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Setup time of the next flip-flop</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Gated D latch: follows D mid-pulse</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Positive-edge FF: samples at rising edges only</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#8b5cf6"></span>Negative-edge FF: samples at falling edges only</span>
                     </div>
-                    <p class="svg-caption">Everything that happens between two clock edges must fit inside one period.</p>
+                    <p class="svg-caption">Notice how the latch drops mid-pulse when D falls inside the first high clock, while the positive-edge flip-flop ignores mid-pulse changes until the next rising edge.</p>
                 </div>
 
-                <div class="formula-box">
-                    <div class="block-title">Clock Timing Constraints</div>
-                    $$T_{\min} = t_{pFF,\max} + t_{comb,\max} + t_{setup}$$
-                    $$f_{\max} = \frac{1}{T_{\min}}$$
-                    $$\text{hold check: } t_{pFF,\min} + t_{comb,\min} \ge t_{hold}$$
-                    <span class="source-tag">Syllabus Week 12 &bull; Lecture L31 (Setup, hold &amp; f_max)</span>
-                </div>
+                <p><strong>Spotting a Latch vs. a Flip-Flop in Schematics.</strong> On exams, the <strong>clock symbol</strong> tells you everything. A plain line labeled <code>C</code> means a level-sensitive <strong>latch</strong>; a little triangle (<code>&gt;</code>) means a <strong>positive-edge flip-flop</strong>; a bubble plus triangle (<code>o&gt;</code>) means a <strong>negative-edge flip-flop</strong>.</p>
 
                 <div class="example" id="v11-ex-2">
-                    <div class="block-title">Example: Find the Maximum Clock Frequency</div>
-                    <div class="problem">Flip-flops have $t_{pFF} = 3$ ns, $t_{setup} = 2$ ns and $t_{hold} = 1$ ns. The worst flip-flop-to-flip-flop logic path is 5 ns and the shortest is 1 ns. Find $f_{\max}$ and check hold.</div>
-                    <div class="step"><strong>Step 1: Add the period budget.</strong>
-                    $$T_{\min} = 3 + 5 + 2 = 10 \text{ ns}$$</div>
-                    <div class="step"><strong>Step 2: Invert to get frequency.</strong>
-                    $$f_{\max} = \frac{1}{10 \text{ ns}} = 100 \text{ MHz}$$</div>
-                    <div class="step"><strong>Step 3: Hold check uses the FASTEST path.</strong> $3 + 1 = 4 \text{ ns} \ge 1 \text{ ns}$, so hold is satisfied.</div>
-                    <div class="answer"><strong>Answer:</strong> $$f_{\max} = 100 \text{ MHz, hold OK}$$</div>
-                    <span class="source-tag">Practice problem (Final exam timing style)</span>
-                </div>
-
-                <div class="why">
-                    <div class="block-title">Why It Works: Setup Uses the Slowest Path, Hold the Fastest</div>
-                    <p>Setup asks "did the new data arrive in time for the next edge?" The slowest path is the danger. Hold asks "did the new data arrive so fast that it disturbed the flip-flop that was still capturing the old value?" The fastest path is the danger there.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-card concept-card" id="v11-sec-3">
-            <div class="card-header concept-header">
-                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
-                <h2 class="card-title section-title">3. Analysis, Mealy vs. Moore and the Design Procedure</h2>
-            </div>
-            <div class="body-text lesson">
-                <p><strong>Intuition.</strong> A finite state machine (FSM) is a flowchart with memory: circles are states and arrows are "on this input, go there". In a <strong>Moore</strong> machine the output belongs to the state (written inside the circle); in a <strong>Mealy</strong> machine it belongs to the arrow (written as input/output).</p>
-                <p>Mealy machines often need fewer states and react in the same clock cycle; Moore outputs are steadier because they only change at clock edges.</p>
-
-                <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 230" role="img" aria-label="Mealy and Moore state diagrams for detecting two consecutive ones">
-                        <defs><marker id="v11-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-                        <text x="150" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Mealy (2 states)</text>
-                        <text x="470" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Moore (3 states)</text>
-                        <g fill="none" stroke="#3b82f6" stroke-width="2.2"><circle cx="80" cy="120" r="30"/><circle cx="220" cy="120" r="30"/></g>
-                        <g fill="none" stroke="#10b981" stroke-width="2.2"><circle cx="360" cy="120" r="28"/><circle cx="470" cy="120" r="28"/><circle cx="580" cy="120" r="28"/></g>
-                        <g fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M105 105 Q150 80 195 105" marker-end="url(#v11-arr2)"/><path d="M195 135 Q150 160 105 135" marker-end="url(#v11-arr2)"/>
-                            <path d="M240 98 q40 -20 20 30" marker-end="url(#v11-arr2)"/><path d="M60 98 q-40 -20 -20 30" marker-end="url(#v11-arr2)"/>
-                            <path d="M386 112 L440 112" marker-end="url(#v11-arr2)"/><path d="M496 112 L550 112" marker-end="url(#v11-arr2)"/>
-                            <path d="M598 98 q40 -20 10 40" marker-end="url(#v11-arr2)"/>
-                            <path d="M455 144 Q410 175 375 146" marker-end="url(#v11-arr2)"/><path d="M565 146 Q470 215 372 148" marker-end="url(#v11-arr2)"/><path d="M342 100 q-40 -20 -20 35" marker-end="url(#v11-arr2)"/>
-                        </g>
-                        <g font-size="12" fill="currentColor" text-anchor="middle">
-                            <text x="80" y="124">S0</text><text x="220" y="124">S1</text>
-                            <text x="150" y="80">1/0</text><text x="150" y="172">0/0</text><text x="280" y="92">1/1</text><text x="22" y="92">0/0</text>
-                            <text x="360" y="118">S0</text><text x="360" y="132" font-size="10.5">z=0</text><text x="470" y="118">S1</text><text x="470" y="132" font-size="10.5">z=0</text><text x="580" y="118">S2</text><text x="580" y="132" font-size="10.5">z=1</text>
-                            <text x="413" y="104">1</text><text x="523" y="104">1</text><text x="630" y="92">1</text><text x="415" y="178">0</text><text x="470" y="205">0</text><text x="322" y="92">0</text>
-                        </g>
-                    </svg>
-                    <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Mealy: output on arrows (input/output)</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Moore: output inside each state</span>
-                    </div>
-                    <p class="svg-caption">The same "two ones in a row" detector needs two states as a Mealy machine and three as a Moore machine.</p>
-                </div>
-
-                <div class="formula-box">
-                    <div class="block-title">Procedures: Analysis and Design</div>
-                    <p><strong>Analysis:</strong> write the flip-flop input equations and output equation from the circuit, then compute next state and output for every (state, input) row, and draw the diagram.</p>
-                    <p><strong>Design:</strong> draw the state diagram from the words, reduce equivalent states, assign binary codes, build the state table, derive flip-flop inputs (for D flip-flops, $D = Q^{+}$) and outputs with K-maps, then draw the circuit.</p>
-                    <span class="source-tag">Syllabus Week 13 &bull; Lectures L32–L34 (Analysis, Mealy/Moore, design)</span>
-                </div>
-
-                <div class="example" id="v11-ex-3">
-                    <div class="block-title">Example: Design the Moore "11" Detector With D Flip-Flops</div>
-                    <div class="problem">Input x, output z = 1 when the last two inputs were both 1 (overlapping allowed). Use the 3-state Moore diagram above with codes S0 = 00, S1 = 01, S2 = 10.</div>
-                    <div class="step"><strong>Step 1: State table.</strong> From any state, x = 0 goes to S0. With x = 1: S0 goes to S1, S1 goes to S2, S2 stays in S2. Code 11 is unused (don't-care).</div>
-                    <div class="step"><strong>Step 2: Next-state bit $Q_1^{+}$.</strong> It is 1 when x = 1 and the present state is S1 or S2.
-                    $$D_1 = x\,(Q_1 + Q_0)$$</div>
-                    <div class="step"><strong>Step 3: Next-state bit $Q_0^{+}$.</strong> It is 1 only for S0 with x = 1.
-                    $$D_0 = x\,Q_1' Q_0'$$</div>
-                    <div class="step"><strong>Step 4: Output depends on state only.</strong> z = 1 only in S2 (code 10), and code 11 is unused.
-                    $$z = Q_1$$</div>
-                    <div class="answer"><strong>Answer:</strong> $$D_1 = x(Q_1 + Q_0), \quad D_0 = xQ_1'Q_0', \quad z = Q_1$$</div>
-                    <span class="source-tag">Practice problem (Final exam FSM style)</span>
-                </div>
-
-                <div class="why">
-                    <div class="block-title">Why It Works: For a D Flip-Flop, D Is the Next State</div>
-                    <p>Because $Q^{+} = D$, the column "next state" in the state table <em>is</em> the column "what to feed D". That is why D flip-flops make design easiest: no excitation table is needed.</p>
+                    <div class="block-title">Example 2: Waveform Trace &mdash; D Latch vs. Positive-Edge FF vs. Negative-Edge FF</div>
+                    <div class="problem">All three devices start with $Q = 0$. The clock is high on intervals $[1,2], [3,4], [5,6]$. Input $D$ is $1$ on $[0.6, 1.5]$ and on $[3.5, 5.7]$, and $0$ everywhere else. Find $Q$ at $t = 1.8, 3.8, 5.2$ for each device.</div>
+                    <div class="step"><strong>Step 1: Gated D Latch (transparent whenever $C=1$).</strong> On $[1, 1.5]$, $C=1$ and $D=1$ so $Q=1$. At $t=1.5$, $D$ drops to $0$ while $C$ is still $1$, so at $t=1.8$ the latch outputs $Q=0$. On $[3.5, 4]$, $C=1$ and $D=1$, so $Q=1$ at $t=3.8$ and stays $1$ at $t=5.2$.</div>
+                    <div class="step"><strong>Step 2: Positive-Edge D Flip-Flop (samples ONLY at $t = 1, 3, 5$).</strong> At $t=1$, $D=1 \implies Q=1$, and it ignores the drop at $1.5$, so at $t=1.8$, $Q=1$. At $t=3$, $D=0 \implies Q=0$, ignoring the rise at $3.5$, so at $t=3.8$, $Q=0$. At $t=5$, $D=1 \implies Q=1$ at $t=5.2$.</div>
+                    <div class="step"><strong>Step 3: Negative-Edge D Flip-Flop (samples ONLY at $t = 2, 4, 6$).</strong> At $t=1.8$, no falling edge has happened yet, so $Q=0$. At $t=2$, $D=0 \implies Q=0$, so at $t=3.8$, $Q=0$. At $t=4$, $D=1 \implies Q=1$ at $t=5.2$.</div>
+                    <div class="answer"><strong>Answer:</strong> At $(1.8, 3.8, 5.2)$: D Latch $= (0, 1, 1)$; Pos-Edge FF $= (1, 0, 1)$; Neg-Edge FF $= (0, 0, 1)$.</div>
+                    <span class="source-tag">Syllabus Week 11 &bull; Lectures L30&ndash;L31 (Waveform trace)</span>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 2</div>
-                    <p>In a Mealy machine, the output depends on:</p>
+                    <p>In a positive-edge Master-Slave D flip-flop (Master enabled by $C'$, Slave by $C$), $C$ is currently $0$ and $D$ rises from $0$ to $1$. What happens immediately?</p>
                     <div class="options">
-                        <div>(A) the present state only</div>
-                        <div>(B) the present state and the present input</div>
-                        <div>(C) the clock only</div>
-                        <div>(D) the next state only</div>
+                        <div>(A) Both $Q_M$ and external $Q$ jump to $1$</div>
+                        <div>(B) Master $Q_M$ updates to $1$, while $Q$ stays frozen</div>
+                        <div>(C) External $Q$ jumps to $1$, while $Q_M$ stays $0$</div>
+                        <div>(D) Neither $Q_M$ nor $Q$ can change when $C=0$</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (B).</strong> That is why Mealy outputs are written on transitions as input/output.</p>
+                            <p><strong>Answer: (B).</strong> When $C = 0$, $C' = 1$, so the Master is open ($Q_M$ tracks $D$ to $1$) while the Slave has $C = 0$ and locks external $Q$ until the rising clock edge arrives.</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 3 -->
+        <div class="section-card concept-card" id="v11-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Flip-Flop Types (D, JK, T), Excitation Tables &amp; Direct Set/Clear</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Three standard flip-flops.</strong> While modern synchronous designs use <strong>D flip-flops</strong> almost everywhere because $Q^+ = D$ is effortless, exams and older counters also use <strong>JK</strong> and <strong>T</strong> flip-flops.</p>
+                <p>Here $Q$ means the stored value <em>right before</em> the clock edge, and $Q^+$ (or $Q(t+1)$) means the value <em>just after</em> the active clock edge.</p>
+
+                <div class="formula-box">
+                    <div class="block-title">Characteristic Equations ($Q^+$ in Terms of Inputs and $Q$)</div>
+                    $$\text{D Flip-Flop: } Q^{+} = D$$
+                    $$\text{JK Flip-Flop: } Q^{+} = J Q' + K' Q$$
+                    $$\text{T Flip-Flop: } Q^{+} = T \oplus Q = T Q' + T' Q$$
+                    <p>Notice how the <strong>JK flip-flop</strong> fixes the SR latch's forbidden $11$ input: plugging $J=1, K=1$ into $JQ' + K'Q$ gives $Q^+ = 1\cdot Q' + 0\cdot Q = Q'$ (clean toggle!).</p>
+                    <span class="source-tag">Syllabus Weeks 11&ndash;12 &bull; Lectures L30&ndash;L31</span>
+                </div>
+
+                <p><strong>Characteristic Table vs. Excitation Table.</strong> A <em>characteristic table</em> answers the Analysis question: "Given my inputs and present $Q$, what will $Q^+$ be?" An <strong>excitation table</strong> flips that around for Design: "Given present $Q$ and desired $Q^+$, what inputs must I apply?"</p>
+                <p>Never memorize the JK excitation table blindly &mdash; derive each row in three seconds by listing <em>both</em> JK actions that achieve that transition:</p>
+                <div class="step"><strong>Row $0 \to 0$:</strong> To stay at $0$, you can Hold ($JK = 00$) <em>or</em> Reset ($JK = 01$). $J$ is $0$ in both and $K$ can be either $0$ or $1$, giving $JK = 0X$.</div>
+                <div class="step"><strong>Row $0 \to 1$:</strong> To rise from $0$ to $1$, you can Set ($JK = 10$) <em>or</em> Toggle ($JK = 11$). $J$ is $1$ in both and $K$ can be anything, giving $JK = 1X$.</div>
+                <div class="step"><strong>Row $1 \to 0$:</strong> To fall from $1$ to $0$, you can Reset ($JK = 01$) <em>or</em> Toggle ($JK = 11$). $K$ is $1$ in both and $J$ can be anything, giving $JK = X1$.</div>
+                <div class="step"><strong>Row $1 \to 1$:</strong> To stay at $1$, you can Hold ($JK = 00$) <em>or</em> Set ($JK = 10$). $K$ is $0$ in both and $J$ can be anything, giving $JK = X0$.</div>
+
+                <div class="coe-w-scroll">
+                    <table class="coe-widget-table">
+                        <thead>
+                            <tr><th>Transition $Q \to Q^+$</th><th>$D$</th><th>$J$</th><th>$K$</th><th>$T$</th><th>Meaning</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$0 \to 0$</td><td>0</td><td>0</td><td>$X$</td><td>0</td><td>Stay 0 (Hold / Reset)</td></tr>
+                            <tr><td>$0 \to 1$</td><td>1</td><td>1</td><td>$X$</td><td>1</td><td>Flip to 1 (Set / Toggle)</td></tr>
+                            <tr><td>$1 \to 0$</td><td>0</td><td>$X$</td><td>1</td><td>1</td><td>Flip to 0 (Reset / Toggle)</td></tr>
+                            <tr><td>$1 \to 1$</td><td>1</td><td>$X$</td><td>0</td><td>0</td><td>Stay 1 (Hold / Set)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Don't-Cares Make JK Hardware Compact</div>
+                    <p>Because two different $(J, K)$ pairs produce each transition, every row of the JK excitation table contains a don't-care $X$. When you fill K-maps for $J$ and $K$, half the map can turn into $X$'s that create huge groups and fewer gates!</p>
+                </div>
+
+                <p><strong>Asynchronous (Direct) Preset &amp; Clear vs. Synchronous Reset (L31).</strong> When a chip powers up, flip-flops hold random garbage. Every real sequential circuit needs a way to force a known starting state.</p>
+                <p>Pins labeled $\overline{\text{CLR}}$ (Direct Clear) or $\overline{\text{PRE}}$ (Direct Preset) with <strong>bubbles</strong> are <strong>asynchronous and active-low</strong>. When $\overline{\text{CLR}} = 0$, $Q$ is forced to $0$ <em>immediately</em>, overriding both $D$ and the clock edge!</p>
+                <p>When both $\overline{\text{PRE}} = 1$ and $\overline{\text{CLR}} = 1$, normal clocked operation resumes. By contrast, a <strong>synchronous reset</strong> enters through logic gates into $D$ (such as $D_{\text{in}} = \text{Reset}' \cdot D$) and therefore waits until the next active clock edge.</p>
+
+                <div class="example" id="v11-ex-3">
+                    <div class="block-title">Example 3: JK/T Excitation &amp; Asynchronous Clear/Preset Trace</div>
+                    <div class="problem">(a) Find the required $(J, K)$ and $T$ inputs to step a flip-flop through $Q: 0 \to 1 \to 1 \to 0 \to 0$. (b) A positive-edge D flip-flop has active-low $\overline{\text{CLR}}$ and starts at $Q = 1$. Suppose $D = 1$ the entire time, while $\overline{\text{CLR}}$ pulses $1 \to 0 \to 1$ strictly <em>between</em> rising clock edges. What happens to $Q$?</div>
+                    <div class="step"><strong>Step 1: Look up each transition for JK.</strong> For $0 \to 1$: $JK = 1X$. For $1 \to 1$: $JK = X0$. For $1 \to 0$: $JK = X1$. For $0 \to 0$: $JK = 0X$.</div>
+                    <div class="step"><strong>Step 2: Look up each transition for T.</strong> $T = 1$ whenever $Q$ changes ($0 \to 1$ and $1 \to 0$), and $T = 0$ whenever $Q$ stays the same ($1 \to 1$ and $0 \to 0$), giving $T = 1, 0, 1, 0$.</div>
+                    <div class="step"><strong>Step 3: Trace asynchronous $\overline{\text{CLR}}$.</strong> The instant $\overline{\text{CLR}}$ drops to $0$, it overrides the clock and $D = 1$, forcing $Q$ immediately down to $0$!</div>
+                    <div class="step"><strong>Step 4: Return to normal clocked mode.</strong> Once $\overline{\text{CLR}}$ rises back to $1$, $Q$ stays $0$ until the <em>next rising clock edge</em> arrives, at which point it finally samples $D = 1$ and returns to $Q = 1$.</div>
+                    <div class="answer"><strong>Answer:</strong> (a) $JK = 1X, X0, X1, 0X$; $T = 1, 0, 1, 0$. (b) $Q$ clears to $0$ immediately during $\overline{\text{CLR}} = 0$ and reloads $1$ at the next rising clock edge.</div>
+                    <span class="source-tag">Syllabus Weeks 11&ndash;12 &bull; Lecture L31 (Excitation &amp; Direct Clear)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-card concept-card" id="v11-sec-4">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;4</span>
+                <h2 class="card-title section-title">4. Flip-Flop Timing: Setup, Hold, Delays &amp; Maximum Frequency $f_{\max}$</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>The camera shutter analogy.</strong> Think of an edge-triggered flip-flop as taking a snapshot of $D$ at the clock edge. If the subject moves right before or right after the shutter clicks, the photo blurs!</p>
+                <p>Three datasheet numbers control safe clocking:</p>
+                <div class="step"><strong>1. Setup time ($t_{\text{setup}}$):</strong> Minimum time <em>before</em> the clock edge that $D$ must already be steady ($0$ or $1$, no switching).</div>
+                <div class="step"><strong>2. Hold time ($t_{\text{hold}}$):</strong> Minimum time <em>after</em> the clock edge that $D$ must stay unchanged while the Master finishes locking the door.</div>
+                <div class="step"><strong>3. Clock-to-Q propagation delay ($t_{pFF}$ or $t_{c-q}$):</strong> Time after the clock edge until the flip-flop output $Q$ settles to its new bit. Datasheets often quote $t_{pFF,\max}$ (worst-case slow) and $t_{pFF,\min}$ (best-case fast).</div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 255" role="img" aria-label="Setup and hold forbidden window around a rising clock edge and the slowest-path T_min budget">
+                        <defs>
+                            <marker id="v11-arr-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- Top panel: Setup/Hold around one edge -->
+                        <text x="14" y="18" font-size="12" font-weight="700" fill="currentColor">A) Sampling Window Around Rising Clock Edge</text>
+                        <rect x="200" y="26" width="105" height="90" rx="6" fill="#ef4444" opacity="0.16" stroke="#ef4444" stroke-dasharray="4 3"/>
+                        <polyline points="80,68 255,68 255,34 450,34 450,68 580,68" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <line x1="255" y1="22" x2="255" y2="120" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <text x="20" y="64" font-size="11.5" font-weight="700" fill="currentColor">Clk</text>
+                        <text x="20" y="102" font-size="11.5" font-weight="700" fill="#3b82f6">D</text>
+                        <polyline points="80,108 170,108 182,86 320,86 332,108 580,108" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <line x1="200" y1="76" x2="253" y2="76" stroke="#ef4444" stroke-width="1.5" marker-start="url(#v11-arr-s3)" marker-end="url(#v11-arr-s3)"/>
+                        <line x1="257" y1="76" x2="305" y2="76" stroke="#f59e0b" stroke-width="1.5" marker-start="url(#v11-arr-s3)" marker-end="url(#v11-arr-s3)"/>
+                        <text x="226" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">t_setup</text>
+                        <text x="281" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f59e0b">t_hold</text>
+                        <text x="255" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">D steady</text>
+                        <text x="488" y="92" text-anchor="middle" font-size="11" fill="currentColor">Q updates t_pFF after edge</text>
+
+                        <!-- Divider -->
+                        <line x1="12" y1="134" x2="628" y2="134" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+
+                        <!-- Bottom panel: Period Budget -->
+                        <text x="14" y="153" font-size="12" font-weight="700" fill="currentColor">B) One Clock Period Budget: FF1 -&gt; Combinational Logic -&gt; FF2</text>
+                        <line x1="80" y1="164" x2="80" y2="236" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.3"/>
+                        <line x1="500" y1="164" x2="500" y2="236" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.3"/>
+                        <text x="80" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Edge 1</text>
+                        <text x="500" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Edge 2</text>
+                        <rect x="80" y="172" width="110" height="32" rx="5" fill="#3b82f6"/>
+                        <rect x="190" y="172" width="220" height="32" rx="5" fill="#f59e0b"/>
+                        <rect x="410" y="172" width="90" height="32" rx="5" fill="#10b981"/>
+                        <g font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">
+                            <text x="135" y="192">t_pFF,max</text>
+                            <text x="300" y="192">t_comb,max (slowest path)</text>
+                            <text x="455" y="192">t_setup</text>
+                        </g>
+                        <line x1="82" y1="224" x2="498" y2="224" stroke="currentColor" stroke-width="1.6" marker-start="url(#v11-arr-s3)" marker-end="url(#v11-arr-s3)"/>
+                        <text x="290" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">T_min = t_pFF,max + t_comb,max + t_setup   =&gt;   f_max = 1 / T_min</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Clock-to-Q delay</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Slowest combinational path</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Next flip-flop setup margin</span>
+                    </div>
+                    <p class="svg-caption">Every nanosecond of flip-flop delay, worst combinational gate delay, and setup margin must fit inside one clock period.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Setup ($f_{\max}$) vs. Hold Check Equations</div>
+                    $$T_{\min} = t_{pFF,\max} + t_{\text{comb,max}} + t_{\text{setup}}$$
+                    $$f_{\max} = \frac{1}{T_{\min}}$$
+                    $$t_{pFF,\min} + t_{\text{comb,min}} \ge t_{\text{hold}}$$
+                    <p>Always convert nanoseconds to seconds ($1\text{ ns} = 10^{-9}\text{ s}$): since $1\text{ ns}^{-1} = 1000\text{ MHz}$, dividing $1000$ by $T_{\min}$ in nanoseconds gives $f_{\max}$ directly in $\text{MHz}$.</p>
+                    <span class="source-tag">Syllabus Week 12 &bull; Lecture L31 (Setup, Hold &amp; f_max)</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Why $t_{\text{hold}}$ Never Enters $f_{\max}$</div>
+                    <p>Setup checks whether new data from Edge 1 arrives in time for <em>Edge 2</em>, so the <strong>slowest</strong> path is the enemy and slowing the clock (bigger $T$) helps. Hold checks whether new data launched at Edge 1 races forward so fast that it destroys old data while FF2 is still locking <em>Edge 1</em>.</p>
+                    <p>Because both launch and capture happen on the <strong>same clock edge</strong>, changing the clock period $T$ never affects the hold check! Only adding delay on the fastest path can fix a hold violation.</p>
+                </div>
+
+                <div class="example" id="v11-ex-4">
+                    <div class="block-title">Example 4: Multi-Path Timing Budget, $f_{\max}$ &amp; Hold-Violation Check</div>
+                    <div class="problem">All flip-flops have $t_{pFF,\max} = 3\text{ ns}$, $t_{pFF,\min} = 1\text{ ns}$, $t_{\text{setup}} = 2\text{ ns}$, and $t_{\text{hold}} = 2.5\text{ ns}$. Between two flip-flops, Path 1 has two gates totaling $5\text{ ns}$ max ($2\text{ ns}$ min), while Path 2 is a fast wire with $1\text{ ns}$ max ($0.5\text{ ns}$ min). Find $T_{\min}$, $f_{\max}$, and check whether hold is satisfied.</div>
+                    <div class="step"><strong>Step 1: Find the critical (slowest) combinational path.</strong> Path 1 is slower ($5\text{ ns} &gt; 1\text{ ns}$), so $t_{\text{comb,max}} = 5\text{ ns}$.</div>
+                    <div class="step"><strong>Step 2: Compute $T_{\min}$ and $f_{\max}$.</strong>
+                    $$T_{\min} = 3 + 5 + 2 = 10\text{ ns}$$
+                    $$f_{\max} = \frac{1}{10 \times 10^{-9}\text{ s}} = 100\text{ MHz}$$</div>
+                    <div class="step"><strong>Step 3: Check hold using the FASTEST path.</strong> Path 2 is fastest ($t_{\text{comb,min}} = 0.5\text{ ns}$). Add $t_{pFF,\min} + t_{\text{comb,min}}$:
+                    $$1 + 0.5 = 1.5\text{ ns} &lt; t_{\text{hold}} = 2.5\text{ ns}$$</div>
+                    <div class="step"><strong>Step 4: Diagnose the failure.</strong> Hold is <strong>violated by $1.0\text{ ns}$</strong>! Lowering the clock frequency will NOT fix this; you must add at least $1.0\text{ ns}$ of buffer delay onto Path 2.</div>
+                    <div class="answer"><strong>Answer:</strong> $T_{\min} = 10\text{ ns}$, $f_{\max} = 100\text{ MHz}$, and Hold FAILS ($1.5\text{ ns} &lt; 2.5\text{ ns}$).</div>
+                    <span class="source-tag">Syllabus Week 12 &bull; Lecture L31 &amp; Final Exam Timing Style</span>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 3</div>
+                    <p>A circuit has $t_{pFF,\max} = 2\text{ ns}$, $t_{\text{comb,max}} = 6\text{ ns}$, $t_{\text{setup}} = 2\text{ ns}$, and $t_{\text{hold}} = 1.5\text{ ns}$. What is $f_{\max}$?</p>
+                    <div class="options">
+                        <div>(A) $87.0\text{ MHz}$</div>
+                        <div>(B) $100\text{ MHz}$</div>
+                        <div>(C) $125\text{ MHz}$</div>
+                        <div>(D) $285.7\text{ MHz}$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> Adding the slow path gives $T_{\min} = 2 + 6 + 2 = 10\text{ ns}$, so $f_{\max} = 1000 / 10 = 100\text{ MHz}$. Never include $t_{\text{hold}}$ in $T_{\min}$!</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-card concept-card" id="v11-sec-5">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;5</span>
+                <h2 class="card-title section-title">5. Sequential Circuit Analysis: Circuit &rarr; Equations &rarr; Tables &rarr; State Diagram</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>What "Analysis" means.</strong> Someone hands you a completed schematic with flip-flops and gates and asks: "What does this circuit actually do?" Dr. Al-Suwaiyan solves every analysis problem with the same calm 5-step pipeline:</p>
+                <div class="step"><strong>Step 1 (Next-State / FF Input Equations):</strong> Label each flip-flop ($A, B$, or $Q$) and trace back from its input pin to write Boolean equations ($D_A, D_B$, or $J_A, K_A$, or $T_A$). For D flip-flops, $A^+ = D_A$ immediately; for JK or T, plug into the characteristic equation ($Q^+ = JQ' + K'Q$ or $Q^+ = T \oplus Q$).</div>
+                <div class="step"><strong>Step 2 (Output Equation &amp; Instant Mealy/Moore Test):</strong> Write the Boolean formula for external output $Y$ (or $Z$). Look right at the simplified formula: if it uses <em>only state bits</em> (like $Z = A'B$), it is a <strong>Moore machine</strong>; if any external input $X$ feeds the output gate (like $Y = X \oplus Q$), it is a <strong>Mealy machine</strong>!</div>
+                <div class="step"><strong>Step 3 (1D State Table):</strong> List all binary combinations of $(\text{Present State}, \text{Input})$ in counting order, then fill in Next State and Output row by row.</div>
+                <div class="step"><strong>Step 3.5 (2D State Table &mdash; Dr. Suwaiyan's Bridge):</strong> Put Present State down the rows and split Next State and Output into two columns for $X = 0$ and $X = 1$. If $Y(X=0)$ equals $Y(X=1)$ in every single row, the machine is Moore; if they differ in even one row, it is Mealy!</div>
+                <div class="step"><strong>Step 4 (State Diagram):</strong> Draw one circle per state. For <strong>Moore</strong>, write <code>State / Output</code> inside each circle and put <code>Input</code> on arrows. For <strong>Mealy</strong>, put <code>State</code> inside circles and write <code>Input / Output</code> on arrows. Don't forget the <code>Reset</code> arrow if a starting state is specified!</div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Hardware difference between Moore and Mealy sequential circuits">
+                        <defs>
+                            <marker id="v11-arr-s4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- External Input X -->
+                        <text x="18" y="78" font-size="12.5" font-weight="700" fill="#3b82f6">Input X</text>
+                        <line x1="68" y1="74" x2="118" y2="74" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#v11-arr-s4)"/>
+
+                        <!-- Next-state logic -->
+                        <rect x="122" y="42" width="128" height="74" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <text x="186" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Next-State</text>
+                        <text x="186" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Combinational Logic</text>
+
+                        <!-- Flip-flops -->
+                        <line x1="250" y1="78" x2="294" y2="78" stroke="currentColor" stroke-width="2" marker-end="url(#v11-arr-s4)"/>
+                        <text x="272" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">D</text>
+                        <rect x="298" y="42" width="96" height="74" rx="9" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <text x="346" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#10b981">Flip-Flops</text>
+                        <text x="346" y="89" text-anchor="middle" font-size="11" fill="currentColor">(Memory Q)</text>
+                        <!-- Clock pin -->
+                        <polyline points="346,138 346,116" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="340,116 352,116 346,107" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <text x="362" y="136" font-size="11" font-weight="700" fill="currentColor">Shared Clk</text>
+
+                        <!-- Present state feedback -->
+                        <line x1="394" y1="78" x2="466" y2="78" stroke="#10b981" stroke-width="2.2" marker-end="url(#v11-arr-s4)"/>
+                        <circle cx="424" cy="78" r="3" fill="#10b981"/>
+                        <polyline points="424,78 424,158 94,158 94,96 118,96" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#v11-arr-s4)"/>
+                        <text x="260" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Present State Q feeds both Next-State Logic &amp; Output Logic</text>
+
+                        <!-- Output logic -->
+                        <rect x="470" y="42" width="114" height="74" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <text x="527" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Output</text>
+                        <text x="527" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Logic</text>
+                        <line x1="584" y1="78" x2="616" y2="78" stroke="currentColor" stroke-width="2.2" marker-end="url(#v11-arr-s4)"/>
+                        <text x="626" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Y</text>
+
+                        <!-- Mealy bypass wire -->
+                        <circle cx="90" cy="74" r="3" fill="#3b82f6"/>
+                        <polyline points="90,74 90,22 527,22 527,40" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#v11-arr-s4)"/>
+                        <text x="310" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">Dashed wire present =&gt; MEALY (Y = f(Q, X))  |  No X wire =&gt; MOORE (Y = f(Q))</text>
+
+                        <!-- Summary callout -->
+                        <rect x="18" y="176" width="604" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+                        <text x="320" y="195" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Waveform rule: Moore Y changes ONLY at active clock edges (when Q updates)</text>
+                        <text x="320" y="211" text-anchor="middle" font-size="11.5" fill="currentColor">Mealy Y changes BOTH at clock edges AND mid-cycle whenever X switches</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Moore path: output sees only stable Present State Q</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Mealy bypass: external input X reaches Output Logic directly</span>
+                    </div>
+                    <p class="svg-caption">To tell Mealy from Moore on an exam schematic, look straight at the output gate and check whether external input X is wired into it.</p>
+                </div>
+
+                <div class="example" id="v11-ex-5">
+                    <div class="block-title">Example 5: Final T211 Q5-1 &mdash; Complete Sequential Circuit Analysis</div>
+                    <div class="problem">A positive-edge sequential circuit has two D flip-flops $A$ (MSB) and $B$ (LSB), input $X$, and output $Z$ wired as: $D_A = X' + (A \oplus B)$, $Z = A'B$, and $D_B = Z + X B'$. Classify the circuit (Mealy or Moore), build both the 1D and 2D state tables, and verify all transitions.</div>
+                    <div class="step"><strong>Step 1 &amp; 2: Equations &amp; Machine Type.</strong> Since both flip-flops are D-type, $A^+ = D_A = X' + (A \oplus B)$ and $B^+ = D_B = A'B + X B'$. Because $Z = A'B$ depends <em>only</em> on present state $(A,B)$ and has zero $X$ term, this is a <strong>Moore machine</strong>!</div>
+                    <div class="step"><strong>Step 3: Fill the 1D State Table row by row.</strong> Note $A^+ = 1$ whenever $X=0$ (since $X'=1$); when $X=1$, $A^+ = A \oplus B$. Also $Z=1$ only when $AB = 01$, and $B^+ = 1$ whenever $Z=1$ or $(X=1 \text{ and } B=0)$.
+                    <div class="coe-w-scroll">
+                        <table class="coe-widget-table">
+                            <thead>
+                                <tr><th>$A$</th><th>$B$</th><th>$X$</th><th>$A^+ (D_A)$</th><th>$B^+ (D_B)$</th><th>$Z$</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                                <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                                <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                                <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                                <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                                <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+                                <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+                                <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                            </tbody>
+                        </table>
+                    </div></div>
+                    <div class="step"><strong>Step 4: Fold into the 2D State Table.</strong> Split $X=0$ and $X=1$ side by side:
+                    <div class="coe-w-scroll">
+                        <table class="coe-widget-table">
+                            <thead>
+                                <tr><th>Present $AB$</th><th>Next $(X=0)$</th><th>Next $(X=1)$</th><th>Output $Z$</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>00</td><td>10</td><td>01</td><td>0</td></tr>
+                                <tr><td>01</td><td>11</td><td>11</td><td>1</td></tr>
+                                <tr><td>10</td><td>10</td><td>11</td><td>0</td></tr>
+                                <tr><td>11</td><td>10</td><td>00</td><td>0</td></tr>
+                            </tbody>
+                        </table>
+                    </div></div>
+                    <div class="answer"><strong>Answer:</strong> Moore machine with 4 states: $00/0$, $01/1$, $10/0$, $11/0$. Transitions $(X=0, X=1)$: $00 \to (10, 01)$, $01 \to (11, 11)$, $10 \to (10, 11)$, $11 \to (10, 00)$.</div>
+                    <span class="source-tag">KFUPM Final T211 Q5-1 &bull; Video 49 (Prob Session 3 Pt.2)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="section-card concept-card" id="v11-sec-6">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;6</span>
+                <h2 class="card-title section-title">6. Sequential Circuit Design: Sequence Detectors (Mealy vs. Moore)</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Design is analysis in reverse.</strong> Starting from a word description, follow Dr. Al-Suwaiyan's 6-step procedure without skipping a link:</p>
+                <div class="step"><strong>1. Clarify the spec:</strong> Mealy or Moore? Overlapping allowed or non-overlapping? What does Reset initialize?</div>
+                <div class="step"><strong>2. Symbolic State Diagram:</strong> Start with initial state $S_i$, build the "success spine" for the target bits, then route every failing input arrow using the <em>longest matching suffix</em> still useful.</div>
+                <div class="step"><strong>3. State Reduction (if needed):</strong> Merge equivalent states so no redundant flip-flops are wasted.</div>
+                <div class="step"><strong>4. Binary State Assignment:</strong> $k$ states require $m = \lceil \log_2 k \rceil$ flip-flops. Assign codes (usually $S_i = 00\dots 0$) and mark leftover codes as unused.</div>
+                <div class="step"><strong>5. 2D State Table &rarr; Excitation &rarr; K-Maps:</strong> Write $Q^+$ columns (for D-FFs, $D = Q^+$; for JK/T, look up excitation pairs) and simplify with K-maps.</div>
+                <div class="step"><strong>6. Draw Logic Schematic:</strong> Connect all flip-flops to the <strong>same shared clock</strong> and wire the <strong>Reset</strong> signal to Clear (for $0$) or Preset (for $1$) matching $S_i$'s binary code!</div>
+
+                <p><strong>Overlapping vs. Non-Overlapping Bit Streams.</strong> Suppose the target sequence is <code>101</code> and the input stream is <code>1 0 1 0 1</code>.</p>
+                <p>With <strong>overlap allowed</strong>, the trailing <code>1</code> at bit 3 finishes the first <code>101</code> AND simultaneously serves as the first bit of the second <code>101</code> at bit 5 (two detections!). Without overlap, bit 3 consumes and erases all progress, so bit 4 must restart from scratch (only one detection).</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 640 290" role="img" aria-label="Mealy three-state and Moore four-state overlapping 101 sequence detector state diagrams">
+                        <defs>
+                            <marker id="v11-arr-s5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- MEALY TOP HALF -->
+                        <text x="16" y="20" font-size="12.5" font-weight="700" fill="#3b82f6">Mealy Overlapping 101 Detector (3 States = n)  &mdash;  label on arrows: x / Y</text>
+                        <!-- States -->
+                        <circle cx="115" cy="76" r="22" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <circle cx="275" cy="76" r="22" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <circle cx="435" cy="76" r="22" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <g font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">
+                            <text x="115" y="80">S_i</text>
+                            <text x="275" y="80">S_1</text>
+                            <text x="435" y="80">S_10</text>
+                        </g>
+                        <!-- Reset -->
+                        <line x1="44" y1="76" x2="91" y2="76" stroke="currentColor" stroke-width="1.8" marker-end="url(#v11-arr-s5)"/>
+                        <text x="56" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Reset</text>
+                        <!-- Forward transitions -->
+                        <path d="M137,70 Q195,45 253,70" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="195" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1 / 0</text>
+                        <path d="M297,70 Q355,45 413,70" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="355" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0 / 0</text>
+                        <!-- Overlap detection S_10 -> S_1 (1/1) -->
+                        <path d="M413,84 Q355,112 297,84" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#v11-arr-s5)"/>
+                        <text x="355" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">1 / 1</text>
+                        <!-- S_10 -> S_i (0/0) -->
+                        <path d="M425,97 Q275,144 125,97" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="275" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0 / 0</text>
+                        <!-- Self-loops -->
+                        <path d="M103,56 C95,28 135,28 127,56" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="115" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0 / 0</text>
+                        <path d="M263,56 C255,28 295,28 287,56" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="275" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1 / 0</text>
+                        <!-- Note box right -->
+                        <rect x="480" y="42" width="146" height="62" rx="8" fill="none" stroke="#3b82f6" stroke-width="1.1"/>
+                        <text x="553" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10b981">If NO overlap:</text>
+                        <text x="553" y="77" text-anchor="middle" font-size="10.5" fill="currentColor">1/1 arrow goes back</text>
+                        <text x="553" y="92" text-anchor="middle" font-size="10.5" fill="currentColor">to S_i instead of S_1</text>
+
+                        <!-- Divider -->
+                        <line x1="12" y1="145" x2="628" y2="145" stroke="currentColor" stroke-width="0.9" opacity="0.35"/>
+
+                        <!-- MOORE BOTTOM HALF -->
+                        <text x="16" y="164" font-size="12.5" font-weight="700" fill="#10b981">Moore Overlapping 101 Detector (4 States = n + 1)  &mdash;  output Z inside circle</text>
+                        <circle cx="110" cy="222" r="24" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <circle cx="245" cy="222" r="24" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <circle cx="380" cy="222" r="24" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <circle cx="520" cy="222" r="24" fill="#10b981"/>
+                        <g font-size="11.5" font-weight="700" text-anchor="middle">
+                            <text x="110" y="219" fill="currentColor">S_i</text><text x="110" y="233" font-size="10.5" fill="currentColor">Z=0</text>
+                            <text x="245" y="219" fill="currentColor">S_1</text><text x="245" y="233" font-size="10.5" fill="currentColor">Z=0</text>
+                            <text x="380" y="219" fill="currentColor">S_10</text><text x="380" y="233" font-size="10.5" fill="currentColor">Z=0</text>
+                            <text x="520" y="219" fill="#ffffff">S_101</text><text x="520" y="233" font-size="10.5" fill="#ffffff">Z=1</text>
+                        </g>
+                        <!-- Reset -->
+                        <line x1="38" y1="222" x2="84" y2="222" stroke="currentColor" stroke-width="1.8" marker-end="url(#v11-arr-s5)"/>
+                        <text x="50" y="214" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Reset</text>
+                        <!-- Forward -->
+                        <line x1="134" y1="222" x2="219" y2="222" stroke="currentColor" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="177" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1</text>
+                        <line x1="269" y1="222" x2="354" y2="222" stroke="currentColor" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="312" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0</text>
+                        <line x1="404" y1="222" x2="494" y2="222" stroke="currentColor" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="449" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1</text>
+                        <!-- Self loops -->
+                        <path d="M98,200 C90,173 130,173 122,200" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="110" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0</text>
+                        <path d="M233,200 C225,173 265,173 257,200" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="245" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">1</text>
+                        <!-- Back arcs -->
+                        <path d="M366,242 Q245,280 124,242" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="245" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0</text>
+                        <path d="M503,240 Q450,268 397,240" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#v11-arr-s5)"/>
+                        <text x="450" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">0</text>
+                        <path d="M505,202 Q382,155 259,202" fill="none" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#v11-arr-s5)"/>
+                        <text x="382" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">1</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Mealy: 3 states, input slash output on arrows</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Moore: 4 states, output lives inside accepting state</span>
+                    </div>
+                    <p class="svg-caption">Detecting a 3-bit sequence with overlap takes 3 states as a Mealy machine and 4 states as a Moore machine.</p>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: $n$ vs. $n + 1$ States, Glitches, and One-Cycle Latency</div>
+                    <p>To detect an $n$-bit sequence, a <strong>Mealy</strong> machine needs only <strong>$n$ states</strong> because it reports detection right on the $n$-th arrow. A <strong>Moore</strong> machine needs an extra accepting state (<strong>$n + 1$ states</strong>) so $Z=1$ can live safely inside a state.</p>
+                    <p>Wait: there is a trade-off! Because Mealy reacts immediately to input $X$, a brief noise spike on $X$ before the clock edge can cause a <strong>false glitch</strong> on $Y$, whereas Moore outputs change cleanly only after the clock edge &mdash; one cycle later.</p>
+                </div>
+
+                <div class="example" id="v11-ex-6">
+                    <div class="block-title">Example 6: Full Design &mdash; Overlapping Mealy <code>101</code> Detector With D Flip-Flops</div>
+                    <div class="problem">Implement the 3-state overlapping Mealy <code>101</code> detector from Lecture L32&ndash;L33 using D flip-flops. Assign $S_i = 00$, $S_1 = 01$, $S_{10} = 10$, and force unused code $11$ to reset safely back to $00$ on both inputs. Then compare how using don't-cares ($X$) simplifies the gates!</div>
+                    <div class="step"><strong>Step 1: Build the 2D State Table from the Mealy diagram.</strong>
+                    <div class="coe-w-scroll">
+                        <table class="coe-widget-table">
+                            <thead>
+                                <tr><th>State</th><th>Code $AB$</th><th>Next $(x=0)$</th><th>Next $(x=1)$</th><th>$Y (x=0)$</th><th>$Y (x=1)$</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$S_i$</td><td>00</td><td>00</td><td>01</td><td>0</td><td>0</td></tr>
+                                <tr><td>$S_1$</td><td>01</td><td>10</td><td>01</td><td>0</td><td>0</td></tr>
+                                <tr><td>$S_{10}$</td><td>10</td><td>00</td><td>01</td><td>0</td><td>1</td></tr>
+                                <tr><td>Unused</td><td>11</td><td>00 (or $X$)</td><td>00 (or $X$)</td><td>0 (or $X$)</td><td>0 (or $X$)</td></tr>
+                            </tbody>
+                        </table>
+                    </div></div>
+                    <div class="step"><strong>Step 2: 3-Variable K-Maps with safe recovery ($11 \to 00$).</strong> Watch out for Gray order $AB \in \{00, 01, 11, 10\}$!
+                    <p>For $Y$: only minterm $m_5$ ($AB=10, x=1$) is $1$, so $Y = A B' x$. For $A^+$: only minterm $m_2$ ($AB=01, x=0$) is $1$, so $A^+ = A' B x'$. For $B^+$: minterms $m_1, m_3, m_5$ are $1$, grouping $(m_1, m_3)$ and $(m_1, m_5)$ gives:</p>
+                    $$D_A = A' B x'$$
+                    $$D_B = A' x + B' x = (A' + B')x$$
+                    $$Y = A B' x$$</div>
+                    <div class="step"><strong>Step 3: Compare with Don't-Cares ($X$) on row $11$.</strong> Putting $X$ in $m_6, m_7$ lets you pair $m_2$ with $m_6$ ($D_A = B x'$), pair $m_5$ with $m_7$ ($Y = A x$), and cover the entire $x=1$ column ($D_B = x$)!</div>
+                    <div class="step"><strong>Step 4: Self-correction check &amp; Reset.</strong> Under the simpler don't-care gates ($D_A = B x'$, $D_B = x$), if power-up lands in unused $AB = 11$, then $x=0$ moves to $10$ ($S_{10}$) and $x=1$ moves to $01$ ($S_1$) &mdash; it escapes immediately! Wire shared <code>Clk</code> to both FFs and wire <code>Reset</code> to active-low $\overline{\text{CLR}}$ so $AB$ resets to $S_i = 00$.</div>
+                    <div class="answer"><strong>Answer:</strong> Safe-forced: $D_A = A'Bx'$, $D_B = (A'+B')x$, $Y = AB'x$. With $X$ don't-cares (verified self-correcting!): $D_A = Bx'$, $D_B = x$, $Y = Ax$.</div>
+                    <span class="source-tag">Syllabus Week 13 &bull; Lectures L32&ndash;L33</span>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 4</div>
+                    <p>You are designing an overlapping <strong>Moore</strong> sequence detector for <code>1011</code> (states $S_i, S_1, S_{10}, S_{101}, S_{1011}$). In the accepting state $S_{1011}$ ($Z=1$), the next bit is $x = 0$. Which state do you jump to?</p>
+                    <div class="options">
+                        <div>(A) $S_i$ (restart from zero)</div>
+                        <div>(B) $S_1$</div>
+                        <div>(C) $S_{10}$</div>
+                        <div>(D) $S_{101}$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> Being in $S_{1011}$ plus receiving $0$ makes your trailing history <code>10110</code>. Checking suffixes from longest to shortest: <code>0110</code> (no), <code>110</code> (no), <code>10</code> (yes!) &mdash; so jump to $S_{10}$!</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 7 -->
+        <div class="section-card concept-card" id="v11-sec-7">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;7</span>
+                <h2 class="card-title section-title">7. State Reduction, Code Detectors &amp; Serial Arithmetic FSMs</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>State Reduction (Row Equivalence Rule).</strong> Before assigning binary codes, check if two states do the exact same job. Reducing $5$ states down to $4$ (or $3$) can save an entire flip-flop!</p>
+                <p>Two states $P$ and $Q$ are <strong>equivalent</strong> if, for <em>every</em> input value, they produce the <strong>exact same output</strong> AND transition to the <strong>exact same (or equivalent) next state</strong>. Whenever you merge $Q$ into $P$, delete row $Q$ and replace every $Q$ in the table with $P$, then scan again in case new rows now match!</p>
+
+                <p><strong>Sequence Detector vs. Code Detector (L33&ndash;L34).</strong> Never mix these two up on an exam! A <strong>sequence</strong> is a sliding pattern of arbitrary length (matches anywhere in the stream), while a <strong>code</strong> is a <em>fixed-width word frame</em> (like 4-bit frames with NO overlap across boundaries).</p>
+                <p>Suppose you are detecting the 4-bit code <code>1101</code> serially from $S_i$. If bit 1 is $1$, you walk along $S_1 \to S_{11} \to S_{110} \to S_i$ (outputting $1$ on the final $1$); if any bit mismatches early (such as $0$ at bit 1), you walk through placeholder wait states $S_0 \to S_{0x} \to S_{0xx} \to S_i$ outputting $0$ so every frame ends right at $S_i$!</p>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Why Code Detectors Need Wait States</div>
+                    <p>If bit 1 of a 4-bit frame is $0$ and you jumped straight back to $S_i$, the circuit would treat bit 2 as the start of a brand-new code and lose frame alignment! Instead, it must walk through placeholder wait states ($S_0 \to S_{0x} \to S_{0xx} \to S_i$) so every loop around $S_i$ takes exactly 4 clock cycles.</p>
+                </div>
+
+                <p><strong>Serial Arithmetic FSMs (Carry-as-State, L34).</strong> Suppose bits of an integer $X$ enter serially, <strong>LSB first</strong>, and you must output $Y$ bit-by-bit in real time.</p>
+                <p>What is the only piece of history an adder needs from one bit to the next? Just the <strong>Carry</strong>!</p>
+                <p>Define state $S_j$ to mean "Carry-in at this bit equals $j$." Even subtraction like $Y = X - 1$ or $Y = 1 - X$ becomes effortless using two's complement: remember that $-1 = \dots 1111_2$ in binary, so subtracting $1$ just adds a constant $1$ at every single bit position starting from Carry $= 0$!</p>
+
+                <p><strong>Counter Clock-Division Check (Final T211 Q7).</strong> In an up-counter driven by clock frequency $f_{\text{clk}}$, bit $Q_0$ toggles at $f_{\text{clk}}/2$, bit $Q_1$ toggles at $f_{\text{clk}}/4$, and bit $Q_k$ toggles at $f_{\text{clk}} / 2^{k+1}$.</p>
+                <p>If bit $Q_2$ (the 3rd bit, index $k=2$) is observed oscillating at $0.5\text{ MHz}$, then:</p>
+                $$0.5\text{ MHz} = \frac{f_{\text{clk}}}{2^3} = \frac{f_{\text{clk}}}{8} \implies f_{\text{clk}} = 4\text{ MHz}$$
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LAB -->
         <div class="section-card concept-card" id="v11-lab">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Interactive Lab</span>
-                <h2 class="card-title section-title">Try It: Latch vs. Flip-Flop, f_max Calculator &amp; FSM Stepper</h2>
+                <h2 class="card-title section-title">Try It: Mealy vs. Moore '101' Stepper &amp; Timing / f_max Calculator</h2>
             </div>
             <div class="body-text lesson">
-                <p>Compare the latch and flip-flop waveforms for the same D input. Then enter 3, 5 and 2 ns in the timing calculator and confirm 100 MHz, and step the Mealy and Moore machines with the input sequence 0 1 1 1 0 1 1.</p>
+                <p>In Tab 1, toggle <code>X</code> and step the clock with <code>1, 0, 1, 0, 1</code> to compare 3-state Mealy vs. 4-state Moore overlap detection. Then switch to Tab 2, enter $3, 5, 2\text{ ns}$ to verify $f_{\max} = 100\text{ MHz}$, and raise $t_{\text{hold}}$ above $t_{c-q,\min} + t_{\text{comb,min}}$ to trigger a hold violation!</p>
                 <div class="coe-widget-card" data-widget="seq-fsm-timing-sim" data-title="Latches, Flip-Flops, Setup/Hold &amp; Mealy/Moore FSM Stepper"></div>
             </div>
         </div>
 
+        <!-- MASTER FORMULAS -->
         <div class="section-card concept-card" id="v11-formulas">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Master Formulas</span>
-                <h2 class="card-title section-title">Section Ch11 Master Formulas</h2>
+                <h2 class="card-title section-title">Ch11 Master Cheat Sheet</h2>
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Excitation Tables (what input causes a given change)</div>
+                    <div class="block-title">Latch &amp; Flip-Flop Equations and Excitation Summary</div>
+                    $$\text{SR Latch: } Q^{+} = S + R'Q \;(SR = 0 \text{ required})$$
+                    $$\text{D Flip-Flop: } Q^{+} = D$$
+                    $$\text{JK Flip-Flop: } Q^{+} = JQ' + K'Q$$
+                    $$\text{T Flip-Flop: } Q^{+} = T \oplus Q$$
                     $$\begin{array}{c|c|c|c} Q \to Q^{+} &amp; D &amp; JK &amp; T \\ \hline 0 \to 0 &amp; 0 &amp; 0X &amp; 0 \\ 0 \to 1 &amp; 1 &amp; 1X &amp; 1 \\ 1 \to 0 &amp; 0 &amp; X1 &amp; 1 \\ 1 \to 1 &amp; 1 &amp; X0 &amp; 0 \end{array}$$
-                    <span class="source-tag">Syllabus Week 12 &bull; Lecture L31</span>
+                    <span class="source-tag">Syllabus Weeks 11&ndash;12 &bull; Lectures L30&ndash;L31</span>
                 </div>
                 <div class="formula-box">
-                    <div class="block-title">State Reduction Rule</div>
-                    <p>Two states are equivalent when, for every input, they give the same output and go to the same (or equivalent) next states. Merge equivalent states and redirect all arrows; $k$ states need $\lceil \log_2 k \rceil$ flip-flops.</p>
-                    <span class="source-tag">Syllabus Week 13 &bull; Lecture L33 (State reduction &amp; assignment)</span>
+                    <div class="block-title">Timing Constraints, Clock Division &amp; FSM State Counts</div>
+                    $$T_{\min} = t_{pFF,\max} + t_{\text{comb,max}} + t_{\text{setup}}$$
+                    $$f_{\max} = \frac{1}{T_{\min}}$$
+                    $$t_{pFF,\min} + t_{\text{comb,min}} \ge t_{\text{hold}}$$
+                    $$f(Q_k) = \frac{f_{\text{clk}}}{2^{k+1}}$$
+                    <p>An $n$-bit sequence detector needs <strong>$n$ states</strong> (Mealy) or <strong>$n+1$ states</strong> (Moore); $k$ states require $\lceil \log_2 k \rceil$ flip-flops.</p>
+                    <span class="source-tag">Syllabus Weeks 12&ndash;13 &bull; Lectures L31&ndash;L34 &amp; Video 52</span>
                 </div>
             </div>
         </div>
 
+        <!-- EXAM TRAPS -->
         <div class="section-card concept-card" id="v11-traps">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-pitfall">Exam Traps</span>
-                <h2 class="card-title section-title">Classic Mistakes (WRONG vs. RIGHT)</h2>
+                <h2 class="card-title section-title">6 Classic Quiz &amp; Final Mistakes (WRONG vs. RIGHT)</h2>
             </div>
             <div class="body-text lesson">
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>$T_{\min} = t_{pFF} + t_{comb}$ (forgetting setup).</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Add all three: clock-to-Q, slowest logic and setup. Hold is a separate check.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Adding $t_{\text{hold}}$ to $T_{\min}$ or using $t_{\text{comb,min}}$ to find $f_{\max}$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Use max delays for period ($t_{pFF,\max}$, $t_{\text{comb,max}}$, and $t_{\text{setup}}$). Check $t_{\text{hold}}$ separately on the <strong>fastest</strong> path!</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Writing Mealy outputs inside the state circles.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Mealy: on arrows as input/output. Moore: inside states.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Treating a gated D latch (no triangle on clock pin) as edge-triggered in waveform problems.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>A latch is transparent during the whole active level of $C$; only a triangle pin triggers on an edge.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Leaving unused state codes as 0 in the K-maps.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Unused codes are don't-cares (check later that the machine cannot get stuck there).</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Copying rows $00, 01, 10, 11$ of a state table straight down into a K-map without swapping $11$ and $10$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>K-map rows ALWAYS follow Gray code $00, 01, 11, 10$ &mdash; swap the bottom two rows!</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Treating a latch as edge-triggered in a waveform question.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>A latch follows D for the whole enable-high phase.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Only updating a Mealy output $Z$ at active clock edges during waveform tracing.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Mealy $Z = f(Q, X)$ changes BOTH at active clock edges AND mid-cycle whenever $X$ toggles!</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Connecting <code>Reset</code> to Clear ($\overline{\text{CLR}}$) when initial state $S_i \neq 00\dots 0$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Reset wires to Clear for $0$-bits and to <strong>Preset</strong> for $1$-bits of $S_i$ (like $S_1$ in $X+1$).</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Jumping straight back to $S_i$ on an early mismatch inside a fixed-width code detector.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>A code detector must preserve word alignment using wait states so every frame takes $N$ clocks.</div>
                 </div>
             </div>
         </div>
 
+        <!-- WORKED EXAM EXAMPLES -->
         <div class="section-card question-card" id="v11-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
-                <h2 class="card-title section-title">From Basics to Exam Level</h2>
+                <h2 class="card-title section-title">From Basics to KFUPM Final Level</h2>
             </div>
             <div class="body-text lesson">
-                <div class="example" id="v11-ex-4">
-                    <div class="block-title">Example: Analyse a Two-Flip-Flop Circuit</div>
-                    <div class="problem">D flip-flops A and B with $D_A = A \oplus Bx$, $D_B = B \oplus x$ and Mealy output $y = ABx$. Build the state table for x = 1 and describe the machine.</div>
-                    <div class="step"><strong>Step 1: x = 1 makes the equations simple.</strong> $D_A = A \oplus B$ and $D_B = B'$.</div>
-                    <div class="step"><strong>Step 2: Step through states.</strong> 00 goes to 01, 01 goes to 10, 10 goes to 11, 11 goes to 00 (with y = 1 on that last move).</div>
-                    <div class="step"><strong>Step 3: With x = 0.</strong> $D_A = A$ and $D_B = B$, so the state holds.</div>
-                    <div class="answer"><strong>Answer:</strong> A 2-bit up-counter that counts when x = 1, holds when x = 0, and outputs y = 1 when it wraps from 11 to 00.</div>
-                    <span class="source-tag">Practice problem (Final exam analysis style)</span>
+                <div class="example" id="v11-ex-7">
+                    <div class="block-title">Example 7: Serial Arithmetic ($Y = X + 1$ &amp; $Y = X - 1$) &amp; State Reduction ($5 \to 3$ States)</div>
+                    <div class="problem">(a) Derive 2-state Mealy diagrams for $Y = X + 1$ and $Y = X - 1$ (input $X$ fed LSB first), and verify on $X = 6 = 110_2$ and $X = 11 = 1011_2$. (b) Reduce this 5-state Mealy table using row equivalence: $A \to (B/0, C/0)$, $B \to (D/1, E/0)$, $C \to (B/0, A/0)$, $D \to (D/1, C/0)$, $E \to (D/1, A/0)$ (shown for $x=0, x=1$).</div>
+                    <div class="step"><strong>Step 1: Serial Incrementer $Y = X + 1$ &amp; check $X = 6$.</strong> Adding $1$ once means initial state is $S_1$ (Carry $= 1$, via Preset). From $S_1$: $0 \to Y=1$, next $S_0$; $1 \to Y=0$, stays $S_1$. From $S_0$: $Y = x$, stays $S_0$. Feeding $X = 6$ (LSB first: $0, 1, 1$) gives outputs $1, 1, 1 \implies 111_2 = 7$!</div>
+                    <div class="step"><strong>Step 2: Serial Decrementer $Y = X - 1$ &amp; check $X = 11$.</strong> Since $-1 = \dots 1111_2$, every bit computes $x + 1 + \text{Carry}$ starting from $S_0$ (Carry $= 0$). From $S_0$: $0 \to 0/1$ (stays $S_0$), $1 \to 1/0$ (goes to $S_1$). From $S_1$: $0 \to 0/0$, $1 \to 1/1$ (stays $S_1$). Feeding $1, 1, 0, 1$ ($11$) outputs $0, 1, 0, 1 \implies 1010_2 = 10$!</div>
+                    <div class="step"><strong>Step 3: State Reduction pass 1 ($A \equiv C$).</strong> Both $A$ and $C$ output $(0, 0)$. On $x=0$ both go to $B$; on $x=1$, $A \to C$ and $C \to A$ (their own pair). Merge $C \equiv A$, delete row $C$, and replace every $C$ with $A$.</div>
+                    <div class="step"><strong>Step 4: State Reduction pass 2 ($D \equiv E$).</strong> After replacing $C \to A$, row $D$ reads $(D/1, A/0)$ and row $E$ reads $(D/1, A/0)$ &mdash; identical! Merge $E \equiv D$. Now $B$ reads $(D/1, D/0)$ while $D$ reads $(D/1, A/0)$; since $D$ and $A$ differ on $x=0$ ($1 \neq 0$), $B \not\equiv D$. Reduced table has $3$ states ($2$ FFs instead of $3$!).</div>
+                    <div class="answer"><strong>Answer:</strong> (a) $X+1$: $S_1 \to S_0$ ($0/1$), $S_1 \to S_1$ ($1/0$), $S_0 \to S_0$ ($0/0, 1/1$); $X-1$: $S_0 \to S_0$ ($0/1$), $S_0 \to S_1$ ($1/0$), $S_1 \to S_1$ ($0/0, 1/1$). (b) Reduced to 3 states ($A, B, D$): $A \to (B/0, A/0)$, $B \to (D/1, D/0)$, $D \to (D/1, A/0)$.</div>
+                    <span class="source-tag">Syllabus Week 13 &bull; Lecture L34 (Serial Arithmetic &amp; State Reduction)</span>
                 </div>
 
-                <div class="example" id="v11-ex-5">
-                    <div class="block-title">Example: Mealy "11" Detector in One Flip-Flop</div>
-                    <div class="problem">Implement the 2-state Mealy detector from the diagram (S0 = 0 means the last input was 0, S1 = 1 means it was 1).</div>
-                    <div class="step"><strong>Step 1: Next state.</strong> The machine simply remembers the last input.
-                    $$D = x$$</div>
-                    <div class="step"><strong>Step 2: Output.</strong> z = 1 when the last input was 1 (state S1) and the current input is also 1.
-                    $$z = Qx$$</div>
-                    <div class="answer"><strong>Answer:</strong> One D flip-flop with $D = x$ and one AND gate $z = Qx$.</div>
-                    <span class="source-tag">Practice problem (Final exam FSM style)</span>
-                </div>
-
-                <div class="example" id="v11-ex-6">
-                    <div class="block-title">Example: JK Inputs From a Desired Transition</div>
-                    <div class="problem">A JK flip-flop must go from Q = 1 to Q = 0. What J and K are needed?</div>
-                    <div class="step"><strong>Step 1: Look up the excitation table row for 1 to 0.</strong> It reads X1.</div>
-                    <div class="step"><strong>Step 2: Interpret.</strong> K must be 1 (reset or toggle both give 0) and J can be anything.</div>
-                    <div class="answer"><strong>Answer:</strong> $J = X$, $K = 1$.</div>
-                    <span class="source-tag">Syllabus Week 12 &bull; Lecture L31</span>
+                <div class="example" id="v11-ex-8">
+                    <div class="block-title">Example 8: Final T211 Q5-2a, Q5-2b &amp; Q7 &mdash; K-Maps, Mealy Waveform Trace &amp; Counter Division</div>
+                    <div class="problem">A positive-edge sequential circuit with D flip-flops $A, B$ has $A^+ = \sum m(2,3,5,7)$, $B^+ = \sum m(1,2,3)$, and output $Z = \sum m(2,6)$ (minterm index $4A + 2B + X$). (a) Minimize $D_A, D_B, Z$ with K-maps. (b) Starting at $AB = 00$ before Rising Edge 1, trace $A, B, Z$ when $X = 1$ at Edge 1, pulses $1 \to 0 \to 1$ between Edge 1 and Edge 2, stays $1$ at Edge 2, and drops to $0$ after Edge 2. (c) If bit $Q_2$ of an up-counter toggles at $0.5\text{ MHz}$, find $f_{\text{clk}}$.</div>
+                    <div class="step"><strong>Step 1: K-Map for $D_A = A^+ = \sum m(2,3,5,7)$.</strong> Group $(m_2, m_3) = A'B$ and $(m_5, m_7) = AX$. The vertical pair $(m_3, m_7) = BX$ is redundant by consensus, so:
+                    $$D_A = A X + A' B$$</div>
+                    <div class="step"><strong>Step 2: K-Maps for $D_B = B^+ = \sum m(1,2,3)$ and $Z = \sum m(2,6)$.</strong> Grouping $(m_1, m_3) = A'X$ and $(m_2, m_3) = A'B$ gives $D_B$. Grouping $(m_2, m_6)$ drops $A$ and gives $Z$:
+                    $$D_B = A' B + A' X = A'(B + X)$$
+                    $$Z = B X'$$</div>
+                    <div class="step"><strong>Step 3: Trace state $(A,B)$ at the rising clock edges.</strong>
+                    <p>Before Edge 1: $AB = 00$. At Edge 1, $X = 1$ ($m_1$), so $(A^+, B^+) = (0, 1)$ and $AB$ becomes $01$.</p>
+                    <p>Even though $X$ dips to $0$ mid-cycle, $(A, B)$ ignores it until Edge 2. At Edge 2, $X = 1$ ($m_3$), so $(A^+, B^+) = (1, 1)$ and $AB$ becomes $11$.</p></div>
+                    <div class="step"><strong>Step 4: Trace Mealy output $Z = B X'$ continuously &amp; check Q7.</strong>
+                    <p>Before Edge 1 ($B=0$): $Z = 0$. After Edge 1 ($B=1$), $Z = 0$ while $X=1$, then <strong>jumps immediately to $1$</strong> during the mid-cycle dip $X=0$, and drops back to $0$ when $X$ returns to $1$.</p>
+                    <p>After Edge 2 ($B=1$), once $X$ drops to $0$, $Z$ jumps to $1$ again. For Q7, bit $Q_2$ ($k=2$) divides the clock by $2^{2+1} = 8$, so $f_{\text{clk}} = 8 \times 0.5 = 4$ MHz.</p></div>
+                    <div class="answer"><strong>Answer:</strong> (a) $D_A = AX + A'B$, $D_B = A'(B+X)$, $Z = BX'$. (b) $AB: 00 \to 01 \to 11$; Mealy $Z = 1$ mid-cycle (when $AB=01, X=0$) and after Edge 2 ($AB=11, X=0$). (c) $f_{\text{clk}} = 4\text{ MHz}$.</div>
+                    <span class="source-tag">KFUPM Final T211 Q5-2a, Q5-2b &amp; Q7 &bull; Videos 50&ndash;52</span>
                 </div>
             </div>
         </div>
 
+        <!-- ONE-SCREEN SUMMARY -->
         <div class="section-card exam-five-box" id="v11-summary">
             <div class="card-header rule-header">
                 <span class="tag-pill tag-rule">One-Screen Summary</span>
-                <h2 class="card-title section-title">The 5 Things to Know for the Exam</h2>
+                <h2 class="card-title section-title">The 5 Things to Know for Quizzes 6, 7, 8 &amp; the Final</h2>
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Latch is level-sensitive; flip-flop is edge-triggered. D flip-flop: next Q equals D.</li>
-                    <li>Minimum period is clock-to-Q plus slowest logic plus setup; f max is its inverse.</li>
-                    <li>Hold is checked with the fastest path.</li>
-                    <li>Moore output lives in the state; Mealy output lives on the transition.</li>
-                    <li>Design: diagram, reduce, assign codes, state table, K-map each D input and output.</li>
+                    <li><strong>Latches vs. Flip-Flops:</strong> Latches are level-sensitive (transparent when enabled); flip-flops (triangle clock pin) update only at the active edge. Know $Q^+$ and excitation tables for D, JK, and T, plus active-low async $\overline{\text{CLR}}$ / $\overline{\text{PRE}}$.</li>
+                    <li><strong>Timing &amp; $f_{\max}$:</strong> Slowest path sets $T_{\min}$ ($t_{pFF,\max} + t_{\text{comb,max}}$ plus $t_{\text{setup}}$) and $f_{\max} = 1/T_{\min}$; fastest path checks hold ($t_{pFF,\min} + t_{\text{comb,min}}$ must be at least $t_{\text{hold}}$). Never put $t_{\text{hold}}$ in $T_{\min}$.</li>
+                    <li><strong>Analysis (Quiz 7):</strong> Derive FF inputs &rarr; $Q^+$ &rarr; output (X in output = Mealy, Q only = Moore) &rarr; 1D/2D state tables &rarr; diagram. Mealy waveforms update output both at clock edges and mid-cycle when $X$ moves.</li>
+                    <li><strong>Design (Quiz 8):</strong> Spec (overlap vs. non-overlap, sequence vs. fixed code) &rarr; diagram ($n$ Mealy vs. $n+1$ Moore states) &rarr; reduce &rarr; assign codes &rarr; 2D table &rarr; K-maps (swap rows $11/10$!) &rarr; gates + shared clock + Reset.</li>
+                    <li><strong>Unused States &amp; Self-Correction:</strong> Unused codes give $X$ don't-cares for smaller gates, but verify by plugging unused codes back in that the circuit cannot get trapped in a dead loop.</li>
                 </ol>
             </div>
         </div>

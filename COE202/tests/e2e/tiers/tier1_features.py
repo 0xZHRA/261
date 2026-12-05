@@ -319,6 +319,49 @@ class TestTier1Explanations(BaseE2ETestCase):
         cards = page.locator("#questionsContainer .q-card")
         self.assertGreaterEqual(cards.count(), 1, "Teleport to Exam Bank yielded 0 cards")
 
+    def test_T1_EXPL_06_concept_filtered_exam_practice_and_return(self) -> None:
+        _, page, _ = self.open_portal()
+        select_topic_via_modal(page, "v11")
+        sr_btn = page.locator("#v11-sec-1 .concept-exam-btn")
+        self.assertEqual(sr_btn.count(), 1, "Missing Practice Exam Questions button on v11-sec-1")
+        sr_btn.click()
+        page.wait_for_function(
+            "() => getComputedStyle(document.getElementById('exambankView')).display !== 'none'",
+            timeout=5000,
+        )
+        banner = page.locator("#conceptFilterBanner")
+        self.assertTrue(banner.is_visible(), "#conceptFilterBanner should be visible after concept click")
+        banner_txt = normalize_ws(banner.inner_text())
+        self.assertIn("SR Latch", banner_txt)
+        sr_count = page.locator("#questionsContainer .q-card").count()
+        self.assertGreaterEqual(sr_count, 2, "Expected >= 2 filtered questions for SR Latch concept")
+
+        # Return directly back to source concept
+        banner.locator("button:has-text('Back to Concept')").click()
+        page.wait_for_function(
+            "() => getComputedStyle(document.getElementById('notesView')).display !== 'none' "
+            "&& getComputedStyle(document.getElementById('page-v11')).display !== 'none'",
+            timeout=5000,
+        )
+
+        # Jump from D-Latch / Transparency Trap concept, then expand to All Ch11 Qs
+        dl_btn = page.locator("#v11-sec-2 .concept-exam-btn")
+        self.assertEqual(dl_btn.count(), 1, "Missing Practice Exam Questions button on v11-sec-2")
+        dl_btn.click()
+        page.wait_for_function(
+            "() => getComputedStyle(document.getElementById('exambankView')).display !== 'none'",
+            timeout=5000,
+        )
+        dl_count = page.locator("#questionsContainer .q-card").count()
+        self.assertGreaterEqual(dl_count, 2, "Expected >= 2 filtered questions for D-Latch concept")
+        page.locator("#conceptFilterBanner button:has-text('All Ch11 Qs')").click()
+        page.wait_for_function(
+            "() => getComputedStyle(document.getElementById('conceptFilterBanner')).display === 'none'",
+            timeout=3000,
+        )
+        all_ch11_count = page.locator("#questionsContainer .q-card").count()
+        self.assertGreater(all_ch11_count, dl_count, "Clearing concept filter should show more Ch11 questions")
+
 
 class TestTier1WidgetsAndSVGs(BaseE2ETestCase):
     """Area D: Interactive [data-widget] Simulators & SVGs (6 tests)."""

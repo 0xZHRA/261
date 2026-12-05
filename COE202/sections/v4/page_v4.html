@@ -2,14 +2,17 @@
     <header class="page-header">
         <div class="page-meta-badge">CONCEPT MASTERCLASS &bull; SECTION Ch04 &bull; MAJOR 1</div>
         <h1 class="page-title">Ch4. Gate Timing, Universal Gates &amp; XOR/Parity</h1>
-        <p class="page-desc">Week 4 — Propagation Delay, Hazards, Tri-State Buffers, Universal NAND/NOR &amp; XOR/XNOR Parity Trees</p>
+        <p class="page-desc">Week 4 &mdash; Propagation Delay, Hazards, Physical Specs, Tri-State Buffers, Universal NAND/NOR &amp; XOR/XNOR Parity Trees</p>
         <div class="teleport-strip">
             <span class="teleport-label">Jump to section:</span>
             <div class="teleport-chips">
                 <button class="teleport-chip" onclick="teleportTo('v4-video')">Lecture Video</button>
-                <button class="teleport-chip" onclick="teleportTo('v4-sec-1')">&sect;1 Delay &amp; Timing</button>
-                <button class="teleport-chip" onclick="teleportTo('v4-sec-2')">&sect;2 NAND/NOR Universal</button>
-                <button class="teleport-chip" onclick="teleportTo('v4-sec-3')">&sect;3 XOR, Parity &amp; Tri-State</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-1')">&sect;1 Timing &amp; Specs</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-2')">&sect;2 Buffers &amp; Tri-State</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-3')">&sect;3 Universal NAND/NOR</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-4')">&sect;4 Bubble-Pushing</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-5')">&sect;5 XOR/XNOR &amp; Odd/Even</button>
+                <button class="teleport-chip" onclick="teleportTo('v4-sec-6')">&sect;6 Parity &amp; Error Check</button>
                 <button class="teleport-chip" onclick="teleportTo('v4-lab')">Interactive Lab</button>
                 <button class="teleport-chip" onclick="teleportTo('v4-formulas')">Master Formulas</button>
                 <button class="teleport-chip" onclick="teleportTo('v4-traps')">Exam Traps</button>
@@ -42,262 +45,998 @@
 
         <div class="prior-knowledge-box lesson">
             <h3>What You Already Know</h3>
-            <p>Until now, gates answered instantly on paper. Real gates are made of transistors, and transistors need a little time to switch.</p>
-            <p>This chapter adds the "when" to the "what". It also shows that a single gate type, NAND or NOR, can build every circuit you have seen so far. This idea of delay comes back in Chapter 8 (adders) and Chapter 11 (clocks), so it is worth getting comfortable now.</p>
+            <p>In Chapters 1 through 3, you treated logic gates as ideal math boxes that respond instantly, drive unlimited wires, and come in every shape you draw on paper. Real gates are integrated circuits built out of transistors, and transistors obey real physics.</p>
+            <p>This chapter bridges pure Boolean algebra to physical hardware in six calm steps. First you will add timing and electrical limits (propagation delay, hazards, noise margins, fan-in, and fan-out), then learn how buffers and tri-state drivers protect shared wires.</p>
+            <p>Next you will see why chip makers build entire chips out of one universal gate (NAND or NOR) using bubble pushing, and finish with XOR/XNOR parity trees that detect single-bit transmission errors.</p>
         </div>
 
+        <!-- SECTION 1 -->
         <div class="section-card concept-card" id="v4-sec-1">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;1</span>
-                <h2 class="card-title section-title">1. Propagation Delay, Timing Diagrams &amp; Hazards</h2>
+                <h2 class="card-title section-title">1. Propagation Delay, Gate Timing Diagrams &amp; Physical Specs</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> Picture a row of dominoes. Pushing the first one does not knock down the last one at the same moment; the push has to travel. A signal travelling through gates is the same: every gate adds its own delay.</p>
-                <p>The <em>propagation delay</em> of a gate is the time from an input change to the resulting output change. The delay of a whole circuit is set by its slowest input-to-output path, called the <strong>critical path</strong>.</p>
+                <p><strong>Why outputs never switch instantaneously.</strong> Picture a row of dominoes: pushing the first domino does not knock over the last domino at the exact same instant because each step takes time to travel. Inside a silicon chip, switching a gate means charging or discharging tiny transistor capacitances, so the output always responds slightly after the input changes.</p>
+                <p>That finite lag from an input change to the resulting output change is called <strong>propagation delay</strong>, measured in nanoseconds ($\text{ns}$) or picoseconds ($\text{ps}$). Because charging a wire upward and discharging it downward use different transistors, engineers measure two separate delays:</p>
+                <ul>
+                    <li><strong>High-to-Low Delay ($t_{PHL}$):</strong> Time from an input edge until the output drops from logic $1$ down to logic $0$ (measured at the $50\%$ voltage point).</li>
+                    <li><strong>Low-to-High Delay ($t_{PLH}$):</strong> Time from an input edge until the output rises from logic $0$ up to logic $1$.</li>
+                    <li><strong>Rise and Fall Times ($t_r, t_f$):</strong> On an oscilloscope, real transitions are tilted ramps rather than vertical walls, taking finite time to swing between $10\%$ and $90\%$ of the supply voltage.</li>
+                </ul>
+
+                <p><strong>Physical IC limits: Voltage Ranges &amp; Noise Margin.</strong> In real TTL or CMOS hardware, logic $0$ and logic $1$ are voltage <em>ranges</em> separated by an illegal middle band. When gate A drives gate B, electrical noise along the copper trace adds to gate A's output voltage.</p>
+                <p>To keep noise from pushing gate B into the invalid band, a gate output must promise a cleaner voltage than a gate input demands ($V_{OL} < V_{IL}$ and $V_{OH} > V_{IH}$). For instance, if a driver guarantees $V_{OH} = 2.4\text{ V}$ while the receiver accepts any voltage $\ge 2.0\text{ V}$ ($V_{IH}$), the wire can tolerate up to $0.4\text{ V}$ of noise safely.</p>
+
+                <p><strong>Fan-In and Fan-Out.</strong> Two more physical numbers appear on every datasheet and exam question:</p>
+                <ul>
+                    <li><strong>Fan-In:</strong> The number of inputs on a single gate (a $4$-input AND has fan-in $= 4$). Increasing fan-in reduces circuit depth (levels), but stacking more transistors in series slows the gate down, so CMOS gates rarely exceed $4$ inputs.</li>
+                    <li><strong>Fan-Out:</strong> The maximum number of load gate inputs a driver output can feed reliably. In TTL, fan-out is a <em>current</em> limit ($I_{OL} / I_{IL}$, e.g. $16\text{ mA} / 1.6\text{ mA} = 10$ loads); in CMOS, each extra input adds roughly $10\text{ pF}$ of capacitance that slows switching, typically capping loads near $8$.</li>
+                </ul>
+
+                <p><strong>Tracing Circuit Delay &amp; Hazards Step-by-Step.</strong> When you plot signals against time, you get a <strong>timing diagram</strong> (each trace is a <strong>waveform</strong>). To compute the worst-case delay of a whole circuit, start with arrival time $0\text{ ns}$ at every primary input and move forward gate by gate: each gate settles after the <em>latest</em> of its inputs plus its own propagation delay.</p>
+                <p>Wait &mdash; what happens if two paths from the same input reach a gate at <em>different</em> times? Look at $F = AB + A'C$ when $B = 1$ and $C = 1$: algebraically $F = A + A' = 1$ always, so $F$ should never blink when $A$ drops from $1$ to $0$.</p>
+                <p>Physically, however, $AB$ turns off after one AND delay while $A'C$ turns on only after a NOT delay <em>plus</em> an AND delay. During that inverter-delay gap, both terms sit at $0$, creating a brief unwanted drop to $0$ called a <strong>static-1 hazard (glitch)</strong>!</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 220" role="img" aria-label="Timing diagram of an inverter showing propagation delay">
-                        <defs><marker id="v4-arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker></defs>
-                        <g font-size="13" fill="currentColor"><text x="20" y="62">input A</text><text x="20" y="152">output A'</text><text x="560" y="210">time</text></g>
-                        <polyline points="100,80 200,80 200,40 400,40 400,80 600,80" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
-                        <polyline points="100,130 240,130 240,170 440,170 440,130 600,130" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                        <g stroke="currentColor" stroke-dasharray="4 4" stroke-width="1"><line x1="200" y1="30" x2="200" y2="185"/><line x1="240" y1="30" x2="240" y2="185"/><line x1="400" y1="30" x2="400" y2="185"/><line x1="440" y1="30" x2="440" y2="185"/></g>
-                        <line x1="202" y1="192" x2="238" y2="192" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr1)" marker-end="url(#v4-arr1)"/>
-                        <line x1="402" y1="192" x2="438" y2="192" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr1)" marker-end="url(#v4-arr1)"/>
-                        <g font-size="12" fill="#ef4444"><text x="196" y="210">tPHL</text><text x="396" y="210">tPLH</text></g>
+                    <svg viewBox="0 0 660 325" role="img" aria-label="Inverter propagation delay tPHL and tPLH, plus static-1 hazard glitch waveform in F equals AB plus A-bar C">
+                        <defs>
+                            <marker id="v4-arr-t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+                            </marker>
+                        </defs>
+                        <!-- Panel A: Inverter delay -->
+                        <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">A) Gate Propagation Delay: tPHL vs. tPLH (Inverter Z = X')</text>
+                        <g font-size="12" fill="currentColor">
+                            <text x="16" y="56">Input X</text>
+                            <text x="16" y="96">Output Z</text>
+                        </g>
+                        <polyline points="90,64 170,64 170,34 340,34 340,64 620,64" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+                        <polyline points="90,78 205,78 205,104 385,104 385,78 620,78" fill="none" stroke="#10b981" stroke-width="2.4"/>
+                        <g stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" opacity="0.6">
+                            <line x1="170" y1="30" x2="170" y2="120"/>
+                            <line x1="205" y1="30" x2="205" y2="120"/>
+                            <line x1="340" y1="30" x2="340" y2="120"/>
+                            <line x1="385" y1="30" x2="385" y2="120"/>
+                        </g>
+                        <line x1="172" y1="115" x2="203" y2="115" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr-t1)" marker-end="url(#v4-arr-t1)"/>
+                        <line x1="342" y1="115" x2="383" y2="115" stroke="#ef4444" stroke-width="2" marker-start="url(#v4-arr-t1)" marker-end="url(#v4-arr-t1)"/>
+                        <text x="187" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">tPHL</text>
+                        <text x="362" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">tPLH</text>
+
+                        <!-- Divider -->
+                        <line x1="16" y1="140" x2="644" y2="140" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+
+                        <!-- Panel B: Static-1 hazard -->
+                        <text x="16" y="160" font-size="12.5" font-weight="700" fill="currentColor">B) Static-1 Hazard in F = AB + A'C (B = C = 1, tINV = 1 ns, tAND = 2 ns, tOR = 2 ns)</text>
+                        <g font-size="11.5" fill="currentColor">
+                            <text x="16" y="186">A (input)</text>
+                            <text x="16" y="214">A' (after NOT)</text>
+                            <text x="16" y="242">AB (AND 1)</text>
+                            <text x="16" y="270">A'C (AND 2)</text>
+                            <text x="16" y="298" font-weight="700">F (OR out)</text>
+                        </g>
+                        <g stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" opacity="0.35">
+                            <line x1="150" y1="168" x2="150" y2="306"/>
+                            <line x1="230" y1="168" x2="230" y2="306"/>
+                            <line x1="310" y1="168" x2="310" y2="306"/>
+                            <line x1="390" y1="168" x2="390" y2="306"/>
+                            <line x1="470" y1="168" x2="470" y2="306"/>
+                            <line x1="550" y1="168" x2="550" y2="306"/>
+                        </g>
+                        <!-- A drops at t=0 (x=150) -->
+                        <polyline points="95,172 150,172 150,192 620,192" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <!-- A' rises at t=1 (x=230) -->
+                        <polyline points="95,220 230,220 230,200 620,200" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <!-- AB drops at t=2 (x=310) -->
+                        <polyline points="95,228 310,228 310,248 620,248" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <!-- A'C rises at t=3 (x=390) -->
+                        <polyline points="95,276 390,276 390,256 620,256" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <!-- F glitches 0 from t=4 (x=470) to t=5 (x=550) -->
+                        <polyline points="95,284 470,284 470,304 550,304 550,284 620,284" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                        <rect x="466" y="279" width="88" height="29" rx="5" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+                        <text x="510" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">1 ns glitch</text>
+                        <g font-size="11" fill="currentColor" text-anchor="middle">
+                            <text x="150" y="319">t=0</text>
+                            <text x="230" y="319">1 ns</text>
+                            <text x="310" y="319">2 ns</text>
+                            <text x="390" y="319">3 ns</text>
+                            <text x="470" y="319">4 ns</text>
+                            <text x="550" y="319">5 ns</text>
+                        </g>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Input waveform</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Output waveform</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Propagation delay</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Input &amp; internal signals</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Gate output waveform</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Propagation delay &amp; static-1 glitch</span>
                     </div>
-                    <p class="svg-caption">The output follows the input only after a delay, measured separately for the high-to-low and low-to-high changes.</p>
+                    <p class="svg-caption">Gate outputs always lag inputs by propagation delay; unequal path delays cause both product terms to drop simultaneously and produce a brief glitch.</p>
                 </div>
 
                 <div class="formula-box">
-                    <div class="block-title">Definition: Gate and Circuit Delay</div>
-                    <p>A gate's average propagation delay is the mean of its two transition delays:</p>
+                    <div class="block-title">Gate Delay, Critical Path &amp; Noise Margins</div>
+                    <p>Average gate delay and critical-path circuit delay (max arrival time across all paths):</p>
                     $$t_{pd} = \frac{t_{PHL} + t_{PLH}}{2}$$
-                    <p>The delay of a path is the sum of the gate delays along it, and the circuit delay is the largest path delay:</p>
-                    $$t_{\text{circuit}} = \max_{\text{paths}} \sum_{\text{gates on path}} t_{pd}$$
-                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10 (Propagation delay &amp; timing diagrams)</span>
+                    $$t_{\text{gate,out}} = \max_{\text{inputs}}(\text{input arrival delay}) + t_{pd,\text{gate}}$$
+                    <p>Low-level and high-level noise margins guarantee tolerance against wire noise:</p>
+                    $$\begin{aligned} NM_0 &= V_{IL} - V_{OL} \\ NM_1 &= V_{OH} - V_{IH} \end{aligned}$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10 &amp; Practical Aspects Handout</span>
                 </div>
 
                 <div class="example" id="v4-ex-1">
-                    <div class="block-title">Example: Find the Critical Path</div>
-                    <div class="problem">$F = A'B + C$ is built from a NOT (1 ns), a 2-input AND (2 ns) and a 2-input OR (2 ns). Find the delay of every path and of the circuit.</div>
-                    <div class="step"><strong>Step 1: List every input-to-output path.</strong> A goes through NOT, AND, OR. B goes through AND, OR. C goes through OR only.</div>
-                    <div class="step"><strong>Step 2: Add the delays along each path.</strong>
-                    $$t_A = 1 + 2 + 2 = 5, \quad t_B = 2 + 2 = 4, \quad t_C = 2$$</div>
-                    <div class="step"><strong>Step 3: The slowest path wins.</strong> The output is only guaranteed correct after the longest path has settled.</div>
-                    <div class="answer"><strong>Answer:</strong> Critical path is A to F. $$t_{\text{circuit}} = 5 \text{ ns}$$</div>
-                    <span class="source-tag">Practice problem (Major 1 timing style)</span>
+                    <div class="block-title">Example 1: Dr. Al-Suwaiyan's 5-Gate Critical Path Walkthrough</div>
+                    <div class="problem">A circuit has primary inputs $a, b, c, d, e$ and output $F$: Gate 1 ($2$-in AND) takes $b, c$; Gate 2 ($2$-in OR) takes $d, e$; Gate 4 (NOT) takes Gate 1's output; Gate 3 ($2$-in AND) takes Gate 1's and Gate 2's outputs; Gate 5 ($3$-in OR) combines $a$, Gate 4, and Gate 3 to produce $F$. Delays are $2\text{ ns}$ for $2$-in AND/OR, $1\text{ ns}$ for NOT, and $5\text{ ns}$ for $3$-in OR. Find every gate output delay and all critical paths.</div>
+                    <div class="step"><strong>Step 1: Label all primary inputs at $0\text{ ns}$.</strong> Signals $a, b, c, d, e$ are available right at $t = 0\text{ ns}$.</div>
+                    <div class="step"><strong>Step 2: Compute Level 1 gate delays (Gates 1 and 2).</strong>
+                    $$\text{Gate 1 (AND)}: \max(0, 0) + 2 = 2\text{ ns}$$
+                    $$\text{Gate 2 (OR)}: \max(0, 0) + 2 = 2\text{ ns}$$</div>
+                    <div class="step"><strong>Step 3: Compute Level 2 gate delays (Gates 4 and 3).</strong> Gate 4 only waits on Gate 1 ($2\text{ ns}$), while Gate 3 waits on both Gate 1 ($2\text{ ns}$) and Gate 2 ($2\text{ ns}$).
+                    $$\text{Gate 4 (NOT)}: 2 + 1 = 3\text{ ns}$$
+                    $$\text{Gate 3 (AND)}: \max(2, 2) + 2 = 4\text{ ns}$$</div>
+                    <div class="step"><strong>Step 4: Compute the final output delay at Gate 5.</strong> Gate 5's three inputs arrive at $0\text{ ns}$ ($a$), $3\text{ ns}$ (Gate 4), and $4\text{ ns}$ (Gate 3); the OR gate must wait for the slowest input ($4\text{ ns}$).
+                    $$\text{Gate 5 (3-in OR)}: \max(0, 3, 4) + 5 = 4 + 5 = 9\text{ ns}$$</div>
+                    <div class="step"><strong>Step 5: Trace backward to find EVERY critical path.</strong> Start at $F$ (Gate 5) and pick the winning input ($4\text{ ns}$ from Gate 3, beating $3\text{ ns}$ and $0\text{ ns}$). At Gate 3, both inputs tie at $2\text{ ns}$ (Gate 1 and Gate 2), so the critical path branches to all four inputs $b, c, d, e$!</div>
+                    <div class="answer"><strong>Answer:</strong> Circuit propagation delay is $9\text{ ns}$. There are four tied critical paths: $b \to 1 \to 3 \to 5 \to F$, $c \to 1 \to 3 \to 5 \to F$, $d \to 2 \to 3 \to 5 \to F$, and $e \to 2 \to 3 \to 5 \to F$.</div>
+                    <span class="source-tag">Lecture L10 Worked Circuit &bull; Dr. Al-Suwaiyan Slides</span>
                 </div>
 
-                <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 250" role="img" aria-label="Static-1 hazard glitch in F equals AB plus A-bar C">
-                        <g font-size="12.5" fill="currentColor"><text x="10" y="40">A</text><text x="10" y="80">A' (after NOT)</text><text x="10" y="120">AB</text><text x="10" y="160">A'C</text><text x="10" y="205">F</text></g>
-                        <polyline points="120,30 200,30 200,50 600,50" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-                        <polyline points="120,90 240,90 240,70 600,70" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-                        <polyline points="120,110 280,110 280,130 600,130" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-                        <polyline points="120,170 320,170 320,150 600,150" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-                        <polyline points="120,190 360,190 360,215 400,215 400,190 600,190" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                        <rect x="352" y="182" width="56" height="42" rx="6" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                        <g font-size="11.5" fill="currentColor"><text x="190" y="242">t=0</text><text x="232" y="242">1</text><text x="272" y="242">2</text><text x="312" y="242">3</text><text x="352" y="242">4</text><text x="392" y="242">5 ns</text></g>
-                        <text x="420" y="212" font-size="12" fill="#ef4444">glitch: F should stay 1</text>
-                    </svg>
-                    <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Internal signals (B and C held at 1)</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Output F</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Static-1 hazard</span>
-                    </div>
-                    <p class="svg-caption">With B and C at one, the slow inverter path makes both product terms zero for a moment, so F dips briefly.</p>
+                <div class="example" id="v4-ex-2">
+                    <div class="block-title">Example 2: Exact Timing Trace of a Static-1 Hazard</div>
+                    <div class="problem">For $F = AB + A'C$ with $B = 1$ and $C = 1$, suppose $t_{INV} = 2\text{ ns}$, $t_{AND} = 3\text{ ns}$, and $t_{OR} = 3\text{ ns}$. Input $A$ drops from $1$ to $0$ at $t = 0\text{ ns}$. Find the exact time window when $F$ glitches to $0$, and state how to fix it.</div>
+                    <div class="step"><strong>Step 1: Track the fast term $AB$.</strong> Input $A$ reaches the top AND gate directly without an inverter, so $AB$ falls $1 \to 0$ at $t = 0 + 3 = 3\text{ ns}$.</div>
+                    <div class="step"><strong>Step 2: Track the slow term $A'C$.</strong> Input $A$ first passes through the inverter ($A'$ rises $0 \to 1$ at $t = 2\text{ ns}$), then through the bottom AND gate ($A'C$ rises $0 \to 1$ at $t = 2 + 3 = 5\text{ ns}$).</div>
+                    <div class="step"><strong>Step 3: Identify the OR input gap and shift by $t_{OR}$.</strong> Both $AB$ and $A'C$ are simultaneously $0$ from $t = 3\text{ ns}$ to $t = 5\text{ ns}$. The final OR gate passes this $0$ dip to $F$ after $3\text{ ns}$:
+                    $$F = 0 \text{ during } 6\text{ ns} \le t \le 8\text{ ns}$$</div>
+                    <div class="step"><strong>Step 4: Eliminate the hazard electrically.</strong> Adding the redundant consensus term $BC$ gives $F = AB + A'C + BC$. When $B = C = 1$, $BC$ remains steadily at $1$ across the transition, holding $F = 1$.</div>
+                    <div class="answer"><strong>Answer:</strong> A $2\text{ ns}$ glitch (equal to $t_{INV}$) appears at $6\text{ ns} \le t \le 8\text{ ns}$; adding $BC$ removes it.</div>
+                    <span class="source-tag">Lecture L10 Timing &amp; Hazard Analysis</span>
                 </div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: Hazards Come From Unequal Paths</div>
-                    <p>When A falls, the term $AB$ turns off after one AND delay, but $A'C$ turns on only after a NOT delay <em>plus</em> an AND delay. For that gap of one inverter delay neither term holds the OR gate at 1.</p>
-                    <p>The cure is to add the consensus term $BC$, which is 1 throughout the change and bridges the gap. It is logically redundant but electrically useful.</p>
+                    <div class="block-title">Why It Works: Unequal Paths Cause Glitches, and Extra Margins Absorb Noise</div>
+                    <p>In a timing circuit, a gate output does not compute from "math values" &mdash; it reacts to whichever voltages sit on its input pins <em>right now</em>. Whenever a variable feeds one path directly and another path through an inverter, their arrival times drift apart by $t_{INV}$, opening a momentary gap that a consensus term bridges cleanly.</p>
+                    <p>Similarly, designing $V_{OL} < V_{IL}$ and $V_{OH} > V_{IH}$ builds a physical buffer zone so small electrical spikes on real copper traces never cross into the undefined voltage band.</p>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 1</div>
-                    <p>A path passes through a NOT (1 ns), a NAND (3 ns) and an OR (4 ns). Another path passes through the NAND and the OR only. What is the circuit delay?</p>
+                    <p>A circuit feeds input $X$ into a NOT ($1\text{ ns}$), then into a $3$-input AND ($3\text{ ns}$), then into a $2$-input OR ($2\text{ ns}$). Input $Y$ enters the $3$-input AND directly, and input $Z$ enters the $2$-input OR directly. What is the circuit propagation delay?</p>
                     <div class="options">
-                        <div>(A) 4 ns</div>
-                        <div>(B) 7 ns</div>
-                        <div>(C) 8 ns</div>
-                        <div>(D) 15 ns</div>
+                        <div>(A) $3\text{ ns}$</div>
+                        <div>(B) $5\text{ ns}$</div>
+                        <div>(C) $6\text{ ns}$</div>
+                        <div>(D) $8\text{ ns}$</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (C).</strong> The paths take $1 + 3 + 4 = 8$ ns and $3 + 4 = 7$ ns. The circuit is only as fast as its slowest path, 8 ns; we never add the two paths together.</p>
+                            <p><strong>Answer: (C).</strong> Path $X$ takes $1 + 3 + 2 = 6\text{ ns}$, path $Y$ takes $3 + 2 = 5\text{ ns}$, and path $Z$ takes $2\text{ ns}$. The worst-case circuit delay is the maximum path delay, $6\text{ ns}$.</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 2 -->
         <div class="section-card concept-card" id="v4-sec-2">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Core Concept &bull; &sect;2</span>
-                <h2 class="card-title section-title">2. Universal Gates: NAND-NAND and NOR-NOR</h2>
+                <h2 class="card-title section-title">2. Buffers, Tri-State Buffers &amp; High-Impedance Z</h2>
             </div>
             <div class="body-text lesson">
-                <p><strong>Intuition.</strong> NAND is "universal": with enough NANDs you can build NOT, AND and OR, and therefore anything. Chip makers love this because one gate type is cheaper and faster to manufacture.</p>
-                <p>The neat trick: an AND-OR (SOP) circuit becomes a NAND-NAND circuit just by replacing every gate with a NAND. The bubbles added at the AND outputs and the OR inputs cancel in pairs.</p>
+                <p><strong>The regular buffer: zero logic change, bigger electrical muscles.</strong> A <strong>buffer</strong> is drawn like a NOT gate without the bubble, and its truth table says $Y = X$ ($0 \to 0$, $1 \to 1$). Why would anyone ever buy a chip whose output equals its input?</p>
+                <p>Because a standard gate can only feed up to its fan-out limit before voltage drops (TTL) or speed collapses (CMOS). Inserting a high-drive buffer <strong>amplifies output current</strong> so the signal can safely feed many load gates, trading one extra buffer delay for strong drive power (the alternative is splitting loads across two identical driver gates).</p>
+
+                <p><strong>Never tie normal gate outputs together!</strong> What happens if you wire the output of Gate 1 (driving logic $1$ at $V_{DD}$) straight to the output of Gate 2 (driving logic $0$ at $\text{GND}$)? Because wire resistance $R \approx 0$, Ohm's law gives a huge short-circuit current ($I = (V_1 - V_0)/R \to \infty$) that can burn out the chip and drag the wire into the invalid voltage region.</p>
+
+                <p><strong>Enter the Tri-State Buffer and High Impedance ($\text{Hi-Z}$).</strong> A <strong>tri-state buffer</strong> adds a third control input called <strong>Enable ($\text{EN}$)</strong>. Inside its output stage, imagine two switches: $S_1$ connecting the output pin to $V_{DD}$, and $S_0$ connecting it to $\text{GND}$.</p>
+                <p>When enabled, one switch closes to drive a crisp $1$ or $0$. When disabled, <strong>both switches open simultaneously</strong>, leaving the output electrically disconnected (an open circuit / floating wire) &mdash; this third state is called <strong>High Impedance ($\text{Hi-Z}$, or simply $Z$)</strong>.</p>
+                <p>Crucially, $\text{Hi-Z}$ does <em>not</em> mean $0\text{ V}$ (logic $0$)! It means the driver has completely let go of the wire so another device can use it.</p>
+
+                <div class="coe-w-scroll">
+                    <table class="coe-widget-table">
+                        <thead>
+                            <tr><th>Variant</th><th>Enable ($\text{EN}$)</th><th>Data ($X$)</th><th>Output ($Y$)</th><th>Physical Output State</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Active-High Enable</td><td>$1$</td><td>$X$</td><td>$X$</td><td>Enabled (drives $0$ or $1$)</td></tr>
+                            <tr><td>Active-High Enable</td><td>$0$</td><td>$0$ or $1$</td><td>$\text{Hi-Z}$</td><td>Disconnected (open circuit)</td></tr>
+                            <tr><td>Active-Low Enable (bubble)</td><td>$0$</td><td>$X$</td><td>$X$</td><td>Enabled (drives $0$ or $1$)</td></tr>
+                            <tr><td>Active-Low Enable (bubble)</td><td>$1$</td><td>$0$ or $1$</td><td>$\text{Hi-Z}$</td><td>Disconnected (open circuit)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Safe Bus Sharing &amp; Building a $2$-to-$1$ MUX.</strong> Multiple tri-state drivers may connect directly to a shared computer data bus <em>if and only if</em> at most one driver is enabled at any moment while all others stay in $\text{Hi-Z}$. Look how cleanly Dr. Al-Suwaiyan builds a $2$-to-$1$ multiplexer out of two tri-state buffers sharing wire $Y$:</p>
+                <p>Connect $X_1$ through an <em>active-high</em> tri-state buffer controlled by $\text{EN}$, and connect $X_0$ through an <em>active-low</em> tri-state buffer (bubble on $\text{EN}$) controlled by the same $\text{EN}$. When $\text{EN} = 0$, the top buffer disconnects ($\text{Hi-Z}$) and $Y = X_0$; when $\text{EN} = 1$, the bottom buffer disconnects and $Y = X_1$!</p>
 
                 <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 210" role="img" aria-label="NAND-NAND implementation of F equals AB plus CD">
-                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
-                            <path d="M160 30 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="217" cy="52" r="5"/>
-                            <path d="M160 120 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="217" cy="142" r="5"/>
-                            <path d="M340 75 h30 a22 22 0 0 1 0 44 h-30 z"/><circle cx="397" cy="97" r="5"/>
-                        </g>
-                        <g stroke="currentColor" stroke-width="1.6" fill="none">
-                            <line x1="70" y1="42" x2="160" y2="42"/><line x1="70" y1="62" x2="160" y2="62"/>
-                            <line x1="70" y1="132" x2="160" y2="132"/><line x1="70" y1="152" x2="160" y2="152"/>
-                            <polyline points="222,52 290,52 290,87 340,87"/><polyline points="222,142 290,142 290,107 340,107"/>
-                            <line x1="402" y1="97" x2="460" y2="97"/>
-                        </g>
-                        <g font-size="14" fill="currentColor">
-                            <text x="45" y="47">A</text><text x="45" y="67">B</text><text x="45" y="137">C</text><text x="45" y="157">D</text>
-                            <text x="226" y="44">(AB)'</text><text x="226" y="136">(CD)'</text><text x="470" y="102" font-weight="700">F = AB + CD</text>
-                        </g>
-                        <text x="320" y="196" text-anchor="middle" font-size="12.5" fill="currentColor">F = ((AB)' (CD)')' which DeMorgan turns back into AB + CD</text>
+                    <svg viewBox="0 0 660 265" role="img" aria-label="Regular buffer, active-high and active-low tri-state buffers, internal two-switch Hi-Z model, and 2-to-1 MUX built from two tri-state buffers">
+                        <!-- Left panel: Buffer & Tri-state symbols + switches -->
+                        <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">A) Buffer vs. Tri-State Buffers &amp; Switch Model</text>
+
+                        <!-- Regular buffer -->
+                        <line x1="35" y1="54" x2="72" y2="54" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="72,38 112,54 72,70" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <line x1="112" y1="54" x2="148" y2="54" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="20" y="58" font-size="12" fill="currentColor">X</text>
+                        <text x="154" y="58" font-size="12" fill="currentColor">Y = X</text>
+                        <text x="198" y="58" font-size="11.5" fill="currentColor">(Regular buffer: high drive)</text>
+
+                        <!-- Active-high tri-state -->
+                        <line x1="35" y1="122" x2="72" y2="122" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="72,106 112,122 72,138" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <line x1="92" y1="86" x2="92" y2="114" stroke="#10b981" stroke-width="1.8"/>
+                        <line x1="112" y1="122" x2="148" y2="122" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="82" y="82" font-size="11" font-weight="700" fill="#10b981">EN</text>
+                        <text x="20" y="126" font-size="12" fill="currentColor">X</text>
+                        <text x="154" y="126" font-size="12" fill="currentColor">Y</text>
+                        <text x="174" y="126" font-size="11.5" fill="currentColor">(Active-High: EN=1 passes)</text>
+
+                        <!-- Active-low tri-state -->
+                        <line x1="35" y1="196" x2="72" y2="196" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="72,180 112,196 72,212" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+                        <circle cx="92" cy="183" r="4.5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                        <line x1="92" y1="158" x2="92" y2="178" stroke="#f59e0b" stroke-width="1.8"/>
+                        <line x1="112" y1="196" x2="148" y2="196" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="82" y="154" font-size="11" font-weight="700" fill="#f59e0b">EN</text>
+                        <text x="20" y="200" font-size="12" fill="currentColor">X</text>
+                        <text x="154" y="200" font-size="12" fill="currentColor">Y</text>
+                        <text x="174" y="200" font-size="11.5" fill="currentColor">(Active-Low: EN=0 passes)</text>
+
+                        <text x="16" y="242" font-size="11" fill="#ef4444" font-weight="700">Hi-Z = both VDD and GND switches OPEN (floating wire)</text>
+
+                        <!-- Divider -->
+                        <line x1="348" y1="14" x2="348" y2="250" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+
+                        <!-- Right panel: 2-to-1 MUX -->
+                        <text x="364" y="20" font-size="12.5" font-weight="700" fill="currentColor">B) Safe Bus Sharing: 2-to-1 MUX</text>
+                        <!-- Top driver X1 (active high) -->
+                        <text x="372" y="84" font-size="12.5" fill="currentColor">X1</text>
+                        <line x1="395" y1="80" x2="438" y2="80" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="438,64 478,80 438,96" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <line x1="458" y1="42" x2="458" y2="72" stroke="#10b981" stroke-width="1.8"/>
+                        <text x="448" y="38" font-size="11.5" font-weight="700" fill="#10b981">EN</text>
+                        <!-- Bottom driver X0 (active low) -->
+                        <text x="372" y="164" font-size="12.5" fill="currentColor">X0</text>
+                        <line x1="395" y1="160" x2="438" y2="160" stroke="currentColor" stroke-width="1.8"/>
+                        <polygon points="438,144 478,160 438,176" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+                        <circle cx="458" cy="173" r="4.5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                        <line x1="458" y1="178" x2="458" y2="202" stroke="#f59e0b" stroke-width="1.8"/>
+                        <text x="448" y="216" font-size="11.5" font-weight="700" fill="#f59e0b">EN</text>
+
+                        <!-- Shared bus Y -->
+                        <polyline points="478,80 532,80 532,160 478,160" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="532" cy="120" r="3.5" fill="currentColor"/>
+                        <line x1="532" y1="120" x2="578" y2="120" stroke="currentColor" stroke-width="2.2"/>
+                        <text x="586" y="125" font-size="14" font-weight="700" fill="currentColor">Y</text>
+
+                        <!-- Behavior summary box -->
+                        <rect x="372" y="226" width="268" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+                        <text x="506" y="245" text-anchor="middle" font-size="11.5" fill="currentColor">EN = 0: Y = X0 | EN = 1: Y = X1 (never collide)</text>
                     </svg>
                     <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>All gates are NAND</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Regular high-drive buffer</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Active-high tri-state buffer</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#f59e0b"></span>Active-low tri-state buffer</span>
                     </div>
-                    <p class="svg-caption">An SOP circuit rebuilt with NAND gates only; the inner bubbles cancel pairwise.</p>
+                    <p class="svg-caption">A regular buffer boosts output current drive, while tri-state buffers add a floating high-impedance state so mutually exclusive drivers can share a single wire safely.</p>
                 </div>
 
                 <div class="formula-box">
-                    <div class="block-title">Rule: Two-Level NAND and NOR Conversions</div>
-                    $$F = AB + CD = \big((AB)'\,(CD)'\big)'$$
-                    $$F = (A + B)(C + D) = \big((A + B)' + (C + D)'\big)'$$
-                    <p>SOP maps to NAND-NAND and POS maps to NOR-NOR. A single literal that feeds the second level directly must be inverted first.</p>
-                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16 (Universal gates)</span>
-                </div>
-
-                <div class="example" id="v4-ex-2">
-                    <div class="block-title">Example: Build NOT, AND and OR From NAND</div>
-                    <div class="problem">Show how 2-input NAND gates make NOT, AND and OR, and count the gates for each.</div>
-                    <div class="step"><strong>Step 1: NOT.</strong> Tie both inputs together: $(xx)' = x'$. That is 1 NAND.</div>
-                    <div class="step"><strong>Step 2: AND.</strong> A NAND followed by a NAND-inverter: $((xy)')' = xy$. That is 2 NANDs.</div>
-                    <div class="step"><strong>Step 3: OR.</strong> Invert both inputs, then NAND them, using DeMorgan.
-                    $$(x' y')' = x + y \quad (3 \text{ NANDs})$$</div>
-                    <div class="answer"><strong>Answer:</strong> NOT needs 1 NAND, AND needs 2, OR needs 3.</div>
-                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16</span>
+                    <div class="block-title">Buffer &amp; Tri-State Bus Multiplexing Rules</div>
+                    <p>Tri-state $2$-to-$1$ multiplexer (top active-high on $\text{EN}$, bottom active-low on $\text{EN}$):</p>
+                    $$Y = \begin{cases} X_0 &amp; \text{if } \text{EN} = 0 \text{ (top is Hi-Z)} \\ X_1 &amp; \text{if } \text{EN} = 1 \text{ (bottom is Hi-Z)} \end{cases}$$
+                    <p>Bus safety invariant: on any shared wire driven by $k$ tri-state buffers, at most one buffer may be enabled at any instant.</p>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16 &amp; Practical Aspects Handout</span>
                 </div>
 
                 <div class="why">
-                    <div class="block-title">Why It Works: Bubbles Cancel in Pairs</div>
-                    <p>Putting a bubble at the output of each AND and at the input of the OR changes nothing, because two NOTs in a row are no NOT at all. An AND with an output bubble is a NAND, and an OR with input bubbles is also a NAND (DeMorgan).</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-card concept-card" id="v4-sec-3">
-            <div class="card-header concept-header">
-                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
-                <h2 class="card-title section-title">3. XOR/XNOR, Odd Functions, Parity &amp; Tri-State Buffers</h2>
-            </div>
-            <div class="body-text lesson">
-                <p><strong>Intuition.</strong> XOR is the "odd detector": a chain of XORs outputs 1 when an odd number of its inputs are 1. That makes it the natural parity generator and checker.</p>
-                <p>A <strong>tri-state buffer</strong> has an extra enable input. When enabled it passes its input through; when disabled its output floats (high impedance, written Z), so several buffers can share one wire as long as only one is enabled at a time.</p>
-
-                <div class="svg-figure-card">
-                    <svg viewBox="0 0 640 200" role="img" aria-label="Even parity generator and checker built from XOR gates">
-                        <g fill="none" stroke="#3b82f6" stroke-width="2.2">
-                            <path d="M120 30 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M113 30 q16 20 0 40"/>
-                            <path d="M230 55 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M223 55 q16 20 0 40"/>
-                        </g>
-                        <g fill="none" stroke="#10b981" stroke-width="2.2">
-                            <path d="M470 60 q16 20 0 40 q36 0 56 -20 q-20 -20 -56 -20 z"/><path d="M463 60 q16 20 0 40"/>
-                        </g>
-                        <g stroke="currentColor" stroke-width="1.6" fill="none">
-                            <line x1="60" y1="40" x2="118" y2="40"/><line x1="60" y1="60" x2="118" y2="60"/>
-                            <polyline points="176,50 200,50 200,65 228,65"/><line x1="60" y1="85" x2="228" y2="85"/>
-                            <line x1="286" y1="75" x2="340" y2="75"/>
-                            <line x1="400" y1="70" x2="468" y2="70"/><line x1="400" y1="90" x2="468" y2="90"/><line x1="526" y1="80" x2="580" y2="80"/>
-                        </g>
-                        <g font-size="13" fill="currentColor">
-                            <text x="40" y="45">x</text><text x="40" y="65">y</text><text x="40" y="90">z</text><text x="300" y="68">P (parity)</text>
-                            <text x="380" y="120">received x, y, z, P</text>
-                            <text x="586" y="85">C</text>
-                            <text x="60" y="150">Generator: P = x XOR y XOR z (makes the total number of 1s even)</text>
-                            <text x="60" y="175">Checker: C = x XOR y XOR z XOR P, so C = 1 means a single-bit error</text>
-                        </g>
-                    </svg>
-                    <div class="svg-legend">
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Sender (generator)</span>
-                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Receiver (checker, simplified)</span>
-                    </div>
-                    <p class="svg-caption">XOR gates count ones modulo two, so the same structure generates and checks even parity.</p>
-                </div>
-
-                <div class="formula-box">
-                    <div class="block-title">XOR Properties</div>
-                    $$\begin{aligned}
-                    x \oplus y &amp;= x'y + xy' \\
-                    x \odot y = (x \oplus y)' &amp;= xy + x'y' \\
-                    x \oplus 0 = x, \quad x \oplus 1 &amp;= x' \\
-                    x \oplus x = 0, \quad x \oplus x' &amp;= 1
-                    \end{aligned}$$
-                    <p>XOR is commutative and associative, so a multi-input XOR can be built as any tree of 2-input XORs. It equals 1 when an odd number of inputs are 1 (an odd function); XNOR of the same inputs is the even function.</p>
-                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L17 (XOR, parity)</span>
-                </div>
-
-                <div class="example" id="v4-ex-3">
-                    <div class="block-title">Example: Generate and Check Even Parity</div>
-                    <div class="problem">Data $xyz = 101$ is sent with an even-parity bit. During transmission y flips. Show what the checker sees.</div>
-                    <div class="step"><strong>Step 1: Generate P.</strong>
-                    $$P = 1 \oplus 0 \oplus 1 = 0$$</div>
-                    <div class="step"><strong>Step 2: The received word is 1 1 1 with P = 0.</strong></div>
-                    <div class="step"><strong>Step 3: Run the checker.</strong>
-                    $$C = 1 \oplus 1 \oplus 1 \oplus 0 = 1$$</div>
-                    <div class="answer"><strong>Answer:</strong> $C = 1$, so the receiver detects an error.</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
-                </div>
-
-                <div class="why">
-                    <div class="block-title">Why It Works: XOR Is Addition Without Carry</div>
-                    <p>XOR of two bits is their sum modulo 2. Chaining XORs therefore computes "number of ones, mod 2", which is exactly what parity means.</p>
+                    <div class="block-title">Why It Works: Hi-Z Physically Unplugs the Gate From the Wire</div>
+                    <p>In a normal gate, the output pin is always tied either to $V_{DD}$ (logic $1$) or to $\text{GND}$ (logic $0$). Connecting two such pins together can pit $V_{DD}$ directly against $\text{GND}$.</p>
+                    <p>A tri-state gate turns off both internal switches when disabled, placing megaohms of resistance (open circuit) on the wire so the active driver sees zero opposition.</p>
                 </div>
 
                 <div class="quick-check">
                     <div class="block-title">Quick Check 2</div>
-                    <p>What is $x \oplus x'$?</p>
+                    <p>Two tri-state buffers share one bus wire $Y$. Buffer 1 has an <em>active-low</em> enable $\text{EN}$ and input $A = 1$; Buffer 2 has an <em>active-high</em> enable $\text{EN}$ and input $B = 0$. When $\text{EN} = 0$, what is the output $Y$?</p>
                     <div class="options">
-                        <div>(A) 0</div>
-                        <div>(B) 1</div>
-                        <div>(C) $x$</div>
-                        <div>(D) $x'$</div>
+                        <div>(A) $0$</div>
+                        <div>(B) $1$</div>
+                        <div>(C) $\text{Hi-Z}$</div>
+                        <div>(D) Short circuit</div>
                     </div>
                     <details class="quick-check-details">
                         <summary>Check Answer &amp; Reason</summary>
                         <div class="quick-check-ans">
-                            <p><strong>Answer: (B).</strong> $x$ and $x'$ always differ, and XOR is 1 whenever its inputs differ.</p>
+                            <p><strong>Answer: (B).</strong> Because $\text{EN} = 0$, Buffer 1 (active-low) is enabled and drives $A = 1$ onto $Y$, while Buffer 2 (active-high) is disabled in $\text{Hi-Z}$.</p>
                         </div>
                     </details>
                 </div>
             </div>
         </div>
 
+        <!-- SECTION 3 -->
+        <div class="section-card concept-card" id="v4-sec-3">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;3</span>
+                <h2 class="card-title section-title">3. Universal Gates (NAND &amp; NOR) &amp; Two Dual Symbols</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>What makes a gate "universal"?</strong> A gate (or set of gates) is <strong>universal</strong> if it alone can implement <em>any</em> Boolean function. We already know that $\{\text{AND}, \text{OR}, \text{NOT}\}$ is universal because every Boolean expression can be built in SOP or POS form.</p>
+                <p>If you drop $\text{NOT}$ and keep only $\{\text{AND}, \text{OR}\}$, the set stops being universal &mdash; you cannot even build $X'$! Remarkably, either $\{\text{NAND}\}$ alone or $\{\text{NOR}\}$ alone builds all three primitives ($\text{NOT}$, $\text{AND}$, and $\text{OR}$), so each is universal by itself.</p>
+
+                <p><strong>Wait: Commutative, YES &mdash; Associative, NO!</strong> Both NAND and NOR are commutative: $(xy)' = (yx)'$ and $(x+y)' = (y+x)'$. However, unlike AND and OR, neither NAND nor NOR is associative!</p>
+                <p>Wait &mdash; what happens if you cascade two $2$-input NANDs in different groupings? Unlike AND and OR, neither NAND nor NOR is associative:</p>
+                $$\big((x \text{ NAND } y) \text{ NAND } z\big) = xy + z'$$
+                $$\big(x \text{ NAND } (y \text{ NAND } z)\big) = x' + yz$$
+                <p>And a single $3$-input NAND gate computes $(xyz)' = x' + y' + z'$, which differs from both!</p>
+
+                <p><strong>The Two Dual Symbols (Visual DeMorgan's Law).</strong> Every NAND and NOR gate wears two equivalent outfits on schematics:</p>
+                <ul>
+                    <li><strong>NAND Symbols:</strong> Algebraically $(xy)' = x' + y'$. Picture pushing the output bubble backward through the flat-backed AND gate: it squashes into a curved OR and lands as bubbles on every input &mdash; <strong>AND-invert</strong> $\equiv$ <strong>Invert-OR (bubble-OR)</strong>.</li>
+                    <li><strong>NOR Symbols:</strong> Algebraically $(x+y)' = x'y'$. Pushing the output bubble backward through the curved OR gate flattens it into an AND with input bubbles &mdash; <strong>OR-invert</strong> $\equiv$ <strong>Invert-AND (bubble-AND)</strong>.</li>
+                </ul>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 660 285" role="img" aria-label="Dual symbols for NAND and NOR gates plus universality constructions of NOT, AND, and OR using NAND gates">
+                        <defs>
+                            <marker id="v4-arr-dual" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"/>
+                            </marker>
+                        </defs>
+                        <!-- Top panel: Dual Symbols -->
+                        <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">A) Two Dual Symbols for NAND and NOR (DeMorgan Visualized)</text>
+
+                        <!-- NAND pair -->
+                        <text x="165" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">NAND: (xy)' = x' + y'</text>
+                        <line x1="35" y1="62" x2="62" y2="62" stroke="currentColor" stroke-width="1.7"/><line x1="35" y1="84" x2="62" y2="84" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M62,52 h22 a21 21 0 0 1 0,42 h-22 z" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <circle cx="110" cy="73" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="115" y1="73" x2="140" y2="73" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="86" y="112" text-anchor="middle" font-size="10.5" fill="currentColor">AND-invert</text>
+
+                        <text x="162" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#8b5cf6">=</text>
+
+                        <line x1="184" y1="62" x2="206" y2="62" stroke="currentColor" stroke-width="1.7"/><line x1="184" y1="84" x2="206" y2="84" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="211" cy="62" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="211" cy="84" r="4.5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M214,52 Q226,73 214,94 Q248,94 266,73 Q248,52 214,52 Z" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+                        <line x1="266" y1="73" x2="292" y2="73" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="242" y="112" text-anchor="middle" font-size="10.5" fill="currentColor">Invert-OR (bubble-OR)</text>
+
+                        <!-- NOR pair -->
+                        <line x1="330" y1="30" x2="330" y2="118" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+                        <text x="495" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">NOR: (x+y)' = x'y'</text>
+                        <line x1="355" y1="62" x2="386" y2="62" stroke="currentColor" stroke-width="1.7"/><line x1="355" y1="84" x2="386" y2="84" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M382,52 Q394,73 382,94 Q416,94 434,73 Q416,52 382,52 Z" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <circle cx="439" cy="73" r="4.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="444" y1="73" x2="468" y2="73" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="412" y="112" text-anchor="middle" font-size="10.5" fill="currentColor">OR-invert</text>
+
+                        <text x="490" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#8b5cf6">=</text>
+
+                        <line x1="510" y1="62" x2="532" y2="62" stroke="currentColor" stroke-width="1.7"/><line x1="510" y1="84" x2="532" y2="84" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="537" cy="62" r="4.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="537" cy="84" r="4.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <path d="M542,52 h22 a21 21 0 0 1 0,42 h-22 z" fill="none" stroke="#10b981" stroke-width="2.2"/>
+                        <line x1="585" y1="73" x2="612" y2="73" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="564" y="112" text-anchor="middle" font-size="10.5" fill="currentColor">Invert-AND (bubble-AND)</text>
+
+                        <!-- Divider -->
+                        <line x1="16" y1="128" x2="644" y2="128" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+
+                        <!-- Bottom panel: Universality of NAND -->
+                        <text x="16" y="148" font-size="12.5" font-weight="700" fill="currentColor">B) Proof of NAND Universality: Building NOT, AND, and OR</text>
+
+                        <!-- NOT (1 NAND) -->
+                        <text x="86" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">NOT (1 NAND)</text>
+                        <line x1="25" y1="205" x2="48" y2="205" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="48" cy="205" r="3" fill="currentColor"/>
+                        <polyline points="48,205 48,194 64,194" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <polyline points="48,205 48,216 64,216" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M64,185 h18 a20 20 0 0 1 0,40 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="107" cy="205" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="111" y1="205" x2="140" y2="205" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="18" y="209" font-size="11.5" fill="currentColor">x</text>
+                        <text x="145" y="209" font-size="11.5" fill="currentColor">x'</text>
+
+                        <!-- AND (2 NANDs) -->
+                        <text x="295" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">AND (2 NANDs)</text>
+                        <line x1="196" y1="194" x2="218" y2="194" stroke="currentColor" stroke-width="1.7"/>
+                        <line x1="196" y1="216" x2="218" y2="216" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M218,185 h18 a20 20 0 0 1 0,40 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="261" cy="205" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="265" y1="205" x2="285" y2="205" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="285" cy="205" r="3" fill="currentColor"/>
+                        <polyline points="285,205 285,194 300,194" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <polyline points="285,205 285,216 300,216" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M300,185 h18 a20 20 0 0 1 0,40 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="343" cy="205" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="347" y1="205" x2="372" y2="205" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="184" y="198" font-size="11" fill="currentColor">x</text><text x="184" y="220" font-size="11" fill="currentColor">y</text>
+                        <text x="376" y="209" font-size="11.5" fill="currentColor">xy</text>
+
+                        <!-- OR (3 NANDs) -->
+                        <text x="530" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">OR (3 NANDs)</text>
+                        <line x1="422" y1="186" x2="438" y2="186" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="438" cy="186" r="2.5" fill="currentColor"/>
+                        <polyline points="438,186 438,178 448,178" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="438,186 438,194 448,194" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M448,172 h12 a14 14 0 0 1 0,28 h-12 z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="478" cy="186" r="3.5" fill="none" stroke="#3b82f6" stroke-width="1.8"/>
+
+                        <line x1="422" y1="234" x2="438" y2="234" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="438" cy="234" r="2.5" fill="currentColor"/>
+                        <polyline points="438,234 438,226 448,226" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="438,234 438,242 448,242" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M448,220 h12 a14 14 0 0 1 0,28 h-12 z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="478" cy="234" r="3.5" fill="none" stroke="#3b82f6" stroke-width="1.8"/>
+
+                        <polyline points="482,186 508,186 508,200 532,200" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <polyline points="482,234 508,234 508,220 532,220" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M532,190 h18 a20 20 0 0 1 0,40 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="575" cy="210" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="579" y1="210" x2="606" y2="210" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="412" y="190" font-size="11" fill="currentColor">x</text><text x="412" y="238" font-size="11" fill="currentColor">y</text>
+                        <text x="610" y="214" font-size="11.5" fill="currentColor">x+y</text>
+
+                        <text x="330" y="274" text-anchor="middle" font-size="11" fill="currentColor">By duality, NOR makes NOT (1 NOR), OR (2 NORs), and AND (3 NORs).</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>NAND dual forms &amp; constructions</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>NOR dual forms</span>
+                    </div>
+                    <p class="svg-caption">Pushing the output bubble backward transforms an AND into an invert-OR and an OR into an invert-AND; three NAND constructions build NOT, AND, and OR.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Universality Proofs &amp; Non-Associativity</div>
+                    $$\begin{aligned}
+                    \text{NAND builds: } &amp; x' = (x \cdot x)', \quad xy = ((xy)')', \quad x + y = (x' \cdot y')' \\
+                    \text{NOR builds: } &amp; x' = (x + x)', \quad x + y = ((x+y)')', \quad xy = (x' + y')'
+                    \end{aligned}$$
+                    <p>Non-associativity of NAND and NOR:</p>
+                    $$\big((x \cdot y)' \cdot z\big)' \neq \big(x \cdot (y \cdot z)'\big)'$$
+                    $$\big((x + y)' + z\big)' \neq \big(x + (y + z)'\big)'$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16 &amp; Lecture 9 Guide</span>
+                </div>
+
+                <div class="example" id="v4-ex-3">
+                    <div class="block-title">Example 3: Proving NAND Is NOT Associative (Algebra &amp; Minterms)</div>
+                    <div class="problem">Prove that $F_1 \neq F_2$ for the two cascaded $2$-input NAND groupings below, and compare both with a $3$-input NAND gate $F_3 = (xyz)'$:
+                    $$F_1 = (x \text{ NAND } y) \text{ NAND } z$$
+                    $$F_2 = x \text{ NAND } (y \text{ NAND } z)$$</div>
+                    <div class="step"><strong>Step 1: Expand $F_1$ using DeMorgan's law.</strong>
+                    $$F_1 = \big((xy)' \cdot z\big)' = \big((x' + y')z\big)' = (x' + y')' + z' = xy + z'$$</div>
+                    <div class="step"><strong>Step 2: Expand $F_2$ using DeMorgan's law.</strong>
+                    $$F_2 = \big(x \cdot (yz)'\big)' = x' + \big((yz)'\big)' = x' + yz$$</div>
+                    <div class="step"><strong>Step 3: Compare minterm sets for $(x, y, z)$.</strong> $F_1 = xy + z' = \sum m(0, 2, 4, 6, 7)$, whereas $F_2 = x' + yz = \sum m(0, 1, 2, 3, 7)$. Testing $(x,y,z) = (1,0,0)$ gives $F_1 = 1$ while $F_2 = 0$!</div>
+                    <div class="step"><strong>Step 4: Compare with the single $3$-input NAND gate $F_3$.</strong>
+                    $$F_3 = (xyz)' = x' + y' + z' = \sum m(0, 1, 2, 3, 4, 5, 6)$$</div>
+                    <div class="answer"><strong>Answer:</strong> $F_1$, $F_2$, and $F_3$ are three distinct functions, proving NAND is NOT associative.</div>
+                    <span class="source-tag">Lecture L16 Exercise &amp; Lecture 9 Guide</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: CMOS Builds Inverting Gates Faster and Smaller</div>
+                    <p>In real CMOS transistors, building a non-inverting AND gate actually requires building a NAND gate first and attaching an inverter to its output! By sticking to NAND or NOR cells directly, VLSI designers cut transistor count, shrink silicon area, and make signals faster.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-card concept-card" id="v4-sec-4">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;4</span>
+                <h2 class="card-title section-title">4. Two-Level &amp; Multilevel Conversion to All-NAND / All-NOR</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Two-Level Magic: SOP $\to$ All-NAND, POS $\to$ All-NOR.</strong> Remember from Chapter 3 that every SOP expression draws as an <strong>AND-OR</strong> circuit, and every POS expression draws as an <strong>OR-AND</strong> circuit. Watch what happens when you convert them:</p>
+                <ul>
+                    <li><strong>SOP to NAND-NAND:</strong> Replace every Level-1 AND with an <code>AND-invert</code> NAND (bubble at output) and the Level-2 OR with an <code>invert-OR</code> NAND (bubbles at inputs). Along every internal wire, two bubbles meet face-to-face and cancel like double negation!</li>
+                    <li><strong>POS to NOR-NOR:</strong> Replace every Level-1 OR with an <code>OR-invert</code> NOR and the Level-2 AND with an <code>invert-AND</code> NOR. Once again, the internal bubbles pair up and cancel!</li>
+                </ul>
+
+                <p><strong>The Stray Single-Variable Catch!</strong> What if a two-level expression has a lone variable feeding Level 2 directly, such as $F = xy' + x'y + z$ in SOP or $G = (A+B)(C+D)E$ in POS? That wire has NO Level-1 gate to provide a matching bubble!</p>
+                <p>When $z$ enters the <code>invert-OR</code> NAND bubble directly, that single bubble flips $z$ into $z'$. Therefore, to keep the original literal $z$, you <strong>must invert the lone variable ($z'$) before feeding it</strong> (using a $1$-NAND inverter, or $E'$ with a $1$-NOR inverter in the POS case)!</p>
+
+                <p><strong>General Multilevel Bubble-Pushing (Dr. Al-Suwaiyan's 5 Rules).</strong> Arbitrary circuits have $3+$ levels, existing inverters, and fanout splits. Follow this systematic checklist without simplifying the circuit:</p>
+                <div class="step"><strong>Rule 1 (Golden Rule):</strong> Never change the circuit's Boolean functionality! Every bubble you add must be balanced by another bubble or an inverter on that same wire.</div>
+                <div class="step"><strong>Rule 2 (Gate Conversion):</strong> For All-NAND, replace every AND with <code>AND-invert</code> and every OR with <code>invert-OR</code>. For All-NOR, replace every OR with <code>OR-invert</code> and every AND with <code>invert-AND</code>.</div>
+                <div class="step"><strong>Rule 3 (Absorb Existing Inverters):</strong> If the original schematic already contains a NOT gate right where a bubble appears, erase that NOT gate and let the gate bubble do its job!</div>
+                <div class="step"><strong>Rule 4 (Fix Lonely Bubbles):</strong> Whenever a wire (at a primary input, between two same-type gates, or at the final output) carries an odd number of bubbles, add one compensating inverter (converted to a $1$-gate NAND/NOR if standalone inverters are banned).</div>
+                <div class="step"><strong>Rule 5 (Fanout Fork Optimization):</strong> When a wire splits into branches, compare adding inverters on individual branches versus placing one inverter <em>before the fork</em> (stem) and adjusting branch bubbles &mdash; always choose the layout with the fewest total inverters, while watching whether downstream gates can absorb them!</div>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 660 320" role="img" aria-label="Converting multilevel circuit F equals (AB-bar plus B)C to minimum 5 NAND gates using fanout stem optimization">
+                        <!-- Top panel: Original circuit -->
+                        <text x="16" y="20" font-size="12.5" font-weight="700" fill="currentColor">A) Original Circuit: F = (AB' + B)C (note fanout fork on input B)</text>
+                        <text x="26" y="48" font-size="12" fill="currentColor">A</text>
+                        <text x="26" y="84" font-size="12" fill="currentColor">B</text>
+                        <text x="26" y="128" font-size="12" fill="currentColor">C</text>
+
+                        <!-- A to AND1 -->
+                        <line x1="42" y1="44" x2="178" y2="44" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- B fork -->
+                        <line x1="42" y1="80" x2="82" y2="80" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="82" cy="80" r="3" fill="currentColor"/>
+                        <!-- B top branch -> inverter -> AND1 -->
+                        <polyline points="82,80 82,66 105,66" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <polygon points="105,57 125,66 105,75" fill="none" stroke="#ef4444" stroke-width="2"/>
+                        <circle cx="129" cy="66" r="3.5" fill="none" stroke="#ef4444" stroke-width="2"/>
+                        <line x1="133" y1="66" x2="178" y2="66" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- AND1 -->
+                        <path d="M178,36 h20 a19 19 0 0 1 0,38 h-20 z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <!-- B bottom branch -> OR1 -->
+                        <polyline points="82,80 82,102 276,102" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- AND1 -> OR1 -->
+                        <polyline points="217,55 245,55 245,84 276,84" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- OR1 -->
+                        <path d="M272,74 Q285,93 272,112 Q308,112 325,93 Q308,74 272,74 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <!-- OR1 -> AND2 -->
+                        <line x1="325" y1="93" x2="395" y2="93" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- C -> AND2 -->
+                        <polyline points="42,124 358,124 358,112 395,112" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- AND2 -->
+                        <path d="M395,84 h20 a19 19 0 0 1 0,38 h-20 z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <line x1="434" y1="103" x2="490" y2="103" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="498" y="107" font-size="13" font-weight="700" fill="currentColor">F = (AB' + B)C</text>
+
+                        <!-- Divider -->
+                        <line x1="16" y1="145" x2="644" y2="145" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+
+                        <!-- Bottom panel: All-NAND optimized (5 NANDs) -->
+                        <text x="16" y="165" font-size="12.5" font-weight="700" fill="currentColor">B) Minimum All-NAND Implementation (5 NANDs): Invert B at the Stem First!</text>
+                        <text x="20" y="210" font-size="12" fill="currentColor">A</text>
+                        <text x="20" y="250" font-size="12" fill="currentColor">B</text>
+                        <text x="20" y="294" font-size="12" fill="currentColor">C</text>
+
+                        <!-- Stem NAND inverter on B -->
+                        <line x1="36" y1="246" x2="54" y2="246" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="54" cy="246" r="2.5" fill="currentColor"/>
+                        <polyline points="54,246 54,238 66,238" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="54,246 54,254 66,254" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M66,231 h14 a15 15 0 0 1 0,30 h-14 z" fill="none" stroke="#10b981" stroke-width="2.1"/>
+                        <circle cx="99" cy="246" r="3.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <text x="80" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981">G1: B'</text>
+
+                        <!-- B' fork after stem inverter -->
+                        <line x1="103" y1="246" x2="124" y2="246" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="124" cy="246" r="3" fill="currentColor"/>
+                        <polyline points="124,246 124,226 165,226" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <polyline points="124,246 124,266 260,266" fill="none" stroke="currentColor" stroke-width="1.7"/>
+
+                        <!-- A to NAND1 -->
+                        <line x1="36" y1="206" x2="165" y2="206" stroke="currentColor" stroke-width="1.7"/>
+                        <!-- NAND1 -->
+                        <path d="M165,198 h18 a18 18 0 0 1 0,36 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="205" cy="216" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="184" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#3b82f6">G2: (AB')'</text>
+
+                        <!-- NAND1 -> invert-OR NAND -->
+                        <polyline points="209,216 232,216 232,246 260,246" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="265" cy="246" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="265" cy="266" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M268,236 Q280,256 268,276 Q302,276 320,256 Q302,236 268,236 Z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <text x="294" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#3b82f6">G3: AB'+B</text>
+
+                        <!-- Invert-OR -> NAND2 -->
+                        <line x1="320" y1="256" x2="395" y2="256" stroke="currentColor" stroke-width="1.7"/>
+                        <polyline points="36,290 355,290 355,274 395,274" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M395,247 h18 a18 18 0 0 1 0,36 h-18 z" fill="none" stroke="#3b82f6" stroke-width="2.1"/>
+                        <circle cx="435" cy="265" r="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="414" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#3b82f6">G4: NAND2</text>
+
+                        <!-- Output NAND inverter -->
+                        <line x1="439" y1="265" x2="465" y2="265" stroke="currentColor" stroke-width="1.7"/>
+                        <circle cx="465" cy="265" r="2.5" fill="currentColor"/>
+                        <polyline points="465,265 465,257 477,257" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="465,265 465,273 477,273" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M477,250 h14 a15 15 0 0 1 0,30 h-14 z" fill="none" stroke="#10b981" stroke-width="2.1"/>
+                        <circle cx="510" cy="265" r="3.5" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="514" y1="265" x2="555" y2="265" stroke="currentColor" stroke-width="1.8"/>
+                        <text x="492" y="294" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981">G5: inv</text>
+                        <text x="562" y="269" font-size="13" font-weight="700" fill="currentColor">F</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Logic NAND gates</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>1-NAND inverters (2 total)</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Original NOT absorbed at stem</span>
+                    </div>
+                    <p class="svg-caption">Converting a multilevel circuit to all-NAND gates: inverting B before the fanout split serves both branches at once and needs only five NANDs total.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Two-Level &amp; Multilevel Conversion Formulas</div>
+                    <p>Two-level SOP $\to$ NAND-NAND and POS $\to$ NOR-NOR:</p>
+                    $$AB + CD = \big((AB)' \cdot (CD)'\big)'$$
+                    $$(A+B)(C+D) = \big((A+B)' + (C+D)'\big)'$$
+                    <p>With a lone literal $E$ entering Level 2 directly, complement $E$ first:</p>
+                    $$AB + E = \big((AB)' \cdot E'\big)'$$
+                    $$(A+B)E = \big((A+B)' + E'\big)'$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L16</span>
+                </div>
+
+                <div class="example" id="v4-ex-4">
+                    <div class="block-title">Example 4: L16 Multilevel All-NAND Conversion &amp; Fanout Choice</div>
+                    <div class="problem">Without simplifying the expression, convert $F = (AB' + B)C$ (drawn with AND1 on $A, B'$; OR1 on AND1, $B$; and AND2 on OR1, $C$) into the minimum number of NAND gates only (no standalone NOT gates allowed).</div>
+                    <div class="step"><strong>Step 1: Convert both AND gates to <code>AND-invert</code> NANDs.</strong> Gate AND1 becomes NAND1 with an output bubble, and final gate AND2 becomes NAND2 with an output bubble that needs one output inverter at $F$.</div>
+                    <div class="step"><strong>Step 2: Convert OR1 to <code>invert-OR</code> NAND.</strong> OR1 gets bubbles on both inputs. Notice the top input bubble from NAND1 sits directly opposite NAND1's output bubble, so those two bubbles <strong>cancel automatically</strong>!</div>
+                    <div class="step"><strong>Step 3: Compare the two options at the fanout fork of $B$.</strong>
+                    <ul>
+                        <li><em>Option 1 (leave $B$ uninverted before the split):</em> keep the original inverter on the top branch (for NAND1) and add a <em>second</em> inverter on the bottom branch to cancel OR1's bubble. Plus the output inverter at $F$, that totals $3$ inverters ($6$ NANDs total).</li>
+                        <li><em>Option 2 (invert $B$ at the stem before the split):</em> put ONE inverter on $B$ before the fork so both branches carry $B'$. The top branch feeds $B'$ straight into NAND1 (matching the original $B'$), and the bottom branch feeds $B'$ into OR1's input bubble which flips it right back to $B$! That takes only $2$ inverters total ($B$ stem + $F$ output).</li>
+                    </ul></div>
+                    <div class="step"><strong>Step 4: Replace the $2$ inverters with tied-input NAND gates and verify algebraically.</strong>
+                    $$\text{Output} = \Big(\big(((AB')' \cdot B')' \cdot C\big)'\Big)' = \big((AB' + B)C\big)'' = (AB' + B)C \checkmark$$</div>
+                    <div class="answer"><strong>Answer:</strong> Minimum is $5$ NAND gates ($3$ logic NANDs plus $2$ NAND-inverters).</div>
+                    <span class="source-tag">Lecture L16 Worked Multilevel Example</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: Paired Bubbles Equal Double Negation</div>
+                    <p>Placing two bubbles face-to-face on the same wire performs $(X')' = X$, leaving the electrical signal unchanged while changing the shapes on either end into NAND or NOR gates.</p>
+                    <p>That is why internal bubbles cancel for free, whereas a lone literal or an unpaired output bubble breaks the pair and requires one inversion.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 3</div>
+                    <p>You convert the SOP expression $F = A'B + CD + E$ into a two-level NAND-NAND circuit assuming both true and complemented inputs ($E$ and $E'$) are available. Which signal must connect to the third input of the final NAND gate?</p>
+                    <div class="options">
+                        <div>(A) $E$</div>
+                        <div>(B) $E'$</div>
+                        <div>(C) $1$</div>
+                        <div>(D) $(E \cdot E')'$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (B).</strong> The final NAND acts as an <code>invert-OR</code> gate, which complements every input pin before ORing. Feeding $E'$ produces $(E')' = E$ inside the sum: $F = ((A'B)'(CD)'E')' = A'B + CD + E$.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-card concept-card" id="v4-sec-5">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;5</span>
+                <h2 class="card-title section-title">5. XOR, XNOR &amp; Multi-Variable Odd / Even Functions</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Composite gates and 2-input meanings.</strong> Unlike primitive AND, OR, NAND, and NOR gates, <strong>XOR ($\oplus$)</strong> and <strong>XNOR ($\odot$)</strong> are <em>composite gates</em>. By definition, $a \oplus b = a'b + ab'$ equals $1$ when $a$ and $b$ differ ($a \neq b$), while $a \odot b = (a \oplus b)' = a'b' + ab$ is the $2$-input <strong>equivalence</strong> detector ($a = b$).</p>
+                <p>Both forms are already algebraically minimal because their minterms lie on opposite diagonals of a K-map and cannot combine. Importantly, XOR and XNOR are both <strong>commutative and associative</strong>:</p>
+                $$(x \oplus y) \oplus z = x \oplus (y \oplus z) = x \oplus y \oplus z$$
+
+                <p><strong>Algebraic Properties &amp; The Bubble-Moving Law.</strong> Memorize these five identities because Dr. Al-Suwaiyan uses them in almost every XOR simplification and quiz problem:</p>
+                <ul>
+                    <li><strong>Identity &amp; Programmable Inverter:</strong> $x \oplus 0 = x$ (passes $x$ unchanged) and $x \oplus 1 = x'$ (inverts $x$).</li>
+                    <li><strong>Self-Cancellation:</strong> $x \oplus x = 0$ and $x \oplus x' = 1$.</li>
+                    <li><strong>Bubble-Moving Equivalence:</strong> $(x \oplus y)' = x' \oplus y$ and $(x \oplus y)' = x \oplus y'$. Putting one bubble on the output equals putting one bubble on either input!</li>
+                    <li><strong>Double-Bubble Cancellation:</strong> $x' \oplus y' = x \oplus y$. Any <em>even</em> number of bubbles around an XOR/XNOR cancels completely!</li>
+                </ul>
+
+                <p><strong>Watch Out &mdash; 3+ Input XNOR Is NOT "All Equal"!</strong> Many students assume $A \odot B \odot C$ equals $1$ when $A = B = C$. Let us prove what happens for $3$ variables step by step using associativity!</p>
+                <p>Watch the $8$-row truth table below: $(A \oplus B) \oplus C$ equals $1$ on rows $1, 2, 4, 7$ &mdash; the exact rows containing an <strong>ODD number of $1$s</strong>! So multi-input XOR is always the <strong>Odd Function ($F_{\text{odd}}$)</strong>.</p>
+
+                <div class="coe-w-scroll">
+                    <table class="coe-widget-table">
+                        <thead>
+                            <tr><th>$A$</th><th>$B$</th><th>$C$</th><th>Count of $1$s</th><th>$A \oplus B$</th><th>$(A \oplus B) \oplus C$ (Odd)</th><th>$(A \oplus B \oplus C)'$ (Even)</th><th>$(A \odot B) \odot C$</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$ (even)</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>
+                            <tr><td>$0$</td><td>$0$</td><td>$1$</td><td>$1$ (odd)</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>
+                            <tr><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$ (odd)</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>
+                            <tr><td>$0$</td><td>$1$</td><td>$1$</td><td>$2$ (even)</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>
+                            <tr><td>$1$</td><td>$0$</td><td>$0$</td><td>$1$ (odd)</td><td>$1$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>
+                            <tr><td>$1$</td><td>$0$</td><td>$1$</td><td>$2$ (even)</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>
+                            <tr><td>$1$</td><td>$1$</td><td>$0$</td><td>$2$ (even)</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>
+                            <tr><td>$1$</td><td>$1$</td><td>$1$</td><td>$3$ (odd)</td><td>$0$</td><td>$1$</td><td>$0$</td><td>$1$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Look closely at the rightmost column!</strong> Because cascading two $2$-input XNOR gates introduces <strong>two bubbles</strong>, those bubbles cancel identically:</p>
+                $$(A \odot B) \odot C = \big((A \oplus B)' \oplus C\big)' = A \oplus B \oplus C$$
+                <p>That is why for $3$ variables, chaining two XNOR gates produces the <em>Odd</em> function, whereas building the $3$-variable <em>Even</em> function $(A \oplus B \oplus C)'$ requires <strong>one XOR followed by one XNOR</strong> (an odd count of bubbles)!</p>
+                <p>Also remember Dr. Al-Suwaiyan's hardware rule: never draw $3$-input or $4$-input XOR/XNOR gates on chips because they cost far more than trees of $2$-input gates. Always split multi-variable XOR/XNOR expressions into $2$-input trees using associativity.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 660 255" role="img" aria-label="Three-variable K-map checkerboard for A XOR B XOR C, XOR bubble-moving rule, and four-variable even function tree">
+                        <!-- Left: 3-var K-map checkerboard -->
+                        <text x="16" y="20" font-size="12" font-weight="700" fill="currentColor">A) 3-Var K-Map Checkerboard: A XOR B XOR C</text>
+                        <g font-size="11.5" fill="currentColor" text-anchor="middle">
+                            <text x="64" y="54" font-weight="700">A \ BC</text>
+                            <text x="122" y="54">00</text><text x="172" y="54">01</text><text x="222" y="54">11</text><text x="272" y="54">10</text>
+                            <text x="64" y="88">0</text><text x="64" y="136">1</text>
+                        </g>
+                        <g fill="none" stroke="currentColor" stroke-width="1.3">
+                            <rect x="97" y="62" width="200" height="96"/>
+                            <line x1="147" y1="62" x2="147" y2="158"/><line x1="197" y1="62" x2="197" y2="158"/><line x1="247" y1="62" x2="247" y2="158"/>
+                            <line x1="97" y1="110" x2="297" y2="110"/>
+                        </g>
+                        <g font-size="16" font-weight="700" text-anchor="middle">
+                            <text x="122" y="92" fill="currentColor" opacity="0.45">0</text>
+                            <text x="172" y="92" fill="#3b82f6">1</text>
+                            <text x="222" y="92" fill="currentColor" opacity="0.45">0</text>
+                            <text x="272" y="92" fill="#3b82f6">1</text>
+                            <text x="122" y="140" fill="#3b82f6">1</text>
+                            <text x="172" y="140" fill="currentColor" opacity="0.45">0</text>
+                            <text x="222" y="140" fill="#3b82f6">1</text>
+                            <text x="272" y="140" fill="currentColor" opacity="0.45">0</text>
+                        </g>
+                        <text x="197" y="182" text-anchor="middle" font-size="11.5" fill="currentColor">Ones = m(1, 2, 4, 7): NO adjacent 1s!</text>
+                        <text x="197" y="202" text-anchor="middle" font-size="11" fill="#3b82f6" font-weight="700">Irreducible checkerboards signal XOR/XNOR</text>
+
+                        <!-- Divider -->
+                        <line x1="322" y1="14" x2="322" y2="242" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+
+                        <!-- Right top: Bubble-moving -->
+                        <text x="338" y="20" font-size="12.5" font-weight="700" fill="currentColor">B) Bubble Moving &amp; 2-Input Trees</text>
+                        <!-- XNOR output bubble -->
+                        <line x1="342" y1="50" x2="365" y2="50" stroke="currentColor" stroke-width="1.6"/>
+                        <line x1="342" y1="68" x2="365" y2="68" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M360,41 Q370,59 360,77" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <path d="M366,41 Q376,59 366,77 Q394,77 410,59 Q394,41 366,41 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="415" cy="59" r="4" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="419" y1="59" x2="438" y2="59" stroke="currentColor" stroke-width="1.6"/>
+
+                        <text x="452" y="64" font-size="14" font-weight="700" fill="currentColor">=</text>
+
+                        <!-- XOR with bubble on top input -->
+                        <line x1="468" y1="50" x2="486" y2="50" stroke="currentColor" stroke-width="1.6"/>
+                        <circle cx="491" cy="50" r="4" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="468" y1="68" x2="495" y2="68" stroke="currentColor" stroke-width="1.6"/>
+                        <path d="M491,41 Q501,59 491,77" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <path d="M497,41 Q507,59 497,77 Q525,77 541,59 Q525,41 497,41 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="541" y1="59" x2="562" y2="59" stroke="currentColor" stroke-width="1.6"/>
+                        <text x="338" y="96" font-size="10.5" fill="currentColor">1 bubble total = XNOR (even bubble counts cancel)</text>
+
+                        <!-- Right bottom: 4-var Even function tree (2 XOR + 1 XNOR = 1 bubble) -->
+                        <text x="338" y="128" font-size="11.5" font-weight="700" fill="currentColor">4-Input Even Function: ((A^B)^(C^D))' (1 bubble)</text>
+                        <text x="342" y="150" font-size="11" fill="currentColor">A</text><text x="342" y="168" font-size="11" fill="currentColor">B</text>
+                        <text x="342" y="200" font-size="11" fill="currentColor">C</text><text x="342" y="218" font-size="11" fill="currentColor">D</text>
+
+                        <line x1="356" y1="146" x2="385" y2="146" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="356" y1="164" x2="385" y2="164" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M380,138 Q389,155 380,172" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M386,138 Q395,155 386,172 Q412,172 428,155 Q412,138 386,138 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+                        <line x1="356" y1="196" x2="385" y2="196" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="356" y1="214" x2="385" y2="214" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M380,188 Q389,205 380,222" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M386,188 Q395,205 386,222 Q412,222 428,205 Q412,188 386,188 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+                        <polyline points="428,155 462,155 462,170 492,170" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="428,205 462,205 462,190 492,190" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M487,162 Q496,180 487,198" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <path d="M493,162 Q502,180 493,198 Q519,198 535,180 Q519,162 493,162 Z" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="540" cy="180" r="4" fill="none" stroke="#10b981" stroke-width="2"/>
+                        <line x1="544" y1="180" x2="574" y2="180" stroke="currentColor" stroke-width="1.6"/>
+                        <text x="580" y="184" font-size="11.5" font-weight="700" fill="currentColor">F_even</text>
+                        <text x="492" y="238" text-anchor="middle" font-size="10.5" fill="currentColor">Always split multi-input XOR/XNOR into 2-input gates</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>2-input XOR gate / odd minterms</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>2-input XNOR / bubble equivalence</span>
+                    </div>
+                    <p class="svg-caption">The three-variable XOR forms a K-map checkerboard with no adjacent ones, and multi-input XOR or XNOR trees must use two-input gates.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">XOR / XNOR Identities &amp; Bubble-Count Rule</div>
+                    $$\begin{aligned}
+                    x \oplus y &amp;= x'y + xy' \\
+                    x \odot y &amp;= (x \oplus y)' = x'y' + xy \\
+                    x \oplus 0 &amp;= x, \quad x \oplus 1 = x' \\
+                    x \oplus x &amp;= 0, \quad x \oplus x' = 1 \\
+                    (x \oplus y)' &amp;= x' \oplus y = x \oplus y' \\
+                    x' \oplus y' &amp;= x \oplus y
+                    \end{aligned}$$
+                    <p><strong>Bubble-Count Rule for any 2-input XOR/XNOR tree:</strong> an <em>even</em> total count of bubbles gives the <strong>Odd function</strong> ($F_{\text{odd}}$); an <em>odd</em> total count of bubbles gives the <strong>Even function</strong> ($F_{\text{even}}$).</p>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L17 (XOR/XNOR &amp; Odd/Even Functions)</span>
+                </div>
+
+                <div class="example" id="v4-ex-5">
+                    <div class="block-title">Example 5: Reconvergent Fanout XOR/XNOR Simplification</div>
+                    <div class="problem">A $5$-gate circuit with inputs $A, B, C$ has: Gate 1 (XOR) taking $A, B$; Gate 2 (XNOR) taking $A, C$; Gate 3 (XNOR) taking Gate 1 and $B$; Gate 4 (XOR) taking $B$ and Gate 2; and output Gate 5 (XOR) taking Gate 3 and Gate 4 to produce $Z$. Simplify $Z$ to the minimum number of $2$-input XOR gates.</div>
+                    <div class="step"><strong>Step 1: Compute Gate 1 and Gate 3 (top branch).</strong> Gate 1 outputs $A \oplus B$. Feeding that with $B$ into Gate 3 (XNOR) gives:
+                    $$\text{Gate 3} = \big((A \oplus B) \oplus B\big)' = \big(A \oplus (B \oplus B)\big)' = (A \oplus 0)' = A'$$</div>
+                    <div class="step"><strong>Step 2: Compute Gate 2 and Gate 4 (bottom branch).</strong> Gate 2 (XNOR) outputs $(A \oplus C)'$. Feeding $B$ and Gate 2 into Gate 4 (XOR) lets us pull the single bubble to the outside:
+                    $$\text{Gate 4} = B \oplus (A \oplus C)' = (A \oplus B \oplus C)'$$</div>
+                    <div class="step"><strong>Step 3: Combine Gate 3 and Gate 4 at output Gate 5 (XOR).</strong> Notice two bubbles enter Gate 5 &mdash; one on $A'$ and one on $(A \oplus B \oplus C)'$ &mdash; and two bubbles cancel!
+                    $$Z = A' \oplus (A \oplus B \oplus C)' = A \oplus A \oplus B \oplus C = 0 \oplus B \oplus C = B \oplus C$$</div>
+                    <div class="answer"><strong>Answer:</strong> Only $1$ single $2$-input XOR gate is needed: $Z = B \oplus C$.</div>
+                    <span class="source-tag">Major 2 (Term 191) Q2(c) &bull; Lecture L17 Walkthrough</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: XOR Is Addition Modulo 2</div>
+                    <p>Adding two bits without carrying gives $0+0=0$, $0+1=1$, $1+0=1$, and $1+1=0 \pmod 2$ &mdash; identical to XOR. Chaining XOR gates simply counts the total number of $1$s modulo $2$, outputting $1$ when that count is odd.</p>
+                    <p>Every bubble (or XNOR) flips the modulo-$2$ sum by $1$, so pairs of bubbles cancel while an odd number of bubbles turns the Odd function into the Even function.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="section-card concept-card" id="v4-sec-6">
+            <div class="card-header concept-header">
+                <span class="tag-pill tag-concept">Core Concept &bull; &sect;6</span>
+                <h2 class="card-title section-title">6. Parity Bit Generation &amp; Error Detection</h2>
+            </div>
+            <div class="body-text lesson">
+                <p><strong>Why add a parity bit?</strong> When an $n$-bit message travels across wires or memory chips, noise can accidentally flip a $0$ to a $1$ or a $1$ to a $0$. To catch single-bit mistakes, the sender attaches one extra <strong>parity bit $P$</strong> so the complete $(n+1)$-bit codeword always follows an agreed rule.</p>
+                <p>Wait &mdash; students often get tripped up by the naming reversal between the codeword rule and the circuit gate! Read both rules slowly:</p>
+                <ul>
+                    <li><strong>Even Parity System (total $1$s in $n+1$ bits must be EVEN):</strong> $P$ must become $1$ whenever the $n$ data bits have an <em>odd</em> number of $1$s (so odd $+ 1 =$ even). Therefore, both the <strong>Even-Parity Generator</strong> and <strong>Even-Parity Checker</strong> use an <strong>Odd Function (XOR tree)</strong>!</li>
+                    <li><strong>Odd Parity System (total $1$s in $n+1$ bits must be ODD):</strong> $P$ must become $1$ whenever the $n$ data bits have an <em>even</em> number of $1$s (so even $+ 1 =$ odd). Therefore, both the <strong>Odd-Parity Generator</strong> and <strong>Odd-Parity Checker</strong> use an <strong>Even Function (XOR tree ending with XNOR)</strong>!</li>
+                </ul>
+
+                <div class="coe-w-scroll">
+                    <table class="coe-widget-table">
+                        <thead>
+                            <tr><th>Parity Scheme</th><th>Valid $(n+1)$-Bit Total $1$s</th><th>Generator Circuit ($P$)</th><th>Checker Circuit ($E = 1$ means error)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Even Parity</strong></td><td>Even ($0, 2, 4, \dots$)</td><td>Odd function ($\text{XOR}$ tree)</td><td>Odd function ($\text{XOR}$ tree on all $n+1$ bits)</td></tr>
+                            <tr><td><strong>Odd Parity</strong></td><td>Odd ($1, 3, 5, \dots$)</td><td>Even function ($\text{XOR}$ tree + final $\text{XNOR}$)</td><td>Even function ($\text{XOR}$ tree + final $\text{XNOR}$ on all $n+1$ bits)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>What errors are caught &mdash; and what slips past?</strong> If $1$ bit flips (or any <em>odd</em> number of bits flip: $1, 3, 5, \dots$), the parity of the codeword flips, so the checker raises $E = 1$ (error detected).</p>
+                <p>However, if $2$ bits flip (or any <em>even</em> number of bits flip), the second flip restores the original parity and the checker outputs $E = 0$! That is why Dr. Al-Suwaiyan stresses: seeing $E = 0$ means the word is <em>probably</em> error-free, not guaranteed $100\%$ error-free.</p>
+
+                <div class="svg-figure-card">
+                    <svg viewBox="0 0 660 235" role="img" aria-label="Four-bit BCD 8421 even-parity generator at sender, noisy channel flipping Y1, and five-bit parity checker at receiver">
+                        <defs>
+                            <marker id="v4-arr-par" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/>
+                            </marker>
+                        </defs>
+                        <!-- Sender Box -->
+                        <rect x="12" y="14" width="248" height="205" rx="10" fill="none" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 3"/>
+                        <text x="136" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">Sender: Even-Parity Generator</text>
+                        <g font-size="11.5" fill="currentColor">
+                            <text x="20" y="64">Y3=0</text><text x="20" y="90">Y2=1</text>
+                            <text x="20" y="138">Y1=0</text><text x="20" y="164">Y0=1</text>
+                        </g>
+                        <!-- Gen XOR 1 (Y3, Y2) -->
+                        <line x1="56" y1="60" x2="86" y2="60" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="56" y1="86" x2="86" y2="86" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M81,52 Q90,73 81,94" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M87,52 Q96,73 87,94 Q112,94 128,73 Q112,52 87,52 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <!-- Gen XOR 2 (Y1, Y0) -->
+                        <line x1="56" y1="134" x2="86" y2="134" stroke="currentColor" stroke-width="1.5"/>
+                        <line x1="56" y1="160" x2="86" y2="160" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M81,126 Q90,147 81,168" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M87,126 Q96,147 87,168 Q112,168 128,147 Q112,126 87,126 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <!-- Gen XOR 3 -> P -->
+                        <polyline points="128,73 152,73 152,98 178,98" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <polyline points="128,147 152,147 152,120 178,120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M173,88 Q182,109 173,130" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <path d="M179,88 Q188,109 179,130 Q204,130 220,109 Q204,88 179,88 Z" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="220" y1="109" x2="254" y2="109" stroke="currentColor" stroke-width="1.7"/>
+                        <text x="234" y="102" font-size="11.5" font-weight="700" fill="#3b82f6">P=0</text>
+                        <text x="136" y="206" text-anchor="middle" font-size="10.5" fill="currentColor">Sent word: {P,Y3,Y2,Y1,Y0} = 00101</text>
+
+                        <!-- Channel -->
+                        <line x1="274" y1="109" x2="365" y2="109" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+                        <line x1="316" y1="74" x2="316" y2="104" stroke="#ef4444" stroke-width="2" marker-end="url(#v4-arr-par)"/>
+                        <text x="319" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Noise flips</text>
+                        <text x="319" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">Y1: 0 -&gt; 1</text>
+                        <text x="319" y="132" text-anchor="middle" font-size="10.5" fill="currentColor">Rx: 00111</text>
+
+                        <!-- Receiver Box -->
+                        <rect x="378" y="14" width="270" height="205" rx="10" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 3"/>
+                        <text x="513" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">Receiver: 5-Bit Parity Checker</text>
+                        <g font-size="11" fill="currentColor">
+                            <text x="386" y="60">Y3=0</text><text x="386" y="82">Y2=1</text>
+                            <text x="386" y="114" fill="#ef4444" font-weight="700">Y1=1</text><text x="386" y="136">Y0=1</text>
+                            <text x="386" y="178">P=0</text>
+                        </g>
+                        <!-- Rx XOR 1 (Y3,Y2) -->
+                        <line x1="418" y1="56" x2="442" y2="56" stroke="currentColor" stroke-width="1.4"/>
+                        <line x1="418" y1="78" x2="442" y2="78" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M438,49 Q446,67 438,85" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <path d="M443,49 Q451,67 443,85 Q465,85 478,67 Q465,49 443,49 Z" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <!-- Rx XOR 2 (Y1,Y0) -->
+                        <line x1="418" y1="110" x2="442" y2="110" stroke="currentColor" stroke-width="1.4"/>
+                        <line x1="418" y1="132" x2="442" y2="132" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M438,103 Q446,121 438,139" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <path d="M443,103 Q451,121 443,139 Q465,139 478,121 Q465,103 443,103 Z" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <!-- Rx XOR 3 -->
+                        <polyline points="478,67 494,67 494,84 510,84" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <polyline points="478,121 494,121 494,104 510,104" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M506,76 Q514,94 506,112" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <path d="M511,76 Q519,94 511,112 Q533,112 546,94 Q533,76 511,76 Z" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <!-- Rx XOR 4 with P -->
+                        <polyline points="546,94 562,94 562,118 576,118" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <polyline points="418,174 562,174 562,138 576,138" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M572,110 Q580,128 572,146" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <path d="M577,110 Q585,128 577,146 Q599,146 612,128 Q599,110 577,110 Z" fill="none" stroke="#10b981" stroke-width="1.9"/>
+                        <line x1="612" y1="128" x2="640" y2="128" stroke="#ef4444" stroke-width="2"/>
+                        <text x="616" y="114" font-size="11.5" font-weight="700" fill="#ef4444">E=1</text>
+                        <text x="513" y="206" text-anchor="middle" font-size="10" fill="currentColor">Odd count of 1s detected (add 1 bubble for Odd parity)</text>
+                    </svg>
+                    <div class="svg-legend">
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#3b82f6"></span>Sender parity generator</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#10b981"></span>Receiver parity checker</span>
+                        <span class="svg-legend-item"><span class="svg-swatch" style="background:#ef4444"></span>Bit error &amp; error flag</span>
+                    </div>
+                    <p class="svg-caption">A balanced two-input XOR tree generates the even-parity bit at the sender and checks all five received bits for an odd number of bit flips.</p>
+                </div>
+
+                <div class="formula-box">
+                    <div class="block-title">Parity Generator &amp; Error-Checker Equations</div>
+                    <p>For an $n$-bit message $D = (d_{n-1}, \dots, d_0)$:</p>
+                    $$\begin{aligned}
+                    P_{\text{even}} &amp;= d_{n-1} \oplus \dots \oplus d_1 \oplus d_0 \\
+                    E_{\text{even}} &amp;= P_{\text{even}} \oplus d_{n-1} \oplus \dots \oplus d_1 \oplus d_0 \\
+                    P_{\text{odd}} &amp;= (d_{n-1} \oplus \dots \oplus d_1 \oplus d_0)' \\
+                    E_{\text{odd}} &amp;= (P_{\text{odd}} \oplus d_{n-1} \oplus \dots \oplus d_1 \oplus d_0)'
+                    \end{aligned}$$
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L17 (Parity Generation &amp; Checking)</span>
+                </div>
+
+                <div class="example" id="v4-ex-6">
+                    <div class="block-title">Example 6: BCD 8421 Even &amp; Odd Parity Code Generator and Checker</div>
+                    <div class="problem">A $4$-bit BCD $8421$ digit $Y_3 Y_2 Y_1 Y_0 = 0101$ (decimal $5$) is transmitted as a $5$-bit codeword $\{P, Y_3, Y_2, Y_1, Y_0\}$. (a) Find $P$ for even parity, and trace the checker if $Y_1$ flips to $1$. (b) What happens if BOTH $Y_2$ and $Y_0$ flip? (c) How do the circuits change for odd parity?</div>
+                    <div class="step"><strong>Step 1: Compute the even-parity bit $P$ at the sender.</strong> Count the $1$s in $0101$: there are two $1$s (already even), so XOR gives $P = 0$:
+                    $$P_{\text{even}} = 0 \oplus 1 \oplus 0 \oplus 1 = 0$$
+                    The $5$-bit transmitted codeword is $\{P, Y_3, Y_2, Y_1, Y_0\} = 00101$.</div>
+                    <div class="step"><strong>Step 2: Single-bit flip ($Y_1$: $0 \to 1$).</strong> The receiver receives $00111$ (three $1$s). Its XOR checker computes:
+                    $$E_{\text{even}} = 0 \oplus 0 \oplus 1 \oplus 1 \oplus 1 = 1 \quad \text{(Error detected!)}$$</div>
+                    <div class="step"><strong>Step 3: Double-bit flip ($Y_2$: $1 \to 0$ and $Y_0$: $1 \to 0$).</strong> Flipping both $Y_2$ and $Y_0$ turns $00101$ into $00000$ (zero $1$s, which is still even!). The checker reports:
+                    $$E_{\text{even}} = 0 \oplus 0 \oplus 0 \oplus 0 \oplus 0 = 0 \quad \text{(Double error slips past!)}$$</div>
+                    <div class="step"><strong>Step 4: Switch to odd parity.</strong> Simply place ONE bubble (replace the final XOR with an XNOR) at the output of the generator ($P_{\text{odd}} = 1$, codeword $10101$) and ONE bubble at the output of the checker!</div>
+                    <div class="answer"><strong>Answer:</strong> (a) $P = 0$, single flip gives $E = 1$; (b) double flip gives $E = 0$ (undetected); (c) replace the final XOR with an XNOR in both generator and checker.</div>
+                    <span class="source-tag">Lecture L17 BCD Parity Generator &amp; Checker</span>
+                </div>
+
+                <div class="why">
+                    <div class="block-title">Why It Works: One Extra Bit Forces Known Modulo-2 Parity</div>
+                    <p>Because XOR computes the sum of bits modulo $2$, setting $P = d_{n-1} \oplus \dots \oplus d_0$ guarantees that the receiver checksum cancels identically:</p>
+                    $$P \oplus (d_{n-1} \oplus \dots \oplus d_0) = (d\text{-sum}) \oplus (d\text{-sum}) = 0$$
+                    <p>That equality holds whenever no odd number of bits changed. Flipping any one bit flips that modulo-$2$ sum from $0$ to $1$, whereas two flips flip it twice right back to $0$.</p>
+                </div>
+
+                <div class="quick-check">
+                    <div class="block-title">Quick Check 4</div>
+                    <p>Which $2$-gate circuit correctly generates an <strong>Odd-Parity</strong> bit $P$ for $3$ data bits $(x, y, z)$?</p>
+                    <div class="options">
+                        <div>(A) $(x \oplus y) \oplus z$</div>
+                        <div>(B) $(x \odot y) \odot z$</div>
+                        <div>(C) $(x \oplus y) \odot z$</div>
+                        <div>(D) $(x + y + z)'$</div>
+                    </div>
+                    <details class="quick-check-details">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="quick-check-ans">
+                            <p><strong>Answer: (C).</strong> Generating an <em>odd</em> parity bit requires an <em>even</em> function, which needs an <em>odd</em> total number of bubbles. Option (C) has $1$ bubble (one XNOR), whereas Option (B) has $2$ bubbles that cancel right back into XOR!</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LAB -->
         <div class="section-card concept-card" id="v4-lab">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Interactive Lab</span>
                 <h2 class="card-title section-title">Try It: Gate Delay &amp; Hazard Simulator</h2>
             </div>
             <div class="body-text lesson">
-                <p>Set the inverter delay slider to 0 and watch the hazard glitch vanish. Then raise it step by step: the glitch gets wider by exactly the extra inverter delay.</p>
-                <p>Switch to the NAND, NOR and XOR modes to see each gate's waveform with its own delay.</p>
+                <p>Slide <code>t_INV</code> down to $0\text{ ns}$ in <strong>Hazard</strong> mode and watch the static-1 glitch disappear completely; then raise <code>t_INV</code> step by step and see the glitch widen by exactly <code>t_INV</code>.</p>
+                <p>Switch to <strong>Cascade</strong> and <strong>2-Level AND-OR vs. NAND-NAND</strong> modes to compare arrival skew across multi-level paths in real time.</p>
                 <div class="coe-widget-card" data-widget="gate-timing-sim" data-title="Gate Delay Waveforms &amp; Static-1 Hazard Simulator"></div>
             </div>
         </div>
 
+        <!-- MASTER FORMULAS -->
         <div class="section-card concept-card" id="v4-formulas">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-concept">Master Formulas</span>
@@ -305,19 +1044,26 @@
             </div>
             <div class="body-text lesson">
                 <div class="formula-box">
-                    <div class="block-title">Timing Summary</div>
-                    <p>Path delay is the sum along the path; circuit delay is the maximum over all paths. A static-1 hazard in an SOP circuit appears when two adjacent 1-cells are covered by different terms; adding the consensus term removes it.</p>
+                    <div class="block-title">Timing, Hazards &amp; Physical IC Specs</div>
+                    $$\begin{aligned}
+                    t_{pd} &amp;= \frac{t_{PHL} + t_{PLH}}{2} \\
+                    t_{\text{circuit}} &amp;= \max_{\text{paths}} \sum_{\text{gates on path}} t_{pd} \\
+                    NM_0 &amp;= V_{IL} - V_{OL}, \quad NM_1 = V_{OH} - V_{IH}
+                    \end{aligned}$$
+                    <p>Static-1 hazard fix in SOP circuits: add the consensus term that stays $1$ across the switching variable:</p>
                     $$AB + A'C \;\to\; AB + A'C + BC$$
-                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10</span>
+                    <span class="source-tag">Syllabus Week 4 &bull; Lecture L10 &amp; Practical Aspects</span>
                 </div>
                 <div class="formula-box">
-                    <div class="block-title">Universal-Gate Costs (2-input gates)</div>
-                    <p>NOT = 1 NAND, AND = 2 NANDs, OR = 3 NANDs. By duality: NOT = 1 NOR, OR = 2 NORs, AND = 3 NORs. A 2-input XOR can be built from 4 NANDs.</p>
+                    <div class="block-title">Universal Gate Costs, Bubble-Counting &amp; Parity Summary</div>
+                    <p><strong>NAND costs ($2$-input):</strong> $\text{NOT} = 1$, $\text{AND} = 2$, $\text{OR} = 3$, $\text{XOR} = 4$. <strong>NOR costs ($2$-input):</strong> $\text{NOT} = 1$, $\text{OR} = 2$, $\text{AND} = 3$.</p>
+                    <p><strong>Two-level swaps:</strong> SOP $\to$ NAND-NAND; POS $\to$ NOR-NOR (invert any lone literal entering Level 2). <strong>XOR trees:</strong> even bubble count $\to$ Odd function (Even parity); odd bubble count $\to$ Even function (Odd parity).</p>
                     <span class="source-tag">Syllabus Week 4 &bull; Lectures L16–L17</span>
                 </div>
             </div>
         </div>
 
+        <!-- EXAM TRAPS -->
         <div class="section-card concept-card" id="v4-traps">
             <div class="card-header concept-header">
                 <span class="tag-pill tag-pitfall">Exam Traps</span>
@@ -325,63 +1071,78 @@
             </div>
             <div class="body-text lesson">
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Adding the delays of all gates in the circuit.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Only gates on the same path add; take the maximum path. This is the exact mistake behind adder-delay questions in Chapter 8.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Summing the delays of every gate in the schematic to get circuit delay.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Gate delays add only along a path; compute arrival time at every gate and take the <strong>maximum</strong> arrival path.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Converting SOP to NAND-NAND but forgetting the single literal $E$ in $AB + E$.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>A lone literal entering the output NAND must be fed as $E'$.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Assuming $V_{OL} = V_{IL}$ works fine as long as the voltage matches.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Noise adds on wires, so designs require $V_{OL} < V_{IL}$ and $V_{OH} > V_{IH}$ to preserve non-zero noise margins.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Thinking even parity means "the parity bit is 0".</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Even parity means the total number of 1s, including P, is even.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Connecting two standard gate outputs to one wire, or treating $\text{Hi-Z}$ as logic $0$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Use tri-state outputs with at most ONE enabled driver; $\text{Hi-Z}$ means disconnected (open circuit), not $0\text{ V}$.</div>
                 </div>
                 <div class="trap-compare-grid">
-                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Enabling two tri-state buffers on the same wire.</div>
-                    <div class="trap-right"><span class="trap-col-label">Right</span>Exactly one buffer may drive the bus at a time; the others must be in Z.</div>
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Treating cascaded $2$-input NANDs or NORs as associative, or replacing a $3$-input NAND with $(x \text{ NAND } y) \text{ NAND } z$.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>NAND and NOR are NOT associative: $((xy)'z)' \neq (x(yz)')' \neq (xyz)'$. Only XOR/XNOR are associative.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Converting $AB + E$ to NAND-NAND and wiring $E$ directly, or ignoring fanout stems.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Invert any lone literal ($E \to E'$) entering Level 2, and always check if inverting at a fanout stem saves gates.</div>
+                </div>
+                <div class="trap-compare-grid">
+                    <div class="trap-wrong"><span class="trap-col-label">Wrong</span>Assuming $(A \odot B) \odot C$ is an Even function or means "$A = B = C$", or thinking $E = 0$ proves zero errors.</div>
+                    <div class="trap-right"><span class="trap-col-label">Right</span>Two XNOR bubbles cancel back to Odd function! Count bubbles (odd count = Even), and remember parity misses $2$-bit errors.</div>
                 </div>
             </div>
         </div>
 
+        <!-- WORKED EXAMPLES -->
         <div class="section-card question-card" id="v4-examples">
             <div class="card-header q-header">
                 <span class="tag-pill tag-q">Worked Examples</span>
                 <h2 class="card-title section-title">From Basics to Exam Level</h2>
             </div>
             <div class="body-text lesson">
-                <div class="example" id="v4-ex-4">
-                    <div class="block-title">Example: Time the Hazard Exactly</div>
-                    <div class="problem">In $F = AB + A'C$ with $B = C = 1$, the NOT takes 1 ns, each AND 2 ns and the OR 2 ns. A falls from 1 to 0 at $t = 0$. When does the glitch appear and how long is it?</div>
-                    <div class="step"><strong>Step 1: Term AB falls.</strong> A reaches the AND directly, so $AB$ falls at $t = 2$ ns.</div>
-                    <div class="step"><strong>Step 2: Term A'C rises.</strong> A' rises at $t = 1$, so $A'C$ rises at $t = 1 + 2 = 3$ ns.</div>
-                    <div class="step"><strong>Step 3: Both terms are 0 between 2 and 3 ns.</strong> The OR shows this gap 2 ns later.
-                    $$F = 0 \text{ for } 4 \le t \le 5 \text{ ns}$$</div>
-                    <div class="answer"><strong>Answer:</strong> A 1 ns glitch from 4 ns to 5 ns; adding $BC$ removes it.</div>
-                    <span class="source-tag">Practice problem (Major 1 timing style)</span>
+                <div class="example" id="v4-ex-7">
+                    <div class="block-title">Example 7: KFUPM Major 2 (Term 191) Q2(a) &mdash; Multilevel NAND &amp; NOR With Minimum Inverters</div>
+                    <div class="problem">Given the $6$-gate multilevel circuit: $G_1 = \text{OR}(A, B)$, $G_2 = \text{OR}(B, C')$, $G_3 = \text{AND}(G_1, G_2)$, $G_4 = \text{AND}(D, G_3)$, $G_5 = \text{AND}(G_3, E)$, and final $G_6 = \text{OR}(G_4, G_5, F)$ producing $X$. Redraw using ONLY (a) NAND gates and minimum inverters, then (b) NOR gates and minimum inverters.</div>
+                    <div class="step"><strong>Step 1: Part (a) &mdash; Convert all ORs ($G_1, G_2, G_6$) to <code>invert-OR</code> NAND and all ANDs ($G_3, G_4, G_5$) to <code>AND-invert</code> NAND.</strong> At the $G_6$ inputs, the output bubbles of $G_4$ and $G_5$ cancel $G_6$'s bubbles cleanly! Only the $F$ input of $G_6$ keeps an unpaired bubble, needing $1$ inverter on $F$.</div>
+                    <div class="step"><strong>Step 2: Optimize the fanout splits in Part (a).</strong>
+                    <ul>
+                        <li><em>On $A, B, C$:</em> $G_1$ needs bubbles on $A$ and $B$; $G_2$ needs bubbles on $B$ and $C'$. Put $1$ inverter on $A$, absorb the original inverter on $C$ into $G_2$'s bubble ($0$ inverters on $C$!), and place $1$ inverter right before the fanout split of $B$ ("two birds with one stone")!</li>
+                        <li><em>On $G_3$ output fanout:</em> $G_3$ has an output bubble while $G_4$ and $G_5$ expect unbubbled inputs. Put $1$ inverter on $G_3$'s stem before it splits to $G_4$ and $G_5$!</li>
+                    </ul>
+                    Counting Part (a): inverters on $A$, $B$-stem, $G_3$-stem, and $F$ = <strong>$4$ inverters</strong> ($6$ NANDs + $4$ NOTs).</div>
+                    <div class="step"><strong>Step 3: Part (b) &mdash; Convert all ORs ($G_1, G_2, G_6$) to <code>OR-invert</code> NOR and all ANDs ($G_3, G_4, G_5$) to <code>invert-AND</code> NOR.</strong> Output bubbles of $G_1$ and $G_2$ cancel $G_3$'s input bubbles. Similarly, $G_4$ and $G_5$ have unbubbled outputs that match $G_6$'s unbubbled inputs!</div>
+                    <div class="step"><strong>Step 4: Place remaining inverters in Part (b).</strong> Input $C$ still needs its original inverter ($1$). Both $G_4$ and $G_5$ need input bubbles: put $1$ inverter on $D$, $1$ inverter on $E$, and $1$ inverter at $G_3$'s output stem before splitting ($3$ more). Finally, $G_6$'s output bubble needs $1$ inverter at $X$, totaling <strong>$5$ inverters</strong> ($6$ NORs + $5$ NOTs).</div>
+                    <div class="answer"><strong>Answer:</strong> All-NAND requires $6$ NANDs + $4$ minimum inverters (on $A$, $B$-stem, $G_3$-stem, $F$); All-NOR requires $6$ NORs + $5$ minimum inverters (on $C$, $D$, $E$, $G_3$-stem, $X$).</div>
+                    <span class="source-tag">Major 2 (Term 191) Q2(a) &bull; Lecture L16 Walkthrough</span>
                 </div>
 
-                <div class="example" id="v4-ex-5">
-                    <div class="block-title">Example: NOR-NOR From a POS Expression</div>
-                    <div class="problem">Implement $F = (A + B')(C + D)$ with NOR gates only.</div>
-                    <div class="step"><strong>Step 1: One NOR per sum term.</strong> These output $(A + B')'$ and $(C + D)'$.</div>
-                    <div class="step"><strong>Step 2: NOR the two results.</strong>
-                    $$\big((A + B')' + (C + D)'\big)' = (A + B')(C + D)$$</div>
-                    <div class="step"><strong>Step 3: Provide B' if only true inputs exist.</strong> One more NOR with both inputs tied to B gives B'.</div>
-                    <div class="answer"><strong>Answer:</strong> 3 NORs (4 if B' must be generated).</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
-                </div>
-
-                <div class="example" id="v4-ex-6">
-                    <div class="block-title">Example: Odd Function From a Truth Table</div>
-                    <div class="problem">$F(A,B,C) = \sum m(1, 2, 4, 7)$. Write F with XOR gates.</div>
-                    <div class="step"><strong>Step 1: Count the ones in each listed row.</strong> 001, 010, 100 have one 1 and 111 has three 1s: every row has an odd count.</div>
-                    <div class="step"><strong>Step 2: The other rows (0, 3, 5, 6) all have an even count.</strong> So F is exactly the odd function.</div>
-                    <div class="answer"><strong>Answer:</strong> $$F = A \oplus B \oplus C$$</div>
-                    <span class="source-tag">Practice problem (Major 1 style)</span>
+                <div class="example" id="v4-ex-8">
+                    <div class="block-title">Example 8: KFUPM Quiz 4 &mdash; XOR Algebraic Equation &amp; Logical Deduction</div>
+                    <div class="problem">Assume the Boolean equation $A \oplus B \oplus AC' = B \oplus C$ is true. Using XOR properties and Boolean algebra, deduce the exact value of $A + C'$ (either $0$, $1$, or unknown).</div>
+                    <div class="step"><strong>Step 1: Cancel $B$ by XORing both sides with $B$.</strong> Just like subtracting a term from both sides of regular algebra, XORing both sides with $B$ preserves equality and uses $B \oplus B = 0$:
+                    $$\begin{aligned}
+                    A \oplus (B \oplus B) \oplus AC' &amp;= (B \oplus B) \oplus C \\
+                    A \oplus AC' &amp;= C
+                    \end{aligned}$$</div>
+                    <div class="step"><strong>Step 2: Expand the XOR definition $X \oplus Y = X'Y + XY'$.</strong> Let $X = A$ and $Y = AC'$:
+                    $$A'(AC') + A(AC')' = C$$</div>
+                    <div class="step"><strong>Step 3: Simplify with $A'A = 0$ and DeMorgan's law.</strong> The left term $A'AC' = 0$ drops out immediately:
+                    $$A(A' + C) = C$$</div>
+                    <div class="step"><strong>Step 4: Distribute $A$ and deduce $A$.</strong> Since $AA' = 0$, the equation becomes:
+                    $$AC = C$$
+                    Wait &mdash; for $AC = C$ to hold for <em>every</em> valid value of $C$ (including $C = 1$), $A$ must equal $1$! (Check: if $A = 1$, then $1 \cdot C = C$ holds identically).</div>
+                    <div class="step"><strong>Step 5: Evaluate $A + C'$ using $A = 1$.</strong> Because $1$ is the controlling value of an OR gate, $1 + C' = 1$ regardless of $C$!</div>
+                    <div class="answer"><strong>Answer:</strong> $A = 1$, so $A + C' = 1$.</div>
+                    <span class="source-tag">KFUPM Quiz 4 Q2 (Nov 2019) &bull; Lecture L17 Walkthrough</span>
                 </div>
             </div>
         </div>
 
+        <!-- SUMMARY -->
         <div class="section-card exam-five-box" id="v4-summary">
             <div class="card-header rule-header">
                 <span class="tag-pill tag-rule">One-Screen Summary</span>
@@ -389,11 +1150,11 @@
             </div>
             <div class="body-text lesson">
                 <ol class="exam-five-list">
-                    <li>Circuit delay is the maximum path delay, never the sum of all gates.</li>
-                    <li>Unequal path delays cause hazards; a consensus term covers the gap.</li>
-                    <li>SOP becomes NAND-NAND and POS becomes NOR-NOR by swapping every gate.</li>
-                    <li>XOR is 1 for an odd number of ones; it generates and checks parity.</li>
-                    <li>Only one tri-state driver may be enabled on a shared line.</li>
+                    <li>Compute circuit propagation delay with a forward max-arrival pass ($t_{\text{out}} = \max + t_{pd}$); unequal path delays cause static-1 glitches cured by consensus terms.</li>
+                    <li>Noise margins ($NM_0 = V_{IL} - V_{OL}$, $NM_1 = V_{OH} - V_{IH}$), fan-in, and fan-out govern physical gates; tri-state $\text{Hi-Z}$ disconnects inactive drivers so shared buses never short-circuit.</li>
+                    <li>NAND (<code>AND-invert</code> $\equiv$ <code>invert-OR</code>) and NOR (<code>OR-invert</code> $\equiv$ <code>invert-AND</code>) are universal and commutative, but NOT associative.</li>
+                    <li>SOP maps to NAND-NAND and POS maps to NOR-NOR; in multilevel circuits, pair bubbles, invert lone literals, absorb existing NOTs, and check fanout stems for minimum inverters.</li>
+                    <li>XOR/XNOR trees must use $2$-input gates: count total bubbles (even count = Odd function = Even parity; odd count = Even function = Odd parity), and remember parity detects odd numbers of bit flips only.</li>
                 </ol>
             </div>
         </div>

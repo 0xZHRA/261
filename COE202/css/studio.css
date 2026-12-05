@@ -378,9 +378,14 @@ html:not([data-ui="studio"]) .st-only { display: none !important; }
 [data-ui="studio"] .lesson-footer-nav { border-radius: var(--st-radius); box-shadow: var(--st-shadow); }
 [data-ui="studio"] .lesson-nav-btn { border-radius: 12px; padding: 10px 16px; }
 [data-ui="studio"] .lesson-nav-btn-practice { background: var(--st-grad); color: #fff; border: 0; }
+[data-ui="studio"] .concept-practice-bar { border-radius: 14px; background: var(--st-accent-soft); border-color: rgba(91, 91, 214, .22); }
+[data-ui="studio"] .concept-exam-btn { background: var(--st-grad); color: #fff; border: 0; border-radius: 11px; }
+[data-ui="studio"] .concept-exam-count { background: rgba(255, 255, 255, .2); color: #fff; }
 
 /* ---------- Exam Bank & Major 2 Review ---------- */
-[data-ui="studio"] .mode-tabs-container, [data-ui="studio"] .stats-strip, [data-ui="studio"] .fx-card { border-radius: var(--st-radius); }
+[data-ui="studio"] .mode-tabs-container, [data-ui="studio"] .stats-strip, [data-ui="studio"] .fx-card, [data-ui="studio"] .concept-filter-banner { border-radius: var(--st-radius); }
+[data-ui="studio"] .concept-filter-banner { box-shadow: var(--st-shadow); border-color: rgba(91, 91, 214, .28); }
+[data-ui="studio"] .concept-banner-btn-primary { background: var(--st-grad); border: 0; color: #fff; border-radius: 10px; }
 [data-ui="studio"] .mode-tab-button { border-radius: 12px; }
 [data-ui="studio"] .filter-chip, [data-ui="studio"] .status-pill-btn { border-radius: 999px; }
 [data-ui="studio"] #major2View .m2-hero { background: var(--st-grad); color: #fff; border: 0; border-radius: 24px; }
