@@ -37,8 +37,8 @@ python tools/major2_figures.py --scans "<path to gradescope_audit>"             
 ```bash
 python tools/build_bank.py        # course_bank.js/.json, figures/qbank/*, per-chapter counts in index.html
 python tools/assemble.py          # splice sections/v1..v13 + sections/major2_review.html into index.html
-python <playground>/scripts/verify_portal.py --portal index.html
-python tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts --playground-dir <playground>
+python <playground>/course-portal/scripts/verify_portal.py --portal index.html
+python tests/e2e/runner.py --portal-dir . --tier all --run-playground-scripts --playground-dir <playground>/course-portal
 python tests/e2e/runner.py --url https://0xzhra.github.io/261/COE202/ --tier all
 ```
 

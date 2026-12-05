@@ -9,7 +9,7 @@ from typing import Optional
 
 SUITE_DIR = Path(__file__).resolve().parent
 MOCK_FIXTURE_DIR = SUITE_DIR / "mock_fixture"
-DEFAULT_PLAYGROUND_DIR = Path(r"C:\Users\acer\Desktop\Automation\Academic\playground")
+DEFAULT_PLAYGROUND_DIR = Path(r"C:\Users\acer\Desktop\Automation\Academic\playground\course-portal")
 
 
 @dataclass(frozen=True)
