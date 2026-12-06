@@ -68,7 +68,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
-<script src="course_bank.js?v=coe202_t261_v2"></script>
+<script src="course_bank.js?v=coe202_t261_v3"></script>
 <script src="js/interactive_widgets.js" defer></script>
 <script src="js/studio.js?v=1" defer></script>
 <style>
@@ -3033,7 +3033,7 @@ html.auth-passed .auth-gate-screen {
 /* Hanging-indent stem: bold number column + text, like the LaTeX PDF */
 .q-body-text {
     display: grid;
-    grid-template-columns: var(--paper-indent, 2.4em) minmax(0, 1fr);
+    grid-template-columns: minmax(var(--paper-indent, 2.4em), auto) minmax(0, 1fr);
     align-items: baseline;
     margin-block-end: 14px;
     font-size: 18px;
@@ -3060,6 +3060,22 @@ html.auth-passed .auth-gate-screen {
 .q-stem {
     min-inline-size: 0;
     overflow-wrap: break-word;
+}
+.q-body-text img,
+.solution-inner img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 8px;
+    border: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+}
+.q-stem table.coe-widget-table {
+    max-width: 100%;
+    margin: 10px 0;
 }
 
 /* KaTeX follows the ink colour; display-style fractions keep line rhythm */
@@ -3277,8 +3293,10 @@ div.choice-btn {
         font-size: 16px;
     }
     .q-body-text { font-size: 16.5px; }
-    .choice-btn { font-size: 16px; }
+    .choice-btn { font-size: 16px; min-inline-size: 0; max-inline-size: 100%; }
     .choice-letter { min-inline-size: 1.9em; margin-inline-end: 0.35em; }
+    .q-card { min-inline-size: 0; max-inline-size: 100%; overflow-x: hidden; }
+    .q-stem, .choice-text, .solution-inner { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; }
 }
 
 /* Simulator Components */
@@ -3585,7 +3603,7 @@ div.choice-btn {
         <div class="nav-right-controls">
             <div class="tab-switch">
                 <button class="tab-btn active" id="btnNotes" onclick="switchTab('notes')">Notes</button>
-                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">156 Qs</span></button>
+                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">278 Qs</span></button>
                 <button class="tab-btn" id="btnMajor2" onclick="switchTab('major2')">Major 2 Review</button>
             </div>
 
@@ -21390,7 +21408,7 @@ function initExamBank() {
             }
 
             // Auto-detect and asynchronously hot-swap if stale cached data is detected from browser disk cache
-            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_t261_v2' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
+            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_t261_v3' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
             if (hasStaleBoilerplate) {
                 fetch('course_bank.json?t=' + Date.now())
                     .then(res => res.json())

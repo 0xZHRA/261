@@ -6,7 +6,7 @@
   "storage_prefix": "coe202_portal",
   "bank_js_file": "course_bank.js",
   "bank_json_file": "course_bank.json",
-  "bank_version": "coe202_t261_v2",
+  "bank_version": "coe202_t261_v3",
   "kv_base_url": "",
   "auth_enabled": false,
   "topics": [
