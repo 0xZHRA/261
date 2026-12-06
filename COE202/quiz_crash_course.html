@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COE 202 Quiz Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: patient tutor, one step at a time, nothing skipped
+   IDEA a 74-series logic datasheet: function tables, timing diagrams, schematics, application notes
+   PICTURE a large timing diagram (CLK, D, latch Q, flip-flop Q) at the top; schematics, state diagrams and live drills below
+   COLOUR white paper, black ink, signal red for answers and key facts, one blue for second K-map groups
+   TYPE Archivo expanded 800 for headings, Archivo for text
+   LAYOUT title and plan across the top, waveform full width beneath; long page with a section bar; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111214,#ececec);--mute:light-dark(#575b62,#a7abb2);--red:light-dark(#d4001a,#ff5c63);--blue:light-dark(#1f5fd6,#78a6ff);--panel:light-dark(#f3f3f1,#1b1c20);--line:light-dark(#d5d5d2,#33353a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.6vw,38px);line-height:1.08;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h3{font-weight:750;font-size:21px;line-height:1.25;margin:34px 0 8px}
+h4{font-weight:700;font-size:17px;margin:20px 0 6px}
+p,li{max-width:72ch}
+.lede{font-size:18px;color:var(--mute);margin:0 0 18px;max-width:64ch}
+.q{border-top:6px solid var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:6px}
+.qnum{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.6vw,38px);color:var(--red);white-space:nowrap}
+.when{font-weight:600;color:var(--mute)}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:650;font-size:15px;padding:9px 12px;border-radius:6px;white-space:nowrap}
+nav.bar a:hover,nav.bar a:focus-visible{background:var(--panel);outline:none}
+nav.bar a b{color:var(--red)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 22px;padding:0;list-style:none}
+.plan li{border-top:3px solid var(--ink);padding:10px 0 0}
+.plan .day{font-weight:800;font-size:15px}
+.plan .t{font-weight:800;color:var(--red);white-space:nowrap}
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:8px;padding:12px 12px 8px;background:var(--bg)}
+.fig figcaption{font-size:14.5px;color:var(--mute);margin-top:6px}
+.scroll{overflow-x:auto}
+svg{display:block}
+svg text{font-family:Archivo,Arial,sans-serif;font-size:13px;fill:currentColor}
+svg .nm{font-weight:750;font-size:14px}
+svg .sm{font-size:11.5px;fill:var(--mute)}
+svg .rd{fill:var(--red);font-weight:700}
+.sch{width:100%;height:auto;color:var(--ink)}
+.sch .g{fill:var(--bg);stroke:currentColor;stroke-width:1.8}
+.sch .w{fill:none;stroke:currentColor;stroke-width:1.6}
+.sch .dot{fill:currentColor}
+.sch text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.wave .sig{fill:none;stroke:currentColor;stroke-width:2}
+.wave .ans{fill:none;stroke:var(--red);stroke-width:2.6}
+.wave .gs{fill:none;stroke:var(--blue);stroke-width:2.6}
+.wave .mk{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 4}
+.wave .hiph{fill:color-mix(in srgb,var(--red) 7%,transparent)}
+.wave .cell{fill:transparent;cursor:pointer}
+.wave .cell:hover{fill:color-mix(in srgb,var(--blue) 12%,transparent)}
+.wave .bad{fill:color-mix(in srgb,var(--red) 22%,transparent)}
+.sd{width:100%;max-width:440px;height:auto;margin:0 auto}
+.sd .node{fill:var(--bg);stroke:currentColor;stroke-width:2}
+.sd .arc{fill:none;stroke:currentColor;stroke-width:1.6}
+.sd text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.sd .lbl{font-size:13px;font-weight:650;fill:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+th{background:var(--panel);font-weight:700}
+td.r,th.r{color:var(--red);font-weight:700}
+.sep{border-left:3px solid var(--ink)}
+.box{background:var(--panel);border-radius:8px;padding:14px 18px;margin:16px 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.key{border-left:5px solid var(--red);background:var(--panel);border-radius:0 8px 8px 0;padding:12px 16px;margin:16px 0}
+.key>:first-child{margin-top:0}.key>:last-child{margin-bottom:0}
+.eq{font-weight:700;font-size:18px;white-space:nowrap}
+.red{color:var(--red);font-weight:700}
+ol.steps{padding-left:1.4em}
+ol.steps li{margin:6px 0}
+.trap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0}
+.trap div{padding:10px 14px}
+.trap .no{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.trap b{display:block;font-size:13.5px}
+details{border:1px solid var(--line);border-radius:8px;margin:14px 0;background:var(--bg)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style-position:outside;margin-left:18px}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+details>div{padding:0 18px 14px}
+.prob{border:2px solid var(--ink);border-radius:8px;padding:14px 18px;margin:18px 0}
+.prob>.ph{font-weight:800;margin-bottom:4px}
+.prob>.ph span{color:var(--red)}
+.tool{border:2px solid var(--red);border-radius:10px;padding:16px;margin:22px 0}
+.tool h4{margin-top:0}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button,select,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;font-weight:650}
+button:hover{background:var(--panel)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+button.on{background:var(--ink);color:var(--bg)}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+input[type=text]{min-width:0;width:100%}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 12px;margin:10px 0}
+.fields label{font-weight:650;font-size:14.5px;display:grid;gap:3px}
+.msg{font-weight:650;min-height:1.6em}
+.msg.err{color:var(--red)}
+.km{display:inline-block;margin:6px 18px 6px 0;vertical-align:top}
+.km table{margin:4px 0}
+.km td{width:42px;height:38px;font-weight:700;position:relative}
+.km td small{position:absolute;left:3px;top:1px;font-size:10px;font-weight:400;color:var(--mute)}
+.km .cap{font-weight:700}
+.mini{font-size:14.5px;color:var(--mute)}
+.pill{display:inline-block;font-size:13.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+footer{color:var(--mute);font-size:14.5px}
+main>section{display:none}
+main>section.show{display:block}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+nav.bar a.cur{background:var(--ink);color:var(--bg)}
+nav.bar a.cur b{color:var(--bg)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:4px 6px}.trap{grid-template-columns:1fr}summary{margin-left:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>COE 202 quiz night: latches to counters, from zero</h1>
+<p class="lede">Everything for quizzes 6–10, one step at a time, with every drawing you'll need to make. Read a section, do its practice on paper, then open the answer. The live drills let you practise as many times as you want.</p>
+<ul class="plan">
+<li><span class="day">Tonight, for Mon Dec 7</span><br>Quiz 6 latches &amp; flip-flops <span class="t">60 min</span><br>Quiz 7 analysis <span class="t">60 min</span><br>Quiz 8 design <span class="t">75 min</span></li>
+<li><span class="day">Mon night, for Wed Dec 9</span><br>Quiz 9 registers <span class="t">45 min</span><br>Quiz 10 counters (after Monday's lecture) <span class="t">60 min</span></li>
+<li><span class="day">Morning of each quiz day</span><br>Re-read the cheat sheet at the bottom <span class="t">15 min</span><br>Do one timing drill and one design from memory.</li>
+</ul>
+<figure class="fig" style="margin-bottom:0">
+<div class="scroll" id="hero"></div>
+<figcaption>This one picture explains half of Quiz 6. The <b>latch</b> copies D the whole time CLK is high (red shading), so it even catches the short pulse around t = 11–13. The <b>flip-flop</b> only looks at D at the instant CLK rises (dashed lines), so it misses that pulse.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+<a href="#basics">Quick refresher</a><a href="#q6"><b>Q6</b> Latches &amp; FFs</a><a href="#q7"><b>Q7</b> Analysis</a><a href="#q8"><b>Q8</b> Design</a><a href="#q9"><b>Q9</b> Registers</a><a href="#q10"><b>Q10</b> Counters</a><a href="#sheet">Cheat sheet</a>
+</nav>
+
+<main>
+<!-- ============ BASICS ============ -->
+<section class="band" id="basics"><div class="wrap">
+<h2>Quick refresher: the only old stuff you need</h2>
+<p class="lede">Quizzes 7, 8 and 10 reuse two things from earlier in the course: reading gates and 3-variable K-maps. If you can do the two boxes below, you're ready.</p>
+<div class="cols">
+<div>
+<h4>The gates, as they appear in quiz circuits</h4>
+<figure class="fig"><div data-sch="gates"></div><figcaption>A small circle (bubble) on an output means "invert". XOR outputs 1 when the inputs are <b>different</b>; XNOR outputs 1 when they are the <b>same</b>.</figcaption></figure>
+<p>Notation: <b>A'</b> means NOT A. <b>AB</b> means A AND B. <b>A + B</b> means A OR B. <b>A ⊕ B</b> means XOR.</p>
+</div>
+<div>
+<h4>3-variable K-map (you'll use this in every design)</h4>
+<div id="kmapRef"></div>
+<ol class="steps">
+<li>The columns go <b>00, 01, 11, 10</b>, not 00, 01, 10, 11. Only one bit changes between neighbours.</li>
+<li>Each small number is the minterm number (row bits first, then column bits). Example: A=1, B=1, x=0 → 110 → m6.</li>
+<li>Circle groups of 1, 2, 4 or 8 neighbouring 1s. The left and right edges are neighbours too (they wrap around).</li>
+<li><b>X (don't care)</b>: include it in a group if that makes the group bigger. Otherwise ignore it.</li>
+<li>Read a group by keeping only the variables that <b>don't change</b> inside it. In the map above, the red group {m2, m6} has B=1 and x=0 in both cells, while A changes, so the group gives <b>Bx'</b>.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<!-- ============ QUIZ 6 ============ -->
+<section class="band q" id="q6"><div class="wrap">
+<div class="qhead"><span class="qnum">Quiz 6</span><h2>Latches and flip-flops</h2><span class="when">Mon Dec 7</span></div>
+<p class="lede">What they usually ask: complete a timing diagram (draw Q), fill in a characteristic or excitation table, explain latch vs flip-flop, or build one flip-flop out of another.</p>
+
+<h3>1. Why memory? The SR latch</h3>
+<p>Every circuit you've built so far is <b>combinational</b>: the output depends only on the inputs right now. Remove the input and the answer is gone. A <b>sequential</b> circuit can <b>remember</b>. The simplest memory is two NOR gates, each feeding its output back into the other. That feedback loop is what holds a bit.</p>
+<div class="cols">
+<figure class="fig"><div data-sch="nor"></div><figcaption>The NOR SR latch. Q goes back into the lower gate and Q' goes back into the upper gate. The two wires cross without a dot, so they are <b>not</b> connected to each other.</figcaption></figure>
+<div>
+<table>
+<tr><th>S</th><th>R</th><th>Q next</th><th>Meaning</th></tr>
+<tr><td>0</td><td>0</td><td>Q</td><td>Hold (remember)</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+<tr><td>1</td><td>1</td><td class="r">0, Q'=0</td><td class="r">Forbidden</td></tr>
+</table>
+<p><b>Why does it hold?</b> Say Q = 1 and S = R = 0. The lower gate sees Q = 1, so NOR gives Q' = 0. The upper gate sees R = 0 and Q' = 0, so NOR gives Q = 1. Q keeps itself at 1, and the loop is stable.</p>
+<p><b>Why is S = R = 1 forbidden?</b> Both NORs output 0, so Q = Q' = 0, which breaks the rule that Q' is the opposite of Q. Worse, if S and R then drop to 0 at the same moment, you can't predict where the latch ends up.</p>
+</div>
+</div>
+<div class="key">
+<p><b>The NAND version (S'R' latch) is the mirror image.</b> Its inputs are <b>active-low</b>: a 0 does the job.</p>
+<table>
+<tr><th>S'</th><th>R'</th><th>Q next</th></tr>
+<tr><td>1</td><td>1</td><td>Q (hold)</td></tr>
+<tr><td>1</td><td>0</td><td>0 (reset)</td></tr>
+<tr><td>0</td><td>1</td><td>1 (set)</td></tr>
+<tr><td class="r">0</td><td class="r">0</td><td class="r">forbidden (Q = Q' = 1)</td></tr>
+</table>
+<p>Memory trick: NOR latch, hold at 00 and forbidden at 11. NAND latch is the opposite: hold at 11 and forbidden at 00.</p>
+</div>
+
+<h3>2. Adding a control input: the gated D latch</h3>
+<p>Two problems with the SR latch: it reacts to its inputs at any moment, and it has a forbidden input. The fix is to add an <b>enable</b> input C (often the clock), and to feed S and R from a single input D so they can never both be 1.</p>
+<div class="cols">
+<figure class="fig"><div data-sch="dlatch"></div><figcaption>The gated D latch (the NAND version in your notes). When C = 0, both front NANDs output 1, which is "hold" for the NAND latch. When C = 1, the front gates pass D and D' through, so Q becomes D.</figcaption></figure>
+<div>
+<table>
+<tr><th>C</th><th>D</th><th>Q next</th></tr>
+<tr><td>0</td><td>X</td><td>Q (hold)</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+<p><b>Transparent:</b> while C = 1, Q copies D continuously. If D wiggles three times during the high phase, Q wiggles three times. When C goes to 0, Q freezes at the last value D had.</p>
+<p>This is why latches are <b>level-sensitive</b>: they care about the level of C (high or low), not about the moment it changes.</p>
+</div>
+</div>
+
+<h3>3. Flip-flops: change only at the clock edge</h3>
+<p>A <b>flip-flop</b> (FF) is <b>edge-triggered</b>. It looks at its inputs only at the instant the clock changes: the <b>rising edge</b> (0→1) for a positive-edge FF, or the <b>falling edge</b> (1→0) for a negative-edge FF. Between edges, Q does not change, whatever the inputs do. (Inside, it's built from two latches in a row, called master–slave.)</p>
+<figure class="fig"><div class="scroll"><div data-sch="ffs" style="min-width:520px"></div></div><figcaption>How to read the symbols: the triangle ▷ on the clock input means edge-triggered. A bubble before the triangle means the <b>falling</b> edge. PRE' and CLR' with bubbles are asynchronous, active-low inputs: they force Q immediately, without waiting for the clock.</figcaption></figure>
+
+<h4>The three flip-flops you must know by heart</h4>
+<div class="cols">
+<div>
+<p><b>D flip-flop</b>: Q copies D at the edge.</p>
+<table><tr><th>D</th><th>Q+</th></tr><tr><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table>
+<p class="eq">Q+ = D</p>
+</div>
+<div>
+<p><b>JK flip-flop</b>: like SR, but 11 toggles instead of being forbidden.</p>
+<table><tr><th>J</th><th>K</th><th>Q+</th><th></th></tr><tr><td>0</td><td>0</td><td>Q</td><td>hold</td></tr><tr><td>0</td><td>1</td><td>0</td><td>reset</td></tr><tr><td>1</td><td>0</td><td>1</td><td>set</td></tr><tr><td>1</td><td>1</td><td>Q'</td><td>toggle</td></tr></table>
+<p class="eq">Q+ = JQ' + K'Q</p>
+</div>
+<div>
+<p><b>T flip-flop</b>: T = 1 flips the output, T = 0 holds it.</p>
+<table><tr><th>T</th><th>Q+</th></tr><tr><td>0</td><td>Q</td></tr><tr><td>1</td><td>Q'</td></tr></table>
+<p class="eq">Q+ = T ⊕ Q</p>
+</div>
+</div>
+<p>Q+ (also written Q(t+1)) means "Q after the next clock edge". Those three equations are the <b>characteristic equations</b>. You'll use them in every Quiz 7 analysis.</p>
+
+<h4>Excitation tables: the backwards question</h4>
+<p>The characteristic table answers: <i>given the inputs, what's the next Q?</i> The excitation table answers the backwards question: <i>I want Q to go from this value to that value, so what must the inputs be?</i> This is the table you use in every Quiz 8 design.</p>
+<div class="scroll">
+<table>
+<tr><th>Q → Q+</th><th class="sep">D</th><th class="sep">J</th><th>K</th><th class="sep">T</th><th class="sep">S</th><th>R</th></tr>
+<tr><td>0 → 0</td><td class="sep">0</td><td class="sep">0</td><td>X</td><td class="sep">0</td><td class="sep">0</td><td>X</td></tr>
+<tr><td>0 → 1</td><td class="sep">1</td><td class="sep">1</td><td>X</td><td class="sep">1</td><td class="sep">1</td><td>0</td></tr>
+<tr><td>1 → 0</td><td class="sep">0</td><td class="sep">X</td><td>1</td><td class="sep">1</td><td class="sep">0</td><td>1</td></tr>
+<tr><td>1 → 1</td><td class="sep">1</td><td class="sep">X</td><td>0</td><td class="sep">0</td><td class="sep">X</td><td>0</td></tr>
+</table>
+</div>
+<div class="box">
+<p><b>Don't memorise the JK column. Work it out:</b></p>
+<p><b>0 → 0:</b> "hold" (J=0, K=0) works, and "reset" (J=0, K=1) also works. J must be 0, and K can be anything, so <b>0X</b>.</p>
+<p><b>0 → 1:</b> "set" (10) works, and "toggle" (11) also works, so <b>1X</b>.</p>
+<p><b>1 → 0:</b> "reset" (01) or "toggle" (11), so <b>X1</b>.</p>
+<p><b>1 → 1:</b> "hold" (00) or "set" (10), so <b>X0</b>.</p>
+<p><b>D column:</b> D is always simply the value you want next, so D = Q+. <b>T column:</b> T = 1 exactly when Q has to change, so T = Q ⊕ Q+.</p>
+</div>
+
+<h3>4. Drawing timing diagrams (the main Quiz 6 skill)</h3>
+<ol class="steps">
+<li>First mark every <b>active edge</b> of CLK with a vertical dashed line: rising edges for a plain ▷, falling edges if there's a bubble. For a latch, shade the phases where C = 1 instead.</li>
+<li>Start Q at its given initial value (usually 0).</li>
+<li><b>Flip-flop:</b> at each dashed line, read the inputs <b>just before</b> the edge and apply the table (D: copy; JK: hold/reset/set/toggle; T: toggle if T = 1). Q stays flat until the next dashed line.</li>
+<li><b>Latch:</b> inside a shaded (enabled) region, Q follows D exactly. Outside the shading, Q stays flat at whatever D was when the shading ended.</li>
+<li><b>SR latch (no clock):</b> S = 1 forces Q = 1 right away, R = 1 forces Q = 0 right away, and both 0 means hold.</li>
+</ol>
+
+<div class="tool" id="trainer">
+<h4>Live drill: draw Q yourself</h4>
+<p class="mini">Pick a device. <b>Click the time slots in the blue row to draw your Q</b> (each click flips that slot between 0 and 1), then press Check. New waveforms gives you a fresh question every time.</p>
+<div class="ctrls" id="trDev"></div>
+<div class="scroll" id="trWave"></div>
+<div class="ctrls"><button class="go" id="trCheck">Check my Q</button><button id="trShow">Show answer</button><button id="trNew">New waveforms</button><button id="trClear">Clear my drawing</button></div>
+<p class="msg" id="trMsg"></p>
+<div id="trWhy" class="mini"></div>
+</div>
+
+<h3>5. Building one flip-flop from another</h3>
+<p>Method (works for every version of this question):</p>
+<ol class="steps">
+<li>Write the table of the flip-flop you <b>want</b>: its inputs, Q, and the Q+ it should produce.</li>
+<li>Add a column for the inputs of the flip-flop you <b>have</b>, filled in from its <b>excitation table</b> for each Q → Q+.</li>
+<li>Simplify that column with a K-map, then draw the gates in front of the flip-flop you have.</li>
+</ol>
+<div class="cols">
+<div>
+<h4>Example: JK flip-flop from a D flip-flop</h4>
+<table>
+<tr><th>J</th><th>K</th><th>Q</th><th>Q+</th><th class="r">D</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td class="r">1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td class="r">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="r">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td class="r">1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td class="r">1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td class="r">1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td class="r">0</td></tr>
+</table>
+<p>For a D flip-flop, D = Q+, so the K-map gives <span class="eq red">D = JQ' + K'Q</span> (the JK characteristic equation).</p>
+</div>
+<figure class="fig"><div data-sch="jkFromD"></div><figcaption>JK built from D. The labels Q and Q' on gate inputs are the flip-flop's own outputs fed back. Textbooks often use labels like this instead of drawing long feedback wires.</figcaption></figure>
+</div>
+<div class="box">
+<p><b>The other conversions, short versions:</b></p>
+<p>T from D: <b>D = T ⊕ Q</b> (one XOR gate). &nbsp; T from JK: <b>J = K = T</b> (tie them together). &nbsp; D from JK: <b>J = D, K = D'</b> (one inverter). &nbsp; JK from T: <b>T = JQ' + KQ</b>.</p>
+</div>
+
+<h4>Classic traps</h4>
+<div class="trap"><div class="no"><b>Wrong</b>A latch changes only at the clock edge.</div><div><b>Right</b>A latch follows D for the <b>whole time</b> C = 1. Only a flip-flop waits for the edge.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>For a negative-edge FF, use the rising edges.</div><div><b>Right</b>A bubble before ▷ means falling edges (1→0). Check the symbol every time.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>J = K = 1 on a JK flip-flop is forbidden.</div><div><b>Right</b>That's the SR latch. On a JK, 11 means <b>toggle</b>.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>PRE'/CLR' wait for the clock.</div><div><b>Right</b>They're asynchronous: when CLR' = 0, Q drops to 0 <b>immediately</b>, even between edges.</div></div>
+
+<h4>Practice (on paper first)</h4>
+<div class="prob"><div class="ph"><span>P6.1</span> JK sequence</div>A positive-edge JK flip-flop starts at Q = 0. At six edges in a row, (J, K) = 10, 00, 11, 01, 11, 11. What is Q after each edge?
+<details><summary>Show answer</summary><div><p>10 set → <b>1</b>; 00 hold → <b>1</b>; 11 toggle → <b>0</b>; 01 reset → <b>0</b>; 11 toggle → <b>1</b>; 11 toggle → <b>0</b>.</p><p>So Q = 1, 1, 0, 0, 1, 0.</p></div></details></div>
+<div class="prob"><div class="ph"><span>P6.2</span> A made-up flip-flop (a favourite quiz question)</div>An "XY flip-flop" behaves like this on the clock edge: XY = 00 sets Q to 1, 01 holds, 10 toggles, 11 resets Q to 0. (a) Write its characteristic table and simplify Q+ with a K-map. (b) Write its excitation table.
+<details><summary>Show answer</summary><div>
+<table><tr><th>X</th><th>Y</th><th>Q</th><th>Q+</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<div id="kmXY"></div>
+<p>Minterms 0, 1, 3, 4. Red group {m1, m3} = X'Q. Blue group {m0, m4} = Y'Q' (it wraps around the edge). So <span class="eq red">Q+ = X'Q + Y'Q'</span>.</p>
+<p>(b) For each Q → Q+, find the rows that produce it:</p>
+<table><tr><th>Q → Q+</th><th>Rows that work</th><th>X</th><th>Y</th></tr>
+<tr><td>0 → 0</td><td>XY = 01 or 11</td><td>X</td><td>1</td></tr>
+<tr><td>0 → 1</td><td>XY = 00 or 10</td><td>X</td><td>0</td></tr>
+<tr><td>1 → 0</td><td>XY = 10 or 11</td><td>1</td><td>X</td></tr>
+<tr><td>1 → 1</td><td>XY = 00 or 01</td><td>0</td><td>X</td></tr></table>
+</div></details></div>
+<div class="prob"><div class="ph"><span>P6.3</span> Conversion</div>Build a T flip-flop from a D flip-flop. Draw it.
+<details><summary>Show answer</summary><div><p>Rows: T=0 → Q+ = Q, so D = Q. T=1 → Q+ = Q', so D = Q'. That means D = T'Q + TQ' = <b>T ⊕ Q</b>.</p><figure class="fig"><div data-sch="tFromD"></div></figure></div></details></div>
+</div></section>
+
+<!-- ============ QUIZ 7 ============ -->
+<section class="band q" id="q7"><div class="wrap">
+<div class="qhead"><span class="qnum">Quiz 7</span><h2>Analysis of clocked sequential circuits</h2><span class="when">Mon Dec 7</span></div>
+<p class="lede">They give you a circuit (flip-flops plus gates). You find out what it does: equations, then a state table, then a state diagram, and sometimes the output for an input sequence. The recipe is always the same five steps.</p>
+
+<div class="key">
+<p><b>The analysis recipe</b></p>
+<ol class="steps">
+<li><b>Look.</b> List the flip-flops (their outputs are the <b>state</b>, e.g. A and B), the inputs (x) and the outputs (y or z). With n flip-flops there are 2<sup>n</sup> states.</li>
+<li><b>Input equations.</b> Trace the gates backwards from each flip-flop input and write its Boolean expression (D<sub>A</sub> = …, or J<sub>A</sub>, K<sub>A</sub>, or T<sub>A</sub>). Do the same for the output.</li>
+<li><b>Next-state equations.</b> Plug those into the characteristic equation: D gives A+ = D<sub>A</sub>; T gives A+ = T<sub>A</sub> ⊕ A; JK gives A+ = J<sub>A</sub>A' + K<sub>A</sub>'A. (For JK and T it's often easier to skip the algebra and use the table row by row. See example 2.)</li>
+<li><b>State table.</b> One row per (present state, input) combination: present state | input | next state | output. Fill it in mechanically.</li>
+<li><b>State diagram.</b> One circle per state, one arrow per row. <b>Mealy</b> (the output uses the input x): write <b>x/z</b> on the arrow. <b>Moore</b> (the output uses only the state): write the output inside the circle, like <b>11/1</b>, and only x on the arrow.</li>
+</ol>
+</div>
+
+<h3>Worked example 1: D flip-flops, Mealy output</h3>
+<figure class="fig"><div class="scroll"><div data-sch="anaD" style="min-width:380px"></div></div><figcaption>Two D flip-flops A and B, input x, output y. The labels on the gate inputs (A, B, A', x, x') are the signals with those names.</figcaption></figure>
+<div class="cols">
+<div>
+<p><b>Step 1.</b> 2 flip-flops, so 4 states: AB = 00, 01, 10, 11. Input x, output y.</p>
+<p><b>Step 2.</b> Trace backwards:</p>
+<p>D<sub>A</sub> = (A·x) + (B·x) = <b>Ax + Bx</b></p>
+<p>D<sub>B</sub> = <b>A'x</b></p>
+<p>y = (A + B)·x' = <b>(A + B)x'</b></p>
+<p><b>Step 3.</b> D flip-flops, so A+ = D<sub>A</sub> and B+ = D<sub>B</sub>.</p>
+<p>y depends on x, so this is a <b>Mealy</b> circuit.</p>
+</div>
+<div>
+<p><b>Step 4.</b> Plug in every row. For example, row AB = 01 with x = 1: A+ = 0·1 + 1·1 = 1, B+ = 1·1 = 1, y = (0+1)·0 = 0.</p>
+<table>
+<tr><th>A</th><th>B</th><th>x</th><th class="sep">A+</th><th>B+</th><th class="sep">y</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="sep">1</td><td>1</td><td class="sep">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="sep">1</td><td>0</td><td class="sep">0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td class="sep">1</td><td>0</td><td class="sep">0</td></tr>
+</table>
+</div>
+</div>
+<div class="cols">
+<figure class="fig"><div id="sdAnaD"></div><figcaption>Step 5: the state diagram. Every row of the table becomes one arrow labelled x/y. Example: the row 01, x=1 → 11, y=0 is the arrow from 01 to 11 labelled 1/0.</figcaption></figure>
+<div>
+<h4>Bonus: tracing an input sequence</h4>
+<p>Start in 00 and apply x = 1, 1, 0, 1, 0. Use the table one row at a time:</p>
+<table>
+<tr><th>Clock</th><th>State</th><th>x</th><th>y</th><th>Next</th></tr>
+<tr><td>1</td><td>00</td><td>1</td><td>0</td><td>01</td></tr>
+<tr><td>2</td><td>01</td><td>1</td><td>0</td><td>11</td></tr>
+<tr><td>3</td><td>11</td><td>0</td><td>1</td><td>00</td></tr>
+<tr><td>4</td><td>00</td><td>1</td><td>0</td><td>01</td></tr>
+<tr><td>5</td><td>01</td><td>0</td><td>1</td><td>00</td></tr>
+</table>
+<p>Outputs: <b>0, 0, 1, 0, 1</b>. In a Mealy circuit, the output is read from the <b>present</b> state and the <b>present</b> input, before the clock moves you on.</p>
+</div>
+</div>
+
+<h3>Worked example 2: JK flip-flops, Moore output</h3>
+<figure class="fig"><div class="scroll"><div data-sch="anaJK" style="min-width:380px"></div></div><figcaption>J<sub>A</sub> = B, K<sub>A</sub> = Bx', J<sub>B</sub> = x', K<sub>B</sub> = A ⊕ x, output z = AB.</figcaption></figure>
+<p>With JK flip-flops, the easiest method is to work out the J and K values for each row, then ask "what does that J, K pair do to the bit?" (00 hold, 01 reset, 10 set, 11 toggle).</p>
+<div class="scroll">
+<table>
+<tr><th>A</th><th>B</th><th>x</th><th class="sep">J<sub>A</sub>=B</th><th>K<sub>A</sub>=Bx'</th><th class="sep">J<sub>B</sub>=x'</th><th>K<sub>B</sub>=A⊕x</th><th class="sep">A+</th><th>B+</th><th class="sep">z=AB</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1</td><td>0</td><td class="sep">0 <span class="mini">hold</span></td><td>1 <span class="mini">set</span></td><td class="sep">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="sep">0</td><td>0</td><td class="sep">0</td><td>1</td><td class="sep">0 <span class="mini">hold</span></td><td>0 <span class="mini">reset</span></td><td class="sep">0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="sep">1</td><td>1</td><td class="sep">1</td><td>0</td><td class="sep">1 <span class="mini">toggle</span></td><td>1 <span class="mini">set</span></td><td class="sep">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="sep">1</td><td>0</td><td class="sep">0</td><td>1</td><td class="sep">1 <span class="mini">set</span></td><td>0 <span class="mini">reset</span></td><td class="sep">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1</td><td>1</td><td class="sep">1 <span class="mini">hold</span></td><td>1 <span class="mini">toggle</span></td><td class="sep">0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="sep">0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1 <span class="mini">hold</span></td><td>0 <span class="mini">hold</span></td><td class="sep">0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td class="sep">1</td><td>1</td><td class="sep">1</td><td>1</td><td class="sep">0 <span class="mini">toggle</span></td><td>0 <span class="mini">toggle</span></td><td class="sep">1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td class="sep">1</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">1 <span class="mini">set</span></td><td>1 <span class="mini">hold</span></td><td class="sep">1</td></tr>
+</table>
+</div>
+<div class="cols">
+<figure class="fig"><div id="sdAnaJK"></div><figcaption>Moore: z = AB uses only the state, so the output goes inside the circle (11/1) and the arrows carry only x.</figcaption></figure>
+<div class="box">
+<p><b>How to tell Mealy from Moore in 3 seconds:</b> look at the output equation. If the input (x) appears in it, it's <b>Mealy</b>. If only flip-flop outputs appear, it's <b>Moore</b>.</p>
+<p>In a timing diagram, a Moore output changes only right after clock edges. A Mealy output can also change in the middle of a clock cycle, whenever x changes.</p>
+</div>
+</div>
+
+<div class="tool" id="ana">
+<h4>Live checker: type any circuit, get its state table and diagram</h4>
+<p class="mini">Use it to check your practice answers, or make up your own questions. Write equations with A, B, C (flip-flops) and x (input). Examples: <code>Ax + Bx</code>, <code>A'x</code>, <code>A^x</code> (XOR), <code>(A+B)x'</code>, <code>1</code>. Leave the output empty if there isn't one, and untick "has input x" for counters.</p>
+<div class="ctrls">
+<label>Flip-flop type <select id="anType"><option value="D">D</option><option value="JK">JK</option><option value="T">T</option></select></label>
+<label>Number of flip-flops <select id="anN"><option value="2">2 (A, B)</option><option value="3">3 (A, B, C)</option></select></label>
+<label><input type="checkbox" id="anX" checked style="width:20px;height:20px;vertical-align:middle"> has input x</label>
+</div>
+<div class="fields" id="anFields"></div>
+<div class="ctrls"><span class="mini">Examples:</span><button data-pre="0">Example 1 (D, Mealy)</button><button data-pre="1">Example 2 (JK, Moore)</button><button data-pre="2">Quiz 8: 101 detector</button><button data-pre="3">Quiz 10: 0-1-3-7-6-4 counter</button></div>
+<p class="msg" id="anMsg"></p>
+<div class="cols"><div class="scroll" id="anTable"></div><div id="anSD"></div></div>
+<div class="ctrls"><label style="flex:1 1 220px">Trace an input sequence <input type="text" id="anSeq" value="1 1 0 1 0" aria-label="input sequence"></label><label>start state <select id="anStart"></select></label></div>
+<div class="scroll" id="anTrace"></div>
+</div>
+
+<h4>Practice</h4>
+<div class="prob"><div class="ph"><span>P7.1</span> T flip-flops</div>Two T flip-flops A and B, input x, with T<sub>A</sub> = Bx, T<sub>B</sub> = x, and output z = AB. Find the state table and state diagram, and say in words what the circuit does.
+<details><summary>Show answer</summary><div>
+<p>A+ = A ⊕ Bx, B+ = B ⊕ x.</p>
+<table><tr><th>AB</th><th>x=0 → next</th><th>x=1 → next</th><th>z</th></tr>
+<tr><td>00</td><td>00</td><td>01</td><td>0</td></tr><tr><td>01</td><td>01</td><td>10</td><td>0</td></tr><tr><td>10</td><td>10</td><td>11</td><td>0</td></tr><tr><td>11</td><td>11</td><td>00</td><td>1</td></tr></table>
+<div id="sdP71"></div>
+<p>It's a 2-bit up counter with an enable: x = 1 counts 00→01→10→11→00, and x = 0 holds. z = 1 in state 11. It's Moore, because z doesn't use x.</p></div></details></div>
+<div class="prob"><div class="ph"><span>P7.2</span> D flip-flops plus a sequence</div>D<sub>A</sub> = Bx + Ax', D<sub>B</sub> = A'x', z = Ax. (a) State table. (b) Mealy or Moore? (c) Starting from 00, what is z for the input 0, 1, 1, 0, 1?
+<details><summary>Show answer</summary><div>
+<table><tr><th>AB</th><th>x=0: next, z</th><th>x=1: next, z</th></tr>
+<tr><td>00</td><td>01, 0</td><td>00, 0</td></tr><tr><td>01</td><td>01, 0</td><td>10, 0</td></tr><tr><td>10</td><td>10, 0</td><td>00, 1</td></tr><tr><td>11</td><td>10, 0</td><td>10, 1</td></tr></table>
+<p>(b) Mealy, because z uses x.</p>
+<p>(c) 00 →(x=0, z=0)→ 01 →(1, 0)→ 10 →(1, 1)→ 00 →(0, 0)→ 01 →(1, 0)→ 10. So z = <b>0, 0, 1, 0, 0</b>.</p>
+<p>Check it in the live checker: choose D, type the equations, enter the sequence <code>0 1 1 0 1</code>.</p></div></details></div>
+
+<div class="trap"><div class="no"><b>Wrong</b>Using the <i>next</i> state to compute a Mealy output.</div><div><b>Right</b>Output = f(<b>present</b> state, present input). Read it on the same row, before moving.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>Writing A+ = J<sub>A</sub> for a JK flip-flop.</div><div><b>Right</b>A+ = J<sub>A</sub>A' + K<sub>A</sub>'A. Or, per row: 00 hold, 01 reset, 10 set, 11 toggle.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>Forgetting rows: for 2 flip-flops and 1 input you need 2·2·2 = 8 rows.</div><div><b>Right</b>Count first: 2<sup>(flip-flops + inputs)</sup> rows, and 2<sup>inputs</sup> arrows leaving every state.</div></div>
+</div></section>
+
+<!-- ============ QUIZ 8 ============ -->
+<section class="band q" id="q8"><div class="wrap">
+<div class="qhead"><span class="qnum">Quiz 8</span><h2>Design of clocked sequential circuits</h2><span class="when">Mon Dec 7</span></div>
+<p class="lede">This is analysis run backwards. They describe a behaviour (usually a <b>sequence detector</b>, or a state diagram or table) and you produce the circuit. The steps below never change.</p>
+<div class="key">
+<p><b>The design recipe</b></p>
+<ol class="steps">
+<li><b>State diagram.</b> Decide what each state <b>remembers</b>, e.g. "nothing useful yet", "I've seen 1", "I've seen 10". Draw every arrow: each state needs one arrow for x=0 and one for x=1.</li>
+<li><b>State table</b> from the diagram.</li>
+<li><b>State assignment.</b> Give each state a binary code (S0=00, S1=01, S2=10, …). Codes you don't use become <b>don't cares (X)</b>.</li>
+<li><b>Excitation.</b> For each row, look at Q → Q+ for each flip-flop and write the required inputs from the excitation table (D = Q+; T = Q ⊕ Q+; JK from the 0X/1X/X1/X0 table).</li>
+<li><b>K-maps</b> for every flip-flop input and for the output. Use the X's.</li>
+<li><b>Draw</b> the circuit: gates feeding each flip-flop input, plus the output logic.</li>
+</ol>
+</div>
+
+<h3>How to build a sequence-detector state diagram (the hard step)</h3>
+<p>Each state means "how much of the pattern have I seen so far?" For the pattern <b>101</b>: S0 = nothing yet, S1 = seen "1", S2 = seen "10". On every arrow, ask: <i>after this new bit, what is the longest end part of everything I've received that is still a start of 101?</i></p>
+<div class="box">
+<p><b>Mealy vs Moore detector:</b> a Mealy machine gives z = 1 <b>on the arrow</b> that completes the pattern, so 101 needs only 3 states. A Moore machine needs an extra state that means "just completed 101" with z = 1 inside it, so 4 states.</p>
+<p><b>Overlapping</b> (the default unless they say otherwise): the end of one match can be the start of the next. In 10101, 101 is found twice. After completing 101, the final "1" already counts as "seen 1".</p>
+</div>
+
+<h3>Worked example 1: Mealy "101" detector with D flip-flops</h3>
+<div class="cols">
+<figure class="fig"><div id="sdM101"></div><figcaption>The S2 arrow for x=1 completes 101, so it outputs 1 and goes to S1, because that last 1 could start the next 101 (overlap). The S2 arrow for x=0 means we've seen "100", and no end part of that starts 101, so we're back to S0.</figcaption></figure>
+<div>
+<p><b>Assign:</b> S0 = 00, S1 = 01, S2 = 10. Code 11 is unused, so it's X.</p>
+<table>
+<tr><th>A</th><th>B</th><th>x</th><th class="sep">A+</th><th>B+</th><th class="sep r">D<sub>A</sub></th><th class="r">D<sub>B</sub></th><th class="sep">z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="sep">1</td><td>0</td><td class="sep">1</td><td>0</td><td class="sep">0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">1</td></tr>
+<tr><td>1</td><td>1</td><td>X</td><td class="sep">X</td><td>X</td><td class="sep">X</td><td>X</td><td class="sep">X</td></tr>
+</table>
+<p class="mini">With D flip-flops, the D columns are just a copy of the next-state columns.</p>
+</div>
+</div>
+<div id="kmM101"></div>
+<div class="cols">
+<div>
+<p>Reading the K-maps:</p>
+<p>D<sub>A</sub>: the 1 at m2 groups with the X at m6, giving <span class="eq">D<sub>A</sub> = Bx'</span></p>
+<p>D<sub>B</sub>: m1, m3, m5 plus X m7 make the whole x = 1 half, giving <span class="eq">D<sub>B</sub> = x</span></p>
+<p>z: m5 with X m7, giving <span class="eq">z = Ax</span></p>
+</div>
+<figure class="fig"><div data-sch="mealy101"></div><figcaption>Final circuit: one AND gate per equation. That's the whole design.</figcaption></figure>
+</div>
+
+<h3>Worked example 2: Moore "101" detector with JK flip-flops</h3>
+<div class="cols">
+<figure class="fig"><div id="sdMo101"></div><figcaption>S3 means "just saw 101", and its output is 1. From S3: x=0 means the input ends in "10", so go to S2. x=1 means it ends in "1", so go to S1.</figcaption></figure>
+<div>
+<p><b>Assign:</b> S0=00, S1=01, S2=10, S3=11 (no unused codes). Then fill in J, K from the excitation table, one bit at a time.</p>
+<div class="scroll"><table>
+<tr><th>A</th><th>B</th><th>x</th><th class="sep">A+</th><th>B+</th><th class="sep r">J<sub>A</sub></th><th class="r">K<sub>A</sub></th><th class="sep r">J<sub>B</sub></th><th class="r">K<sub>B</sub></th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">0</td><td>X</td><td class="sep">0</td><td>X</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td><td>X</td><td class="sep">1</td><td>X</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="sep">1</td><td>0</td><td class="sep">1</td><td>X</td><td class="sep">X</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">0</td><td>X</td><td class="sep">X</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="sep">0</td><td>0</td><td class="sep">X</td><td>1</td><td class="sep">0</td><td>X</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="sep">1</td><td>1</td><td class="sep">X</td><td>0</td><td class="sep">1</td><td>X</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td class="sep">1</td><td>0</td><td class="sep">X</td><td>0</td><td class="sep">X</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td class="sep">0</td><td>1</td><td class="sep">X</td><td>1</td><td class="sep">X</td><td>0</td></tr>
+</table></div>
+<p class="mini">Example row 010: A goes 0 → 1, so J<sub>A</sub>K<sub>A</sub> = 1X. B goes 1 → 0, so J<sub>B</sub>K<sub>B</sub> = X1.</p>
+</div>
+</div>
+<div id="kmMo101"></div>
+<div class="cols">
+<div>
+<p><span class="eq">J<sub>A</sub> = Bx'</span> &nbsp; (m2 with X m6)</p>
+<p><span class="eq">K<sub>A</sub> = B'x' + Bx</span> = (B ⊕ x)' &nbsp; (m4 with X m0, and m7 with X m3)</p>
+<p><span class="eq">J<sub>B</sub> = x</span> &nbsp; <span class="eq">K<sub>B</sub> = x'</span></p>
+<p><span class="eq">z = AB</span> &nbsp; (only S3 = 11 outputs 1)</p>
+<p class="mini">Notice how many X's the JK excitation table gives you. That's why JK designs often come out simpler.</p>
+</div>
+<figure class="fig"><div data-sch="moore101"></div><figcaption>Final circuit. The XNOR is an XOR with a bubble.</figcaption></figure>
+</div>
+
+<h4>Practice</h4>
+<div class="prob"><div class="ph"><span>P8.1</span> Mealy "110" detector, D flip-flops (overlapping)</div>Draw the state diagram, state table and K-maps, then give the equations.
+<details><summary>Show answer</summary><div>
+<div id="sdP81"></div>
+<p>S0 = nothing, S1 = "1", S2 = "11". From S2, x=1 gives "111", which still ends in "11", so stay in S2. From S2, x=0 completes 110, so output 1 and go to S0.</p>
+<p>Assign S0=00, S1=01, S2=10, with 11 as X.</p>
+<table><tr><th>AB</th><th>x=0: next, z</th><th>x=1: next, z</th></tr><tr><td>00</td><td>00, 0</td><td>01, 0</td></tr><tr><td>01</td><td>00, 0</td><td>10, 0</td></tr><tr><td>10</td><td>00, 1</td><td>10, 0</td></tr><tr><td>11</td><td>XX, X</td><td>XX, X</td></tr></table>
+<p><span class="eq">D<sub>A</sub> = Ax + Bx</span> (m3, m5 with X m7) &nbsp; <span class="eq">D<sub>B</sub> = A'B'x</span> (m1 alone) &nbsp; <span class="eq">z = Ax'</span> (m4 with X m6)</p>
+</div></details></div>
+<div class="prob"><div class="ph"><span>P8.2</span> Same Mealy "101" detector, but with T flip-flops</div>Use the state table from worked example 1.
+<details><summary>Show answer</summary><div>
+<p>T = Q ⊕ Q+ for each bit:</p>
+<table><tr><th>ABx</th><th>A+B+</th><th>T<sub>A</sub></th><th>T<sub>B</sub></th></tr><tr><td>000</td><td>00</td><td>0</td><td>0</td></tr><tr><td>001</td><td>01</td><td>0</td><td>1</td></tr><tr><td>010</td><td>10</td><td>1</td><td>1</td></tr><tr><td>011</td><td>01</td><td>0</td><td>0</td></tr><tr><td>100</td><td>00</td><td>1</td><td>0</td></tr><tr><td>101</td><td>01</td><td>1</td><td>1</td></tr><tr><td>11x</td><td>XX</td><td>X</td><td>X</td></tr></table>
+<p><span class="eq">T<sub>A</sub> = A + Bx'</span> (the whole A=1 row, using the X's, plus m2 with m6) &nbsp; <span class="eq">T<sub>B</sub> = B ⊕ x</span> (B'x from m1, m5 and Bx' from m2, m6)</p>
+</div></details></div>
+<div class="prob"><div class="ph"><span>P8.3</span> Moore "11" detector with JK flip-flops</div>z = 1 whenever the last two inputs were both 1 (overlapping).
+<details><summary>Show answer</summary><div>
+<div id="sdP83"></div>
+<p>Assign S0=00, S1=01, S2=10, with 11 as X. Next states: 00 → (x0) 00, (x1) 01; 01 → 00, 10; 10 → 00, 10.</p>
+<p><span class="eq">J<sub>A</sub> = Bx</span> &nbsp; <span class="eq">K<sub>A</sub> = x'</span> &nbsp; <span class="eq">J<sub>B</sub> = A'x</span> &nbsp; <span class="eq">K<sub>B</sub> = 1</span> &nbsp; <span class="eq">z = A</span></p>
+<p class="mini">K<sub>B</sub> = 1 because B is only ever 1 in S1, and S1 always leaves with B = 0.</p>
+</div></details></div>
+<div class="trap"><div class="no"><b>Wrong</b>Forgetting an arrow (each state needs one arrow per input value).</div><div><b>Right</b>Count them: with 1 input, every circle has exactly 2 arrows leaving it.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>Writing 0 in the K-map for unused state codes.</div><div><b>Right</b>Unused codes are <b>X</b>. They're free, and they make your groups bigger.</div></div>
+<div class="trap"><div class="no"><b>Wrong</b>Overlapping detector that goes back to S0 after a match.</div><div><b>Right</b>After a match, go to the state for the longest end part that is still a start of the pattern.</div></div>
+</div></section>
+
+<!-- ============ QUIZ 9 ============ -->
+<section class="band q" id="q9"><div class="wrap">
+<div class="qhead"><span class="qnum">Quiz 9</span><h2>Registers</h2><span class="when">Wed Dec 9</span></div>
+<p class="lede">A register is just n D flip-flops that share one clock and store an n-bit word. Quiz questions: draw a register with load and clear, trace a shift register, wire a universal shift register, and serial transfer.</p>
+
+<h3>1. Register with parallel load</h3>
+<p>Problem: a plain register loads new data at <b>every</b> clock edge. We want it to load only when <b>Load = 1</b> and keep its value otherwise. The fix: put a 2-to-1 MUX in front of each D input. Load = 1 selects the new data I<sub>i</sub>. Load = 0 selects the flip-flop's own output Q<sub>i</sub>, so it reloads the same value and nothing changes.</p>
+<div class="cols">
+<figure class="fig"><div data-sch="loadreg"></div><figcaption>A 4-bit register with parallel load. All four MUXes share the same Load line, and all four flip-flops share CLK.</figcaption></figure>
+<div>
+<p class="eq">D<sub>i</sub> = Load·I<sub>i</sub> + Load'·Q<sub>i</sub></p>
+<table><tr><th>Load</th><th>On the clock edge</th></tr><tr><td>0</td><td>Q stays the same (hold)</td></tr><tr><td>1</td><td>Q ← I (load)</td></tr></table>
+<div class="key"><p><b>Why not just AND the clock with Load?</b> Gating the clock adds delay to it, so some flip-flops would see the edge later than others (clock skew), and the gate can produce glitches that look like extra edges. Keep the clock clean and control what goes into D instead.</p></div>
+<p><b>Adding a synchronous Clear:</b> D<sub>i</sub> = Clear'·(Load·I<sub>i</sub> + Load'·Q<sub>i</sub>). Clear = 1 forces every D to 0, so the register becomes 0000 at the next edge.</p>
+</div>
+</div>
+
+<h3>2. Shift registers</h3>
+<p>Each flip-flop's Q feeds the next flip-flop's D. At every clock edge, every bit moves one place, a new bit enters from the serial input (SI), and the bit at the far end falls out of the serial output (SO).</p>
+<figure class="fig"><div class="scroll"><div data-sch="shift" style="min-width:540px"></div></div><figcaption>4-bit shift-right register. At each edge: Q3 ← SI, Q2 ← Q3, Q1 ← Q2, Q0 ← Q1. The old Q0 leaves through SO.</figcaption></figure>
+<div class="cols">
+<div>
+<h4>Tracing (the most common question)</h4>
+<p>Start at Q3Q2Q1Q0 = 1011, and apply SI = 0, 1, 1, 0:</p>
+<table><tr><th>Edge</th><th>SI</th><th>Q3 Q2 Q1 Q0</th><th>SO (bit pushed out)</th></tr>
+<tr><td>start</td><td></td><td>1 0 1 1</td><td></td></tr>
+<tr><td>1</td><td>0</td><td><b class="red">0</b> 1 0 1</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td><b class="red">1</b> 0 1 0</td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td><b class="red">1</b> 1 0 1</td><td>0</td></tr>
+<tr><td>4</td><td>0</td><td><b class="red">0</b> 1 1 0</td><td>1</td></tr></table>
+<p class="mini">Trick: write the old word, slide it one place right, and put SI at the left end.</p>
+</div>
+<div>
+<h4>Serial transfer between two registers</h4>
+<p>A's SO feeds B's SI, and A's SO also loops back into A's own SI so A keeps its data. With A = 1011 and B = 0010, after 4 shifts B = 1011 and A = 1011 again.</p>
+<table><tr><th>Shift</th><th>A</th><th>B</th></tr><tr><td>0</td><td>1011</td><td>0010</td></tr><tr><td>1</td><td>1101</td><td>1001</td></tr><tr><td>2</td><td>1110</td><td>1100</td></tr><tr><td>3</td><td>0111</td><td>0110</td></tr><tr><td>4</td><td>1011</td><td>1011</td></tr></table>
+<p class="mini">Serial uses 1 wire but takes n clocks. Parallel takes 1 clock but uses n wires.</p>
+</div>
+</div>
+
+<h3>3. The universal shift register</h3>
+<p>It can hold, shift right, shift left or load, chosen by two select lines s1 s0. Each bit gets a <b>4-to-1 MUX</b> in front of its D input:</p>
+<div class="cols">
+<figure class="fig"><div class="scroll"><div data-sch="usr" style="min-width:440px"></div></div><figcaption>One bit slice i. Repeat it 4 times. Shift right: bit i takes from its left neighbour (Q3 takes the serial-right input). Shift left: bit i takes from its right neighbour (Q0 takes the serial-left input).</figcaption></figure>
+<div>
+<table><tr><th>s1</th><th>s0</th><th>Operation</th><th>D<sub>i</sub> gets</th></tr>
+<tr><td>0</td><td>0</td><td>Hold</td><td>Q<sub>i</sub></td></tr>
+<tr><td>0</td><td>1</td><td>Shift right</td><td>Q<sub>i+1</sub> (Q3 gets SR<sub>in</sub>)</td></tr>
+<tr><td>1</td><td>0</td><td>Shift left</td><td>Q<sub>i−1</sub> (Q0 gets SL<sub>in</sub>)</td></tr>
+<tr><td>1</td><td>1</td><td>Parallel load</td><td>I<sub>i</sub></td></tr></table>
+<p class="mini">This mode order is the one in your notes (Mano). If the quiz gives a different table, wire the MUX inputs to match their table. The idea is the same.</p>
+</div>
+</div>
+
+<div class="tool" id="usrTool">
+<h4>Live drill: universal shift register</h4>
+<p class="mini">Choose the mode and inputs, then press Clock. Try to predict the new row before you press.</p>
+<div class="ctrls" id="usMode"></div>
+<div class="ctrls"><span>SR<sub>in</sub></span><button id="usSR">0</button><span>SL<sub>in</sub></span><button id="usSL">0</button><span>I3..I0</span><span id="usI"></span></div>
+<div class="ctrls"><button class="go" id="usClk">Clock ↑</button><button id="usReset">Reset to 0000</button></div>
+<div class="scroll" id="usHist"></div>
+</div>
+
+<h4>Practice</h4>
+<div class="prob"><div class="ph"><span>P9.1</span> Universal register trace</div>Start at 0000. Apply: (11, I = 1010), then (01, SR<sub>in</sub> = 1), then (10, SL<sub>in</sub> = 0), then (00), then (10, SL<sub>in</sub> = 1). Give Q3Q2Q1Q0 after each edge.
+<details><summary>Show answer</summary><div><p>Load gives <b>1010</b>. Shift right with 1 in: <b>1101</b>. Shift left with 0 in: <b>1010</b>. Hold: <b>1010</b>. Shift left with 1 in: <b>0101</b>.</p><p>Check it in the live drill above.</p></div></details></div>
+<div class="prob"><div class="ph"><span>P9.2</span> Design</div>Design one bit of a register with inputs Clear and Load: Clear = 1 gives 0, otherwise Load = 1 loads I<sub>i</sub>, otherwise hold. Use a D flip-flop and gates.
+<details><summary>Show answer</summary><div><p>D<sub>i</sub> = Clear'·(Load·I<sub>i</sub> + Load'·Q<sub>i</sub>) = Clear'·Load·I<sub>i</sub> + Clear'·Load'·Q<sub>i</sub>.</p><p>Draw two 3-input ANDs into an OR, then into D. Or use a 2-to-1 MUX (selected by Load) followed by an AND with Clear'.</p></div></details></div>
+</div></section>
+
+<!-- ============ QUIZ 10 ============ -->
+<section class="band q" id="q10"><div class="wrap">
+<div class="qhead"><span class="qnum">Quiz 10</span><h2>Counters</h2><span class="when">Wed Dec 9 · taught Monday</span></div>
+<p class="lede">A counter is a sequential circuit with no data input that steps through a fixed sequence of states. Questions: ripple counters and their delay, synchronous counters, mod-N counters, counting any sequence you're given, ring and Johnson counters.</p>
+
+<h3>1. Ripple (asynchronous) counter</h3>
+<p>Every flip-flop is a T flip-flop with T = 1 (or JK with J = K = 1), so it toggles at each of <b>its own</b> clock edges. Only the first flip-flop gets the real clock. Each of the others is clocked by the output of the one before it.</p>
+<div class="cols">
+<figure class="fig"><div data-sch="ripple"></div><figcaption>4-bit binary ripple <b>up</b> counter with negative-edge flip-flops. Q0 toggles at every falling clock edge. Q1 toggles whenever Q0 falls from 1 to 0, and so on.</figcaption></figure>
+<div>
+<figure class="fig"><div class="scroll" id="rippleWave"></div><figcaption>Each bit runs at half the speed of the bit before it. Read the columns top-down as Q2Q1Q0: 000, 001, 010, … 111.</figcaption></figure>
+<div class="key">
+<p><b>Up or down?</b> Negative-edge flip-flops clocked by Q count <b>up</b>. Negative-edge clocked by Q' count down. Positive-edge clocked by Q count down. Positive-edge clocked by Q' count up.</p>
+<p><b>Delay:</b> the change ripples through the flip-flops one at a time. Worst case (e.g. 0111 → 1000, or 1111 → 0000) is <b>n × t<sub>pFF</sub></b>. Example: 4 flip-flops at 10 ns each gives 40 ns, so f<sub>max</sub> = 1/40 ns = 25 MHz.</p>
+</div>
+</div>
+</div>
+
+<h3>2. Synchronous binary counter</h3>
+<p>All flip-flops share one clock, so they all change together and there's no ripple delay. The rule you need: in binary up-counting, <b>a bit flips exactly when all the bits below it are 1</b> (0111 + 1 = 1000: bits 0, 1, 2 were 1, so bits 0 to 3 flip).</p>
+<div class="cols">
+<figure class="fig"><div data-sch="sync"></div><figcaption>4-bit synchronous up counter with count enable E, using T flip-flops: T0 = E, T1 = E·Q0, T2 = E·Q0·Q1, T3 = E·Q0·Q1·Q2. The AND chain passes the "everything below is 1" signal upwards. Carry out = T3·Q3.</figcaption></figure>
+<div>
+<table><tr><th></th><th>Up counter</th><th>Down counter</th></tr>
+<tr><td>T0</td><td>1</td><td>1</td></tr><tr><td>T1</td><td>Q0</td><td>Q0'</td></tr><tr><td>T2</td><td>Q0Q1</td><td>Q0'Q1'</td></tr><tr><td>T3</td><td>Q0Q1Q2</td><td>Q0'Q1'Q2'</td></tr></table>
+<p class="mini">Down counting: a bit flips when all the bits below it are 0. With JK flip-flops, use J = K = the same expression.</p>
+<p><b>Up/down counter</b> (Up = 1 counts up): T1 = Up·Q0 + Up'·Q0', T2 = Up·Q0Q1 + Up'·Q0'Q1', …</p>
+<p><b>Counter with parallel load:</b> Load = 1 loads the inputs I3..I0. Otherwise, if Count = 1 it counts, and if not it holds. Load usually has priority over Count.</p>
+</div>
+</div>
+
+<h3>3. Mod-N counters (e.g. BCD, mod-6)</h3>
+<div class="cols">
+<div class="box">
+<p><b>Using a binary counter with a <span class="red">synchronous</span> clear or load:</b> detect the <b>last</b> state you want, <b>N−1</b>, and clear or load 0 at the next edge.</p>
+<p>Mod-6 (0…5): detect 5 = 0101, so Clear = Q2·Q0 (Q3 and Q1 aren't needed because 7 never happens). BCD (0…9): detect 9 = 1001, so Load 0000 when Q3·Q0 = 1.</p>
+</div>
+<div class="box">
+<p><b>Using an <span class="red">asynchronous</span> clear:</b> detect <b>N</b>. The counter reaches N for a split second and is cleared immediately, before the next edge.</p>
+<p>Mod-6: detect 6 = 0110, so CLR = Q2·Q1. Mod-10: detect 10 = 1010, so CLR = Q3·Q1. Downside: a brief glitch state appears.</p>
+</div>
+</div>
+<p>Or design it from scratch with the Quiz 8 recipe, using unused states as X. The standard synchronous BCD counter with T flip-flops is T<sub>Q1</sub> = 1, T<sub>Q2</sub> = Q8'Q1, T<sub>Q4</sub> = Q2Q1, T<sub>Q8</sub> = Q8Q1 + Q4Q2Q1.</p>
+
+<h3>Worked example: counter for the sequence 0 → 1 → 3 → 7 → 6 → 4 → 0 with T flip-flops</h3>
+<p>This is the most likely "design" question on Quiz 10. It's the Quiz 8 recipe with no input: the next state depends only on the present state.</p>
+<div class="cols">
+<div>
+<table><tr><th>A B C</th><th class="sep">A+ B+ C+</th><th class="sep r">T<sub>A</sub></th><th class="r">T<sub>B</sub></th><th class="r">T<sub>C</sub></th></tr>
+<tr><td>000 (0)</td><td class="sep">001</td><td class="sep">0</td><td>0</td><td>1</td></tr>
+<tr><td>001 (1)</td><td class="sep">011</td><td class="sep">0</td><td>1</td><td>0</td></tr>
+<tr><td>010 (2)</td><td class="sep">XXX</td><td class="sep">X</td><td>X</td><td>X</td></tr>
+<tr><td>011 (3)</td><td class="sep">111</td><td class="sep">1</td><td>0</td><td>0</td></tr>
+<tr><td>100 (4)</td><td class="sep">000</td><td class="sep">1</td><td>0</td><td>0</td></tr>
+<tr><td>101 (5)</td><td class="sep">XXX</td><td class="sep">X</td><td>X</td><td>X</td></tr>
+<tr><td>110 (6)</td><td class="sep">100</td><td class="sep">0</td><td>1</td><td>0</td></tr>
+<tr><td>111 (7)</td><td class="sep">110</td><td class="sep">0</td><td>0</td><td>1</td></tr></table>
+<p class="mini">T = 1 wherever a bit changes. 2 and 5 never appear in the sequence, so they're X.</p>
+</div>
+<figure class="fig"><div data-sch="tcount"></div><figcaption>T<sub>A</sub> = A ⊕ B, T<sub>B</sub> = B ⊕ C, T<sub>C</sub> = (A ⊕ C)'.</figcaption></figure>
+</div>
+<div id="kmCnt"></div>
+<div class="key">
+<p><b>Always check the unused states (self-starting).</b> If the counter powers up in 010: T = (1, 1, 1), so it goes to 101. From 101: T = (1, 1, 1), so it goes back to 010. <b>It's stuck in a 2-state loop and never reaches the real sequence.</b></p>
+<p>Fix: choose one don't-care differently. Make 010 → 100 instead, so T<sub>C</sub> at m2 becomes 0. That changes only T<sub>C</sub> = A'B'C' + AC. Now 101 → 010 → 100, which is in the sequence, so the counter is self-starting. If the quiz asks "is it self-starting?", this check is how you answer.</p>
+</div>
+
+<h3>4. Ring and Johnson counters (shift registers that loop)</h3>
+<div class="cols">
+<div>
+<p><b>Ring counter:</b> Q0 feeds back into Q3. Start it at 1000 and the single 1 circulates: 1000 → 0100 → 0010 → 0001 → 1000. That's <b>n states</b> with n flip-flops. No decoder needed, because each flip-flop is one state.</p>
+</div>
+<div>
+<p><b>Johnson (twisted ring):</b> <b>Q0'</b> feeds back into Q3. That's <b>2n states</b>:</p>
+<p>0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000</p>
+<p class="mini">Each state can be decoded with one 2-input AND gate. A 3-bit Johnson counter has 6 states: 000, 100, 110, 111, 011, 001.</p>
+</div>
+</div>
+
+<h4>Practice</h4>
+<div class="prob"><div class="ph"><span>P10.1</span> 2-bit up/down counter with T flip-flops</div>Input x: x = 0 counts up, x = 1 counts down. Find T1 and T0 (Q1 is the high bit).
+<details><summary>Show answer</summary><div><p>T0 = 1 (bit 0 always flips). Bit 1 flips going up when Q0 = 1, and going down when Q0 = 0. So <span class="eq">T1 = x'Q0 + xQ0' = x ⊕ Q0</span>.</p></div></details></div>
+<div class="prob"><div class="ph"><span>P10.2</span> 3-bit synchronous up counter with JK flip-flops</div>
+<details><summary>Show answer</summary><div><p>J0 = K0 = 1, J1 = K1 = Q0, J2 = K2 = Q0Q1.</p></div></details></div>
+<div class="prob"><div class="ph"><span>P10.3</span> Ripple counter speed</div>A 5-bit ripple counter uses flip-flops with t<sub>pFF</sub> = 8 ns. Worst-case settling time and maximum clock frequency?
+<details><summary>Show answer</summary><div><p>5 × 8 = 40 ns, so f<sub>max</sub> = 1 / 40 ns = 25 MHz.</p></div></details></div>
+<p>To check any counter you design, use the Quiz 7 live checker: pick T (or JK or D), choose 3 flip-flops, untick "has input x", and type your equations. The diagram shows exactly where every state goes, including the unused ones.</p>
+</div></section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section class="band q" id="sheet"><div class="wrap">
+<h2>One-page cheat sheet</h2>
+<p class="lede">Re-read this the morning of each quiz.</p>
+<div class="cols">
+<div class="box">
+<h4>Flip-flops</h4>
+<p>D: Q+ = D &nbsp;·&nbsp; T: Q+ = T ⊕ Q &nbsp;·&nbsp; JK: Q+ = JQ' + K'Q</p>
+<p>JK: 00 hold, 01 reset, 10 set, 11 toggle</p>
+<p>Excitation (0→0, 0→1, 1→0, 1→1):<br>D: 0, 1, 0, 1 &nbsp;·&nbsp; T: 0, 1, 1, 0<br>JK: 0X, 1X, X1, X0 &nbsp;·&nbsp; SR: 0X, 10, 01, X0</p>
+<p>NOR SR latch: 00 hold, 11 forbidden. NAND S'R': 11 hold, 00 forbidden.</p>
+<p>Latch = level (transparent while C = 1). FF = edge (▷; bubble = falling).</p>
+</div>
+<div class="box">
+<h4>Analysis (Quiz 7)</h4>
+<p>1. Input equations by tracing gates. 2. Characteristic equations give the next state. 3. State table: 2<sup>(FFs+inputs)</sup> rows. 4. Diagram.</p>
+<p>Mealy: output uses x, arrows labelled x/z. Moore: output from state only, written as state/z inside the circle.</p>
+<h4>Design (Quiz 8)</h4>
+<p>Diagram → table → assign codes (unused = X) → excitation → K-maps → circuit.</p>
+<p>Detector: Mealy needs (pattern length) states. Moore needs one more.</p>
+</div>
+<div class="box">
+<h4>Registers (Quiz 9)</h4>
+<p>Load register: D<sub>i</sub> = Load·I<sub>i</sub> + Load'·Q<sub>i</sub>. Never gate the clock.</p>
+<p>Shift right: Q3 ← SI, Q<sub>i</sub> ← Q<sub>i+1</sub>. Universal (s1s0): 00 hold, 01 right, 10 left, 11 load, with a 4-to-1 MUX per bit.</p>
+<h4>Counters (Quiz 10)</h4>
+<p>Ripple: T = 1, chained clocks, delay n·t<sub>pFF</sub>. Sync up: T<sub>i</sub> = AND of all lower Q's (down: lower Q''s).</p>
+<p>Mod-N: sync clear detects N−1, async clear detects N. Ring: n states. Johnson: 2n states. Always check that unused states are self-starting.</p>
+</div>
+</div>
+<footer><p>All examples, practice problems and answers were made for this guide in the style of COE 202 quizzes (Mano notation, Dr. Al-Suwaiyan's course). They are not copies of real past quizzes. The answers have been worked by hand and checked with the live checker. If your instructor's notation differs (e.g. a different universal-register mode table), follow the quiz sheet.</p></footer>
+</div></section>
+
+</main>
+<script>
+{
+/* ---------- svg helpers ---------- */
+let UID=0;
+const T=(x,y,s,a='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${c?` class="${c}"`:''}>${s}</text>`;
+const Wl=(...p)=>`<polyline class="w" points="${p.map(q=>q.join(',')).join(' ')}"/>`;
+const DOT=(x,y)=>`<circle class="dot" cx="${x}" cy="${y}" r="3"/>`;
+const pinsY=(y,h,n)=>Array.from({length:n},(_,k)=>y+h*(k+1)/(n+1));
+function AND(x,y,o={}){const n=o.n||2,h=Math.max(30,n*12),ys=pinsY(y,h,n);let s=`<path class="g" d="M${x} ${y}h${h/2+5}a${h/2} ${h/2} 0 0 1 0 ${h}h-${h/2+5}z"/>`;let ox=x+h+5;if(o.inv){s+=`<circle class="g" cx="${ox+4}" cy="${y+h/2}" r="4"/>`;ox+=8}return{s,i:ys.map(v=>[x,v]),o:[ox,y+h/2]}}
+function OR(x,y,o={}){const n=o.n||2,h=Math.max(30,n*12),ys=pinsY(y,h,n);let s='';const bx=o.xor?x-7:x;if(o.xor)s+=`<path class="w" d="M${x-7} ${y}q12 ${h/2} 0 ${h}"/>`;s+=`<path class="g" d="M${x} ${y}q12 ${h/2} 0 ${h}q26 0 40 ${-h/2}q-14 ${-h/2} -40 ${-h/2}z"/>`;let ox=x+40;if(o.inv){s+=`<circle class="g" cx="${ox+4}" cy="${y+h/2}" r="4"/>`;ox+=8}return{s,i:ys.map(v=>{const t=(v-y)/h;return[bx+24*t*(1-t),v]}),o:[ox,y+h/2]}}
+function NOT(x,y){return{s:`<path class="g" d="M${x} ${y-10}L${x+20} ${y}L${x} ${y+10}z"/><circle class="g" cx="${x+24}" cy="${y}" r="4"/>`,i:[[x,y]],o:[x+28,y]}}
+function FF(x,y,type,name,o={}){const w=64,h=88;let s=`<rect class="g" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;const ins=type==='JK'?['J','K']:[type];const r={i:[[x,y+20]],q:[x+w,y+20],qn:[x+w,y+68]};s+=T(x+8,y+25,ins[0],'start');if(ins[1]){s+=T(x+8,y+73,ins[1],'start');r.i.push([x,y+68])}s+=`<path class="w" d="M${x} ${y+37}l10 7l-10 7"/>`;let cx=x;if(o.neg){s+=`<circle class="g" cx="${x-4}" cy="${y+44}" r="4"/>`;cx=x-8}r.c=[cx,y+44];s+=T(x+w-7,y+25,'Q','end')+T(x+w-7,y+73,"Q'",'end');if(name)s+=T(x+w/2,y-7,name,'middle','nm');r.s=s;return r}
+function MUX(x,y,n){const h=n*20+20;let s=`<path class="g" d="M${x} ${y}L${x+44} ${y+14}L${x+44} ${y+h-14}L${x} ${y+h}z"/>`;const i=[];for(let k=0;k<n;k++){const yy=y+20+k*20;i.push([x,yy]);s+=T(x+6,yy+4,k,'start','sm')}return{s,i,o:[x+44,y+h/2],sel:[x+22,y+h-7]}}
+const IN=(p,l,len=28)=>Wl([p[0]-len,p[1]],p)+T(p[0]-len-4,p[1]+4,l,'end');
+const OUT=(p,l,len=24)=>Wl(p,[p[0]+len,p[1]])+T(p[0]+len+4,p[1]+4,l,'start');
+const CLK=(p)=>Wl([p[0]-26,p[1]],p)+T(p[0]-13,p[1]+15,'CLK','middle','sm');
+const svg=(w,h,inner,label)=>`<svg class="sch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const wireTo=(a,b,mx)=>a[1]===b[1]?Wl(a,b):Wl(a,[mx,a[1]],[mx,b[1]],b);
+
+const SCH={
+gates(){let s='';const items=[['AND',AND(20,20)],['OR',OR(130,20)],['NOT',NOT(240,35)],['NAND',AND(20,90,{inv:1})],['NOR',OR(130,90,{inv:1})],['XOR',OR(250,90,{xor:1})],['XNOR',OR(360,90,{xor:1,inv:1})]];
+ items.forEach(([n,g])=>{s+=g.s;g.i.forEach(p=>s+=Wl([p[0]-12,p[1]],p));s+=Wl(g.o,[g.o[0]+12,g.o[1]]);const bb=n==='NOT'?[g.i[0][0]+14,g.i[0][1]+28]:[g.i[0][0]+20,g.i[0][1]+36];s+=T(bb[0],bb[1],n,'middle','nm')});
+ return svg(430,160,s,'Gate symbols')},
+nor(){const g1=OR(120,30,{inv:1}),g2=OR(120,130,{inv:1});let s=g1.s+g2.s;s+=IN(g1.i[0],'R',70)+IN(g2.i[1],'S',70);
+ s+=Wl(g1.o,[250,45])+T(256,49,'Q','start','nm')+Wl(g2.o,[250,145])+T(256,149,"Q'",'start','nm');
+ s+=DOT(190,45)+Wl([190,45],[190,72],[100,118],[100,g2.i[0][1]],g2.i[0]);
+ s+=DOT(190,145)+Wl([190,145],[190,118],[100,72],[100,g1.i[1][1]],g1.i[1]);
+ return svg(290,185,s,'NOR SR latch')},
+dlatch(){const a=AND(100,30,{inv:1}),b=AND(100,130,{inv:1}),c=AND(200,30,{inv:1}),d=AND(200,130,{inv:1}),n=NOT(40,150);let s=a.s+b.s+c.s+d.s+n.s;
+ s+=T(4,44,'D','start','nm')+Wl([16,40],a.i[0])+DOT(28,40)+Wl([28,40],[28,150],n.i[0])+Wl(n.o,b.i[1]);
+ s+=T(4,99,'C','start','nm')+Wl([16,95],[80,95])+DOT(80,95)+Wl(a.i[1],[80,50],[80,140],b.i[0]);
+ s+=Wl(a.o,[160,45],[160,40],c.i[0])+T(166,34,"S'",'start','sm')+Wl(b.o,[160,145],[160,150],d.i[1])+T(166,164,"R'",'start','sm');
+ s+=Wl(c.o,[320,45])+T(326,49,'Q','start','nm')+Wl(d.o,[320,145])+T(326,149,"Q'",'start','nm');
+ s+=DOT(262,45)+Wl([262,45],[262,72],[180,118],[180,140],d.i[0]);
+ s+=DOT(262,145)+Wl([262,145],[262,118],[180,72],[180,50],c.i[1]);
+ return svg(350,185,s,'Gated D latch built from NAND gates')},
+ffs(){let s='';const a=FF(40,40,'D','D flip-flop'),b=FF(170,40,'JK','JK flip-flop'),c=FF(300,40,'T','T flip-flop'),d=FF(430,40,'D','',{neg:1});
+ [a,b,c].forEach(f=>{s+=f.s+Wl([f.c[0]-14,f.c[1]],f.c)});s+=d.s+Wl([d.c[0]-10,d.c[1]],d.c);
+ s+=T(462,25,'falling edge','middle','nm');
+ s+=`<circle class="g" cx="462" cy="34" r="4"/>`+Wl([462,30],[462,18])+T(470,16,"PRE'",'start','sm');
+ s+=`<circle class="g" cx="462" cy="132" r="4"/>`+Wl([462,136],[462,148])+T(470,152,"CLR'",'start','sm');
+ s+=T(72,150,'rising edge','middle','sm')+T(202,150,'rising edge','middle','sm')+T(332,150,'rising edge','middle','sm');
+ return svg(530,160,s,'Flip-flop symbols')},
+jkFromD(){const f=FF(260,40,'D','');const a1=AND(110,20),a2=AND(110,80),o=OR(190,45);let s=f.s+a1.s+a2.s+o.s;
+ s+=IN(a1.i[0],'J')+IN(a1.i[1],"Q'")+IN(a2.i[0],"K'")+IN(a2.i[1],'Q');
+ s+=Wl(a1.o,[165,35],[165,o.i[0][1]],o.i[0])+Wl(a2.o,[175,95],[175,o.i[1][1]],o.i[1])+wireTo(o.o,f.i[0],245)+CLK(f.c)+OUT(f.q,'Q')+OUT(f.qn,"Q'");
+ return svg(380,150,s,'JK flip-flop built from a D flip-flop')},
+tFromD(){const f=FF(200,30,'D','');const x=OR(120,35,{xor:1});let s=f.s+x.s+IN(x.i[0],'T',30)+IN(x.i[1],'Q',30)+wireTo(x.o,f.i[0],180)+CLK(f.c)+OUT(f.q,'Q')+OUT(f.qn,"Q'");return svg(320,130,s,'T flip-flop from D flip-flop')},
+anaD(){const fa=FF(310,20,'D','A'),fb=FF(310,150,'D','B');let s=fa.s+fb.s;
+ const a1=AND(120,10),a2=AND(120,60),o1=OR(200,25),a3=AND(200,155),o2=OR(120,235),a4=AND(200,240);s+=a1.s+a2.s+o1.s+a3.s+o2.s+a4.s;
+ s+=IN(a1.i[0],'A')+IN(a1.i[1],'x')+IN(a2.i[0],'B')+IN(a2.i[1],'x');
+ s+=Wl(a1.o,[175,25],[175,o1.i[0][1]],o1.i[0])+Wl(a2.o,[185,75],[185,o1.i[1][1]],o1.i[1])+Wl(o1.o,fa.i[0])+T(275,34,'DA','middle','sm');
+ s+=IN(a3.i[0],"A'")+IN(a3.i[1],'x')+Wl(a3.o,fb.i[0])+T(275,164,'DB','middle','sm');
+ s+=IN(o2.i[0],'A')+IN(o2.i[1],'B')+Wl(o2.o,a4.i[0])+IN(a4.i[1],"x'",30)+OUT(a4.o,'y',60);
+ s+=CLK(fa.c)+CLK(fb.c)+OUT(fa.q,'A',20)+OUT(fa.qn,"A'",20)+OUT(fb.q,'B',20)+OUT(fb.qn,"B'",20);
+ return svg(430,285,s,'Analysis example with D flip-flops')},
+anaJK(){const fa=FF(310,20,'JK','A'),fb=FF(310,160,'JK','B');let s=fa.s+fb.s;
+ const a1=AND(220,73),x1=OR(222,213,{xor:1}),a2=AND(200,280);s+=a1.s+x1.s+a2.s;
+ s+=IN(fa.i[0],'B',50)+IN(a1.i[0],'B')+IN(a1.i[1],"x'")+Wl(a1.o,fa.i[1]);
+ s+=IN(fb.i[0],"x'",50)+IN(x1.i[0],'A',30)+IN(x1.i[1],'x',30)+Wl(x1.o,fb.i[1]);
+ s+=IN(a2.i[0],'A')+IN(a2.i[1],'B')+OUT(a2.o,'z',60);
+ s+=CLK(fa.c)+CLK(fb.c)+OUT(fa.q,'A',20)+OUT(fa.qn,"A'",20)+OUT(fb.q,'B',20)+OUT(fb.qn,"B'",20);
+ return svg(430,320,s,'Analysis example with JK flip-flops')},
+mealy101(){const fa=FF(250,20,'D','A'),fb=FF(250,150,'D','B');const a1=AND(150,25),a2=AND(150,262);let s=fa.s+fb.s+a1.s+a2.s;
+ s+=IN(a1.i[0],'B')+IN(a1.i[1],"x'")+Wl(a1.o,fa.i[0])+IN(fb.i[0],'x',60)+IN(a2.i[0],'A')+IN(a2.i[1],'x')+OUT(a2.o,'z',60);
+ s+=CLK(fa.c)+CLK(fb.c)+OUT(fa.q,'A',18)+OUT(fb.q,'B',18);return svg(360,300,s,'Mealy 101 detector circuit')},
+moore101(){const fa=FF(270,20,'JK','A'),fb=FF(270,160,'JK','B');const a1=AND(170,25),xn=OR(172,73,{xor:1,inv:1}),a2=AND(170,282);let s=fa.s+fb.s+a1.s+xn.s+a2.s;
+ s+=IN(a1.i[0],'B')+IN(a1.i[1],"x'")+Wl(a1.o,fa.i[0])+IN(xn.i[0],'B',30)+IN(xn.i[1],'x',30)+Wl(xn.o,fa.i[1]);
+ s+=IN(fb.i[0],'x',60)+IN(fb.i[1],"x'",60)+IN(a2.i[0],'A')+IN(a2.i[1],'B')+OUT(a2.o,'z',60);
+ s+=CLK(fa.c)+CLK(fb.c)+OUT(fa.q,'A',18)+OUT(fb.q,'B',18);return svg(380,322,s,'Moore 101 detector circuit with JK flip-flops')},
+tcount(){const f=[FF(250,20,'T','A'),FF(250,150,'T','B'),FF(250,280,'T','C')];const g=[OR(162,25,{xor:1}),OR(162,155,{xor:1}),OR(162,285,{xor:1,inv:1})];const ins=[['A','B'],['B','C'],['A','C']];let s='';
+ f.forEach((ff,k)=>{s+=ff.s+g[k].s+IN(g[k].i[0],ins[k][0],30)+IN(g[k].i[1],ins[k][1],30)+wireTo(g[k].o,ff.i[0],230)+CLK(ff.c)+OUT(ff.q,'ABC'[k],18)});
+ return svg(360,385,s,'Counter 0 1 3 7 6 4 with T flip-flops')},
+ripple(){let s='';const f=[0,1,2,3].map(k=>FF(250,20+k*130,'T','FF'+k,{neg:1}));
+ f.forEach((ff,k)=>{s+=ff.s+Wl([238,ff.i[0][1]],ff.i[0])+T(233,ff.i[0][1]+4,'1','end','sm');s+=DOT(330,ff.q[1])+OUT(ff.q,'Q'+k,40);
+  if(k===0)s+=Wl([ff.c[0]-40,ff.c[1]],ff.c)+T(ff.c[0]-44,ff.c[1]+4,'CLK','end');
+  else{const p=f[k-1];s+=Wl([330,p.q[1]],[330,p.q[1]+86],[214,p.q[1]+86],[214,ff.c[1]],ff.c)}});
+ return svg(390,545,s,'4-bit ripple counter')},
+sync(){let s='';const f=[0,1,2,3].map(k=>FF(250,20+k*130,'T','Q'+k));
+ f.forEach((ff,k)=>{s+=ff.s+CLK(ff.c)+OUT(ff.q,'Q'+k,22)});
+ s+=IN(f[0].i[0],'E',60);
+ const a=[AND(150,155),AND(150,285),AND(150,415),AND(150,545)];a.forEach(g=>s+=g.s);
+ s+=IN(a[0].i[0],'E')+IN(a[0].i[1],'Q0');
+ for(let k=0;k<3;k++){s+=Wl(a[k].o,f[k+1].i[0])+T(222,a[k].o[1]-6,'T'+(k+1),'middle','sm');s+=DOT(200,a[k].o[1])+Wl([200,a[k].o[1]],[200,a[k].o[1]+80],[130,a[k].o[1]+80],[130,a[k+1].i[0][1]],a[k+1].i[0])+IN(a[k+1].i[1],'Q'+(k+1))}
+ s+=OUT(a[3].o,'Carry out',30);
+ return svg(390,590,s,'4-bit synchronous counter with enable')},
+loadreg(){let s='';for(let k=0;k<4;k++){const y=20+k*110,b=3-k;const m=MUX(110,y,2),ff=FF(220,y+10,'D','Q'+b);s+=m.s+ff.s+IN(m.i[0],'Q'+b,26)+IN(m.i[1],'I'+b,26)+Wl(m.o,ff.i[0])+Wl(m.sel,[m.sel[0],y+74])+T(m.sel[0],y+88,'Load','middle','sm')+CLK(ff.c)+OUT(ff.q,'Q'+b,22)}
+ return svg(340,460,s,'4-bit register with parallel load')},
+shift(){let s='';const f=[0,1,2,3].map(k=>FF(70+k*120,30,'D','Q'+(3-k)));
+ f.forEach((ff,k)=>{s+=ff.s+CLK(ff.c);if(k<3)s+=Wl(ff.q,f[k+1].i[0])});
+ s+=IN(f[0].i[0],'SI',40)+OUT(f[3].q,'SO',30);return svg(560,145,s,'4-bit shift register')},
+usr(){const m=MUX(250,20,4),ff=FF(340,40,'D','Qi');let s=m.s+ff.s;const L=['Qi  (hold)','Qi+1  (shift right)','Qi−1  (shift left)','Ii  (load)'];
+ m.i.forEach((p,k)=>s+=IN(p,L[k],30));s+=wireTo(m.o,ff.i[0],310)+Wl(m.sel,[m.sel[0],128])+T(m.sel[0],144,'s1 s0','middle','sm')+CLK(ff.c)+OUT(ff.q,'Qi',22);
+ return svg(460,150,s,'Universal shift register bit slice')}
+};
+document.querySelectorAll('[data-sch]').forEach(el=>{try{el.innerHTML=SCH[el.dataset.sch]()}catch(e){el.textContent='(diagram failed: '+e.message+')'}});
+
+/* ---------- K-maps ---------- */
+const COL=[0,1,3,2];
+function kmap(title,vars,cells,groups=[]){
+ const ring=i=>{const g=groups.filter(G=>G.c.includes(i));if(!g.length)return'';return` style="box-shadow:${g.map((G,j)=>`inset 0 0 0 ${3+j*4}px var(--${G.col})`).join(',')}"`};
+ let h=`<div class="km"><div class="cap">${title}</div><table><tr><th>${vars[0]} \\ ${vars[1]}${vars[2]}</th>${COL.map(c=>`<th>${(c>>1)&1}${c&1}</th>`).join('')}</tr>`;
+ for(let r=0;r<2;r++){h+=`<tr><th>${r}</th>`;COL.forEach(c=>{const i=r*4+c;h+=`<td${ring(i)}><small>m${i}</small>${cells[i]}</td>`});h+='</tr>'}
+ return h+'</table></div>'}
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kmapRef',kmap('Example map (A, B, x)',['A','B','x'],['0','0','1','0','0','0','X','X'],[{c:[2,6],col:'red'}]));
+put('kmXY',kmap('Q+ (X, Y, Q)',['X','Y','Q'],['1','1','0','1','1','0','0','0'],[{c:[1,3],col:'red'},{c:[0,4],col:'blue'}]));
+put('kmM101',kmap('D<sub>A</sub>',['A','B','x'],['0','0','1','0','0','0','X','X'],[{c:[2,6],col:'red'}])+kmap('D<sub>B</sub>',['A','B','x'],['0','1','0','1','0','1','X','X'],[{c:[1,3,5,7],col:'red'}])+kmap('z',['A','B','x'],['0','0','0','0','0','1','X','X'],[{c:[5,7],col:'red'}]));
+put('kmMo101',kmap('J<sub>A</sub>',['A','B','x'],['0','0','1','0','X','X','X','X'],[{c:[2,6],col:'red'}])+kmap('K<sub>A</sub>',['A','B','x'],['X','X','X','X','1','0','0','1'],[{c:[0,4],col:'red'},{c:[3,7],col:'blue'}])+kmap('J<sub>B</sub>',['A','B','x'],['0','1','X','X','0','1','X','X'],[{c:[1,3,5,7],col:'red'}])+kmap('K<sub>B</sub>',['A','B','x'],['X','X','1','0','X','X','1','0'],[{c:[0,2,4,6],col:'red'}]));
+put('kmCnt',kmap('T<sub>A</sub> = A ⊕ B',['A','B','C'],['0','0','X','1','1','X','0','0'],[{c:[2,3],col:'red'},{c:[4,5],col:'blue'}])+kmap('T<sub>B</sub> = B ⊕ C',['A','B','C'],['0','1','X','0','0','X','1','0'],[{c:[1,5],col:'red'},{c:[2,6],col:'blue'}])+kmap("T<sub>C</sub> = A'C' + AC",['A','B','C'],['1','0','X','0','0','X','0','1'],[{c:[0,2],col:'red'},{c:[5,7],col:'blue'}]));
+
+/* ---------- state diagrams ---------- */
+function stateDiagram(states,edges){
+ const id='ah'+(UID++);const n=states.length;const W=440,H=n>4?460:n===3?360:400;const cx=W/2,cy=H/2+(n===3?18:0);const R=n<=3?120:n<=4?128:165,r=26;
+ const start=n===3?-Math.PI/2:n===4?-3*Math.PI/4:-Math.PI/2;
+ const P=states.map((s,k)=>{const a=start+2*Math.PI*k/n;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),a}});
+ const m=new Map();edges.forEach(e=>{const k=e.f+'>'+e.t;if(m.has(k))m.get(k).l.push(e.l);else m.set(k,{f:e.f,t:e.t,l:[e.l]})});
+ let s=`<svg class="sd" viewBox="0 0 ${W} ${H}" role="img" aria-label="State diagram"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+ let labels='';
+ m.forEach(e=>{const A=P[e.f],B=P[e.t];const lab=e.l.filter(x=>x!=='').join(', ');
+  if(e.f===e.t){const a=A.a,d=r+48;const p1=[A.x+r*Math.cos(a-.45),A.y+r*Math.sin(a-.45)],p2=[A.x+(r+2)*Math.cos(a+.45),A.y+(r+2)*Math.sin(a+.45)];const c1=[A.x+d*Math.cos(a-.7),A.y+d*Math.sin(a-.7)],c2=[A.x+d*Math.cos(a+.7),A.y+d*Math.sin(a+.7)];
+   s+=`<path class="arc" d="M${p1} C${c1} ${c2} ${p2}" marker-end="url(#${id})"/>`;if(lab)labels+=T((A.x+(d+14)*Math.cos(a)).toFixed(1),(A.y+(d+14)*Math.sin(a)+5).toFixed(1),lab,'middle','lbl');return}
+  const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,k=.2*L;const C=[(A.x+B.x)/2+nx*k,(A.y+B.y)/2+ny*k];
+  const ua=Math.atan2(C[1]-A.y,C[0]-A.x),ub=Math.atan2(C[1]-B.y,C[0]-B.x);const p1=[A.x+r*Math.cos(ua),A.y+r*Math.sin(ua)],p2=[B.x+(r+2)*Math.cos(ub),B.y+(r+2)*Math.sin(ub)];
+  s+=`<path class="arc" d="M${p1.map(v=>v.toFixed(1))} Q${C.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" marker-end="url(#${id})"/>`;
+  if(lab){const mx=.25*A.x+.5*C[0]+.25*B.x+nx*12,my=.25*A.y+.5*C[1]+.25*B.y+ny*12;labels+=T(mx.toFixed(1),(my+5).toFixed(1),lab,'middle','lbl')}});
+ states.forEach((st,k)=>{s+=`<circle class="node" cx="${P[k].x.toFixed(1)}" cy="${P[k].y.toFixed(1)}" r="${r}"/>`+T(P[k].x.toFixed(1),(P[k].y+5).toFixed(1),st,'middle','nm')});
+ return s+labels+'</svg>'}
+const sd=(id,st,ed)=>put(id,stateDiagram(st,ed.map(([f,t,l])=>({f,t,l}))));
+// example 1 (D Mealy): order 00,01,11,10
+sd('sdAnaD',['00','01','11','10'],[[0,0,'0/0'],[0,1,'1/0'],[1,0,'0/1'],[1,2,'1/0'],[3,0,'0/1'],[3,3,'1/0'],[2,0,'0/1'],[2,3,'1/0']]);
+sd('sdAnaJK',['00/0','01/0','11/1','10/0'],[[0,1,'0'],[0,0,'1'],[1,2,'0'],[1,3,'1'],[3,2,'0'],[3,3,'1'],[2,0,'0'],[2,2,'1']]);
+sd('sdP71',['00/0','01/0','11/1','10/0'],[[0,0,'0'],[0,1,'1'],[1,1,'0'],[1,3,'1'],[3,3,'0'],[3,2,'1'],[2,2,'0'],[2,0,'1']]);
+sd('sdM101',['S0','S1','S2'],[[0,0,'0/0'],[0,1,'1/0'],[1,2,'0/0'],[1,1,'1/0'],[2,0,'0/0'],[2,1,'1/1']]);
+sd('sdMo101',['S0/0','S1/0','S2/0','S3/1'],[[0,0,'0'],[0,1,'1'],[1,2,'0'],[1,1,'1'],[2,0,'0'],[2,3,'1'],[3,2,'0'],[3,1,'1']]);
+sd('sdP81',['S0','S1','S2'],[[0,0,'0/0'],[0,1,'1/0'],[1,0,'0/0'],[1,2,'1/0'],[2,0,'0/1'],[2,2,'1/0']]);
+sd('sdP83',['S0/0','S1/0','S2/1'],[[0,0,'0'],[0,1,'1'],[1,0,'0'],[1,2,'1'],[2,0,'0'],[2,2,'1']]);
+
+/* ---------- waveforms ---------- */
+function waveSVG(rows,o){const N=o.N,u=o.u||28,lab=o.lab||86,rh=46;const W=lab+N*u+10,H=rows.length*rh+10;
+ let s=`<svg class="wave" viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${Math.min(W,600)}px;height:auto" role="img" aria-label="${o.label||'timing diagram'}">`;
+ (o.shade||[]).forEach(([a,b])=>s+=`<rect class="hiph" x="${lab+a*u}" y="2" width="${(b-a)*u}" height="${H-4}"/>`);
+ (o.marks||[]).forEach(t=>s+=`<line class="mk" x1="${lab+t*u}" y1="4" x2="${lab+t*u}" y2="${H-4}"/>`);
+ rows.forEach((r,i)=>{const top=i*rh+8,hi=top+6,lo=top+rh-16;
+  if(r.bad)r.bad.forEach((b,t)=>{if(b)s+=`<rect class="bad" x="${lab+t*u}" y="${top}" width="${u}" height="${rh-6}"/>`});
+  s+=`<text x="6" y="${(hi+lo)/2+5}" class="${r.lc||'nm'}">${r.n}</text>`;
+  let d=`M${lab} ${r.v[0]?hi:lo}`;for(let t=0;t<N;t++){const y=r.v[t]?hi:lo;if(t>0&&r.v[t]!==r.v[t-1])d+=`V${y}`;d+=`H${lab+(t+1)*u}`}
+  s+=`<path class="${r.c||'sig'}" d="${d}"/>`;
+  if(r.click)for(let t=0;t<N;t++)s+=`<rect class="cell" data-t="${t}" x="${lab+t*u}" y="${top}" width="${u}" height="${rh-6}"><title>slot ${t}</title></rect>`;});
+ if(o.ticks)for(let t=0;t<=N;t+=2)s+=`<text x="${lab+t*u}" y="${H-1}" text-anchor="middle" class="sm">${t}</text>`;
+ return s+'</svg>'}
+const NT=24,clk=Array.from({length:NT},(_,t)=>t%4>=2?1:0);
+const rising=t=>t>0&&clk[t]===1&&clk[t-1]===0, falling=t=>t>0&&clk[t]===0&&clk[t-1]===1;
+const highs=[];for(let t=0;t<NT;t++)if(clk[t]&&(t===0||!clk[t-1])){let e=t;while(e<NT&&clk[e])e++;highs.push([t,e])}
+function simulate(dev,inp){const q=[];let v=0,ev=[];for(let t=0;t<NT;t++){
+ if(dev==='latch'){if(clk[t]){if(inp.D[t]!==v&&t>0)ev.push(`t=${t}: CLK is high, so Q follows D → ${inp.D[t]}`);v=inp.D[t]}}
+ else if(dev==='sr'){if(inp.S[t]&&v!==1){v=1;ev.push(`t=${t}: S=1 → Q set to 1`)}else if(inp.R[t]&&v!==0){v=0;ev.push(`t=${t}: R=1 → Q reset to 0`)}}
+ else{const edge=dev.endsWith('n')?falling(t):rising(t);if(edge){const old=v;
+  if(dev.startsWith('d')){v=inp.D[t];ev.push(`edge at t=${t}: D=${inp.D[t]} → Q=${v}`)}
+  else if(dev.startsWith('t')){if(inp.T[t])v=1-v;ev.push(`edge at t=${t}: T=${inp.T[t]} → ${inp.T[t]?'toggle':'hold'} → Q=${v}`)}
+  else{const J=inp.J[t],K=inp.K[t];if(J&&K)v=1-v;else if(J)v=1;else if(K)v=0;ev.push(`edge at t=${t}: J=${J}, K=${K} → ${J&&K?'toggle':J?'set':K?'reset':'hold'} → Q=${v}`)}
+  void old}}
+ q.push(v)}return{q,ev}}
+function randSig(p=.38){let v=Math.random()<.5?1:0;const a=[];for(let t=0;t<NT;t++){if(t%2===1&&t>0&&Math.random()<p)v=1-v;a.push(v)}return a}
+function pulses(){const a=Array(NT).fill(0);for(let t=1;t<NT;t+=2)if(Math.random()<.22){const L=1+Math.floor(Math.random()*3);for(let k=t;k<Math.min(NT,t+L);k++)a[k]=1}return a}
+// hero
+{const D=[0,0,0,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,1,1,1,0,0,0];const L=simulate('latch',{D}).q,F=simulate('dp',{D}).q;
+ put('hero',waveSVG([{n:'CLK',v:clk},{n:'D',v:D},{n:'Q latch',v:L,c:'ans',lc:'rd'},{n:'Q flip-flop',v:F,c:'ans',lc:'rd'}],{N:NT,u:32,lab:104,shade:highs,marks:[...Array(NT).keys()].filter(rising),ticks:1,label:'D latch versus rising-edge D flip-flop'}))}
+// ripple waveform
+{const N=32,c=Array.from({length:N},(_,t)=>t%4<2?1:0);const q0=[],q1=[],q2=[];let a=0,b=0,d=0;for(let t=0;t<N;t++){if(t>0&&c[t-1]===1&&c[t]===0){const o0=a;a=1-a;if(o0===1){const o1=b;b=1-b;if(o1===1)d=1-d}}q0.push(a);q1.push(b);q2.push(d)}
+ const mk=[];for(let t=1;t<N;t++)if(c[t-1]===1&&c[t]===0)mk.push(t);
+ put('rippleWave',waveSVG([{n:'CLK',v:c},{n:'Q0',v:q0,c:'ans',lc:'rd'},{n:'Q1',v:q1,c:'ans',lc:'rd'},{n:'Q2',v:q2,c:'ans',lc:'rd'}],{N,u:16,lab:50,marks:mk,label:'Ripple counter waveforms'}))}
+
+/* ---------- timing trainer ---------- */
+const DEV=[['latch','D latch (C = CLK)'],['dp','D flip-flop ↑'],['dn','D flip-flop ↓'],['jkp','JK flip-flop ↑'],['jkn','JK flip-flop ↓'],['tp','T flip-flop ↑'],['sr','SR latch (NOR)']];
+let dev='dp',inp={},guess=Array(NT).fill(0),showAns=false,bad=null;
+const devBox=document.getElementById('trDev');
+devBox.innerHTML=DEV.map(([k,l])=>`<button data-dev="${k}">${l}</button>`).join('');
+function newInputs(){inp={D:randSig(),J:randSig(.3),K:randSig(.3),T:randSig(.3)};const S=pulses(),R=pulses();for(let t=0;t<NT;t++)if(S[t]&&R[t])R[t]=0;inp.S=S;inp.R=R;guess=Array(NT).fill(0);showAns=false;bad=null;
+ document.getElementById('trMsg').textContent='';document.getElementById('trMsg').className='msg';document.getElementById('trWhy').innerHTML='';drawTr()}
+function drawTr(){devBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.dev===dev));
+ const rows=[];if(dev!=='sr')rows.push({n:'CLK',v:clk});
+ if(dev==='latch'||dev[0]==='d')rows.push({n:'D',v:inp.D});else if(dev[0]==='j'){rows.push({n:'J',v:inp.J});rows.push({n:'K',v:inp.K})}else if(dev[0]==='t')rows.push({n:'T',v:inp.T});else{rows.push({n:'S',v:inp.S});rows.push({n:'R',v:inp.R})}
+ rows.push({n:'Your Q',v:guess,c:'gs',click:1,bad});
+ if(showAns)rows.push({n:'Answer Q',v:simulate(dev,inp).q,c:'ans',lc:'rd'});
+ const o={N:NT,u:30,lab:92,ticks:1,label:'Timing drill'};if(dev==='latch')o.shade=highs;else if(dev!=='sr')o.marks=[...Array(NT).keys()].filter(dev.endsWith('n')?falling:rising);
+ document.getElementById('trWave').innerHTML=waveSVG(rows,o)}
+devBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dev=b.dataset.dev;guess=Array(NT).fill(0);showAns=false;bad=null;document.getElementById('trMsg').textContent='';document.getElementById('trWhy').innerHTML='';drawTr()});
+document.getElementById('trWave').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const t=+c.dataset.t;guess[t]=1-guess[t];bad=null;drawTr()});
+document.getElementById('trCheck').addEventListener('click',()=>{const a=simulate(dev,inp).q;bad=a.map((v,t)=>v!==guess[t]);const ok=bad.filter(x=>!x).length;const m=document.getElementById('trMsg');
+ m.textContent=ok===NT?'Perfect: all 24 time slots are right.':`${ok} of 24 slots are right. The red slots are wrong. Look again at the edges, or press Show answer.`;m.className='msg'+(ok===NT?'':' err');drawTr()});
+document.getElementById('trShow').addEventListener('click',()=>{showAns=true;const r=simulate(dev,inp);document.getElementById('trWhy').innerHTML='<b>Why:</b> Q starts at 0. '+(r.ev.length?r.ev.join(' · '):'nothing changes Q.');drawTr()});
+document.getElementById('trNew').addEventListener('click',newInputs);
+document.getElementById('trClear').addEventListener('click',()=>{guess=Array(NT).fill(0);bad=null;drawTr()});
+newInputs();
+
+/* ---------- expression parser ---------- */
+function parse(src,vars){const s=src.replace(/\s+/g,'').replace(/[’`´]/g,"'").replace(/[·*&]/g,'.').replace(/⊕/g,'^').replace(/\|/g,'+').replace(/X/g,'x');let i=0;
+ if(!s)throw Error('empty');const pk=()=>s[i];
+ const or=()=>{let a=xr();while(pk()==='+'){i++;const l=a,b=xr();a=e=>l(e)|b(e)}return a};
+ const xr=()=>{let a=an();while(pk()==='^'){i++;const l=a,b=an();a=e=>l(e)^b(e)}return a};
+ const an=()=>{let a=un();while(i<s.length&&(pk()==='.'||/[A-Za-z01(~!]/.test(pk()))){if(pk()==='.')i++;const l=a,b=un();a=e=>l(e)&b(e)}return a};
+ const un=()=>{let ng=0;while(pk()==='~'||pk()==='!'){ng^=1;i++}let a=pr();while(pk()==="'"){i++;const l=a;a=e=>1-l(e)}if(ng){const l=a;a=e=>1-l(e)}return a};
+ const pr=()=>{const c=pk();if(c==='('){i++;const a=or();if(pk()!==')')throw Error('a ")" is missing');i++;return a}
+  if(c==='0'||c==='1'){i++;const v=+c;return()=>v}
+  if(c&&/[A-Za-z]/.test(c)){i++;if(!vars.includes(c))throw Error(`"${c}" isn't a signal here (use ${vars.join(', ')})`);return e=>e[c]}
+  throw Error(c?`unexpected "${c}"`:'expression ends too early')};
+ const f=or();if(i<s.length)throw Error(`unexpected "${s[i]}"`);return f}
+
+/* ---------- analysis tool ---------- */
+const PRE=[
+ {type:'D',n:2,x:1,eq:{DA:'Ax + Bx',DB:"A'x"},z:"(A+B)x'",seq:'1 1 0 1 0'},
+ {type:'JK',n:2,x:1,eq:{JA:'B',KA:"Bx'",JB:"x'",KB:'A^x'},z:'AB',seq:'0 0 1 0 1'},
+ {type:'D',n:2,x:1,eq:{DA:"Bx'",DB:'x'},z:'Ax',seq:'1 0 1 0 1 1 0 1'},
+ {type:'T',n:3,x:0,eq:{TA:'A^B',TB:'B^C',TC:"(A^C)'"},z:'',seq:''}];
+const $=id=>document.getElementById(id);
+const FN=['A','B','C'];
+function fieldNames(){const t=$('anType').value,n=+$('anN').value;const r=[];for(let k=0;k<n;k++){if(t==='JK'){r.push('J'+FN[k],'K'+FN[k])}else r.push(t+FN[k])}return r}
+function buildFields(vals={}){const names=fieldNames();$('anFields').innerHTML=names.map(nm=>`<label>${nm.replace(/^([A-Z]+)([ABC])$/,'$1<sub>$2</sub>')} = <input type="text" id="f_${nm}" value="${(vals[nm]||'').replace(/"/g,'&quot;')}" autocomplete="off" spellcheck="false"></label>`).join('')+`<label>Output z = <input type="text" id="f_z" value="${(vals.z||'').replace(/"/g,'&quot;')}" autocomplete="off" spellcheck="false" placeholder="optional"></label>`;
+ $('anFields').querySelectorAll('input').forEach(el=>el.addEventListener('input',runAna))}
+function loadPre(p){$('anType').value=p.type;$('anN').value=p.n;$('anX').checked=!!p.x;buildFields({...p.eq,z:p.z});$('anSeq').value=p.seq;fillStart();runAna()}
+function fillStart(){const n=+$('anN').value;$('anStart').innerHTML=Array.from({length:1<<n},(_,k)=>`<option value="${k}">${k.toString(2).padStart(n,'0')}</option>`).join('')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function runAna(){const t=$('anType').value,n=+$('anN').value,hx=$('anX').checked;const vars=FN.slice(0,n).concat(hx?['x']:[]);const msg=$('anMsg');
+ let F={},zf=null;try{for(const nm of fieldNames()){const v=$('f_'+nm).value;try{F[nm]=parse(v,vars)}catch(e){throw Error(`${nm}: ${e.message}`)}}const zv=$('f_z').value.trim();if(zv){try{zf=parse(zv,vars)}catch(e){throw Error('z: '+e.message)}}}
+ catch(e){msg.textContent=e.message;msg.className='msg err';$('anTable').innerHTML='';$('anSD').innerHTML='';$('anTrace').innerHTML='';return}
+ const xs=hx?[0,1]:[null];const code=k=>k.toString(2).padStart(n,'0');const rows=[];
+ for(let st=0;st<(1<<n);st++)for(const x of xs){const e={};for(let k=0;k<n;k++)e[FN[k]]=(st>>(n-1-k))&1;if(x!==null)e.x=x;
+  const ins={};let nx=0;for(let k=0;k<n;k++){const Q=e[FN[k]];let q;
+   if(t==='D'){ins['D'+FN[k]]=F['D'+FN[k]](e);q=ins['D'+FN[k]]}
+   else if(t==='T'){ins['T'+FN[k]]=F['T'+FN[k]](e);q=Q^ins['T'+FN[k]]}
+   else{const J=F['J'+FN[k]](e),K=F['K'+FN[k]](e);ins['J'+FN[k]]=J;ins['K'+FN[k]]=K;q=(J&(1-Q))|((1-K)&Q)}
+   nx|=q<<(n-1-k)}
+  rows.push({st,x,ins,nx,z:zf?zf(e):null})}
+ let mealy=false;if(zf&&hx)for(let st=0;st<(1<<n);st++){const a=rows.find(r=>r.st===st&&r.x===0),b=rows.find(r=>r.st===st&&r.x===1);if(a.z!==b.z)mealy=true}
+ msg.className='msg';msg.textContent=zf?(mealy?'Mealy: z changes with x, so outputs go on the arrows (x/z).':'Moore: z depends only on the state, so outputs go inside the circles.'):'No output given: the diagram shows the states only.';
+ const inNames=fieldNames();
+ let h=`<table><tr><th>${FN.slice(0,n).join(' ')}</th>${hx?'<th>x</th>':''}${inNames.map((nm,j)=>`<th class="${j===0?'sep':''}">${nm.replace(/^([A-Z]+)([ABC])$/,'$1<sub>$2</sub>')}</th>`).join('')}<th class="sep">Next</th>${zf?'<th class="sep">z</th>':''}</tr>`;
+ rows.forEach(r=>{h+=`<tr><td>${code(r.st)}</td>${hx?`<td>${r.x}</td>`:''}${inNames.map((nm,j)=>`<td class="${j===0?'sep':''}">${r.ins[nm]}</td>`).join('')}<td class="sep r">${code(r.nx)}</td>${zf?`<td class="sep">${r.z}</td>`:''}</tr>`});
+ $('anTable').innerHTML=h+'</table>';
+ const order=n===2?[0,1,3,2]:[0,1,3,2,6,7,5,4];const pos=new Map(order.map((s,k)=>[s,k]));
+ const labs=order.map(s=>{if(zf&&!mealy){const r=rows.find(q=>q.st===s);return code(s)+'/'+r.z}return code(s)});
+ const ed=rows.map(r=>({f:pos.get(r.st),t:pos.get(r.nx),l:hx?(zf&&mealy?`${r.x}/${r.z}`:`${r.x}`):(zf&&mealy?'/'+r.z:'')}));
+ $('anSD').innerHTML=stateDiagram(labs,ed);
+ // trace
+ const seq=$('anSeq').value.trim();if(!hx||!seq){$('anTrace').innerHTML=hx?'':traceCounter(rows,code);return}
+ const bits=seq.replace(/[^01]/g,'').split('').map(Number);let st=+$('anStart').value||0;
+ let tr=`<table><tr><th>Clock</th><th>State</th><th>x</th>${zf?'<th>z</th>':''}<th>Next</th></tr>`;
+ bits.forEach((b,k)=>{const r=rows.find(q=>q.st===st&&q.x===b);tr+=`<tr><td>${k+1}</td><td>${code(st)}</td><td>${b}</td>${zf?`<td class="r">${r.z}</td>`:''}<td>${code(r.nx)}</td></tr>`;st=r.nx});
+ $('anTrace').innerHTML=tr+'</table>'}
+function traceCounter(rows,code){let st=+$('anStart').value||0;const seen=[];while(!seen.includes(st)&&seen.length<9){seen.push(st);st=rows.find(r=>r.st===st).nx}
+ return `<p><b>Sequence from ${code(seen[0])}:</b> ${seen.map(code).join(' → ')} → ${code(st)}${seen.includes(st)?' (repeats)':''}</p>`}
+$('anType').addEventListener('change',()=>{buildFields();runAna()});
+$('anN').addEventListener('change',()=>{buildFields();fillStart();runAna()});
+$('anX').addEventListener('change',runAna);$('anSeq').addEventListener('input',runAna);$('anStart').addEventListener('change',runAna);
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>loadPre(PRE[+b.dataset.pre])));
+loadPre(PRE[0]);
+
+/* ---------- universal shift register drill ---------- */
+const MODES=[['00','Hold'],['01','Shift right'],['10','Shift left'],['11','Load']];let mode='11',srIn=0,slIn=0,I=[1,0,1,0],Q=[0,0,0,0],hist=[];
+$('usMode').innerHTML=MODES.map(([k,l])=>`<button data-m="${k}">${k} ${l}</button>`).join('');
+const drawUS=()=>{$('usMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));$('usSR').textContent=srIn;$('usSL').textContent=slIn;
+ $('usI').innerHTML=I.map((v,k)=>`<button data-i="${k}" aria-label="I${3-k}">${v}</button>`).join(' ');
+ let h=`<table><tr><th>Edge</th><th>s1 s0</th><th>Operation</th><th>Inputs used</th><th>Q3 Q2 Q1 Q0</th></tr><tr><td>start</td><td></td><td></td><td></td><td><b>${Q.join(' ')}</b></td></tr>`;
+ hist.forEach((r,k)=>h+=`<tr><td>${k+1}</td><td>${r.m}</td><td>${r.op}</td><td>${r.used}</td><td><b class="red">${r.q.join(' ')}</b></td></tr>`);$('usHist').innerHTML=h+'</table>'};
+let Q0=[0,0,0,0];
+$('usMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;drawUS()}});
+$('usSR').addEventListener('click',()=>{srIn^=1;drawUS()});$('usSL').addEventListener('click',()=>{slIn^=1;drawUS()});
+$('usI').addEventListener('click',e=>{const b=e.target.closest('button');if(b){I[+b.dataset.i]^=1;drawUS()}});
+$('usClk').addEventListener('click',()=>{const cur=hist.length?hist[hist.length-1].q:Q;let n,op,used='';
+ if(mode==='00'){n=[...cur];op='Hold'}else if(mode==='01'){n=[srIn,cur[0],cur[1],cur[2]];op='Shift right';used='SRin = '+srIn}else if(mode==='10'){n=[cur[1],cur[2],cur[3],slIn];op='Shift left';used='SLin = '+slIn}else{n=[...I];op='Load';used='I = '+I.join('')}
+ hist.push({m:mode,op,used,q:n});drawUS()});
+$('usReset').addEventListener('click',()=>{hist=[];Q=[...Q0];drawUS()});
+drawUS();
+/* ---------- one section at a time ---------- */
+const SECS=[...document.querySelectorAll('main>section')];const NAMES={basics:'Quick refresher',q6:'Quiz 6',q7:'Quiz 7',q8:'Quiz 8',q9:'Quiz 9',q10:'Quiz 10',sheet:'Cheat sheet'};
+SECS.forEach((sec,k)=>{const d=document.createElement('div');d.className='next wrap';const p=SECS[k-1],n=SECS[k+1];
+ d.innerHTML=(p?`<a href="#${p.id}"><button>← ${NAMES[p.id]}</button></a>`:'<span></span>')+(n?`<a href="#${n.id}"><button class="go">Next: ${NAMES[n.id]} →</button></a>`:'');sec.appendChild(d)});
+function showSec(){const h=location.hash.slice(1);const id=SECS.some(s=>s.id===h)?h:'q6';SECS.forEach(s=>s.classList.toggle('show',s.id===id));
+ document.querySelectorAll('nav.bar a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+ if(h&&h===id){const nb=document.querySelector('nav.bar');window.scrollTo({top:nb.offsetTop,behavior:'auto'})}}
+window.addEventListener('hashchange',showSec);showSec();
+}
+</script>
+</body>
+</html>
