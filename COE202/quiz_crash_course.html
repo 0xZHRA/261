@@ -388,6 +388,15 @@ nav.bar a.cur b{color:var(--bg)}
 
 <h3>Worked example 1: D flip-flops, Mealy output</h3>
 <figure class="fig"><div class="scroll"><div data-sch="anaD" style="min-width:380px"></div></div><figcaption>Two D flip-flops A and B, input x, output y. The labels on the gate inputs (A, B, A', x, x') are the signals with those names.</figcaption></figure>
+<div class="tool" id="aw">
+<h4>Do it with me: analyse this circuit one row at a time</h4>
+<p class="mini">Each row of the state table asks one question: <b>"if the flip-flops hold A, B right now and the input is x, what happens at the next clock?"</b> Press <b>Next row</b>. Red wires are 1, black wires are 0. Watch the table fill in and the arrow appear on the state diagram.</p>
+<div class="ctrls"><button class="go" id="awNext">Next row</button><button id="awPrev">Previous row</button><button id="awAll">Fill all</button><button id="awReset">Start over</button>
+<span class="mini">or set a row yourself:</span> <span id="awSet"></span></div>
+<div class="scroll"><div id="awSch" style="min-width:440px"></div></div>
+<div class="box" id="awSay"></div>
+<div class="cols"><div class="scroll" id="awTab"></div><div id="awSD"></div></div>
+</div>
 <div class="cols">
 <div>
 <p><b>Step 1.</b> 2 flip-flops, so 4 states: AB = 00, 01, 10, 11. Input x, output y.</p>
@@ -906,7 +915,7 @@ put('kmMo101',kmap('J<sub>A</sub>',['A','B','x'],['0','0','1','0','X','X','X','X
 put('kmCnt',kmap('T<sub>A</sub> = A ⊕ B',['A','B','C'],['0','0','X','1','1','X','0','0'],[{c:[2,3],col:'red'},{c:[4,5],col:'blue'}])+kmap('T<sub>B</sub> = B ⊕ C',['A','B','C'],['0','1','X','0','0','X','1','0'],[{c:[1,5],col:'red'},{c:[2,6],col:'blue'}])+kmap("T<sub>C</sub> = A'C' + AC",['A','B','C'],['1','0','X','0','0','X','0','1'],[{c:[0,2],col:'red'},{c:[5,7],col:'blue'}]));
 
 /* ---------- state diagrams ---------- */
-function stateDiagram(states,edges){
+function stateDiagram(states,edges,hi){
  const id='ah'+(UID++);const n=states.length;const W=440,H=n>4?460:n===3?360:400;const cx=W/2,cy=H/2+(n===3?18:0);const R=n<=3?120:n<=4?128:165,r=26;
  const start=n===3?-Math.PI/2:n===4?-3*Math.PI/4:-Math.PI/2;
  const P=states.map((s,k)=>{const a=start+2*Math.PI*k/n;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),a}});
@@ -915,10 +924,10 @@ function stateDiagram(states,edges){
  let labels='';
  m.forEach(e=>{const A=P[e.f],B=P[e.t];const lab=e.l.filter(x=>x!=='').join(', ');
   if(e.f===e.t){const a=A.a,d=r+48;const p1=[A.x+r*Math.cos(a-.45),A.y+r*Math.sin(a-.45)],p2=[A.x+(r+2)*Math.cos(a+.45),A.y+(r+2)*Math.sin(a+.45)];const c1=[A.x+d*Math.cos(a-.7),A.y+d*Math.sin(a-.7)],c2=[A.x+d*Math.cos(a+.7),A.y+d*Math.sin(a+.7)];
-   s+=`<path class="arc" d="M${p1} C${c1} ${c2} ${p2}" marker-end="url(#${id})"/>`;if(lab)labels+=T((A.x+(d+14)*Math.cos(a)).toFixed(1),(A.y+(d+14)*Math.sin(a)+5).toFixed(1),lab,'middle','lbl');return}
+   s+=`<path class="arc" d="M${p1} C${c1} ${c2} ${p2}" marker-end="url(#${id})"${hi===e.f+'>'+e.t?' style="stroke:var(--red);stroke-width:3.2"':''}/>`;if(lab)labels+=T((A.x+(d+14)*Math.cos(a)).toFixed(1),(A.y+(d+14)*Math.sin(a)+5).toFixed(1),lab,'middle','lbl');return}
   const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,k=.2*L;const C=[(A.x+B.x)/2+nx*k,(A.y+B.y)/2+ny*k];
   const ua=Math.atan2(C[1]-A.y,C[0]-A.x),ub=Math.atan2(C[1]-B.y,C[0]-B.x);const p1=[A.x+r*Math.cos(ua),A.y+r*Math.sin(ua)],p2=[B.x+(r+2)*Math.cos(ub),B.y+(r+2)*Math.sin(ub)];
-  s+=`<path class="arc" d="M${p1.map(v=>v.toFixed(1))} Q${C.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" marker-end="url(#${id})"/>`;
+  s+=`<path class="arc" d="M${p1.map(v=>v.toFixed(1))} Q${C.map(v=>v.toFixed(1))} ${p2.map(v=>v.toFixed(1))}" marker-end="url(#${id})"${hi===e.f+'>'+e.t?' style="stroke:var(--red);stroke-width:3.2"':''}/>`;
   if(lab){const mx=.25*A.x+.5*C[0]+.25*B.x+nx*12,my=.25*A.y+.5*C[1]+.25*B.y+ny*12;labels+=T(mx.toFixed(1),(my+5).toFixed(1),lab,'middle','lbl')}});
  states.forEach((st,k)=>{s+=`<circle class="node" cx="${P[k].x.toFixed(1)}" cy="${P[k].y.toFixed(1)}" r="${r}"/>`+T(P[k].x.toFixed(1),(P[k].y+5).toFixed(1),st,'middle','nm')});
  return s+labels+'</svg>'}
@@ -1068,6 +1077,46 @@ $('usClk').addEventListener('click',()=>{const cur=hist.length?hist[hist.length-
  hist.push({m:mode,op,used,q:n});drawUS()});
 $('usReset').addEventListener('click',()=>{hist=[];Q=[...Q0];drawUS()});
 drawUS();
+/* ---------- analysis walkthrough ---------- */
+{
+const ROWS=[...Array(8).keys()].map(m=>({A:m>>2&1,B:m>>1&1,x:m&1}));let cur=-1,filled=0,custom=null;
+const calc=r=>{const a1=r.A&r.x,a2=r.B&r.x,DA=a1|a2,DB=(1-r.A)&r.x,o2=r.A|r.B,y=o2&(1-r.x);return{a1,a2,DA,DB,o2,y}};
+const cl=v=>v?'v1':'v0';
+function sch(r,v){const L=(val,...p)=>`<polyline class="w${val?' on':''}" points="${p.map(a=>a.join(',')).join(' ')}"/>`;
+ const I=(p,l,val,len=28)=>L(val,[p[0]-len,p[1]],p)+T(p[0]-len-4,p[1]+4,`${l}=${val}`,'end',cl(val));
+ const fa=FF(310,20,'D','A'),fb=FF(310,150,'D','B');let s=fa.s+fb.s;
+ const a1=AND(120,10),a2=AND(120,60),o1=OR(200,25),a3=AND(200,155),o2=OR(90,235),a4=AND(200,240);s+=a1.s+a2.s+o1.s+a3.s+o2.s+a4.s;
+ s+=I(a1.i[0],'A',r.A)+I(a1.i[1],'x',r.x,64)+I(a2.i[0],'B',r.B)+I(a2.i[1],'x',r.x,64);
+ s+=L(v.a1,a1.o,[175,25],[175,o1.i[0][1]],o1.i[0])+L(v.a2,a2.o,[185,75],[185,o1.i[1][1]],o1.i[1])+L(v.DA,o1.o,fa.i[0])+T(272,33,'DA='+v.DA,'middle',cl(v.DA));
+ s+=I(a3.i[0],"A'",1-r.A)+I(a3.i[1],'x',r.x,64)+L(v.DB,a3.o,fb.i[0])+T(272,163,'DB='+v.DB,'middle',cl(v.DB));
+ s+=I(o2.i[0],'A',r.A)+I(o2.i[1],'B',r.B,64)+L(v.o2,o2.o,a4.i[0])+I(a4.i[1],"x'",1-r.x,40)+L(v.y,a4.o,[292,255])+T(298,259,'y='+v.y,'start',cl(v.y));
+ s+=CLK(fa.c)+CLK(fb.c)+L(r.A,fa.q,[396,fa.q[1]])+T(400,fa.q[1]+4,'A='+r.A,'start',cl(r.A))+L(1-r.A,fa.qn,[396,fa.qn[1]])+T(400,fa.qn[1]+4,"A'="+(1-r.A),'start',cl(1-r.A));
+ s+=L(r.B,fb.q,[396,fb.q[1]])+T(400,fb.q[1]+4,'B='+r.B,'start',cl(r.B))+L(1-r.B,fb.qn,[396,fb.qn[1]])+T(400,fb.qn[1]+4,"B'="+(1-r.B),'start',cl(1-r.B));
+ return svg(470,285,`<g transform="translate(20,0)">${s}</g>`,'Analysis circuit with live values')}
+const POS=[0,1,3,2];
+function draw(){const r=custom||ROWS[Math.max(cur,0)],v=calc(r),code=''+r.A+r.B,nx=''+v.DA+v.DB;
+ $('awSet').innerHTML=['A','B','x'].map(k=>`<button data-k="${k}">${k}=${r[k]}</button>`).join(' ');
+ $('awSch').innerHTML=sch(r,v);
+ const R=c=>`<b class="${cl(c)}">${c}</b>`;
+ $('awSay').innerHTML=(cur<0&&!custom)?'Press <b>Next row</b> to start with row 1 (A=0, B=0, x=0).':
+ `<p><b>${custom?'Your row':'Row '+(cur+1)}: the flip-flops hold A=${r.A}, B=${r.B} (state <b>${code}</b>) and the input is x=${r.x}.</b></p>
+ <p>D<sub>A</sub> = A·x + B·x = ${r.A}·${r.x} + ${r.B}·${r.x} = ${R(v.DA)} &nbsp;→ D flip-flop copies it, so <b>A+ = ${v.DA}</b></p>
+ <p>D<sub>B</sub> = A'·x = ${1-r.A}·${r.x} = ${R(v.DB)} &nbsp;→ <b>B+ = ${v.DB}</b></p>
+ <p>y = (A + B)·x' = (${r.A}+${r.B})·${1-r.x} = ${R(v.y)}</p>
+ <p><b>So:</b> from state <b>${code}</b> with x=${r.x}, the next clock moves us to <b class="red">${nx}</b> and the output is <b>${v.y}</b>. On the diagram that's an arrow from ${code} to ${nx} labelled <b class="red">${r.x}/${v.y}</b> (x/y).</p>`;
+ let h='<table><tr><th>A</th><th>B</th><th>x</th><th class="sep">A+</th><th>B+</th><th class="sep">y</th></tr>';
+ ROWS.forEach((q,k)=>{const f=k<filled,w=calc(q),hl=!custom&&k===cur;h+=`<tr class="${hl?'hl':''}"><td>${q.A}</td><td>${q.B}</td><td>${q.x}</td><td class="sep">${f?w.DA:'?'}</td><td>${f?w.DB:'?'}</td><td class="sep">${f?w.y:'?'}</td></tr>`});
+ $('awTab').innerHTML=h+'</table>';
+ const ed=ROWS.slice(0,filled).map(q=>{const w=calc(q);return{f:POS[q.A*2+q.B],t:POS[w.DA*2+w.DB],l:`${q.x}/${w.y}`}});
+ const hk=(cur>=0&&!custom)?POS[r.A*2+r.B]+'>'+POS[v.DA*2+v.DB]:null;
+ $('awSD').innerHTML=stateDiagram(['00','01','11','10'],ed,hk)+(filled===8?'<p class="mini">All 8 rows done: that\'s the full state diagram. Every state has exactly 2 arrows leaving it (one for x=0, one for x=1).</p>':'')}
+$('awNext').addEventListener('click',()=>{custom=null;if(cur<7)cur++;filled=Math.max(filled,cur+1);draw()});
+$('awPrev').addEventListener('click',()=>{custom=null;if(cur>0)cur--;draw()});
+$('awAll').addEventListener('click',()=>{custom=null;filled=8;cur=7;draw()});
+$('awReset').addEventListener('click',()=>{custom=null;filled=0;cur=-1;draw()});
+$('awSet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r={...(custom||ROWS[Math.max(cur,0)])};r[b.dataset.k]^=1;const k=r.A*4+r.B*2+r.x;custom=null;cur=k;filled=Math.max(filled,k+1);draw()});
+draw();
+}
 /* ---------- flip-flop conversion lab ---------- */
 {
 const FD={D:{ins:['D'],nx:(i,Q)=>i.D},T:{ins:['T'],nx:(i,Q)=>i.T^Q},JK:{ins:['J','K'],nx:(i,Q)=>i.J&&i.K?1-Q:i.J?1:i.K?0:Q}};
