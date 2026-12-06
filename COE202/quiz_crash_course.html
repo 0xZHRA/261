@@ -51,6 +51,15 @@ svg .rd{fill:var(--red);font-weight:700}
 .sch .g{fill:var(--bg);stroke:currentColor;stroke-width:1.8}
 .sch .w{fill:none;stroke:currentColor;stroke-width:1.6}
 .sch .dot{fill:currentColor}
+.sch .w.on{stroke:var(--red);stroke-width:2.8}
+.sch .dot.on{fill:var(--red)}
+.sch .box{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:6 5}
+.sch .bl{fill:var(--blue);font-weight:700}
+.sch .v1{fill:var(--red);font-weight:800}
+.sch .v0{fill:var(--mute);font-weight:800}
+tr.hl td{background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.cvt td.h,.cvt th.h{background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.km2 td{width:46px;height:40px;font-weight:700;position:relative}
 .sch text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .wave .sig{fill:none;stroke:currentColor;stroke-width:2}
 .wave .ans{fill:none;stroke:var(--red);stroke-width:2.6}
@@ -281,7 +290,32 @@ nav.bar a.cur b{color:var(--bg)}
 </div>
 
 <h3>5. Building one flip-flop from another</h3>
-<p>Method (works for every version of this question):</p>
+<p><b>The idea:</b> the quiz says "you only have a D flip-flop, but I want a JK." So you put a few gates in front of the D flip-flop. Those gates act as a <b>translator</b>: they take the JK commands (hold, reset, set, toggle) and work out what D must be to get that result. From outside, the whole box (dashed outline in the lab below) behaves exactly like a JK flip-flop.</p>
+<p>The only question is: <b>what gates go in the translator?</b> The 3-step method below always answers it. Use the lab to watch it happen one row at a time.</p>
+<div class="tool" id="cv">
+<h4>Conversion lab</h4>
+<div class="ctrls"><b>I want a</b> <span id="cvWant"></span></div>
+<div class="ctrls"><b>built from a</b> <span id="cvHave"></span></div>
+<h4 style="margin-top:18px">Step 1 and 2: fill the table one row at a time</h4>
+<p class="mini">Gray columns: the flip-flop you <b>want</b> and what it should do (its characteristic table). Red columns: what the flip-flop you <b>have</b> needs to make that happen (from its excitation table, shown on the right).</p>
+<div class="cols">
+<div class="scroll" id="cvTable"></div>
+<div><div id="cvExc"></div><p class="msg" id="cvSay"></p>
+<div class="ctrls"><button class="go" id="cvNext">Fill next row</button><button id="cvAll">Fill all</button><button id="cvReset">Start over</button></div></div>
+</div>
+<h4 style="margin-top:18px">Step 3: K-map the red column(s) to get the gates</h4>
+<div id="cvK"></div>
+<p id="cvEq" class="eq red"></p>
+<h4 style="margin-top:18px">Step 4: the finished circuit, live. Change the inputs, press Clock, and see if it behaves right</h4>
+<p class="mini">Red wires are 1 and black wires are 0. Q and Q' on the gate inputs are the flip-flop's own outputs fed back.</p>
+<div class="cols">
+<figure class="fig" style="margin:0"><div class="scroll"><div id="cvSch" style="min-width:420px"></div></div></figure>
+<div><div class="ctrls" id="cvIn"></div>
+<div class="ctrls"><button class="go" id="cvClk">Clock ↑</button><button id="cvQ0">Reset Q to 0</button></div>
+<p class="msg" id="cvRes"></p><div id="cvLog" class="mini"></div></div>
+</div>
+</div>
+<p>Method, written out (works for every version of this question):</p>
 <ol class="steps">
 <li>Write the table of the flip-flop you <b>want</b>: its inputs, Q, and the Q+ it should produce.</li>
 <li>Add a column for the inputs of the flip-flop you <b>have</b>, filled in from its <b>excitation table</b> for each Q → Q+.</li>
@@ -1034,6 +1068,77 @@ $('usClk').addEventListener('click',()=>{const cur=hist.length?hist[hist.length-
  hist.push({m:mode,op,used,q:n});drawUS()});
 $('usReset').addEventListener('click',()=>{hist=[];Q=[...Q0];drawUS()});
 drawUS();
+/* ---------- flip-flop conversion lab ---------- */
+{
+const FD={D:{ins:['D'],nx:(i,Q)=>i.D},T:{ins:['T'],nx:(i,Q)=>i.T^Q},JK:{ins:['J','K'],nx:(i,Q)=>i.J&&i.K?1-Q:i.J?1:i.K?0:Q}};
+const EXC={D:(q,n)=>({D:n}),T:(q,n)=>({T:q^n}),JK:(q,n)=>q===0?{J:n,K:'X'}:{J:'X',K:1-n}};
+const NAMEFF={D:'D',T:'T',JK:'JK'};
+const say=(want,i,Q,n)=>{if(want==='JK'){const c=i.J&&i.K?'toggle':i.J?'set':i.K?'reset':'hold';return `J=${i.J}, K=${i.K} means <b>${c}</b>, so Q goes ${Q} → ${n}.`}
+ if(want==='T')return `T=${i.T} means <b>${i.T?'flip':'hold'}</b>, so Q goes ${Q} → ${n}.`;return `D=${i.D} means <b>copy D</b>, so Q goes ${Q} → ${n}.`};
+const C={
+ JK_D:{eq:"D = JQ' + K'Q",g:{D:[{c:[4,6],col:'red',t:"JQ'"},{c:[1,5],col:'blue',t:"K'Q"}]},f:(i,Q)=>({D:(i.J&(1-Q))|((1-i.K)&Q)})},
+ JK_T:{eq:"T = JQ' + KQ",g:{T:[{c:[4,6],col:'red',t:"JQ'"},{c:[3,7],col:'blue',t:'KQ'}]},f:(i,Q)=>({T:(i.J&(1-Q))|(i.K&Q)})},
+ T_D:{eq:"D = T'Q + TQ' = T ⊕ Q",g:{D:[{c:[1],col:'red',t:"T'Q"},{c:[2],col:'blue',t:"TQ'"}]},f:(i,Q)=>({D:i.T^Q})},
+ D_T:{eq:"T = D'Q + DQ' = D ⊕ Q",g:{T:[{c:[1],col:'red',t:"D'Q"},{c:[2],col:'blue',t:"DQ'"}]},f:(i,Q)=>({T:i.D^Q})},
+ D_JK:{eq:"J = D,  K = D'",g:{J:[{c:[2,3],col:'red',t:'D'}],K:[{c:[0,1],col:'red',t:"D'"}]},f:(i,Q)=>({J:i.D,K:1-i.D})},
+ T_JK:{eq:'J = T,  K = T',g:{J:[{c:[2,3],col:'red',t:'T'}],K:[{c:[2,3],col:'red',t:'T'}]},f:(i,Q)=>({J:i.T,K:i.T})}};
+let want='JK',have='D',filled=0,Q=0,inp={},log=[];
+const $=id=>document.getElementById(id);
+const rowsOf=()=>{const ins=FD[want].ins,n=ins.length+1,R=[];for(let m=0;m<(1<<n);m++){const i={};ins.forEach((v,k)=>i[v]=(m>>(n-1-k))&1);const q=m&1,nx=FD[want].nx(i,q);R.push({m,i,q,nx,e:EXC[have](q,nx)})}return R};
+function kmap2(title,vars,cells,groups){const ring=i=>{const g=groups.filter(G=>G.c.includes(i));return g.length?` style="box-shadow:${g.map((G,j)=>`inset 0 0 0 ${3+j*4}px var(--${G.col})`).join(',')}"`:''};
+ let h=`<div class="km km2"><div class="cap">${title}</div><table><tr><th>${vars[0]} \\ ${vars[1]}</th><th>0</th><th>1</th></tr>`;for(let r=0;r<2;r++){h+=`<tr><th>${r}</th>`;for(let c=0;c<2;c++){const i=r*2+c;h+=`<td${ring(i)}><small>m${i}</small>${cells[i]}</td>`}h+='</tr>'}return h+'</table></div>'}
+function draw(){
+ $('cvWant').innerHTML=['JK','T','D'].map(k=>`<button data-w="${k}" class="${k===want?'on':''}">${k} flip-flop</button>`).join(' ');
+ $('cvHave').innerHTML=['D','T','JK'].map(k=>`<button data-h="${k}" class="${k===have?'on':''}" ${k===want?'disabled style="opacity:.35"':''}>${k} flip-flop</button>`).join(' ');
+ const R=rowsOf(),ins=FD[want].ins,hin=FD[have].ins,cur=Math.min(filled,R.length)-1;
+ let h=`<table class="cvt"><tr>${ins.map(v=>`<th>${v}</th>`).join('')}<th>Q</th><th>Q+</th>${hin.map((v,k)=>`<th class="h r${k===0?' sep':''}">${v}</th>`).join('')}</tr>`;
+ R.forEach((r,k)=>{const f=k<filled;h+=`<tr class="${k===cur?'hl':''}">${ins.map(v=>`<td>${r.i[v]}</td>`).join('')}<td>${r.q}</td><td>${f?r.nx:'?'}</td>${hin.map((v,j)=>`<td class="h r${j===0?' sep':''}">${f?r.e[v]:'?'}</td>`).join('')}</tr>`});
+ $('cvTable').innerHTML=h+'</table>';
+ const er=cur>=0?R[cur]:null;
+ $('cvExc').innerHTML=`<p class="mini" style="margin:0"><b>Excitation table of the ${NAMEFF[have]} flip-flop</b> (what you have)</p><table><tr><th>Q → Q+</th>${hin.map(v=>`<th>${v}</th>`).join('')}</tr>`+[[0,0],[0,1],[1,0],[1,1]].map(([q,n])=>{const e=EXC[have](q,n);return`<tr class="${er&&er.q===q&&er.nx===n?'hl':''}"><td>${q} → ${n}</td>${hin.map(v=>`<td>${e[v]}</td>`).join('')}</tr>`}).join('')+'</table>';
+ $('cvSay').innerHTML=er?`<b>Row ${cur+1}:</b> ${say(want,er.i,er.q,er.nx)} To make a ${NAMEFF[have]} flip-flop go ${er.q} → ${er.nx}, the highlighted excitation row says <span class="red">${hin.map(v=>v+' = '+er.e[v]).join(', ')}</span>.`+(cur===R.length-1?' <b>Table done. Now go to Step 3.</b>':''):'Press <b>Fill next row</b> to start.';
+ const key=want+'_'+have,cv=C[key],done=filled>=R.length;
+ $('cvK').innerHTML=hin.map(v=>{const cells=R.map(r=>filled>r.m||done?String(r.e[v]):'?');const g=done?cv.g[v]:[];return ins.length===2?kmap(v+' (fill the table first)'.replace(done?' (fill the table first)':'@',''),[ins[0],ins[1],'Q'],cells,g):kmap2(done?v:v+' (fill the table first)',[ins[0],'Q'],cells,g)}).join('')+(done?`<p class="mini">${hin.map(v=>cv.g[v].map(G=>`<span style="color:var(--${G.col});font-weight:700">${G.t}</span>`).join(' + ')).join(' &nbsp;|&nbsp; ')} &nbsp;(each colored ring is one group)</p>`:'');
+ $('cvEq').textContent=done?cv.eq:'';
+ $('cvIn').innerHTML=ins.map(v=>`<span>${v}</span><button data-in="${v}">${inp[v]}</button>`).join(' ');
+ $('cvSch').innerHTML=sch();
+ $('cvLog').innerHTML=log.slice(-6).map(x=>`<div>${x}</div>`).join('')}
+function sch(){const i=inp,q=Q,qn=1-q,hv=C[want+'_'+have].f(i,q);
+ const L=(v,...p)=>`<polyline class="w${v?' on':''}" points="${p.map(a=>a.join(',')).join(' ')}"/>`;
+ const V=(x,y,v,a='middle')=>T(x,y,v,a,v?'v1':'v0');
+ const ff=FF(270,40,have,'');let s=`<rect class="box" x="6" y="6" width="400" height="176" rx="10"/>`+T(14,176,`your new ${NAMEFF[want]} flip-flop`,'start','bl')+ff.s;
+ s+=Wl([ff.c[0]-26,ff.c[1]],ff.c)+T(ff.c[0]-13,ff.c[1]+15,'CLK','middle','sm');
+ s+=L(q,ff.q,[ff.q[0]+40,ff.q[1]])+T(ff.q[0]+44,ff.q[1]+4,'Q','start','nm')+V(ff.q[0]+20,ff.q[1]-6,q);
+ s+=L(qn,ff.qn,[ff.qn[0]+40,ff.qn[1]])+T(ff.qn[0]+44,ff.qn[1]+4,"Q'",'start','nm')+V(ff.qn[0]+20,ff.qn[1]-6,qn);
+ const P1=ff.i[0],P2=ff.i[1];const lab=(x,y,t,v)=>T(x,y+4,t,'end','nm')+V(x-(t.length>1?24:16),y-8,v);
+ const key=want+'_'+have;
+ if(key==='JK_D'||key==='JK_T'){const a1=AND(150,22),a2=AND(150,92),o=OR(215,57),n=key==='JK_D'?NOT(60,102):null;s+=a1.s+a2.s+o.s;
+  const g1=i.J&qn,k2=key==='JK_D'?1-i.K:i.K,g2=k2&q,out=g1|g2;
+  s+=L(i.J,[40,a1.i[0][1]],a1.i[0])+lab(36,a1.i[0][1],'J',i.J);
+  s+=L(qn,[120,a1.i[1][1]],a1.i[1])+lab(116,a1.i[1][1],"Q'",qn);
+  if(n){s+=n.s+L(i.K,[40,102],n.i[0])+lab(36,102,'K',i.K)+L(k2,n.o,a2.i[0])}else s+=L(i.K,[40,a2.i[0][1]],a2.i[0])+lab(36,a2.i[0][1],'K',i.K);
+  s+=L(q,[120,a2.i[1][1]],a2.i[1])+lab(116,a2.i[1][1],'Q',q);
+  s+=L(g1,a1.o,[198,a1.o[1]],[198,o.i[0][1]],o.i[0])+L(g2,a2.o,[205,a2.o[1]],[205,o.i[1][1]],o.i[1]);
+  s+=L(out,o.o,[262,o.o[1]],[262,P1[1]],P1)+V(250,P1[1]-6,out)}
+ else if(key==='T_D'||key==='D_T'){const x=OR(170,45,{xor:1});const a=key==='T_D'?'T':'D';s+=x.s+L(i[a],[60,x.i[0][1]],x.i[0])+lab(56,x.i[0][1],a,i[a])+L(q,[120,x.i[1][1]],x.i[1])+lab(116,x.i[1][1],'Q',q);const out=i[a]^q;s+=L(out,x.o,P1)+V(240,P1[1]-6,out)}
+ else{const a=key==='D_JK'?'D':'T';const v=i[a];s+=L(v,[50,P1[1]],P1)+lab(46,P1[1],a,v)+`<circle class="dot${v?' on':''}" cx="110" cy="${P1[1]}" r="3.5"/>`;
+  if(key==='D_JK'){const n=NOT(160,P2[1]);s+=n.s+L(v,[110,P1[1]],[110,P2[1]],n.i[0])+L(1-v,n.o,P2)+V(225,P2[1]-6,1-v)}else{s+=L(v,[110,P1[1]],[110,P2[1]],P2)+V(225,P2[1]-6,v)}
+  s+=V(225,P1[1]-6,v)}
+ s+=T(ff.i[0][0]+32,ff.i[0][1]-28,hv[FD[have].ins[0]]!==undefined?'inside: '+FD[have].ins.map(k=>k+'='+hv[k]).join(', '):'','middle','sm');
+ return svg(420,190,s,'Conversion circuit')}
+function reset(){filled=0;Q=0;inp={};FD[want].ins.forEach(v=>inp[v]=0);log=[];$('cvRes').textContent='';draw()}
+$('cvWant').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;want=b.dataset.w;if(want===have)have=want==='D'?'T':'D';if(!C[want+'_'+have])have='D';reset()});
+$('cvHave').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;have=b.dataset.h;reset()});
+$('cvNext').addEventListener('click',()=>{filled=Math.min(filled+1,rowsOf().length);draw()});
+$('cvAll').addEventListener('click',()=>{filled=rowsOf().length;draw()});
+$('cvReset').addEventListener('click',()=>{filled=0;draw()});
+$('cvIn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp[b.dataset.in]^=1;draw()});
+$('cvQ0').addEventListener('click',()=>{Q=0;log=[];$('cvRes').textContent='';draw()});
+$('cvClk').addEventListener('click',()=>{const hv=C[want+'_'+have].f(inp,Q),nq=FD[have].nx(hv,Q),ex=FD[want].nx(inp,Q);
+ const r=$('cvRes');r.className='msg';r.innerHTML=`${say(want,inp,Q,ex)} The gates gave the ${NAMEFF[have]} flip-flop ${FD[have].ins.map(k=>k+' = '+hv[k]).join(', ')}, so Q became <b>${nq}</b>. ${nq===ex?'<span class="red">✓ It behaves exactly like a real '+NAMEFF[want]+' flip-flop.</span>':'✗ mismatch'}`;
+ log.push(`${FD[want].ins.map(k=>k+'='+inp[k]).join(' ')}: Q ${Q} → ${nq} ${nq===ex?'✓':'✗'}`);Q=nq;draw()});
+reset();
+}
 /* ---------- one section at a time ---------- */
 const SECS=[...document.querySelectorAll('main>section')];const NAMES={basics:'Quick refresher',q6:'Quiz 6',q7:'Quiz 7',q8:'Quiz 8',q9:'Quiz 9',q10:'Quiz 10',sheet:'Cheat sheet'};
 SECS.forEach((sec,k)=>{const d=document.createElement('div');d.className='next wrap';const p=SECS[k-1],n=SECS[k+1];
