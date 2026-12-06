@@ -8,15 +8,20 @@ Preserves all 72 original question objects verbatim (id, question, choices,
 correct_answer, solution, section, term, number, topic), adding only `conceptIds`.
 Outputs canonical data to both COE202/course_bank.json and COE202/course_bank.js.
 """
+import collections
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from old_exams_data import OLD_EXAM_QUESTIONS
+
 BANK_JSON = ROOT / "course_bank.json"
 BANK_JS = ROOT / "course_bank.js"
 SECTIONS_DIR = ROOT / "sections"
-VERSION = "coe202_t261_v2"
+VERSION = "coe202_t261_v3"
 
 TOPIC_TITLES = {
     "v1": ("Ch01", "Number Systems, Arithmetic & Codes"),
@@ -889,9 +894,10 @@ def fix_c_v3_3a():
 def main():
     fix_c_v3_3a()
 
-    # Load existing 72 questions
+    # Load existing 72 original questions (idempotent even when BANK_JSON already holds 156+ questions)
     raw = json.loads(BANK_JSON.read_text(encoding="utf-8"))
-    orig_qs = raw["all_questions"] if isinstance(raw, dict) else raw
+    raw_all = raw["all_questions"] if isinstance(raw, dict) else raw
+    orig_qs = [q for q in raw_all if q["id"] in EXISTING_CONCEPT_MAP]
     assert len(orig_qs) == 72, f"Expected 72 original questions, got {len(orig_qs)}"
 
     existing_ids = {q["id"] for q in orig_qs}
@@ -920,11 +926,38 @@ def main():
         assert q["id"] not in existing_ids, f"Duplicate id {q['id']}"
         new_by_vid.setdefault(q["topicId"], []).append(q)
 
+    # Balance correct_answer letters across A/B/C/D for OLD_EXAM_QUESTIONS while pinning "None/All of the above"
+    pinned_choice_re = re.compile(
+        r"none\s+of\s+the\s+above|all\s+of\s+the\s+above|none\s+of\s+above|neither|both|cannot\s+be\s+determined",
+        re.I,
+    )
+    old_seen_ids = set(existing_ids) | {q["id"] for q in NEW_QUESTIONS}
+    old_by_vid = {}
+    for idx_o, raw_oq in enumerate(OLD_EXAM_QUESTIONS):
+        oq = dict(raw_oq)
+        assert oq["id"] not in old_seen_ids, f"Duplicate old exam id {oq['id']}"
+        old_seen_ids.add(oq["id"])
+        ch = list(oq["choices"])
+        cur_ans = oq["correct_answer"]
+        if len(ch) >= 4 and cur_ans in "ABCD":
+            cur_idx = "ABCD".index(cur_ans)
+            if not pinned_choice_re.search(ch[cur_idx]):
+                eligible = [ti for ti in range(4) if not pinned_choice_re.search(ch[ti])]
+                if len(eligible) >= 2:
+                    rot = [(idx_o * 3 + 1 + k) % 4 for k in range(4)]
+                    target_idx = next((ti for ti in rot if ti in eligible), cur_idx)
+                    if cur_idx != target_idx:
+                        ch[cur_idx], ch[target_idx] = ch[target_idx], ch[cur_idx]
+                        oq["choices"] = ch
+                        oq["correct_answer"] = "ABCD"[target_idx]
+                        oq["answerText"] = f"({oq['correct_answer']}) {ch[target_idx]}"
+        old_by_vid.setdefault(oq["topicId"], []).append(oq)
+
     ordered = []
     vid_counter = {}
     for i in range(1, 14):
         vid = f"v{i}"
-        chunk = [q for q in all_qs if q["topicId"] == vid] + new_by_vid.get(vid, [])
+        chunk = [q for q in all_qs if q["topicId"] == vid] + new_by_vid.get(vid, []) + old_by_vid.get(vid, [])
         for idx, q in enumerate(chunk, 1):
             if not q.get("number") or not str(q["number"]).strip():
                 q["number"] = str(idx)
@@ -932,6 +965,10 @@ def main():
                 q["questionNumber"] = f"Q{q['number']}"
         ordered.extend(chunk)
         vid_counter[vid] = len(chunk)
+
+    # Verify total count & 0 duplicates
+    assert len(ordered) == 72 + len(NEW_QUESTIONS) + len(OLD_EXAM_QUESTIONS), f"Unexpected total {len(ordered)}"
+    assert len({q["id"] for q in ordered}) == len(ordered), "Duplicate IDs detected!"
 
     # Discover all 80 conceptIds in sections/v1..v13 and verify coverage >= 2 each
     all_concepts = []
@@ -951,15 +988,39 @@ def main():
     under_2 = {cid: cnt for cid, cnt in concept_counts.items() if cnt < 2}
     assert not under_2, f"Concepts with < 2 questions: {under_2}"
 
+    # Verify all 15 portal terms have >= 2 questions
+    all_exam_terms = [
+        "T261", "T242", "T241", "T232", "T231",
+        "T221", "T213", "T201", "T162", "T161",
+        "T151", "T142", "T141", "Verilog_L2", "Practice",
+    ]
+    term_counts = collections.Counter(q.get("term") for q in ordered)
+    under_terms = {t: term_counts[t] for t in all_exam_terms if term_counts[t] < 2}
+    assert not under_terms, f"Terms with < 2 questions: {under_terms}"
+
+    # Verify all <img> paths exist on disk and 0 raw backticks or '**' in visible question fields
+    for q in ordered:
+        for field_name, field_val in [("question", q.get("question", "")), ("solution", q.get("solution", ""))] + [
+            (f"choice[{ci}]", c) for ci, c in enumerate(q.get("choices", []))
+        ]:
+            assert "`" not in field_val, f"Raw backtick in {q['id']} {field_name}: {field_val[:120]}"
+            assert "**" not in field_val, f"Raw markdown bold in {q['id']} {field_name}: {field_val[:120]}"
+            for src in re.findall(r'<img[^>]+src="([^"]+)"', field_val):
+                img_path = ROOT / src
+                assert img_path.exists(), f"Missing image {src} in {q['id']}"
+
     # Write canonical JSON & JS
     out_json = {"version": VERSION, "all_questions": ordered}
     BANK_JSON.write_text(json.dumps(out_json, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     js_body = f'window.COURSE_BANK_VERSION = "{VERSION}";\nwindow.COURSE_BANK = {json.dumps(ordered, indent=1, ensure_ascii=False)};\n'
     BANK_JS.write_text(js_body, encoding="utf-8")
 
-    print(f"[OK] Built bank version={VERSION}: {len(ordered)} total questions (72 original + {len(NEW_QUESTIONS)} concept-aligned)")
+    ans_dist = dict(sorted(collections.Counter(q["correct_answer"] for q in ordered).items()))
+    print(f"[OK] Built bank version={VERSION}: {len(ordered)} total questions (72 original + {len(NEW_QUESTIONS)} concept-aligned + {len(OLD_EXAM_QUESTIONS)} old exam)")
     print(f"[OK] Covered {len(all_concepts)}/{len(all_concepts)} concepts (min={min(concept_counts.values())}, max={max(concept_counts.values())})")
     print("Per-chapter counts:", vid_counter)
+    print("Per-term counts:", dict(term_counts))
+    print("Answer letter distribution:", ans_dist)
 
 
 if __name__ == "__main__":
