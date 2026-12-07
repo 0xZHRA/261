@@ -7,7 +7,7 @@
   "bank_js_file": "course_bank.js",
   "bank_json_file": "course_bank.json",
   "bank_version": "coe202_t261_v3",
-  "kv_base_url": "",
+  "kv_base_url": "https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/",
   "auth_enabled": false,
   "topics": [
     {

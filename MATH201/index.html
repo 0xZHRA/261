@@ -38,8 +38,9 @@
     /* Instant Device Auth Gatekeeper Check */
     (function () {
         try {
-            var auth = localStorage.getItem('math201_device_auth');
-            if (auth && ['pass', 'pine', 'full'].indexOf(auth.toLowerCase()) !== -1) {
+            var auth = (localStorage.getItem('math201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
+            if (auth && ['pass', 'pine', 'full'].indexOf(auth) !== -1) {
+                try { localStorage.setItem('math201_device_auth', auth); } catch (e2) {}
                 document.documentElement.classList.add('auth-passed');
             }
         } catch (e) {}
@@ -14781,9 +14782,18 @@ function mergeVideoProgressObjects(target, incoming) {
     }
     if (incoming.activeTabs && typeof incoming.activeTabs === "object") {
         for (const [bid, tid] of Object.entries(incoming.activeTabs)) {
-            if (typeof tid === "string" && tid && !target.activeTabs[bid]) {
+            if (typeof tid !== "string" || !tid) continue;
+            const curTid = target.activeTabs[bid];
+            if (!curTid) {
                 target.activeTabs[bid] = tid;
                 changed = true;
+            } else if (curTid !== tid) {
+                const incSlot = incoming.slots && incoming.slots[`${bid}::${tid}`];
+                const curSlot = target.slots && target.slots[`${bid}::${curTid}`];
+                if (incSlot && (Number(incSlot.updatedAt) || 0) > ((curSlot && Number(curSlot.updatedAt)) || 0)) {
+                    target.activeTabs[bid] = tid;
+                    changed = true;
+                }
             }
         }
     }
@@ -14794,9 +14804,12 @@ function saveVideoProgressImmediate() {
     clearTimeout(videoSaveTimer);
     videoSaveTimer = null;
     try {
+        const prof = getCurrentProfile();
         const json = JSON.stringify(VIDEO_PROGRESS_STATE);
-        localStorage.setItem(getVideoProgressKey(getCurrentProfile()), json);
-        localStorage.setItem(VIDEO_PROGRESS_GLOBAL_KEY, json);
+        localStorage.setItem(getVideoProgressKey(prof), json);
+        if (prof === "pass") {
+            localStorage.setItem(VIDEO_PROGRESS_GLOBAL_KEY, json);
+        }
     } catch (e) {}
 }
 
@@ -14808,10 +14821,16 @@ function scheduleVideoProgressSave() {
 }
 
 function scheduleVideoCloudSync() {
-    if (videoCloudSyncTimer) clearTimeout(videoCloudSyncTimer);
+    if (typeof hasLocalDirtyChanges !== "undefined") hasLocalDirtyChanges = true;
+    if (videoCloudSyncTimer) return;
     videoCloudSyncTimer = setTimeout(() => {
-        if (typeof scheduleCloudSync === "function") scheduleCloudSync();
-    }, 10000);
+        videoCloudSyncTimer = null;
+        if (typeof syncProfileToCloud === "function") {
+            syncProfileToCloud();
+        } else if (typeof scheduleCloudSync === "function") {
+            scheduleCloudSync();
+        }
+    }, 5000);
 }
 
 function getActiveBlockSlotInfo(blockEl) {
@@ -14973,14 +14992,22 @@ function restoreAllVideoTabsAndPosters() {
 function loadLocalVideoProgress(prof) {
     prof = prof || getCurrentProfile();
     VIDEO_PROGRESS_STATE = { slots: {}, activeTabs: {} };
-    [getVideoProgressKey(prof), VIDEO_PROGRESS_GLOBAL_KEY].forEach(k => {
+    let hasProfKey = false;
+    try {
+        const rawProf = localStorage.getItem(getVideoProgressKey(prof));
+        if (rawProf) {
+            hasProfKey = true;
+            mergeVideoProgressObjects(VIDEO_PROGRESS_STATE, JSON.parse(rawProf));
+        }
+    } catch (e) {}
+    if (prof === "pass" && !hasProfKey) {
         try {
-            const raw = localStorage.getItem(k);
-            if (raw) {
-                mergeVideoProgressObjects(VIDEO_PROGRESS_STATE, JSON.parse(raw));
+            const rawGlobal = localStorage.getItem(VIDEO_PROGRESS_GLOBAL_KEY);
+            if (rawGlobal) {
+                mergeVideoProgressObjects(VIDEO_PROGRESS_STATE, JSON.parse(rawGlobal));
             }
         } catch (e) {}
-    });
+    }
     restoreAllVideoTabsAndPosters();
 }
 
@@ -14992,7 +15019,7 @@ function clearActiveVideoSession() {
     activeVideoSession = null;
 }
 
-function flushActiveVideoProgress(syncCloud) {
+function flushActiveVideoProgress(syncCloud, useKeepalive) {
     if (!activeVideoSession) return;
     const slotKey = activeVideoSession.slotKey;
     const cur = VIDEO_PROGRESS_STATE.slots[slotKey];
@@ -15008,15 +15035,26 @@ function flushActiveVideoProgress(syncCloud) {
         }
     }
     saveVideoProgressImmediate();
-    if (syncCloud && typeof scheduleCloudSync === "function") {
-        scheduleCloudSync();
+    if (syncCloud) {
+        if (typeof hasLocalDirtyChanges !== "undefined") hasLocalDirtyChanges = true;
+        if (useKeepalive && typeof syncProfileToCloud === "function") {
+            clearTimeout(videoCloudSyncTimer);
+            videoCloudSyncTimer = null;
+            if (typeof cloudSyncTimeout !== "undefined" && cloudSyncTimeout) {
+                clearTimeout(cloudSyncTimeout);
+                cloudSyncTimeout = null;
+            }
+            syncProfileToCloud({ keepalive: true });
+        } else if (typeof scheduleCloudSync === "function") {
+            scheduleCloudSync();
+        }
     }
 }
 
 function stopLessonVideoBlock(blockEl) {
     if (!blockEl) return;
     if (activeVideoSession && activeVideoSession.blockEl === blockEl) {
-        flushActiveVideoProgress(false);
+        flushActiveVideoProgress(true, false);
         clearActiveVideoSession();
     }
     const player = blockEl.querySelector(".lesson-video-player");
@@ -15128,15 +15166,31 @@ function handleYouTubePostMessage(e) {
 
 window.addEventListener("message", handleYouTubePostMessage);
 window.addEventListener("pagehide", () => {
-    flushActiveVideoProgress(false);
+    if (typeof savePortalStateImmediate === "function") savePortalStateImmediate();
+    if (activeVideoSession) {
+        flushActiveVideoProgress(true, true);
+    } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
+        syncProfileToCloud({ keepalive: true });
+    }
     stopAllLessonVideos(null);
 });
 window.addEventListener("beforeunload", () => {
-    flushActiveVideoProgress(false);
+    if (typeof savePortalStateImmediate === "function") savePortalStateImmediate();
+    if (activeVideoSession) {
+        flushActiveVideoProgress(true, true);
+    } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
+        syncProfileToCloud({ keepalive: true });
+    }
 });
 document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
-        flushActiveVideoProgress(false);
+        if (activeVideoSession) {
+            flushActiveVideoProgress(true, true);
+        } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
+            syncProfileToCloud({ keepalive: true });
+        }
+    } else if (document.visibilityState === "visible" && typeof fetchCloudProfileData === "function") {
+        fetchCloudProfileData(typeof getCurrentProfile === "function" ? getCurrentProfile() : "pass", { silent: true });
     }
 });
 
@@ -15157,6 +15211,7 @@ function restartLessonVideo(blockId) {
         updatedAt: Date.now()
     };
     saveVideoProgressImmediate();
+    if (typeof scheduleCloudSync === "function") scheduleCloudSync();
     updateBlockTabBadges(block);
     loadLessonVideoFrame(block, info.videoId, info.defaultStart, { forceExactStart: true, allowZeroReset: true });
 }
@@ -15164,7 +15219,7 @@ function restartLessonVideo(blockId) {
 function loadLessonVideoFrame(blockEl, videoId, startSec, opts) {
     if (!blockEl || !videoId) return;
     if (activeVideoSession) {
-        flushActiveVideoProgress(false);
+        flushActiveVideoProgress(true, false);
         clearActiveVideoSession();
     }
     stopAllLessonVideos(blockEl);
@@ -15267,7 +15322,7 @@ function selectLessonVideo(btnEl, videoId, startSec, targetPanelId) {
     if (!block) return;
 
     if (activeVideoSession && activeVideoSession.blockEl === block) {
-        flushActiveVideoProgress(false);
+        flushActiveVideoProgress(true, false);
         clearActiveVideoSession();
     }
 
@@ -15277,6 +15332,7 @@ function selectLessonVideo(btnEl, videoId, startSec, targetPanelId) {
         if (block.id && btnEl.id) {
             VIDEO_PROGRESS_STATE.activeTabs[block.id] = btnEl.id;
             saveVideoProgressImmediate();
+            if (typeof scheduleCloudSync === "function") scheduleCloudSync();
         }
     }
     block.querySelectorAll(".lv-meta-pane").forEach(p => {
@@ -15310,7 +15366,7 @@ function seekLessonVideo(triggerEl, videoId, startSec, tabBtnId, panelId) {
     if (!block) return;
 
     if (activeVideoSession) {
-        flushActiveVideoProgress(false);
+        flushActiveVideoProgress(true, false);
         clearActiveVideoSession();
     }
 
@@ -15341,6 +15397,7 @@ function seekLessonVideo(triggerEl, videoId, startSec, tabBtnId, panelId) {
             updatedAt: Date.now()
         };
         saveVideoProgressImmediate();
+        if (typeof scheduleCloudSync === "function") scheduleCloudSync();
     }
 
     block.querySelectorAll(".lv-ts-btn").forEach(b => b.classList.remove("active"));
@@ -15847,11 +15904,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
 let cloudSyncTimeout = null;
+let hasFetchedCloudOnce = false;
+let hasLocalDirtyChanges = false;
+let cloudSyncInFlight = false;
+let cloudSyncPendingAfterFlight = false;
+let lastCloudFetchAt = 0;
+let lastFetchedProf = '';
+
+function isCloudSyncEnabled() {
+    if (!KV_BASE || KV_BASE.indexOf('YOUR_KVDB') !== -1) return false;
+    try {
+        const loc = (typeof location !== 'undefined' ? location : (typeof window !== 'undefined' ? window.location : null));
+        if (!loc || (loc.protocol !== 'http:' && loc.protocol !== 'https:')) return false;
+        let host = (loc.hostname || '').toLowerCase();
+        if (!host && loc.origin) {
+            try { host = new URL(loc.origin).hostname.toLowerCase(); } catch (e) {}
+        }
+        const search = loc.search || '';
+        if ((host === '127.0.0.1' || host === 'localhost' || host === '[::1]') && search.indexOf('cloudSync=1') === -1) {
+            return false;
+        }
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function persistSharedAuth(val) {
+    if (!['pass', 'pine', 'full'].includes(val)) return;
+    try {
+        localStorage.setItem('term261_shared_auth', val);
+        localStorage.setItem('math201_device_auth', val);
+        localStorage.setItem('coe202_portal_device_auth', val);
+        localStorage.setItem('ee201_device_auth', val);
+    } catch (e) {}
+}
 
 function getCurrentProfile() {
     let p = 'pass';
     try {
-        const stored = (localStorage.getItem('math201_device_auth') || '').trim().toLowerCase();
+        const stored = (localStorage.getItem('math201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
         if (['pass', 'pine', 'full'].includes(stored)) {
             p = stored;
         }
@@ -15927,28 +16019,46 @@ function loadLocalProfileData(prof) {
     return { progress, bookmarks };
 }
 
-async function fetchCloudProfileData(prof) {
+async function fetchCloudProfileData(prof, opts) {
+    if (!isCloudSyncEnabled()) {
+        setSyncStatus('• local');
+        return null;
+    }
     prof = prof || getCurrentProfile();
-    setSyncStatus('syncing...');
+    const force = Boolean(opts && opts.force);
+    const silent = Boolean(opts && opts.silent);
+    const now = Date.now();
+    if (!force && lastFetchedProf === prof && (now - lastCloudFetchAt) < 3000) {
+        return null;
+    }
+    lastFetchedProf = prof;
+    lastCloudFetchAt = now;
+    if (!silent) setSyncStatus('syncing...');
     try {
         const key = 'math201_final_user_' + prof;
-        const res = await fetch(KV_BASE + encodeURIComponent(key), { cache: 'no-cache' });
+        const res = await fetch(KV_BASE + encodeURIComponent(key), { cache: 'no-store' });
         if (!res.ok) {
-            if (prof === 'full' && res.status === 404) {
-                scheduleCloudSync();
+            if (res.status === 404) {
+                hasFetchedCloudOnce = true;
+                const hasLocalBank = (typeof APP !== 'undefined' && APP.progress && Object.keys(APP.progress).length > 0);
+                const hasLocalVideos = Boolean(VIDEO_PROGRESS_STATE && VIDEO_PROGRESS_STATE.slots && Object.keys(VIDEO_PROGRESS_STATE.slots).length > 0);
+                if (prof === 'full' || hasLocalBank || hasLocalVideos) {
+                    scheduleCloudSync();
+                }
             }
             setSyncStatus('• synced');
             return null;
         }
         const data = await res.json();
-        if (data && typeof data === 'object') {
+        hasFetchedCloudOnce = true;
+        if (data && typeof data === 'object' && prof === getCurrentProfile()) {
             mergeCloudData(data, prof);
             setSyncStatus('• synced');
             return data;
         }
     } catch (e) {
         console.warn('Cloud sync fetch warning:', e);
-        setSyncStatus('• offline');
+        if (!silent) setSyncStatus('• offline');
     }
     return null;
 }
@@ -15967,7 +16077,9 @@ function mergeCloudData(cloudData, prof) {
     if (cloudData.progress && typeof cloudData.progress === 'object') {
         for (const [qid, p] of Object.entries(cloudData.progress)) {
             const local = APP.progress[qid];
-            if (!local || (p.timestamp && p.timestamp > (local.timestamp || 0))) {
+            const incTs = Number(p && (p.timestamp || p.ts)) || 0;
+            const locTs = Number(local && (local.timestamp || local.ts)) || 0;
+            if (!local || incTs > locTs) {
                 APP.progress[qid] = p;
                 changed = true;
             }
@@ -15995,36 +16107,93 @@ function mergeCloudData(cloudData, prof) {
 }
 
 function scheduleCloudSync() {
+    hasLocalDirtyChanges = true;
+    if (!isCloudSyncEnabled()) {
+        setSyncStatus('• local');
+        return;
+    }
     if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
     setSyncStatus('syncing...');
     cloudSyncTimeout = setTimeout(() => {
+        cloudSyncTimeout = null;
         syncProfileToCloud();
-    }, 1200);
+    }, 1000);
 }
 
-async function syncProfileToCloud() {
-    const prof = getCurrentProfile();
-    const key = 'math201_final_user_' + prof;
-    const payload = {
+function buildCloudSyncPayload(prof) {
+    return {
         profile: prof,
         progress: (typeof APP !== 'undefined' && APP.progress) ? APP.progress : {},
         bookmarks: (typeof APP !== 'undefined' && APP.bookmarks) ? Array.from(APP.bookmarks) : [],
         videoProgress: VIDEO_PROGRESS_STATE,
-        totalQuestions: 201,
+        totalQuestions: (typeof APP !== 'undefined' && APP.questions && APP.questions.length) ? APP.questions.length : 201,
         attempted: (typeof APP !== 'undefined' && APP.progress) ? Object.keys(APP.progress).length : 0,
         updatedAt: Date.now()
     };
+}
 
+async function syncProfileToCloud(opts) {
+    if (!isCloudSyncEnabled()) {
+        setSyncStatus('• local');
+        return;
+    }
+    const prof = getCurrentProfile();
+    const key = 'math201_final_user_' + prof;
+    const isKeepalive = Boolean(opts && opts.keepalive);
+
+    if (isKeepalive) {
+        if (!hasFetchedCloudOnce && !hasLocalDirtyChanges) return;
+        const bodyStr = JSON.stringify(buildCloudSyncPayload(prof));
+        hasLocalDirtyChanges = false;
+        try {
+            fetch(KV_BASE + encodeURIComponent(key), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: bodyStr,
+                keepalive: bodyStr.length < 60000
+            }).catch(() => {});
+        } catch (e) {}
+        return;
+    }
+
+    if (cloudSyncInFlight) {
+        cloudSyncPendingAfterFlight = true;
+        return;
+    }
+    cloudSyncInFlight = true;
     try {
+        try {
+            const getRes = await fetch(KV_BASE + encodeURIComponent(key), { cache: 'no-store' });
+            if (getRes && getRes.ok) {
+                const remoteData = await getRes.json();
+                hasFetchedCloudOnce = true;
+                if (remoteData && typeof remoteData === 'object' && prof === getCurrentProfile()) {
+                    mergeCloudData(remoteData, prof);
+                }
+            } else if (getRes && getRes.status === 404) {
+                hasFetchedCloudOnce = true;
+            }
+        } catch (e) {}
+
+        const payload = buildCloudSyncPayload(prof);
         await fetch(KV_BASE + encodeURIComponent(key), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
+        hasLocalDirtyChanges = false;
+        lastFetchedProf = prof;
+        lastCloudFetchAt = Date.now();
         setSyncStatus('• synced');
     } catch (e) {
         console.warn('Cloud sync POST error:', e);
         setSyncStatus('• saved local');
+    } finally {
+        cloudSyncInFlight = false;
+        if (cloudSyncPendingAfterFlight) {
+            cloudSyncPendingAfterFlight = false;
+            syncProfileToCloud();
+        }
     }
 }
 
@@ -16048,9 +16217,11 @@ function closeProfileSwitchModal(e) {
 
 function switchActiveProfile(newProf) {
     if (!['pass', 'pine', 'full'].includes(newProf)) return;
-    try {
-        localStorage.setItem('math201_device_auth', newProf);
-    } catch(e) {}
+    persistSharedAuth(newProf);
+    hasFetchedCloudOnce = false;
+    hasLocalDirtyChanges = false;
+    lastFetchedProf = '';
+    lastCloudFetchAt = 0;
 
     const label = document.getElementById('activeProfileLabel');
     if (label) label.textContent = newProf;
@@ -16074,7 +16245,7 @@ function switchActiveProfile(newProf) {
 
     closeProfileSwitchModal();
     loadLocalVideoProgress(newProf);
-    fetchCloudProfileData(newProf);
+    fetchCloudProfileData(newProf, { force: true });
 }
 
 function handleDeviceAuth(e) {
@@ -16083,9 +16254,7 @@ function handleDeviceAuth(e) {
     if (!inp) return;
     const val = (inp.value || '').trim().toLowerCase();
     if (['pass', 'pine', 'full'].includes(val)) {
-        try {
-            localStorage.setItem('math201_device_auth', val);
-        } catch(e) {}
+        persistSharedAuth(val);
         document.documentElement.classList.add('auth-passed');
         const gate = document.getElementById('deviceAuthGate');
         if (gate) {
@@ -16103,6 +16272,45 @@ function handleDeviceAuth(e) {
         setTimeout(() => { inp.classList.remove('auth-shake'); }, 400);
     }
 }
+
+window.addEventListener('focus', () => {
+    if (typeof fetchCloudProfileData === 'function') {
+        fetchCloudProfileData(getCurrentProfile(), { silent: true });
+    }
+});
+window.addEventListener('online', () => {
+    if (typeof fetchCloudProfileData === 'function') {
+        fetchCloudProfileData(getCurrentProfile(), { force: true, silent: true });
+    }
+});
+window.addEventListener('message', (ev) => {
+    const d = ev && ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === '261-frame-hide') {
+        if (activeVideoSession) {
+            flushActiveVideoProgress(true, true);
+        } else if (hasLocalDirtyChanges) {
+            syncProfileToCloud({ keepalive: true });
+        }
+    } else if (d.type === '261-frame-show') {
+        fetchCloudProfileData(getCurrentProfile(), { silent: true });
+    }
+});
+window.addEventListener('storage', (ev) => {
+    if (!ev || (ev.key !== 'term261_shared_auth' && ev.key !== 'math201_device_auth')) return;
+    const nextVal = (ev.newValue || '').trim().toLowerCase();
+    if (['pass', 'pine', 'full'].includes(nextVal) && nextVal !== getCurrentProfile()) {
+        switchActiveProfile(nextVal);
+    }
+});
+window.addEventListener('DOMContentLoaded', () => {
+    if (!isCloudSyncEnabled()) return;
+    setInterval(() => {
+        if (document.visibilityState === 'visible') {
+            fetchCloudProfileData(getCurrentProfile(), { silent: true });
+        }
+    }, 20000);
+});
 
 
 
@@ -16238,6 +16446,11 @@ function initExamBank() {
             const prof = getCurrentProfile();
             const profLabel = document.getElementById('activeProfileLabel');
             if (profLabel) profLabel.textContent = prof;
+            if (typeof APP !== 'undefined' && Object.keys(APP.progress || {}).length === 0) {
+                const pre = loadLocalProfileData(prof);
+                APP.progress = pre.progress;
+                APP.bookmarks = pre.bookmarks;
+            }
             fetchCloudProfileData(prof);
             if (portalState.activeTab === 'exambank') {
                 initExamBank();

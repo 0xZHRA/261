@@ -6,8 +6,9 @@
     <script>
         (function () {
             try {
-                var auth = (localStorage.getItem('ee201_device_auth') || '').trim().toLowerCase();
+                var auth = (localStorage.getItem('ee201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
                 if (['pass', 'pine', 'full'].indexOf(auth) !== -1) {
+                    try { localStorage.setItem('ee201_device_auth', auth); } catch (e2) {}
                     document.documentElement.classList.add('auth-passed');
                 }
             } catch (e) {}
@@ -521,7 +522,12 @@
             if (!inp) return;
             const val = (inp.value || '').trim().toLowerCase();
             if (['pass', 'pine', 'full'].includes(val)) {
-                try { localStorage.setItem('ee201_device_auth', val); } catch (err) {}
+                try {
+                    localStorage.setItem('term261_shared_auth', val);
+                    localStorage.setItem('ee201_device_auth', val);
+                    localStorage.setItem('coe202_portal_device_auth', val);
+                    localStorage.setItem('math201_device_auth', val);
+                } catch (err) {}
                 document.documentElement.classList.add('auth-passed');
                 const gate = document.getElementById('deviceAuthGate');
                 if (gate) gate.style.display = 'none';
