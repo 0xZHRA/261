@@ -18810,9 +18810,9 @@ end</code></div></div>
                         </div>
                         <div class="q-card-header">
                             <div class="q-meta-badges">
-                                <span class="badge-term" id="simBadgeTerm">Term 253 • Q1</span>
-                                <span class="badge-section" id="simBadgeSection">Sec 13.1</span>
-                                <span class="badge-topic" id="simBadgeTopic">Level Curves</span>
+                                <span class="badge-term" id="simBadgeTerm">Mock Exam • Question 1</span>
+                                <span class="badge-section" id="simBadgeSection" style="display: none;"></span>
+                                <span class="badge-topic" id="simBadgeTopic" style="display: none;"></span>
                             </div>
                             <div class="q-header-actions">
                                 <button class="btn-share" id="btnSimShare" onclick="shareSimActiveQuestion(this)" title="Copy question for AI chat" aria-label="Copy question for AI chat">
@@ -23243,9 +23243,11 @@ function initExamBank() {
             if (!q) return;
 
             document.getElementById('simQuestionIndicator').textContent = `Question ${APP.sim.currentIndex + 1} of ${APP.sim.questions.length}`;
-            document.getElementById('simBadgeTerm').textContent = `Term ${q.term} • Q${q.number}`;
-            document.getElementById('simBadgeSection').textContent = `Sec ${q.section}`;
-            document.getElementById('simBadgeTopic').textContent = q.topic || '';
+            document.getElementById('simBadgeTerm').textContent = `Mock Exam • Question ${APP.sim.currentIndex + 1}`;
+            const secBadge = document.getElementById('simBadgeSection');
+            if (secBadge) { secBadge.textContent = ''; secBadge.style.display = 'none'; }
+            const topBadge = document.getElementById('simBadgeTopic');
+            if (topBadge) { topBadge.textContent = ''; topBadge.style.display = 'none'; }
 
             // Share button setup
             const simShareBtn = document.getElementById('btnSimShare');
