@@ -430,6 +430,15 @@
             S = loadState(prof);
             touchDay();
             if (built && isStudio()) { refresh(); watch(); }
+        },
+        recordBankAttempt: function (qid, isCorrect) {
+            if (!qid) return;
+            S.bank = S.bank || {};
+            if (!S.bank[qid]) {
+                S.bank[qid] = 1;
+                addXp(isCorrect ? 5 : 1, isCorrect ? 'correct!' : 'keep practising');
+            }
+            refresh();
         }
     };
 

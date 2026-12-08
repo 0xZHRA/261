@@ -16521,7 +16521,11 @@ function initExamBank() {
                     view.classList.add('active');
                     view.style.display = 'block';
                 }
-                renderPracticeView();
+                if (typeof applyFilters === 'function') {
+                    applyFilters();
+                } else {
+                    renderPracticeView();
+                }
             } else if (tabKey === 'simulator') {
                 const btn = document.getElementById('tabSimulator');
                 const view = document.getElementById('viewSimulator');
@@ -17673,8 +17677,27 @@ function initExamBank() {
             renderSimPalette();
         }
 
+        function recordSimulatorAnswerToBank(q, userAns, skipRender) {
+            if (!q || !q.id || !userAns) return false;
+            const isCorrect = (userAns === q.correct_answer);
+            APP.progress[q.id] = {
+                selected: userAns,
+                correct: isCorrect,
+                timestamp: Date.now()
+            };
+            try {
+                localStorage.setItem(getProfileProgressKey(), JSON.stringify(APP.progress));
+            } catch (e) {}
+            if (!skipRender) {
+                if (typeof updateProgressStats === 'function') updateProgressStats();
+                if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
+            }
+            return true;
+        }
+
         function selectSimChoice(ltr) {
             APP.sim.answers[APP.sim.currentIndex] = ltr;
+            recordSimulatorAnswerToBank(APP.sim.questions[APP.sim.currentIndex], ltr, false);
             renderSimActiveQuestion();
         }
 
@@ -17731,17 +17754,27 @@ function initExamBank() {
             const secsSpent = timeSpentSeconds % 60;
 
             let correctCount = 0;
+            let recordedAny = false;
             const secStats = {}; // { section: { total, correct } }
 
             APP.sim.questions.forEach((q, idx) => {
                 const userAns = APP.sim.answers[idx];
                 const isCorrect = (userAns === q.correct_answer);
                 if (isCorrect) correctCount++;
+                if (userAns !== undefined && recordSimulatorAnswerToBank(q, userAns, true)) {
+                    recordedAny = true;
+                }
 
                 if (!secStats[q.section]) secStats[q.section] = { total: 0, correct: 0 };
                 secStats[q.section].total++;
                 if (isCorrect) secStats[q.section].correct++;
             });
+
+            if (recordedAny) {
+                if (typeof updateProgressStats === 'function') updateProgressStats();
+                if (typeof applyFilters === 'function') applyFilters();
+                if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
+            }
 
             const total = APP.sim.questions.length;
             const pct = Math.round((correctCount / total) * 100);
