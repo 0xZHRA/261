@@ -7255,6 +7255,7 @@ And two classic Final Exam Written problems live right here:<br>
                         </div>
                         <div class="filter-actions-group">
                             <input type="text" id="filterSearchInput" class="search-input" style="max-width:260px; padding:7px 12px;" placeholder="Search Qs (dot, 253, step)..." oninput="onSearchInput()">
+                            <button class="preset-pill" id="btnShufflePractice" onclick="shufflePracticeQuestions()" title="Shuffle the currently filtered questions">🔀 Shuffle</button>
                             <button class="preset-pill" id="btnFocusMode" onclick="toggleFocusMode()">🎯 Focus: 1-by-1</button>
                             <button class="preset-pill" id="btnToggleFilters" onclick="toggleAdvancedFilters()">⚙ Filters (<span id="filterStatsCount">231 of 231 questions</span>)</button>
                             <button id="btnClearAllFilters" class="fx-link" style="display:none; color:var(--accent-primary); font-size:12px;" onclick="clearAllFilters()">Reset ×</button>
@@ -8882,6 +8883,12 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function clearAllFilters() {
             document.getElementById('filterSearchInput').value = '';
             APP.search = '';
+            APP.practiceShuffleOrder = null;
+            const shufBtn = document.getElementById('btnShufflePractice');
+            if (shufBtn) {
+                shufBtn.classList.remove('active');
+                shufBtn.textContent = '🔀 Shuffle';
+            }
             applyPreset('all');
         }
 
@@ -8934,6 +8941,35 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             return tags;
         }
 
+        let practiceShuffleToastTimer = null;
+
+        function shufflePracticeQuestions() {
+            if (!APP.filtered || APP.filtered.length < 2) return;
+            const prevFirstId = APP.filtered[0].id;
+            const shuffled = [...APP.filtered];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            if (shuffled[0].id === prevFirstId && shuffled.length > 1) {
+                [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+            }
+            APP.filtered = shuffled;
+            APP.practiceShuffleOrder = new Map(shuffled.map((q, i) => [q.id, i]));
+            APP.page = 1;
+            renderPracticeView();
+
+            const btn = document.getElementById('btnShufflePractice');
+            if (btn) {
+                btn.classList.add('active');
+                btn.textContent = '🔀 Shuffled!';
+                clearTimeout(practiceShuffleToastTimer);
+                practiceShuffleToastTimer = setTimeout(() => {
+                    btn.textContent = '🔀 Shuffle';
+                }, 1200);
+            }
+        }
+
         function applyFilters() {
             APP.filtered = APP.questions.filter(q => {
                 if (!APP.selectedSections.has(q.view_id)) return false;
@@ -8950,6 +8986,10 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 if (APP.search && !(q._searchBlob || '').includes(APP.search)) return false;
                 return true;
             });
+            if (APP.practiceShuffleOrder && APP.practiceShuffleOrder.size) {
+                const order = APP.practiceShuffleOrder;
+                APP.filtered.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+            }
             const ce = document.getElementById('filterStatsCount');
             if (ce) ce.textContent = `${APP.filtered.length} of ${APP.questions.length} questions`;
             const clr = document.getElementById('btnClearAllFilters');

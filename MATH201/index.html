@@ -2340,6 +2340,35 @@ html.auth-passed .auth-gate-screen {
     font-size: 12.5px;
     border-radius: 7px;
 }
+.fx-foot-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.fx-shuffle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+.fx-shuffle-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--border-subtle);
+}
+.fx-shuffle-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--accent-fg);
+}
 
 @media (max-width: 640px) {
     .mode-tab-button {
@@ -14657,16 +14686,19 @@ div.choice-btn {
                         <span class="fx-tags" id="filterTagsSummary"></span>
                         <button type="button" class="fx-link" id="btnClearAllFilters" onclick="resetAllFilters()" style="display: none;">Reset filters</button>
                     </div>
-                    <label class="fx-pagesize">
-                        <span>Per page</span>
-                        <select class="select-input" id="pageSizeSelect" onchange="changePageSize()">
-                            <option value="15">15</option>
-                            <option value="25" selected>25</option>
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                            <option value="ALL">All</option>
-                        </select>
-                    </label>
+                    <div class="fx-foot-right">
+                        <button type="button" class="fx-shuffle-btn" id="btnShufflePractice" onclick="shufflePracticeQuestions()" title="Shuffle the currently filtered questions">🔀 Shuffle</button>
+                        <label class="fx-pagesize">
+                            <span>Per page</span>
+                            <select class="select-input" id="pageSizeSelect" onchange="changePageSize()">
+                                <option value="15">15</option>
+                                <option value="25" selected>25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                                <option value="ALL">All</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -17450,12 +17482,44 @@ function initExamBank() {
                 btn.classList.toggle('active', btn.dataset.status === 'ALL');
             });
 
+            APP.practiceShuffleOrder = null;
+            const shufBtn = document.getElementById('btnShufflePractice');
+            if (shufBtn) {
+                shufBtn.classList.remove('active');
+                shufBtn.textContent = '🔀 Shuffle';
+            }
+
             APP.page = 1;
             renderSectionChips();
             renderTermChips();
             applyFilters();
             saveFilterState();
             renderPracticeView();
+        }
+
+        let practiceShuffleToastTimer = null;
+
+        function shufflePracticeQuestions() {
+            if (!APP.filtered || APP.filtered.length < 2) return;
+            const prevFirstId = APP.filtered[0].id;
+            const shuffled = shuffleArray([...APP.filtered]);
+            if (shuffled[0].id === prevFirstId && shuffled.length > 1) {
+                [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+            }
+            APP.filtered = shuffled;
+            APP.practiceShuffleOrder = new Map(shuffled.map((q, i) => [q.id, i]));
+            APP.page = 1;
+            renderPracticeView();
+
+            const btn = document.getElementById('btnShufflePractice');
+            if (btn) {
+                btn.classList.add('active');
+                btn.textContent = '🔀 Shuffled!';
+                clearTimeout(practiceShuffleToastTimer);
+                practiceShuffleToastTimer = setTimeout(() => {
+                    btn.textContent = '🔀 Shuffle';
+                }, 1200);
+            }
         }
 
         function applyFilters() {
@@ -17492,6 +17556,11 @@ function initExamBank() {
 
                 return true;
             });
+
+            if (APP.practiceShuffleOrder && APP.practiceShuffleOrder.size) {
+                const order = APP.practiceShuffleOrder;
+                APP.filtered.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+            }
 
             const countEl = document.getElementById('filterStatsCount');
             if (countEl) {
