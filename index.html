@@ -53,7 +53,11 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
 (function () {
   var COURSES = ['COE202', 'MATH201', 'EE201'], KEY = 'term261_course';
   var stage = document.getElementById('stage'), loading = document.getElementById('loading');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab')), frames = {};
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab')), frames = {}, activeCourse = null;
+  function notifyFrame(c, msgType) {
+    if (!c || !frames[c] || !frames[c].contentWindow) return;
+    try { frames[c].contentWindow.postMessage({ type: msgType }, '*'); } catch (e) {}
+  }
   function pick() {
     var h = (location.hash || '').replace('#', '').toUpperCase();
     if (COURSES.indexOf(h) >= 0) return h;
@@ -61,16 +65,27 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
     return COURSES[0];
   }
   function show(c) {
+    var prev = activeCourse;
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-c') === c ? 'true' : 'false'); });
+    if (prev && prev !== c) notifyFrame(prev, '261-frame-hide');
     if (!frames[c]) {                       // each course loads only the first time it is opened
       var f = document.createElement('iframe');
       f.title = c; f.src = c + '/';
       f.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write');
       f.setAttribute('allowfullscreen', '');
       loading.style.display = 'grid';
-      f.addEventListener('load', function () { if (f.classList.contains('on')) loading.style.display = 'none'; });
+      f.addEventListener('load', function () {
+        if (f.classList.contains('on')) {
+          loading.style.display = 'none';
+          notifyFrame(c, '261-frame-show');
+        }
+      });
       stage.appendChild(f); frames[c] = f;
-    } else { loading.style.display = 'none'; }
+    } else {
+      loading.style.display = 'none';
+      notifyFrame(c, '261-frame-show');
+    }
+    activeCourse = c;
     Object.keys(frames).forEach(function (k) { frames[k].classList.toggle('on', k === c); });
     try { localStorage.setItem(KEY, c); } catch (e) {}
     if (location.hash.replace('#', '').toUpperCase() !== c) history.replaceState(null, '', '#' + c.toLowerCase());
@@ -78,6 +93,11 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-c')); }); });
   window.addEventListener('hashchange', function () { show(pick()); });
+  document.addEventListener('visibilitychange', function () {
+    notifyFrame(activeCourse, document.visibilityState === 'hidden' ? '261-frame-hide' : '261-frame-show');
+  });
+  window.addEventListener('pagehide', function () { notifyFrame(activeCourse, '261-frame-hide'); });
+  window.addEventListener('beforeunload', function () { notifyFrame(activeCourse, '261-frame-hide'); });
   show(pick());
 })();
 </script>

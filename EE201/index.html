@@ -15,8 +15,9 @@
                 if (!isNaN(fs) && fs >= 0.84 && fs <= 1.50) document.documentElement.style.setProperty('--font-scale', fs.toFixed(2));
             } catch (e) {}
             try {
-                var auth = (localStorage.getItem('ee201_device_auth') || '').trim().toLowerCase();
+                var auth = (localStorage.getItem('ee201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
                 if (['pass', 'pine', 'full'].indexOf(auth) !== -1) {
+                    try { localStorage.setItem('ee201_device_auth', auth); } catch (e2) {}
                     document.documentElement.classList.add('auth-passed');
                 }
             } catch (e) {}
@@ -7254,6 +7255,7 @@ And two classic Final Exam Written problems live right here:<br>
                         </div>
                         <div class="filter-actions-group">
                             <input type="text" id="filterSearchInput" class="search-input" style="max-width:260px; padding:7px 12px;" placeholder="Search Qs (dot, 253, step)..." oninput="onSearchInput()">
+                            <button class="preset-pill" id="btnShufflePractice" onclick="shufflePracticeQuestions()" title="Shuffle the currently filtered questions">🔀 Shuffle</button>
                             <button class="preset-pill" id="btnFocusMode" onclick="toggleFocusMode()">🎯 Focus: 1-by-1</button>
                             <button class="preset-pill" id="btnToggleFilters" onclick="toggleAdvancedFilters()">⚙ Filters (<span id="filterStatsCount">231 of 231 questions</span>)</button>
                             <button id="btnClearAllFilters" class="fx-link" style="display:none; color:var(--accent-primary); font-size:12px;" onclick="clearAllFilters()">Reset ×</button>
@@ -7635,10 +7637,49 @@ And two classic Final Exam Written problems live right here:<br>
         const VALID_KEYS = ['pass', 'pine', 'full'];
         const KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
         let cloudSyncTimeout = null;
+        let hasFetchedCloudOnce = false;
+        let hasLocalDirtyChanges = false;
+        let cloudSyncInFlight = false;
+        let cloudSyncPendingAfterFlight = false;
+        let lastCloudFetchAt = 0;
+        let lastFetchedProf = '';
+
+        function isCloudSyncEnabled() {
+            if (!KV_BASE || KV_BASE.indexOf('YOUR_KVDB') !== -1) return false;
+            try {
+                const loc = (typeof location !== 'undefined' ? location : (typeof window !== 'undefined' ? window.location : null));
+                if (!loc || !['http:', 'https:'].includes(loc.protocol)) return false;
+                const host = (loc.hostname || '').toLowerCase();
+                const search = loc.search || '';
+                if ((host === '127.0.0.1' || host === 'localhost' || host === '[::1]') && search.indexOf('cloudSync=1') === -1) {
+                    return false;
+                }
+                return true;
+            } catch (e) { return false; }
+        }
+
+        function persistSharedAuth(val) {
+            if (!VALID_KEYS.includes(val)) return;
+            try {
+                localStorage.setItem('term261_shared_auth', val);
+                localStorage.setItem('ee201_device_auth', val);
+                localStorage.setItem('coe202_portal_device_auth', val);
+                localStorage.setItem('math201_device_auth', val);
+            } catch (e) {}
+        }
+
+        function clearSharedAuth() {
+            try {
+                localStorage.removeItem('term261_shared_auth');
+                localStorage.removeItem('ee201_device_auth');
+                localStorage.removeItem('coe202_portal_device_auth');
+                localStorage.removeItem('math201_device_auth');
+            } catch (e) {}
+        }
 
         function getCurrentProfile() {
             try {
-                const stored = (localStorage.getItem('ee201_device_auth') || '').trim().toLowerCase();
+                const stored = (localStorage.getItem('ee201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
                 if (VALID_KEYS.includes(stored)) return stored;
             } catch (e) {}
             return 'pass';
@@ -7669,75 +7710,157 @@ And two classic Final Exam Written problems live right here:<br>
             return { progress, bookmarks };
         }
 
-        async function fetchCloudProfileData(prof) {
-            prof = prof || getCurrentProfile();
-            if (!['http:', 'https:'].includes(window.location.protocol)) {
-                setSyncStatus('• local');
-                return;
-            }
-            setSyncStatus('syncing...');
-            try {
-                const res = await fetch(KV_BASE + encodeURIComponent('ee201_user_' + prof), { cache: 'no-cache' });
-                if (!res.ok) {
-                    setSyncStatus('• local');
-                    return;
+        function mergeEE201CloudData(data, prof) {
+            if (!data || typeof data !== 'object' || prof !== getCurrentProfile()) return;
+            let changed = false;
+            if (data.progress && typeof data.progress === 'object') {
+                for (const [qid, p] of Object.entries(data.progress)) {
+                    const cur = APP.progress[qid];
+                    const incTs = Number(p && (p.ts || p.timestamp)) || 0;
+                    const locTs = Number(cur && (cur.ts || cur.timestamp)) || 0;
+                    if (!cur || incTs > locTs) {
+                        APP.progress[qid] = p;
+                        changed = true;
+                    }
                 }
-                const data = await res.json();
-                if (data && typeof data === 'object' && prof === getCurrentProfile()) {
-                    let changed = false;
-                    if (data.progress && typeof data.progress === 'object') {
-                        for (const [qid, p] of Object.entries(data.progress)) {
-                            const cur = APP.progress[qid];
-                            if (!cur || (p.ts && p.ts > (cur.ts || 0))) {
-                                APP.progress[qid] = p;
-                                changed = true;
-                            }
+            }
+            if (Array.isArray(data.bookmarks)) {
+                data.bookmarks.forEach(bk => {
+                    if (!APP.bookmarks.has(bk)) { APP.bookmarks.add(bk); changed = true; }
+                });
+            }
+            if (changed) {
+                localStorage.setItem(getProfileProgressKey(prof), JSON.stringify(APP.progress));
+                localStorage.setItem(getProfileBookmarksKey(prof), JSON.stringify([...APP.bookmarks]));
+                updateStatsStrip();
+                renderPracticeView();
+                renderNoteDrawers();
+            }
+        }
+
+        async function fetchCloudProfileData(prof, opts) {
+            prof = prof || getCurrentProfile();
+            if (!isCloudSyncEnabled()) {
+                setSyncStatus('• local');
+                return null;
+            }
+            const force = Boolean(opts && opts.force);
+            const silent = Boolean(opts && opts.silent);
+            const now = Date.now();
+            if (!force && lastFetchedProf === prof && (now - lastCloudFetchAt) < 3000) {
+                return null;
+            }
+            lastFetchedProf = prof;
+            lastCloudFetchAt = now;
+            if (!silent) setSyncStatus('syncing...');
+            try {
+                const res = await fetch(KV_BASE + encodeURIComponent('ee201_user_' + prof), { cache: 'no-store' });
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        hasFetchedCloudOnce = true;
+                        if (Object.keys(APP.progress || {}).length > 0 || (APP.bookmarks && APP.bookmarks.size > 0)) {
+                            scheduleCloudSync();
                         }
                     }
-                    if (Array.isArray(data.bookmarks)) {
-                        data.bookmarks.forEach(bk => {
-                            if (!APP.bookmarks.has(bk)) { APP.bookmarks.add(bk); changed = true; }
-                        });
-                    }
-                    if (changed) {
-                        localStorage.setItem(getProfileProgressKey(prof), JSON.stringify(APP.progress));
-                        localStorage.setItem(getProfileBookmarksKey(prof), JSON.stringify([...APP.bookmarks]));
-                        updateStatsStrip();
-                        renderPracticeView();
-                        renderNoteDrawers();
-                    }
+                    setSyncStatus('• synced');
+                    return null;
                 }
+                const data = await res.json();
+                hasFetchedCloudOnce = true;
+                mergeEE201CloudData(data, prof);
                 setSyncStatus('• synced');
+                return data;
             } catch (e) {
-                setSyncStatus('• offline');
+                if (!silent) setSyncStatus('• offline');
             }
+            return null;
         }
 
         function scheduleCloudSync() {
-            if (!['http:', 'https:'].includes(window.location.protocol)) return;
+            hasLocalDirtyChanges = true;
+            if (!isCloudSyncEnabled()) {
+                setSyncStatus('• local');
+                return;
+            }
             if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
             setSyncStatus('syncing...');
-            cloudSyncTimeout = setTimeout(syncProfileToCloud, 1100);
+            cloudSyncTimeout = setTimeout(() => {
+                cloudSyncTimeout = null;
+                syncProfileToCloud();
+            }, 1000);
         }
 
-        async function syncProfileToCloud() {
-            const prof = getCurrentProfile();
-            const payload = {
+        function buildEE201Payload(prof) {
+            return {
                 profile: prof,
                 progress: APP.progress,
                 bookmarks: [...APP.bookmarks],
                 totalQuestions: APP.questions.length,
                 updatedAt: Date.now()
             };
+        }
+
+        async function syncProfileToCloud(opts) {
+            if (!isCloudSyncEnabled()) {
+                setSyncStatus('• local');
+                return;
+            }
+            const prof = getCurrentProfile();
+            const key = 'ee201_user_' + prof;
+            const isKeepalive = Boolean(opts && opts.keepalive);
+
+            if (isKeepalive) {
+                if (!hasFetchedCloudOnce && !hasLocalDirtyChanges) return;
+                const bodyStr = JSON.stringify(buildEE201Payload(prof));
+                hasLocalDirtyChanges = false;
+                try {
+                    fetch(KV_BASE + encodeURIComponent(key), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: bodyStr,
+                        keepalive: bodyStr.length < 60000
+                    }).catch(() => {});
+                } catch (e) {}
+                return;
+            }
+
+            if (cloudSyncInFlight) {
+                cloudSyncPendingAfterFlight = true;
+                return;
+            }
+            cloudSyncInFlight = true;
             try {
-                await fetch(KV_BASE + encodeURIComponent('ee201_user_' + prof), {
+                if (!(opts && opts.skipRemoteMerge)) {
+                    try {
+                        const getRes = await fetch(KV_BASE + encodeURIComponent(key), { cache: 'no-store' });
+                        if (getRes && getRes.ok) {
+                            const remoteData = await getRes.json();
+                            hasFetchedCloudOnce = true;
+                            mergeEE201CloudData(remoteData, prof);
+                        } else if (getRes && getRes.status === 404) {
+                            hasFetchedCloudOnce = true;
+                        }
+                    } catch (e) {}
+                }
+
+                const payload = buildEE201Payload(prof);
+                await fetch(KV_BASE + encodeURIComponent(key), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
+                hasLocalDirtyChanges = false;
+                lastFetchedProf = prof;
+                lastCloudFetchAt = Date.now();
                 setSyncStatus('• synced');
             } catch (e) {
                 setSyncStatus('• saved local');
+            } finally {
+                cloudSyncInFlight = false;
+                if (cloudSyncPendingAfterFlight) {
+                    cloudSyncPendingAfterFlight = false;
+                    syncProfileToCloud();
+                }
             }
         }
 
@@ -7759,7 +7882,11 @@ And two classic Final Exam Written problems live right here:<br>
 
         function switchActiveProfile(newProf) {
             if (!VALID_KEYS.includes(newProf)) return;
-            try { localStorage.setItem('ee201_device_auth', newProf); } catch (e) {}
+            persistSharedAuth(newProf);
+            hasFetchedCloudOnce = false;
+            hasLocalDirtyChanges = false;
+            lastFetchedProf = '';
+            lastCloudFetchAt = 0;
             const lbl = document.getElementById('activeProfileLabel');
             if (lbl) lbl.textContent = newProf;
             const loaded = loadLocalProfileData(newProf);
@@ -7769,11 +7896,11 @@ And two classic Final Exam Written problems live right here:<br>
             renderPracticeView();
             renderNoteDrawers();
             closeProfileSwitchModal();
-            fetchCloudProfileData(newProf);
+            fetchCloudProfileData(newProf, { force: true });
         }
 
         function lockDeviceGate() {
-            try { localStorage.removeItem('ee201_device_auth'); } catch (e) {}
+            clearSharedAuth();
             document.documentElement.classList.remove('auth-passed');
             closeProfileSwitchModal();
             const gate = document.getElementById('deviceAuthGate');
@@ -7788,7 +7915,7 @@ And two classic Final Exam Written problems live right here:<br>
             if (!inp) return;
             const val = (inp.value || '').trim().toLowerCase();
             if (VALID_KEYS.includes(val)) {
-                try { localStorage.setItem('ee201_device_auth', val); } catch (err) {}
+                persistSharedAuth(val);
                 document.documentElement.classList.add('auth-passed');
                 const gate = document.getElementById('deviceAuthGate');
                 if (gate) {
@@ -7802,6 +7929,55 @@ And two classic Final Exam Written problems live right here:<br>
                 setTimeout(() => inp.classList.remove('auth-shake'), 400);
             }
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                if (hasLocalDirtyChanges) syncProfileToCloud({ keepalive: true });
+            } else if (document.visibilityState === 'visible' && document.documentElement.classList.contains('auth-passed')) {
+                fetchCloudProfileData(getCurrentProfile(), { silent: true });
+            }
+        });
+        window.addEventListener('pagehide', () => {
+            if (hasLocalDirtyChanges) syncProfileToCloud({ keepalive: true });
+        });
+        window.addEventListener('beforeunload', () => {
+            if (hasLocalDirtyChanges) syncProfileToCloud({ keepalive: true });
+        });
+        window.addEventListener('focus', () => {
+            if (document.documentElement.classList.contains('auth-passed')) {
+                fetchCloudProfileData(getCurrentProfile(), { silent: true });
+            }
+        });
+        window.addEventListener('online', () => {
+            if (document.documentElement.classList.contains('auth-passed')) {
+                fetchCloudProfileData(getCurrentProfile(), { force: true, silent: true });
+            }
+        });
+        window.addEventListener('message', (ev) => {
+            const d = ev && ev.data;
+            if (!d || typeof d !== 'object') return;
+            if (d.type === '261-frame-hide') {
+                if (hasLocalDirtyChanges) syncProfileToCloud({ keepalive: true });
+            } else if (d.type === '261-frame-show' && document.documentElement.classList.contains('auth-passed')) {
+                fetchCloudProfileData(getCurrentProfile(), { silent: true });
+            }
+        });
+        window.addEventListener('storage', (ev) => {
+            if (!ev || (ev.key !== 'term261_shared_auth' && ev.key !== 'ee201_device_auth')) return;
+            const nextVal = (ev.newValue || '').trim().toLowerCase();
+            if (VALID_KEYS.includes(nextVal) && nextVal !== getCurrentProfile()) {
+                document.documentElement.classList.add('auth-passed');
+                switchActiveProfile(nextVal);
+            }
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!isCloudSyncEnabled()) return;
+            setInterval(() => {
+                if (document.visibilityState === 'visible' && document.documentElement.classList.contains('auth-passed')) {
+                    fetchCloudProfileData(getCurrentProfile(), { silent: true });
+                }
+            }, 20000);
+        });
 
         const APP = {
             questions: [],
@@ -8707,6 +8883,12 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
         function clearAllFilters() {
             document.getElementById('filterSearchInput').value = '';
             APP.search = '';
+            APP.practiceShuffleOrder = null;
+            const shufBtn = document.getElementById('btnShufflePractice');
+            if (shufBtn) {
+                shufBtn.classList.remove('active');
+                shufBtn.textContent = '🔀 Shuffle';
+            }
             applyPreset('all');
         }
 
@@ -8759,6 +8941,35 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
             return tags;
         }
 
+        let practiceShuffleToastTimer = null;
+
+        function shufflePracticeQuestions() {
+            if (!APP.filtered || APP.filtered.length < 2) return;
+            const prevFirstId = APP.filtered[0].id;
+            const shuffled = [...APP.filtered];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            if (shuffled[0].id === prevFirstId && shuffled.length > 1) {
+                [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+            }
+            APP.filtered = shuffled;
+            APP.practiceShuffleOrder = new Map(shuffled.map((q, i) => [q.id, i]));
+            APP.page = 1;
+            renderPracticeView();
+
+            const btn = document.getElementById('btnShufflePractice');
+            if (btn) {
+                btn.classList.add('active');
+                btn.textContent = '🔀 Shuffled!';
+                clearTimeout(practiceShuffleToastTimer);
+                practiceShuffleToastTimer = setTimeout(() => {
+                    btn.textContent = '🔀 Shuffle';
+                }, 1200);
+            }
+        }
+
         function applyFilters() {
             APP.filtered = APP.questions.filter(q => {
                 if (!APP.selectedSections.has(q.view_id)) return false;
@@ -8775,6 +8986,10 @@ Please explain step-by-step from zero like HW3/HW4 and verify every equation.`;
                 if (APP.search && !(q._searchBlob || '').includes(APP.search)) return false;
                 return true;
             });
+            if (APP.practiceShuffleOrder && APP.practiceShuffleOrder.size) {
+                const order = APP.practiceShuffleOrder;
+                APP.filtered.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+            }
             const ce = document.getElementById('filterStatsCount');
             if (ce) ce.textContent = `${APP.filtered.length} of ${APP.questions.length} questions`;
             const clr = document.getElementById('btnClearAllFilters');

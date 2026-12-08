@@ -20,7 +20,9 @@
         })();
         (function() {
             try {
-                if (localStorage.getItem('math201_device_auth') === 'pass') {
+                var auth = (localStorage.getItem('math201_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
+                if (['pass', 'pine', 'full'].indexOf(auth) !== -1) {
+                    try { localStorage.setItem('math201_device_auth', auth); } catch(e2) {}
                     var params = new URLSearchParams(window.location.search);
                     var dest = params.get('dest') || 'index.html';
                     window.location.replace(dest);
@@ -177,9 +179,12 @@
             e.preventDefault();
             var inp = document.getElementById('gateKeyInput');
             var val = (inp.value || '').trim().toLowerCase();
-            if (val === 'pass') {
+            if (['pass', 'pine', 'full'].indexOf(val) !== -1) {
                 try {
-                    localStorage.setItem('math201_device_auth', 'pass');
+                    localStorage.setItem('term261_shared_auth', val);
+                    localStorage.setItem('math201_device_auth', val);
+                    localStorage.setItem('coe202_portal_device_auth', val);
+                    localStorage.setItem('ee201_device_auth', val);
                 } catch(e) {}
                 var params = new URLSearchParams(window.location.search);
                 var dest = params.get('dest') || 'index.html';

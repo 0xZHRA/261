@@ -15,13 +15,47 @@
     };
 
     /* ---------------- state ---------------- */
-    var S;
-    try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
-    S.read = S.read || {}; S.qc = S.qc || {}; S.xp = S.xp || 0; S.days = S.days || [];
+    function currentProf() {
+        try {
+            if (typeof getCurrentProfile === 'function') return getCurrentProfile();
+            var s = (localStorage.getItem('coe202_portal_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
+            if (s === 'pass' || s === 'pine' || s === 'full') return s;
+        } catch (e) {}
+        return 'pass';
+    }
+    function profileKey(prof) { return KEY + '_' + (prof || currentProf()); }
+    function loadState(prof) {
+        var p = prof || currentProf(), out = null;
+        try {
+            var raw = localStorage.getItem(profileKey(p));
+            if (raw) out = JSON.parse(raw);
+            else if (p === 'pass') {
+                var legacy = localStorage.getItem(KEY);
+                if (legacy) {
+                    out = JSON.parse(legacy);
+                    localStorage.setItem(profileKey(p), legacy);
+                }
+            }
+        } catch (e) { out = null; }
+        out = (out && typeof out === 'object') ? out : {};
+        out.read = out.read || {}; out.qc = out.qc || {}; out.bank = out.bank || {}; out.xp = Number(out.xp) || 0; out.days = Array.isArray(out.days) ? out.days : [];
+        return out;
+    }
+    var S = loadState();
     var saveTimer = null;
-    function save() {
+    function writeLocalState() {
+        try {
+            var p = currentProf(), json = JSON.stringify(S);
+            localStorage.setItem(profileKey(p), json);
+            if (p === 'pass') localStorage.setItem(KEY, json);
+        } catch (e) {}
+    }
+    function save(skipCloud) {
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 300);
+        saveTimer = setTimeout(function () {
+            writeLocalState();
+            if (!skipCloud && typeof scheduleCloudSync === 'function') scheduleCloudSync();
+        }, 300);
     }
     function dayStr(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
     function touchDay() {
@@ -333,6 +367,80 @@
         else if (e.key === '[' && n > 1 && typeof switchTopic === 'function') { switchTopic('v' + (n - 1)); window.scrollTo(0, 0); }
         else if (e.key === 'f' || e.key === 'F') toggleFocus();
     });
+
+    window.COE202StudioSync = {
+        getState: function () {
+            return {
+                read: S.read || {},
+                qc: S.qc || {},
+                bank: S.bank || {},
+                xp: Number(S.xp) || 0,
+                days: Array.isArray(S.days) ? S.days.slice(-90) : []
+            };
+        },
+        mergeState: function (incoming) {
+            if (!incoming || typeof incoming !== 'object') return false;
+            var changed = false;
+            if (incoming.read && typeof incoming.read === 'object') {
+                Object.keys(incoming.read).forEach(function (vid) {
+                    var incVid = incoming.read[vid];
+                    if (!incVid || typeof incVid !== 'object') return;
+                    S.read[vid] = S.read[vid] || {};
+                    Object.keys(incVid).forEach(function (id) {
+                        if (incVid[id] && !S.read[vid][id]) { S.read[vid][id] = 1; changed = true; }
+                    });
+                });
+            }
+            if (incoming.qc && typeof incoming.qc === 'object') {
+                Object.keys(incoming.qc).forEach(function (vid) {
+                    var incQc = incoming.qc[vid];
+                    if (!incQc || typeof incQc !== 'object') return;
+                    S.qc[vid] = S.qc[vid] || {};
+                    Object.keys(incQc).forEach(function (idx) {
+                        if (S.qc[vid][idx] === undefined || (incQc[idx] === 1 && S.qc[vid][idx] === 0)) {
+                            S.qc[vid][idx] = incQc[idx];
+                            changed = true;
+                        }
+                    });
+                });
+            }
+            if (incoming.bank && typeof incoming.bank === 'object') {
+                S.bank = S.bank || {};
+                Object.keys(incoming.bank).forEach(function (qid) {
+                    if (incoming.bank[qid] && !S.bank[qid]) { S.bank[qid] = 1; changed = true; }
+                });
+            }
+            if (typeof incoming.xp === 'number' && incoming.xp > (S.xp || 0)) {
+                S.xp = incoming.xp;
+                changed = true;
+            }
+            if (Array.isArray(incoming.days)) {
+                var dayMap = {};
+                (S.days || []).forEach(function (d) { dayMap[d] = 1; });
+                incoming.days.forEach(function (d) { if (d && !dayMap[d]) { dayMap[d] = 1; changed = true; } });
+                if (changed) S.days = Object.keys(dayMap).sort().slice(-90);
+            }
+            if (changed) {
+                writeLocalState();
+                if (built && isStudio()) { refresh(); watch(); }
+            }
+            return changed;
+        },
+        reloadProfile: function (prof) {
+            S = loadState(prof);
+            touchDay();
+            if (built && isStudio()) { refresh(); watch(); }
+        },
+        recordBankAttempt: function (qid, isCorrect) {
+            if (!qid) return;
+            S.bank = S.bank || {};
+            if (!S.bank[qid]) {
+                S.bank[qid] = 1;
+                addXp(isCorrect ? 5 : 1, isCorrect ? 'correct!' : 'keep practising');
+            }
+            refresh();
+        }
+    };
 
     /* ---------------- start ---------------- */
     function start() {
