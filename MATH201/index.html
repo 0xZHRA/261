@@ -3496,11 +3496,31 @@ div.choice-btn {
     font-weight: 800;
     white-space: nowrap;
 }
-.sim-status-badge.paused,
-.sim-status-badge.running {
+.sim-status-badge.paused {
     background: var(--status-err-bg);
     color: var(--status-err);
     border: 1px solid var(--status-err-border);
+}
+.sim-status-badge.running {
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
+    border: 1px solid var(--status-ok-border);
+}
+.sim-resume-banner.is-running {
+    border-color: var(--status-ok);
+}
+.sim-resume-banner.is-running .sim-resume-eyebrow {
+    color: var(--status-ok);
+}
+#simTabBadge.sim-tab-badge-running {
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
+    border-color: var(--status-ok-border);
+}
+#simTabBadge.sim-tab-badge-paused {
+    background: var(--status-err-bg);
+    color: var(--status-err);
+    border-color: var(--status-err-border);
 }
 .sim-status-badge.completed {
     background: var(--status-ok-bg);
@@ -14540,7 +14560,7 @@ div.choice-btn {
                     <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
                 <span>Mock Exam</span>
-                <span class="badge">15</span>
+                <span class="badge" id="simTabBadge">15</span>
             </button>
 
             <button class="mode-tab-button" id="tabPrint" onclick="switchBankTab('print')">
@@ -14752,9 +14772,12 @@ div.choice-btn {
                             <h3 style="margin: 0 0 3px; font-size: 17px; font-weight: 800; color: var(--text-primary);">Mock Exam Library</h3>
                             <p style="margin: 0; font-size: 12.5px; color: var(--text-secondary);">Pause/resume runs anytime or launch complete past exams.</p>
                         </div>
-                        <div class="sim-lib-tabs" role="tablist">
-                            <button type="button" class="sim-lib-tab active" id="simLibTabRuns" onclick="switchSimLibraryTab('runs')">My Runs</button>
-                            <button type="button" class="sim-lib-tab" id="simLibTabOfficial" onclick="switchSimLibraryTab('official')">Official Exams</button>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="sim-chip active" id="simAutoPauseBtn" onclick="toggleSimAutoPauseAway()" title="Auto-pause if you leave the tab or course for 5+ minutes so your timer doesn't drain while away">Auto-pause away (5m): ON</button>
+                            <div class="sim-lib-tabs" role="tablist">
+                                <button type="button" class="sim-lib-tab active" id="simLibTabRuns" onclick="switchSimLibraryTab('runs')">My Runs</button>
+                                <button type="button" class="sim-lib-tab" id="simLibTabOfficial" onclick="switchSimLibraryTab('official')">Official Exams</button>
+                            </div>
                         </div>
                     </div>
                     <div id="simLibraryBody"></div>
@@ -14780,7 +14803,7 @@ div.choice-btn {
 
                         <div class="sim-top-bar-right">
                             <button type="button" class="sim-bar-btn" id="btnSimPause" onclick="togglePauseSimulator()" title="Pause or resume countdown timer">⏸ Pause</button>
-                            <button type="button" class="sim-bar-btn" id="btnSimLibrary" onclick="pauseAndOpenSimLibrary()" title="Pause exam and return to library">← Library</button>
+                            <button type="button" class="sim-bar-btn" id="btnSimLibrary" onclick="openSimLibrary()" title="View exam library (exam keeps running)">← Library</button>
                             <button class="tool-icon-btn" id="btnSimFlag" onclick="toggleSimFlag()" title="Flag question for review">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
@@ -14793,15 +14816,15 @@ div.choice-btn {
 
                     <!-- Paused Guard Overlay -->
                     <div class="sim-paused-overlay" id="simPausedOverlay">
-                        <h3 class="sim-paused-title">Mock Exam Paused</h3>
-                        <p class="sim-paused-desc">Countdown timer is frozen and questions are hidden while paused. Your answers are saved locally and synced to your profile.</p>
+                        <h3 class="sim-paused-title" id="simPausedTitle">Mock Exam Paused</h3>
+                        <p class="sim-paused-desc" id="simPausedDesc">Countdown timer is frozen and questions are hidden while paused. Your answers are saved locally and synced to your profile.</p>
                         <div class="sim-paused-stats">
                             <span class="sim-stat-pill" id="simPausedProgressPill">0 / 15 Answered</span>
                             <span class="sim-stat-pill" id="simPausedTimePill">75:00 Left</span>
                         </div>
                         <div class="sim-resume-actions">
                             <button type="button" class="btn-start-exam" style="padding-block: 9px; padding-inline: 20px; font-size: 13.5px;" onclick="resumeSimulatorExam()">▶ Resume Exam</button>
-                            <button type="button" class="sim-bar-btn" onclick="pauseAndOpenSimLibrary()">Save &amp; Back to Library</button>
+                            <button type="button" class="sim-bar-btn" onclick="openSimLibrary()">Back to Library</button>
                         </div>
                     </div>
 
@@ -15142,13 +15165,6 @@ function switchTab(tab) {
         portalState.topicScroll[portalState.activeTopic] = curY;
     } else if (portalState.activeTab === "exambank") {
         portalState.exambankScroll = curY;
-    }
-
-    if (tab !== "exambank" && typeof APP !== "undefined" && APP.sim && APP.sim.active) {
-        clearInterval(APP.sim.timerInterval);
-        APP.sim.paused = true;
-        if (typeof updateSimPauseUI === "function") updateSimPauseUI();
-        if (typeof saveCurrentSimSession === "function") saveCurrentSimSession("paused");
     }
 
     portalState.activeTab = tab;
@@ -15629,7 +15645,7 @@ function handleYouTubePostMessage(e) {
 window.addEventListener("message", handleYouTubePostMessage);
 window.addEventListener("pagehide", () => {
     if (typeof savePortalStateImmediate === "function") savePortalStateImmediate();
-    if (typeof pauseSimForBackground === "function") pauseSimForBackground();
+    if (typeof checkpointSimBeforeUnload === "function") checkpointSimBeforeUnload();
     if (activeVideoSession) {
         flushActiveVideoProgress(true, true);
     } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
@@ -15639,7 +15655,7 @@ window.addEventListener("pagehide", () => {
 });
 window.addEventListener("beforeunload", () => {
     if (typeof savePortalStateImmediate === "function") savePortalStateImmediate();
-    if (typeof pauseSimForBackground === "function") pauseSimForBackground();
+    if (typeof checkpointSimBeforeUnload === "function") checkpointSimBeforeUnload();
     if (activeVideoSession) {
         flushActiveVideoProgress(true, true);
     } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
@@ -15648,14 +15664,17 @@ window.addEventListener("beforeunload", () => {
 });
 document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
-        if (typeof pauseSimForBackground === "function") pauseSimForBackground();
+        if (typeof handleSimEnterBackground === "function") handleSimEnterBackground("visibility");
         if (activeVideoSession) {
             flushActiveVideoProgress(true, true);
         } else if (typeof hasLocalDirtyChanges !== "undefined" && hasLocalDirtyChanges && typeof syncProfileToCloud === "function") {
             syncProfileToCloud({ keepalive: true });
         }
-    } else if (document.visibilityState === "visible" && typeof fetchCloudProfileData === "function") {
-        fetchCloudProfileData(typeof getCurrentProfile === "function" ? getCurrentProfile() : "pass", { silent: true });
+    } else if (document.visibilityState === "visible") {
+        if (typeof handleSimReturnFromBackground === "function") handleSimReturnFromBackground("visibility");
+        if (typeof fetchCloudProfileData === "function") {
+            fetchCloudProfileData(typeof getCurrentProfile === "function" ? getCurrentProfile() : "pass", { silent: true });
+        }
     }
 });
 
@@ -16703,6 +16722,10 @@ function switchActiveProfile(newProf) {
             clearInterval(APP.sim.timerInterval);
             APP.sim.active = false;
             APP.sim.paused = false;
+            APP.sim.viewingLibrary = false;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
         }
         const { progress, bookmarks } = loadLocalProfileData(newProf);
         APP.progress = progress;
@@ -16717,6 +16740,7 @@ function switchActiveProfile(newProf) {
         if (typeof updateProgressStats === 'function') updateProgressStats();
         if (typeof applyFilters === 'function') applyFilters();
         if (typeof renderSimLibrary === 'function') renderSimLibrary();
+        if (typeof updateSimTabBadge === 'function') updateSimTabBadge();
         if (APP.currentTab === 'practice' && typeof renderPracticeView === 'function') {
             renderPracticeView();
         }
@@ -16766,12 +16790,14 @@ window.addEventListener('message', (ev) => {
     const d = ev && ev.data;
     if (!d || typeof d !== 'object') return;
     if (d.type === '261-frame-hide') {
+        if (typeof handleSimEnterBackground === 'function') handleSimEnterBackground('frame');
         if (activeVideoSession) {
             flushActiveVideoProgress(true, true);
         } else if (hasLocalDirtyChanges) {
             syncProfileToCloud({ keepalive: true });
         }
     } else if (d.type === '261-frame-show') {
+        if (typeof handleSimReturnFromBackground === 'function') handleSimReturnFromBackground('frame');
         fetchCloudProfileData(getCurrentProfile(), { silent: true });
     }
 });
@@ -16856,6 +16882,10 @@ function initExamBank() {
                 active: false,
                 sessionId: null,
                 paused: false,
+                viewingLibrary: false,
+                pauseReason: null,
+                pauseAwaySeconds: 0,
+                autoPauseAway: true,
                 title: '',
                 mode: 'custom',
                 term: null,
@@ -16869,6 +16899,11 @@ function initExamBank() {
                 remainingSeconds: 0,
                 totalSeconds: 0,
                 elapsedSeconds: 0,
+                lastTickMs: 0,
+                lastSavedElapsed: 0,
+                hiddenAt: null,
+                hiddenRemainingSeconds: null,
+                hiddenElapsedSeconds: null,
                 startTime: 0,
                 questions: [],
                 currentIndex: 0,
@@ -16985,6 +17020,7 @@ function initExamBank() {
             const { progress, bookmarks } = loadLocalProfileData(prof);
             APP.progress = progress;
             APP.bookmarks = bookmarks;
+            if (typeof loadSimAutoPausePref === 'function') loadSimAutoPausePref();
             if (typeof loadLocalSimLibrary === 'function') loadLocalSimLibrary(prof);
 
             // Restore saved filter state from localStorage BEFORE applying filters
@@ -16995,6 +17031,7 @@ function initExamBank() {
             updateProgressStats();
             if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
             if (typeof renderSimLibrary === 'function') renderSimLibrary();
+            if (typeof updateSimTabBadge === 'function') updateSimTabBadge();
 
             // Asynchronously pull cloud data
             fetchCloudProfileData(prof);
@@ -17002,11 +17039,6 @@ function initExamBank() {
 
         /* Mode Tab Navigation */
         function switchBankTab(tabKey) {
-            if (tabKey !== 'simulator' && typeof APP !== 'undefined' && APP.sim && APP.sim.active) {
-                clearInterval(APP.sim.timerInterval);
-                APP.sim.paused = true;
-                if (typeof saveCurrentSimSession === 'function') saveCurrentSimSession('paused');
-            }
             document.querySelectorAll('.mode-tab-button').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.bank-view-panel').forEach(panel => {
                 panel.classList.remove('active');
@@ -17034,14 +17066,15 @@ function initExamBank() {
                     view.classList.add('active');
                     view.style.display = 'block';
                 }
-                const setup = document.getElementById('simSetupContainer');
-                const active = document.getElementById('simActiveContainer');
-                const results = document.getElementById('simResultsContainer');
-                if (setup) setup.style.display = 'block';
-                if (active) active.style.display = 'none';
-                if (results) results.style.display = 'none';
-                if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
-                if (typeof renderSimLibrary === 'function') renderSimLibrary();
+                if (typeof APP !== 'undefined' && APP.sim && APP.sim.active && !APP.sim.viewingLibrary) {
+                    showSimScreen('active');
+                    updateSimPauseUI();
+                    updateSimTimerDisplay();
+                } else {
+                    showSimScreen('setup');
+                    if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
+                    if (typeof renderSimLibrary === 'function') renderSimLibrary();
+                }
             } else if (tabKey === 'print') {
                 const btn = document.getElementById('tabPrint');
                 const view = document.getElementById('viewPrint');
@@ -18186,6 +18219,55 @@ function initExamBank() {
             const card = document.getElementById(count >= 9999 ? 'optFormatAll' : `optFormat${count}`);
             if (card) card.classList.add('selected');
             renderSimFilterUI();
+            if (typeof updateSimTabBadge === 'function') updateSimTabBadge();
+        }
+
+        const SIM_AUTO_PAUSE_AWAY_SEC = 300;
+        const SIM_AUTOPAUSE_PREF_KEY = 'math201_final_sim_autopause_away';
+
+        function loadSimAutoPausePref() {
+            if (typeof APP === 'undefined' || !APP.sim) return true;
+            let enabled = true;
+            try {
+                const raw = localStorage.getItem(SIM_AUTOPAUSE_PREF_KEY);
+                if (raw === '0' || raw === 'false') enabled = false;
+            } catch (e) {}
+            APP.sim.autoPauseAway = enabled;
+            return enabled;
+        }
+
+        function toggleSimAutoPauseAway() {
+            if (typeof APP === 'undefined' || !APP.sim) return;
+            APP.sim.autoPauseAway = !APP.sim.autoPauseAway;
+            try {
+                localStorage.setItem(SIM_AUTOPAUSE_PREF_KEY, APP.sim.autoPauseAway ? '1' : '0');
+            } catch (e) {}
+            renderSimLibrary();
+        }
+
+        function formatSimAwayDuration(sec) {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            if (mins >= 60) {
+                const hrs = Math.floor(mins / 60);
+                return `${hrs}h ${mins % 60}m`;
+            }
+            if (mins > 0) return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
+            return `${s}s`;
+        }
+
+        function updateSimTabBadge() {
+            const badgeEl = document.getElementById('simTabBadge');
+            if (!badgeEl || typeof APP === 'undefined' || !APP.sim) return;
+            badgeEl.classList.remove('sim-tab-badge-running', 'sim-tab-badge-paused');
+            if (APP.sim.active) {
+                const str = formatSimClock(APP.sim.remainingSeconds);
+                badgeEl.textContent = (APP.sim.paused ? '⏸ ' : '● ') + str;
+                badgeEl.classList.add(APP.sim.paused ? 'sim-tab-badge-paused' : 'sim-tab-badge-running');
+            } else {
+                badgeEl.textContent = APP.sim.formatCount >= 9999 ? 'ALL' : String(APP.sim.formatCount || 15);
+            }
         }
 
         function getSimLibraryKey(prof) {
@@ -18276,19 +18358,29 @@ function initExamBank() {
         function saveCurrentSimSession(statusOverride, options) {
             if (!APP.sim || !APP.sim.sessionId || !Array.isArray(APP.sim.questions) || !APP.sim.questions.length) return;
             const status = statusOverride || (APP.sim.paused ? 'paused' : (APP.sim.active ? 'running' : 'completed'));
+            const remSec = options && options.remainingSeconds !== undefined
+                ? Math.max(0, Math.floor(options.remainingSeconds))
+                : Math.max(0, Math.floor(APP.sim.remainingSeconds || 0));
+            const elapSec = options && options.elapsedSeconds !== undefined
+                ? Math.max(0, Math.floor(options.elapsedSeconds))
+                : Math.max(0, Math.floor(APP.sim.elapsedSeconds || 0));
+            const reason = options && options.pauseReason !== undefined
+                ? options.pauseReason
+                : (status === 'paused' ? (APP.sim.pauseReason || 'manual') : null);
             const entry = {
                 id: APP.sim.sessionId,
                 title: buildCurrentSimTitle(),
                 mode: APP.sim.mode || 'custom',
                 term: APP.sim.term || null,
                 status,
+                pauseReason: reason,
                 questionIds: APP.sim.questions.map(q => q.id),
                 currentIndex: APP.sim.currentIndex || 0,
                 answers: Object.assign({}, APP.sim.answers),
                 flags: Array.from(APP.sim.flags || []),
-                totalSeconds: APP.sim.totalSeconds || (APP.sim.remainingSeconds || 0),
-                remainingSeconds: Math.max(0, Math.floor(APP.sim.remainingSeconds || 0)),
-                elapsedSeconds: Math.max(0, Math.floor(APP.sim.elapsedSeconds || 0)),
+                totalSeconds: APP.sim.totalSeconds || remSec,
+                remainingSeconds: remSec,
+                elapsedSeconds: elapSec,
                 scoreCorrect: status === 'completed' && options && options.scoreCorrect !== undefined ? options.scoreCorrect : null,
                 scoreTotal: status === 'completed' && options && options.scoreTotal !== undefined ? options.scoreTotal : APP.sim.questions.length,
                 createdAt: (options && options.createdAt) || Date.now(),
@@ -18322,6 +18414,8 @@ function initExamBank() {
         function updateSimPauseUI() {
             const paused = Boolean(APP.sim.paused);
             const overlay = document.getElementById('simPausedOverlay');
+            const titleEl = document.getElementById('simPausedTitle');
+            const descEl = document.getElementById('simPausedDesc');
             const card = document.getElementById('simQuestionCard');
             const pal = document.getElementById('simPaletteContainer');
             const nav = document.querySelector('#simActiveContainer .sim-nav-actions');
@@ -18332,12 +18426,24 @@ function initExamBank() {
             if (card) card.style.display = paused ? 'none' : 'block';
             if (pal) pal.style.display = paused ? 'none' : 'grid';
             if (nav) nav.style.display = paused ? 'none' : 'flex';
-            if (badge) badge.classList.toggle('visible', paused);
+            if (badge) {
+                badge.classList.toggle('visible', paused);
+                badge.textContent = APP.sim.pauseReason === 'away' ? 'Auto-Paused' : 'Paused';
+            }
             if (btnPause) {
                 btnPause.classList.toggle('paused', paused);
                 btnPause.textContent = paused ? '▶ Resume' : '⏸ Pause';
             }
             if (paused) {
+                if (titleEl && descEl) {
+                    if (APP.sim.pauseReason === 'away') {
+                        titleEl.textContent = 'Auto-Paused While Away';
+                        descEl.textContent = `You were away for ${formatSimAwayDuration(APP.sim.pauseAwaySeconds)}, so your timer was preserved at ${formatSimClock(APP.sim.remainingSeconds)} instead of running out.`;
+                    } else {
+                        titleEl.textContent = 'Mock Exam Paused';
+                        descEl.textContent = 'Countdown timer is frozen and questions are hidden while paused. Your answers are saved locally and synced to your profile.';
+                    }
+                }
                 const progPill = document.getElementById('simPausedProgressPill');
                 const timePill = document.getElementById('simPausedTimePill');
                 const ansCount = Object.keys(APP.sim.answers || {}).length;
@@ -18345,11 +18451,17 @@ function initExamBank() {
                 if (progPill) progPill.textContent = `${ansCount} / ${total} Answered`;
                 if (timePill) timePill.textContent = `${formatSimClock(APP.sim.remainingSeconds)} Left`;
             }
+            updateSimTabBadge();
         }
 
         function launchSimSession(cfg) {
             const qs = Array.isArray(cfg && cfg.questions) ? cfg.questions : [];
             if (!qs.length) return;
+            if (APP.sim.active && APP.sim.sessionId) {
+                clearInterval(APP.sim.timerInterval);
+                APP.sim.paused = true;
+                saveCurrentSimSession('paused', { pauseReason: APP.sim.pauseReason || 'manual', skipCloud: true });
+            }
             const totalSecs = Math.max(60, Math.floor((cfg.durationMinutes || (qs.length * 5)) * 60));
             APP.sim.sessionId = 'sim_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
             APP.sim.title = cfg.title || `Mock Exam (${qs.length} Qs)`;
@@ -18361,9 +18473,17 @@ function initExamBank() {
             APP.sim.flags = new Set();
             APP.sim.active = true;
             APP.sim.paused = false;
+            APP.sim.viewingLibrary = false;
+            APP.sim.pauseReason = null;
+            APP.sim.pauseAwaySeconds = 0;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
             APP.sim.totalSeconds = totalSecs;
             APP.sim.remainingSeconds = totalSecs;
             APP.sim.elapsedSeconds = 0;
+            APP.sim.lastTickMs = Date.now();
+            APP.sim.lastSavedElapsed = 0;
             APP.sim.startTime = Date.now();
 
             showSimScreen('active');
@@ -18410,22 +18530,42 @@ function initExamBank() {
             });
         }
 
+        function pauseSimulatorExam(opts) {
+            if (!APP.sim.active) return;
+            clearInterval(APP.sim.timerInterval);
+            APP.sim.paused = true;
+            APP.sim.pauseReason = (opts && opts.reason) || 'manual';
+            APP.sim.pauseAwaySeconds = (opts && opts.awaySeconds) || 0;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
+            updateSimPauseUI();
+            updateSimTimerDisplay();
+            saveCurrentSimSession('paused', { pauseReason: APP.sim.pauseReason });
+            if (typeof renderSimLibrary === 'function') renderSimLibrary();
+        }
+
         function togglePauseSimulator() {
             if (!APP.sim.active) return;
             if (APP.sim.paused) {
                 resumeSimulatorExam();
             } else {
-                clearInterval(APP.sim.timerInterval);
-                APP.sim.paused = true;
-                updateSimPauseUI();
-                saveCurrentSimSession('paused');
+                pauseSimulatorExam({ reason: 'manual' });
             }
         }
 
         function resumeSimulatorExam() {
             if (!APP.sim.active) return;
             APP.sim.paused = false;
+            APP.sim.pauseReason = null;
+            APP.sim.pauseAwaySeconds = 0;
+            APP.sim.viewingLibrary = false;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
+            APP.sim.lastTickMs = Date.now();
             APP.sim.startTime = Date.now() - ((APP.sim.elapsedSeconds || 0) * 1000);
+            showSimScreen('active');
             updateSimPauseUI();
             renderSimActiveQuestion();
             clearInterval(APP.sim.timerInterval);
@@ -18434,25 +18574,118 @@ function initExamBank() {
             saveCurrentSimSession('running');
         }
 
-        function pauseSimForBackground() {
-            if (typeof APP === 'undefined' || !APP.sim || !APP.sim.active || APP.sim.paused) return;
-            clearInterval(APP.sim.timerInterval);
-            APP.sim.paused = true;
-            updateSimPauseUI();
-            saveCurrentSimSession('paused', { keepaliveOnly: true });
+        function syncSimWallClockNow() {
+            if (!APP.sim || !APP.sim.active || APP.sim.paused || !APP.sim.lastTickMs) return;
+            const now = Date.now();
+            const deltaSec = Math.floor((now - APP.sim.lastTickMs) / 1000);
+            if (deltaSec >= 1) {
+                APP.sim.lastTickMs += deltaSec * 1000;
+                const dec = Math.min(APP.sim.remainingSeconds, deltaSec);
+                APP.sim.remainingSeconds = Math.max(0, APP.sim.remainingSeconds - dec);
+                APP.sim.elapsedSeconds = (APP.sim.elapsedSeconds || 0) + dec;
+                updateSimTimerDisplay();
+            }
         }
 
-        function pauseAndOpenSimLibrary() {
-            if (APP.sim.active) {
+        function handleSimEnterBackground() {
+            if (typeof APP === 'undefined' || !APP.sim || !APP.sim.active || APP.sim.paused) return;
+            if (APP.sim.hiddenAt) return;
+            syncSimWallClockNow();
+            APP.sim.hiddenAt = Date.now();
+            APP.sim.hiddenRemainingSeconds = APP.sim.remainingSeconds;
+            APP.sim.hiddenElapsedSeconds = APP.sim.elapsedSeconds;
+            saveCurrentSimSession('running', { keepaliveOnly: true });
+        }
+
+        function handleSimReturnFromBackground() {
+            if (typeof APP === 'undefined' || !APP.sim || !APP.sim.active || APP.sim.paused || !APP.sim.hiddenAt) return;
+            if (document.visibilityState === 'hidden') return;
+            const now = Date.now();
+            const awaySec = Math.max(0, Math.floor((now - APP.sim.hiddenAt) / 1000));
+            const savedRem = APP.sim.hiddenRemainingSeconds !== null ? APP.sim.hiddenRemainingSeconds : APP.sim.remainingSeconds;
+            const savedElap = APP.sim.hiddenElapsedSeconds !== null ? APP.sim.hiddenElapsedSeconds : APP.sim.elapsedSeconds;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
+
+            if (APP.sim.autoPauseAway && (awaySec >= SIM_AUTO_PAUSE_AWAY_SEC || (savedRem > 0 && awaySec >= savedRem))) {
+                APP.sim.remainingSeconds = savedRem;
+                APP.sim.elapsedSeconds = savedElap;
+                pauseSimulatorExam({ reason: 'away', awaySeconds: awaySec });
+                return;
+            }
+
+            const dec = Math.min(savedRem, awaySec);
+            APP.sim.remainingSeconds = Math.max(0, savedRem - dec);
+            APP.sim.elapsedSeconds = savedElap + dec;
+            APP.sim.lastTickMs = now;
+            updateSimTimerDisplay();
+            if (APP.sim.remainingSeconds <= 0) {
                 clearInterval(APP.sim.timerInterval);
-                APP.sim.paused = true;
-                updateSimPauseUI();
-                saveCurrentSimSession('paused');
+                alert('Time is up! Submitting exam now.');
+                finishSimulatorExam();
+            }
+        }
+
+        function checkpointSimBeforeUnload() {
+            if (typeof APP === 'undefined' || !APP.sim || !APP.sim.active || APP.sim.paused) return;
+            const rem = APP.sim.hiddenAt && APP.sim.hiddenRemainingSeconds !== null
+                ? APP.sim.hiddenRemainingSeconds
+                : APP.sim.remainingSeconds;
+            const elap = APP.sim.hiddenAt && APP.sim.hiddenElapsedSeconds !== null
+                ? APP.sim.hiddenElapsedSeconds
+                : APP.sim.elapsedSeconds;
+            saveCurrentSimSession('paused', {
+                pauseReason: 'closed',
+                remainingSeconds: rem,
+                elapsedSeconds: elap,
+                keepaliveOnly: true
+            });
+        }
+
+        function openSimLibrary() {
+            if (APP.sim.active) {
+                APP.sim.viewingLibrary = true;
+                syncSimWallClockNow();
+                saveCurrentSimSession(APP.sim.paused ? 'paused' : 'running', { skipCloud: true });
             }
             showSimScreen('setup');
             if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
             renderSimLibrary();
+            updateSimTimerDisplay();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToActiveSim() {
+            if (!APP.sim.active) return;
+            APP.sim.viewingLibrary = false;
+            showSimScreen('active');
+            updateSimPauseUI();
+            updateSimTimerDisplay();
+            if (!APP.sim.paused) {
+                clearInterval(APP.sim.timerInterval);
+                APP.sim.lastTickMs = Date.now();
+                APP.sim.timerInterval = setInterval(updateSimTimer, 1000);
+            }
+            renderSimPalette();
+            renderSimActiveQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function pauseSimSessionFromLibrary(sessionId) {
+            const session = APP.sim.library.find(s => s && s.id === sessionId && !s.deleted);
+            if (!session) return;
+            if (APP.sim.active && APP.sim.sessionId === sessionId) {
+                pauseSimulatorExam({ reason: 'manual' });
+            } else {
+                session.status = 'paused';
+                session.pauseReason = 'manual';
+                session.updatedAt = Date.now();
+                saveSimLibraryLocal();
+                if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
+                renderSimLibrary();
+                updateSimTabBadge();
+            }
         }
 
         function resolveSimSessionQuestions(session) {
@@ -18475,15 +18708,27 @@ function initExamBank() {
             APP.sim.totalSeconds = session.totalSeconds || (qs.length * 300);
             APP.sim.remainingSeconds = session.remainingSeconds !== undefined ? session.remainingSeconds : APP.sim.totalSeconds;
             APP.sim.elapsedSeconds = Number(session.elapsedSeconds) || 0;
+            APP.sim.lastSavedElapsed = APP.sim.elapsedSeconds;
             APP.sim.startTime = Date.now() - (APP.sim.elapsedSeconds * 1000);
             return true;
         }
 
         function continueSimSession(sessionId) {
+            if (APP.sim.active && APP.sim.sessionId === sessionId && !APP.sim.paused) {
+                returnToActiveSim();
+                return;
+            }
             const session = APP.sim.library.find(s => s && s.id === sessionId && !s.deleted);
             if (!session || !hydrateSimStateFromSession(session)) return;
             APP.sim.active = true;
             APP.sim.paused = false;
+            APP.sim.viewingLibrary = false;
+            APP.sim.pauseReason = null;
+            APP.sim.pauseAwaySeconds = 0;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
+            APP.sim.lastTickMs = Date.now();
             showSimScreen('active');
             updateSimPauseUI();
             renderSimPalette();
@@ -18525,12 +18770,15 @@ function initExamBank() {
                 clearInterval(APP.sim.timerInterval);
                 APP.sim.active = false;
                 APP.sim.paused = false;
+                APP.sim.viewingLibrary = false;
+                APP.sim.hiddenAt = null;
                 APP.sim.sessionId = null;
             }
             APP.sim.library[idx] = { id: sessionId, deleted: true, updatedAt: Date.now() };
             saveSimLibraryLocal();
             if (typeof scheduleCloudSync === 'function') scheduleCloudSync();
             renderSimLibrary();
+            updateSimTabBadge();
         }
 
         function switchSimLibraryTab(tabKey) {
@@ -18547,7 +18795,13 @@ function initExamBank() {
             const bodyEl = document.getElementById('simLibraryBody');
             const tabRuns = document.getElementById('simLibTabRuns');
             const tabOfficial = document.getElementById('simLibTabOfficial');
+            const autoBtn = document.getElementById('simAutoPauseBtn');
             if (!APP || !APP.sim) return;
+
+            if (autoBtn) {
+                autoBtn.classList.toggle('active', Boolean(APP.sim.autoPauseAway));
+                autoBtn.textContent = `Auto-pause away (5m): ${APP.sim.autoPauseAway ? 'ON' : 'OFF'}`;
+            }
 
             const activeRuns = (APP.sim.library || [])
                 .filter(s => s && !s.deleted && (s.status === 'running' || s.status === 'paused'))
@@ -18558,18 +18812,26 @@ function initExamBank() {
                     const top = activeRuns[0];
                     const totalQ = (top.questionIds && top.questionIds.length) || 0;
                     const ansCount = Object.keys(top.answers || {}).length;
-                    const statusLabel = (APP.sim.active && !APP.sim.paused && APP.sim.sessionId === top.id) ? '▶ In Progress' : '⏸ Paused';
+                    const isLiveRunning = Boolean(APP.sim.active && !APP.sim.paused && APP.sim.sessionId === top.id);
+                    const clockVal = isLiveRunning ? APP.sim.remainingSeconds : top.remainingSeconds;
+                    const safeId = escapeSimHtml(top.id);
+                    const statusLabel = isLiveRunning
+                        ? '● Running Live'
+                        : (top.pauseReason === 'away' ? '⏸ Auto-Paused (Away)' : (top.pauseReason === 'closed' ? '⏸ Saved on Exit' : '⏸ Paused'));
                     bannerEl.style.display = 'flex';
-                    bannerEl.className = 'sim-resume-banner';
+                    bannerEl.className = 'sim-resume-banner' + (isLiveRunning ? ' is-running' : '');
                     bannerEl.innerHTML = `
                         <div class="sim-resume-info">
-                            <span class="sim-resume-eyebrow">${statusLabel} • Active Mock Exam</span>
+                            <span class="sim-resume-eyebrow">${statusLabel} • Mock Exam</span>
                             <div class="sim-resume-title">${escapeSimHtml(top.title || 'Mock Exam')}</div>
-                            <div class="sim-resume-meta">${ansCount}/${totalQ} answered • ${formatSimClock(top.remainingSeconds)} left • Saved ${formatSimRelativeTime(top.updatedAt)}</div>
+                            <div class="sim-resume-meta">${ansCount}/${totalQ} answered • <span ${isLiveRunning ? `data-sim-live-clock="${safeId}"` : ''}>${formatSimClock(clockVal)}</span> left • ${isLiveRunning ? 'Timer ticking live' : `Saved ${formatSimRelativeTime(top.updatedAt)}`}</div>
                         </div>
                         <div class="sim-resume-actions">
-                            <button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${escapeSimHtml(top.id)}')">Continue Exam</button>
-                            <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${escapeSimHtml(top.id)}')">Discard</button>
+                            ${isLiveRunning
+                                ? `<button type="button" class="sim-lib-btn-primary" onclick="returnToActiveSim()">Return to Exam</button>
+                                   <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">⏸ Pause</button>`
+                                : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${safeId}')">▶ Continue Exam</button>`}
+                            <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${safeId}')">Discard</button>
                         </div>
                     `;
                 } else {
@@ -18588,7 +18850,8 @@ function initExamBank() {
                     if (!qs.length) return '';
                     const sections = new Set(qs.map(q => q.section).filter(Boolean));
                     const solved = qs.filter(q => APP.progress && APP.progress[q.id]).length;
-                    const pausedRun = activeRuns.find(r => r.mode === 'official' && r.term === term);
+                    const activeRun = activeRuns.find(r => r.mode === 'official' && r.term === term);
+                    const isLiveOfficial = Boolean(activeRun && APP.sim.active && !APP.sim.paused && APP.sim.sessionId === activeRun.id);
                     const estMins = Math.max(10, qs.length * 5);
                     return `
                         <div class="sim-lib-item">
@@ -18603,8 +18866,8 @@ function initExamBank() {
                                 </div>
                             </div>
                             <div class="sim-lib-actions">
-                                ${pausedRun ? `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${escapeSimHtml(pausedRun.id)}')">Continue</button>` : ''}
-                                <button type="button" class="${pausedRun ? 'sim-lib-btn-secondary' : 'sim-lib-btn-primary'}" onclick="startOfficialExamFromLibrary('${escapeSimHtml(term)}')">${pausedRun ? 'Start Fresh' : 'Start Exam'}</button>
+                                ${activeRun ? `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${escapeSimHtml(activeRun.id)}')">${isLiveOfficial ? 'Return' : 'Continue'}</button>` : ''}
+                                <button type="button" class="${activeRun ? 'sim-lib-btn-secondary' : 'sim-lib-btn-primary'}" onclick="startOfficialExamFromLibrary('${escapeSimHtml(term)}')">${activeRun ? 'Start Fresh' : 'Start Exam'}</button>
                             </div>
                         </div>
                     `;
@@ -18626,12 +18889,17 @@ function initExamBank() {
                 const totalQ = (run.questionIds && run.questionIds.length) || run.scoreTotal || 0;
                 const ansCount = Object.keys(run.answers || {}).length;
                 const isDone = run.status === 'completed';
+                const isLive = Boolean(!isDone && APP.sim.active && !APP.sim.paused && APP.sim.sessionId === run.id);
+                const safeId = escapeSimHtml(run.id);
+                const clockVal = isLive ? APP.sim.remainingSeconds : run.remainingSeconds;
                 const pct = isDone && totalQ ? Math.round(((run.scoreCorrect || 0) / totalQ) * 100) : null;
-                const badgeText = isDone ? `${run.scoreCorrect || 0}/${totalQ} (${pct}%)` : (run.status === 'running' && APP.sim.active && !APP.sim.paused && APP.sim.sessionId === run.id ? 'Running' : 'Paused');
-                const badgeCls = isDone ? 'completed' : 'paused';
+                const badgeText = isDone
+                    ? `${run.scoreCorrect || 0}/${totalQ} (${pct}%)`
+                    : (isLive ? '● Running' : (run.pauseReason === 'away' ? 'Auto-Paused' : 'Paused'));
+                const badgeCls = isDone ? 'completed' : (isLive ? 'running' : 'paused');
                 const metaLine = isDone
                     ? `Completed in ${formatSimClock(run.elapsedSeconds)} • ${formatSimRelativeTime(run.completedAt || run.updatedAt)}`
-                    : `${ansCount}/${totalQ} answered • ${formatSimClock(run.remainingSeconds)} left • ${formatSimRelativeTime(run.updatedAt)}`;
+                    : `${ansCount}/${totalQ} answered • <span ${isLive ? `data-sim-live-clock="${safeId}"` : ''}>${formatSimClock(clockVal)}</span> left • ${isLive ? 'Live' : formatSimRelativeTime(run.updatedAt)}`;
                 return `
                     <div class="sim-lib-item">
                         <div>
@@ -18643,10 +18911,13 @@ function initExamBank() {
                         </div>
                         <div class="sim-lib-actions">
                             ${isDone
-                                ? `<button type="button" class="sim-lib-btn-primary" onclick="reviewSimSession('${escapeSimHtml(run.id)}')">View Review</button>
-                                   <button type="button" class="sim-lib-btn-secondary" onclick="retakeSimSession('${escapeSimHtml(run.id)}')">Retake</button>`
-                                : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${escapeSimHtml(run.id)}')">Continue</button>`}
-                            <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${escapeSimHtml(run.id)}')">Delete</button>
+                                ? `<button type="button" class="sim-lib-btn-primary" onclick="reviewSimSession('${safeId}')">View Review</button>
+                                   <button type="button" class="sim-lib-btn-secondary" onclick="retakeSimSession('${safeId}')">Retake</button>`
+                                : (isLive
+                                    ? `<button type="button" class="sim-lib-btn-primary" onclick="returnToActiveSim()">Return</button>
+                                       <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">⏸ Pause</button>`
+                                    : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${safeId}')">Continue</button>`)}
+                            <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${safeId}')">Delete</button>
                         </div>
                     </div>
                 `;
@@ -18654,31 +18925,41 @@ function initExamBank() {
         }
 
         function updateSimTimer() {
-            if (!APP.sim.active || APP.sim.paused) return;
+            if (!APP.sim.active || APP.sim.paused || APP.sim.hiddenAt) return;
+            const now = Date.now();
+            const deltaSec = Math.floor((now - (APP.sim.lastTickMs || now)) / 1000);
+            if (deltaSec < 1) return;
+            APP.sim.lastTickMs += deltaSec * 1000;
+            const dec = Math.min(APP.sim.remainingSeconds, deltaSec);
+            APP.sim.remainingSeconds = Math.max(0, APP.sim.remainingSeconds - dec);
+            APP.sim.elapsedSeconds = (APP.sim.elapsedSeconds || 0) + dec;
+            updateSimTimerDisplay();
             if (APP.sim.remainingSeconds <= 0) {
                 clearInterval(APP.sim.timerInterval);
                 alert('Time is up! Submitting exam now.');
                 finishSimulatorExam();
                 return;
             }
-            APP.sim.remainingSeconds--;
-            APP.sim.elapsedSeconds = (APP.sim.elapsedSeconds || 0) + 1;
-            updateSimTimerDisplay();
-            if (APP.sim.elapsedSeconds % 15 === 0) {
+            if ((APP.sim.elapsedSeconds - (APP.sim.lastSavedElapsed || 0)) >= 15) {
+                APP.sim.lastSavedElapsed = APP.sim.elapsedSeconds;
                 saveCurrentSimSession('running');
             }
         }
 
         function updateSimTimerDisplay() {
-            const mins = Math.floor(APP.sim.remainingSeconds / 60);
-            const secs = APP.sim.remainingSeconds % 60;
-            const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const str = formatSimClock(APP.sim.remainingSeconds);
             const timeEl = document.getElementById('simTimeRemaining');
             const pillEl = document.getElementById('simTimerDisplay');
             if (timeEl) timeEl.textContent = str;
             if (pillEl) {
-                pillEl.classList.toggle('urgent', APP.sim.remainingSeconds < 600); // 10 mins
+                pillEl.classList.toggle('urgent', APP.sim.remainingSeconds < 600);
             }
+            if (APP.sim.sessionId && APP.sim.active && !APP.sim.paused) {
+                document.querySelectorAll(`[data-sim-live-clock="${APP.sim.sessionId}"]`).forEach(el => {
+                    el.textContent = str;
+                });
+            }
+            updateSimTabBadge();
         }
 
         function renderSimPalette() {
@@ -18885,6 +19166,12 @@ function initExamBank() {
             clearInterval(APP.sim.timerInterval);
             APP.sim.active = false;
             APP.sim.paused = false;
+            APP.sim.viewingLibrary = false;
+            APP.sim.hiddenAt = null;
+            APP.sim.hiddenRemainingSeconds = null;
+            APP.sim.hiddenElapsedSeconds = null;
+            APP.sim.pauseReason = null;
+            updateSimTabBadge();
 
             const timeSpentSeconds = APP.sim.elapsedSeconds > 0
                 ? APP.sim.elapsedSeconds
