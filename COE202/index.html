@@ -3325,14 +3325,14 @@ div.choice-btn {
 }
 .sim-options-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
 }
 .sim-option-card {
     background: var(--bg-subtle);
     border: 2px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 16px;
+    padding: 12px 10px;
     cursor: pointer;
     transition: all 0.15s ease;
     text-align: center;
@@ -3345,14 +3345,20 @@ div.choice-btn {
     background: var(--bg-card);
 }
 .sim-option-num {
-    font-size: 26px;
+    font-size: 20px;
     font-weight: 800;
     color: var(--text-primary);
     font-family: ui-monospace, SFMono-Regular, monospace;
 }
 .sim-option-time {
     font-size: 12px;
+    font-weight: 600;
     color: var(--text-muted);
+}
+.sim-option-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
 }
 .btn-start-exam {
     background: var(--accent-primary);
@@ -3367,6 +3373,96 @@ div.choice-btn {
 }
 .btn-start-exam:hover {
     opacity: 0.9;
+}
+.btn-start-exam:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.sim-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sim-filter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.sim-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.sim-preset-btn {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+.sim-preset-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+.sim-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.sim-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+.sim-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+.sim-chip.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--accent-fg);
+}
+.sim-chip-cnt {
+    font-size: 11px;
+    opacity: 0.78;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+.sim-pool-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-primary);
+}
+.sim-pool-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 .sim-active-bar {
     position: sticky;
@@ -18602,52 +18698,77 @@ end</code></div></div>
                         <p class="sim-hero-desc">Simulate authentic exam conditions with real countdown timer, palette navigation, and instant diagnostic performance analytics.</p>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="sim-filter-group">
                         <span class="filter-label">1. Select Exam Format:</span>
                         <div class="sim-options-grid">
-                            <div class="sim-option-card selected" id="optFormat15" onclick="selectSimFormat(15, 75)">
-                                <div class="sim-option-num">15 Questions</div>
-                                <div class="sim-option-time">75 Minutes</div>
-                                <div class="sim-option-sub">KFUPM Standard Format (5 mins/Q)</div>
-                            </div>
-                            <div class="sim-option-card" id="optFormat20" onclick="selectSimFormat(20, 100)">
-                                <div class="sim-option-num">20 Questions</div>
-                                <div class="sim-option-time">100 Minutes</div>
-                                <div class="sim-option-sub">KFUPM Full Format (Terms 232-221)</div>
+                            <div class="sim-option-card" id="optFormat5" onclick="selectSimFormat(5, 25)">
+                                <div class="sim-option-num">5 Qs</div>
+                                <div class="sim-option-time">25 Minutes</div>
+                                <div class="sim-option-sub">Fast Sprint</div>
                             </div>
                             <div class="sim-option-card" id="optFormat10" onclick="selectSimFormat(10, 50)">
-                                <div class="sim-option-num">10 Questions</div>
+                                <div class="sim-option-num">10 Qs</div>
                                 <div class="sim-option-time">50 Minutes</div>
                                 <div class="sim-option-sub">Quick Practice Drill</div>
+                            </div>
+                            <div class="sim-option-card selected" id="optFormat15" onclick="selectSimFormat(15, 75)">
+                                <div class="sim-option-num">15 Qs</div>
+                                <div class="sim-option-time">75 Minutes</div>
+                                <div class="sim-option-sub">KFUPM Standard (5m/Q)</div>
+                            </div>
+                            <div class="sim-option-card" id="optFormat20" onclick="selectSimFormat(20, 100)">
+                                <div class="sim-option-num">20 Qs</div>
+                                <div class="sim-option-time">100 Minutes</div>
+                                <div class="sim-option-sub">Full Exam Drill</div>
+                            </div>
+                            <div class="sim-option-card" id="optFormatAll" onclick="selectSimFormat(9999, 0)">
+                                <div class="sim-option-num">All Match</div>
+                                <div class="sim-option-time">Auto Time (5m/Q)</div>
+                                <div class="sim-option-sub">Entire Filtered Pool</div>
                             </div>
                         </div>
                     </div>
 
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <span class="filter-label">2. Select Question Source:</span>
-                        <select class="select-input" id="simSourceSelect" style="padding: 10px 14px;">
-                            <option value="RANDOM">Balanced Random Mix across All 15 Exams (Covers all 13 Topics)</option>
-                                <option value="T261">Term 261 Exam 2 (0 Questions)</option>
-                                <option value="T242">Term 242 Final (0 Questions)</option>
-                                <option value="T241">Term 241 Final (0 Questions)</option>
-                                <option value="T232">Term 232 Final (0 Questions)</option>
-                                <option value="T231">Term 231 Final (0 Questions)</option>
-                                <option value="T221">Term 221 Exam (0 Questions)</option>
-                                <option value="T213">Term 213 Exam (0 Questions)</option>
-                                <option value="T201">Term 201 Exam (0 Questions)</option>
-                                <option value="T162">Term 162 Exam (0 Questions)</option>
-                                <option value="T161">Term 161 Exam (0 Questions)</option>
-                                <option value="T151">Term 151 Exam (0 Questions)</option>
-                                <option value="T142">Term 142 Exam (0 Questions)</option>
-                                <option value="T141">Term 141 Exam (0 Questions)</option>
-                                <option value="Verilog_L2">Verilog Lecture 2 Old Exams (0 Questions)</option>
-                                <option value="Practice">Chapter Practice Problems (0 Questions)</option>
-<option value="BOOKMARKED">Bookmarked Questions Only</option>
-                        </select>
-                        
+                    <div class="sim-filter-group">
+                        <span class="filter-label">2. Question Status:</span>
+                        <div class="sim-chip-grid" id="simStatusRow"></div>
                     </div>
 
-                    <button class="btn-start-exam" onclick="startSimulatorExam()">Start Mock Exam Now</button>
+                    <div class="sim-filter-group">
+                        <div class="sim-filter-head">
+                            <span class="filter-label">3. Topics &amp; Chapters:</span>
+                            <div class="sim-preset-bar">
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('ALL')">All</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('Final')">Final (Ch10–13)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('M2')">Major 2 (Ch6–9)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('M1')">Major 1 (Ch1–5)</button>
+                            </div>
+                        </div>
+                        <div class="sim-chip-grid" id="simSectionsRow"></div>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <div class="sim-filter-head">
+                            <span class="filter-label">4. Exams / Terms:</span>
+                            <div class="sim-preset-bar">
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('ALL')">All</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('recent')">Recent Finals (T242–T231)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('legacy')">Legacy Finals (T221–T141)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('practice')">Practice Only</button>
+                            </div>
+                        </div>
+                        <div class="sim-chip-grid" id="simTermsRow"></div>
+                    </div>
+
+                    <div class="sim-pool-bar">
+                        <span id="simPoolSummary">Matched 0 questions</span>
+                        <div class="sim-pool-controls">
+                            <button type="button" class="sim-chip active" id="simShuffleBtn" onclick="toggleSimShuffle()">Shuffle: ON</button>
+                            <button type="button" class="sim-preset-btn" onclick="resetSimFilters()">Reset Filters</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-start-exam" id="btnStartSimExam" onclick="startSimulatorExam()">Start Mock Exam Now</button>
                 </div>
             </div>
 
@@ -21537,6 +21658,10 @@ function initExamBank() {
                 active: false,
                 formatCount: 15,
                 durationMinutes: 75,
+                status: 'ALL',
+                selectedSections: null,
+                selectedTerms: null,
+                shuffle: true,
                 timerInterval: null,
                 remainingSeconds: 0,
                 startTime: 0,
@@ -21669,6 +21794,7 @@ function initExamBank() {
             // Apply initial filtering
             applyFilters();
             updateProgressStats();
+            if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
 
             // Asynchronously pull cloud data
             fetchCloudProfileData(prof);
@@ -21709,6 +21835,7 @@ function initExamBank() {
                 if (setup) setup.style.display = 'block';
                 if (active) active.style.display = 'none';
                 if (results) results.style.display = 'none';
+                if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
             } else if (tabKey === 'print') {
                 const btn = document.getElementById('tabPrint');
                 const view = document.getElementById('viewPrint');
@@ -22876,39 +23003,180 @@ function initExamBank() {
         /* ========================================================
            MOCK EXAM SIMULATOR LOGIC
            ======================================================== */
+        function ensureSimFiltersInit() {
+            if (!APP.sim.selectedSections) {
+                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            }
+            if (!APP.sim.selectedTerms) {
+                APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
+            }
+            if (!APP.sim.status) APP.sim.status = 'ALL';
+            if (typeof APP.sim.shuffle !== 'boolean') APP.sim.shuffle = true;
+        }
+
+        function matchesSimStatus(q, st) {
+            const p = APP.progress[q.id];
+            if (st === 'UNANSWERED') return !p;
+            if (st === 'NEEDS_WORK') return !p || !p.correct;
+            if (st === 'INCORRECT') return Boolean(p && !p.correct);
+            if (st === 'BOOKMARKED') return APP.bookmarks.has(q.id);
+            return true;
+        }
+
+        function getSimMatchingPool() {
+            ensureSimFiltersInit();
+            return APP.questions.filter(q =>
+                APP.sim.selectedSections.has(q.section) &&
+                APP.sim.selectedTerms.has(q.term) &&
+                matchesSimStatus(q, APP.sim.status)
+            );
+        }
+
+        function renderSimFilterUI() {
+            ensureSimFiltersInit();
+            const statusRow = document.getElementById('simStatusRow');
+            const secRow = document.getElementById('simSectionsRow');
+            const termRow = document.getElementById('simTermsRow');
+            if (!statusRow || !secRow || !termRow) return;
+
+            const baseByAxis = APP.questions.filter(q => APP.sim.selectedSections.has(q.section) && APP.sim.selectedTerms.has(q.term));
+            const statusOpts = [
+                ['ALL', 'All Questions'],
+                ['UNANSWERED', 'Unanswered'],
+                ['NEEDS_WORK', 'Unanswered + Mistakes'],
+                ['INCORRECT', 'Mistakes Only'],
+                ['BOOKMARKED', 'Bookmarked']
+            ];
+            statusRow.innerHTML = statusOpts.map(([k, lbl]) => {
+                const cnt = baseByAxis.filter(q => matchesSimStatus(q, k)).length;
+                return `<button type="button" class="sim-chip ${APP.sim.status === k ? 'active' : ''}" data-sim-status="${k}" onclick="setSimStatusFilter('${k}')"><span>${lbl}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
+            }).join('');
+
+            const termAndStatusPool = APP.questions.filter(q => APP.sim.selectedTerms.has(q.term) && matchesSimStatus(q, APP.sim.status));
+            secRow.innerHTML = ALL_EXAM_SECTIONS.map(s => {
+                const cnt = termAndStatusPool.filter(q => q.section === s.sec).length;
+                const on = APP.sim.selectedSections.has(s.sec);
+                return `<button type="button" class="sim-chip ${on ? 'active' : ''}" data-sim-sec="${s.sec}" onclick="toggleSimSection('${s.sec}')"><span>${s.sec}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
+            }).join('');
+
+            const secAndStatusPool = APP.questions.filter(q => APP.sim.selectedSections.has(q.section) && matchesSimStatus(q, APP.sim.status));
+            termRow.innerHTML = ALL_EXAM_TERMS.map(t => {
+                const cnt = secAndStatusPool.filter(q => q.term === t).length;
+                const on = APP.sim.selectedTerms.has(t);
+                return `<button type="button" class="sim-chip ${on ? 'active' : ''}" data-sim-term="${t}" onclick="toggleSimTerm('${t}')"><span>${t}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
+            }).join('');
+
+            const shuffleBtn = document.getElementById('simShuffleBtn');
+            if (shuffleBtn) {
+                shuffleBtn.classList.toggle('active', APP.sim.shuffle !== false);
+                shuffleBtn.textContent = APP.sim.shuffle !== false ? 'Shuffle: ON' : 'Shuffle: OFF';
+            }
+
+            const pool = getSimMatchingPool();
+            const count = APP.sim.formatCount >= 9999 ? pool.length : Math.min(APP.sim.formatCount, pool.length);
+            const dur = APP.sim.durationMinutes > 0 ? APP.sim.durationMinutes : Math.max(5, count * 5);
+            const sumEl = document.getElementById('simPoolSummary');
+            const startBtn = document.getElementById('btnStartSimExam');
+            if (sumEl) {
+                sumEl.innerHTML = pool.length > 0
+                    ? `Matched <strong>${pool.length}</strong> question${pool.length === 1 ? '' : 's'} &rarr; Launches <strong>${count} Q${count === 1 ? '' : 's'}</strong> (${dur} min)`
+                    : 'Matched <strong>0</strong> questions &mdash; widen or reset filters';
+            }
+            if (startBtn) {
+                startBtn.disabled = (pool.length === 0);
+            }
+        }
+
+        function setSimStatusFilter(st) {
+            APP.sim.status = st;
+            renderSimFilterUI();
+        }
+
+        function toggleSimSection(sec) {
+            ensureSimFiltersInit();
+            if (APP.sim.selectedSections.size === ALL_EXAM_SECTIONS.length) {
+                APP.sim.selectedSections = new Set([sec]);
+            } else if (APP.sim.selectedSections.has(sec)) {
+                APP.sim.selectedSections.delete(sec);
+                if (APP.sim.selectedSections.size === 0) {
+                    APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+                }
+            } else {
+                APP.sim.selectedSections.add(sec);
+            }
+            renderSimFilterUI();
+        }
+
+        function setSimSectionPreset(chKey) {
+            if (chKey === 'ALL') {
+                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            } else {
+                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.filter(s => s.ch === chKey).map(s => s.sec));
+            }
+            renderSimFilterUI();
+        }
+
+        function toggleSimTerm(term) {
+            ensureSimFiltersInit();
+            if (APP.sim.selectedTerms.size === ALL_EXAM_TERMS.length) {
+                APP.sim.selectedTerms = new Set([term]);
+            } else if (APP.sim.selectedTerms.has(term)) {
+                APP.sim.selectedTerms.delete(term);
+                if (APP.sim.selectedTerms.size === 0) {
+                    APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
+                }
+            } else {
+                APP.sim.selectedTerms.add(term);
+            }
+            renderSimFilterUI();
+        }
+
+        function setSimTermPreset(presetKey) {
+            if (presetKey === 'ALL') APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
+            else if (presetKey === 'recent') APP.sim.selectedTerms = new Set(['T261', 'T242', 'T241', 'T232', 'T231']);
+            else if (presetKey === 'legacy') APP.sim.selectedTerms = new Set(['T221', 'T213', 'T201', 'T162', 'T161', 'T151', 'T142', 'T141', 'Verilog_L2']);
+            else if (presetKey === 'practice') APP.sim.selectedTerms = new Set(['Practice']);
+            renderSimFilterUI();
+        }
+
+        function toggleSimShuffle() {
+            APP.sim.shuffle = !APP.sim.shuffle;
+            renderSimFilterUI();
+        }
+
+        function resetSimFilters() {
+            APP.sim.status = 'ALL';
+            APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
+            APP.sim.shuffle = true;
+            renderSimFilterUI();
+        }
+
         function selectSimFormat(count, minutes) {
             APP.sim.formatCount = count;
             APP.sim.durationMinutes = minutes;
             document.querySelectorAll('.sim-option-card').forEach(c => c.classList.remove('selected'));
-            const card = document.getElementById(`optFormat${count}`);
+            const card = document.getElementById(count >= 9999 ? 'optFormatAll' : `optFormat${count}`);
             if (card) card.classList.add('selected');
+            renderSimFilterUI();
         }
 
         function startSimulatorExam() {
-            const src = document.getElementById('simSourceSelect').value;
-            let pool = [];
-
-            if (src === 'RANDOM') {
-                pool = shuffleArray([...APP.questions]);
-            } else if (src === 'BOOKMARKED') {
-                pool = APP.questions.filter(q => APP.bookmarks.has(q.id));
-                if (pool.length === 0) {
-                    alert('You have 0 bookmarked questions. Please bookmark questions in Practice Mode first or select another source.');
-                    return;
-                }
-                pool = shuffleArray(pool);
-            } else {
-                // Specific Term
-                pool = APP.questions.filter(q => q.term === src);
+            let pool = getSimMatchingPool();
+            if (pool.length === 0) {
+                alert('No questions match your current simulator filters. Reset or widen your filters.');
+                return;
             }
+            pool = (APP.sim.shuffle !== false) ? shuffleArray([...pool]) : [...pool];
 
-            const count = Math.min(APP.sim.formatCount, pool.length);
+            const count = APP.sim.formatCount >= 9999 ? pool.length : Math.min(APP.sim.formatCount, pool.length);
+            const durMins = APP.sim.durationMinutes > 0 ? APP.sim.durationMinutes : Math.max(5, count * 5);
             APP.sim.questions = pool.slice(0, count);
             APP.sim.currentIndex = 0;
             APP.sim.answers = {};
             APP.sim.flags = new Set();
             APP.sim.active = true;
-            APP.sim.remainingSeconds = APP.sim.durationMinutes * 60;
+            APP.sim.remainingSeconds = durMins * 60;
             APP.sim.startTime = Date.now();
 
             // Toggle screens
@@ -23162,6 +23430,7 @@ function initExamBank() {
 
             // Render full detailed review cards
             renderSimReviewCards();
+            if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -23258,6 +23527,7 @@ function initExamBank() {
             document.getElementById('simResultsContainer').style.display = 'none';
             document.getElementById('simActiveContainer').style.display = 'none';
             document.getElementById('simSetupContainer').style.display = 'block';
+            if (typeof renderSimFilterUI === 'function') renderSimFilterUI();
         }
 
         /* ========================================================
