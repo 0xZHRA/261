@@ -68,9 +68,10 @@ class TestTier4StudentWorkflows(BaseE2ETestCase):
         w5 = page.locator("#page-v5 [data-widget='kmap-solver']")
         w5.locator("button, [data-cell]").first.click()
 
-        # 2. Teleport to Exam Bank
+        # 2. Visit v11 (Final Exam topic) and teleport to Exam Bank
+        select_topic_via_modal(page, "v11")
         page.locator(
-            "#page-v5 .teleport-chip-practice, #page-v5 .lesson-nav-btn-practice"
+            "#page-v11 .teleport-chip-practice, #page-v11 .lesson-nav-btn-practice"
         ).first.click()
         page.wait_for_function(
             "() => getComputedStyle(document.getElementById('exambankView')).display !== 'none'",
@@ -81,19 +82,20 @@ class TestTier4StudentWorkflows(BaseE2ETestCase):
             timeout=5000,
         )
 
-        # 3. Answer question and reveal solution
+        # 3. Answer question and toggle solution cleanly
         card = page.locator("#questionsContainer .q-card").first
         card.locator(".choice-btn").first.click()
-        card.locator(".accordion-header").click()
+        card.locator(".btn-toggle-ans").click()
+        card.locator(".btn-toggle-ans").click()
         page.wait_for_function(
-            "() => document.querySelector('#questionsContainer .q-card .accordion-box')?.classList.contains('open')",
+            "() => Boolean(document.querySelector('#questionsContainer .q-card .m2-mcq-key-box, #questionsContainer .q-card .m2-answer-box.revealed'))",
             timeout=3000,
         )
 
-        # 4. Return to Notes and confirm v5 is still active
+        # 4. Return to Notes and confirm v11 is still active
         switch_tab_via_button(page, "notes")
         v5_vis = page.eval_on_selector(
-            "#page-v5", "el => getComputedStyle(el).display !== 'none'"
+            "#page-v11", "el => getComputedStyle(el).display !== 'none'"
         )
         self.assertTrue(v5_vis, "Returning from Exam Bank should restore v5")
         self.assertEqual(telemetry.summary_errors(), [])

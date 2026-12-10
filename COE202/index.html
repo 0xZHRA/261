@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
-<script src="course_bank.js?v=coe202_t261_v3"></script>
+<script src="course_bank.js?v=coe202_finals_m2_v4"></script>
 <script src="js/interactive_widgets.js" defer></script>
 <script src="js/studio.js?v=2" defer></script>
 <style>
@@ -2237,26 +2237,37 @@ html.auth-passed .auth-gate-screen {
     background: var(--bg-card);
     border-color: var(--border-strong);
 }
-.fx-card .status-pills {
+.fx-card .status-pills,
+.fx-card .type-pills {
     display: flex;
     flex: 0 1 auto;
     gap: 2px;
     padding: 3px;
+    background: var(--bg-subtle);
     border-color: transparent;
     border-radius: 9px;
     overflow-x: auto;
     scrollbar-width: none;
 }
-.fx-card .status-pills::-webkit-scrollbar {
+.fx-card .status-pills::-webkit-scrollbar,
+.fx-card .type-pills::-webkit-scrollbar {
     display: none;
 }
-.fx-card .status-pill-btn {
+.fx-card .status-pill-btn,
+.fx-card .type-pill-btn {
     padding: 6px 11px;
     border-radius: 7px;
     font-size: 12px;
     white-space: nowrap;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
 }
-.fx-card .status-pill-btn.active {
+.fx-card .status-pill-btn.active,
+.fx-card .type-pill-btn.active {
     background: var(--bg-card);
     color: var(--text-primary);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border-subtle);
@@ -2836,6 +2847,9 @@ html.auth-passed .auth-gate-screen {
 }
 
 .paper-sheet {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: hidden;
     --paper-indent: 2.1em;
     inline-size: 100%;
     margin-inline: auto;
@@ -2887,6 +2901,9 @@ html.auth-passed .auth-gate-screen {
     position: relative;
     padding-block: 20px 14px;
     background: transparent;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: hidden;
 }
 .paper-sheet .q-card + .q-card {
     border-block-start: 1px dotted var(--paper-rule-faint);
@@ -3993,6 +4010,330 @@ div.choice-btn {
 
 
 .q-figure { display: block; max-width: 100%; max-height: 320px; margin: 12px auto; border-radius: 8px; border: 1px solid var(--border-subtle); background: #fff; padding: 6px; }
+
+/* ========================================================
+   M2 FINAL EXAM FORMAT (Cards, Answer Boxes, Toggles & Print)
+   ======================================================== */
+.m2-q-group-header {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 17px;
+    margin: 6px 0 8px;
+    color: var(--paper-ink);
+}
+.m2-q-group-main {
+    font-weight: 700;
+    text-decoration: underline;
+}
+.m2-q-group-sub {
+    font-style: italic;
+    font-weight: 400;
+}
+.badge-qtype {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.q-stem pre.m2-code,
+.q-stem pre.m2-code code,
+.m2-key-content pre.m2-code,
+.m2-key-content pre.m2-code code,
+.solution-inner pre.m2-code,
+.q-stem pre,
+.q-stem pre code,
+.m2-key-content pre,
+.m2-key-content pre code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.45;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+.q-stem pre code,
+.m2-key-content pre code {
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+.q-stem table,
+.m2-key-content table,
+.solution-inner table {
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 14px;
+    max-width: 100%;
+}
+.q-stem table th,
+.q-stem table td,
+.m2-key-content table th,
+.m2-key-content table td,
+.solution-inner table th,
+.solution-inner table td {
+    border: 1px solid var(--border-strong, #666);
+    padding: 4px 8px;
+    text-align: center;
+}
+.m2-fig {
+    margin: 10px 0;
+    text-align: center;
+}
+.m2-fig img,
+.m2-key-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 8px auto;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 6px;
+    border: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+}
+.m2-answer-box {
+    margin-block-start: 10px;
+    margin-inline-start: var(--paper-indent, 2.1em);
+    border: 1.5px solid var(--paper-rule, #333);
+    border-radius: 4px;
+    padding: 12px 14px;
+    background: var(--bg-subtle);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.m2-answer-box.revealed {
+    background: var(--bg-card);
+    border-color: var(--paper-rule, #333);
+}
+.m2-answer-placeholder {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--text-muted);
+    user-select: none;
+}
+.m2-key-content {
+    color: #c80000;
+    font-size: 15.5px;
+    line-height: 1.55;
+}
+[data-scheme="dark"] .m2-key-content {
+    color: #ff7b7b;
+}
+[data-scheme="dark"] .m2-key-content pre,
+[data-scheme="dark"] .m2-key-content code {
+    color: #ffb3b3;
+}
+.m2-key-content p { margin: 0 0 6px; }
+.m2-key-content p:last-child { margin-bottom: 0; }
+.m2-mcq-key-box {
+    margin-block: 8px 4px;
+    margin-inline-start: var(--paper-indent, 2.1em);
+    padding: 8px 12px;
+    border-inline-start: 3px solid #c80000;
+    background: rgba(200, 0, 0, 0.05);
+    border-radius: 0 6px 6px 0;
+}
+[data-scheme="dark"] .m2-mcq-key-box {
+    border-inline-start-color: #ff7b7b;
+    background: rgba(255, 123, 123, 0.08);
+}
+.choice-btn.m2-key-revealed {
+    background: rgba(250, 204, 21, 0.28);
+    color: #b80000;
+    font-weight: 700;
+}
+[data-scheme="dark"] .choice-btn.m2-key-revealed {
+    background: rgba(250, 204, 21, 0.16);
+    color: #fde047;
+}
+.q-card-qa-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 10px;
+    margin-inline-start: var(--paper-indent, 2.1em);
+}
+.btn-toggle-ans,
+.btn-mark-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    transition: all 0.14s ease;
+}
+.btn-toggle-ans:hover,
+.btn-mark-done:hover {
+    border-color: var(--border-strong);
+}
+.btn-toggle-ans.is-open {
+    background: #c80000;
+    border-color: #c80000;
+    color: #ffffff;
+}
+.btn-mark-done.is-done {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: #10b981;
+    color: #059669;
+}
+[data-scheme="dark"] .btn-mark-done.is-done {
+    color: #34d399;
+}
+.m2-sim-written-box {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.m2-sim-textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1.5px solid var(--paper-rule, #444);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+@media (max-width: 640px) {
+    .m2-answer-box,
+    .m2-mcq-key-box,
+    .q-card-qa-bar {
+        margin-inline-start: 0;
+    }
+    .fx-card .type-pills {
+        flex: 1 1 100%;
+    }
+    .fx-card .type-pill-btn {
+        flex: 1 0 auto;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 16mm 14mm;
+    }
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, Georgia, serif !important;
+    }
+    #deviceAuthGate,
+    #scrollProgressBar,
+    .top-nav-bar,
+    .quick-anchors-wrap,
+    .mode-tabs-container,
+    .stats-strip,
+    #fxCard,
+    #conceptFilterBanner,
+    .pagination-container,
+    .q-header-actions,
+    .q-card-qa-bar,
+    .btn-toggle-ans,
+    .btn-mark-done,
+    .print-config-bar,
+    #viewSimulator,
+    #notesView,
+    #major2View {
+        display: none !important;
+    }
+    body.is-printing-exambank #viewPrint {
+        display: none !important;
+    }
+    body.is-printing-exambank #viewPractice {
+        display: block !important;
+    }
+    body:not(.is-printing-exambank) #viewPractice {
+        display: none !important;
+    }
+    .paper-sheet,
+    .print-sheet-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, Georgia, serif !important;
+    }
+    .paper-sheet .q-card,
+    .print-question-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border-color: #cccccc !important;
+    }
+    .q-stem pre,
+    .q-stem code {
+        background: #fafafa !important;
+        color: #000000 !important;
+        border-color: #cccccc !important;
+    }
+    .m2-answer-box {
+        background: #ffffff !important;
+        border: 1px solid #111111 !important;
+        margin-inline-start: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    /* Strict Unsolved vs Key separation during M2 Printing */
+    body[data-print-mode="unsolved"] .m2-key-content,
+    body[data-print-mode="unsolved"] .m2-mcq-key-box,
+    body[data-print-mode="unsolved"] .m2-answer-placeholder {
+        display: none !important;
+    }
+    body[data-print-mode="unsolved"] .choice-btn,
+    body[data-print-mode="unsolved"] .choice-btn.selected-correct,
+    body[data-print-mode="unsolved"] .choice-btn.selected-incorrect,
+    body[data-print-mode="unsolved"] .choice-btn.reveal-correct,
+    body[data-print-mode="unsolved"] .choice-btn.m2-key-revealed {
+        background: transparent !important;
+        color: #000000 !important;
+        font-weight: 400 !important;
+        border-color: transparent !important;
+    }
+    body[data-print-mode="unsolved"] .choice-btn::after,
+    body[data-print-mode="unsolved"] .choice-btn *::after {
+        display: none !important;
+        content: none !important;
+    }
+    body[data-print-mode="key"] .m2-answer-placeholder {
+        display: none !important;
+    }
+    body[data-print-mode="key"] .m2-key-content,
+    body[data-print-mode="key"] .m2-mcq-key-box {
+        display: block !important;
+        color: #c80000 !important;
+    }
+    body[data-print-mode="key"] .choice-btn.m2-key-revealed {
+        background: #fff3a1 !important;
+        color: #b80000 !important;
+        font-weight: 700 !important;
+    }
+}
 </style>
 <link rel="stylesheet" href="css/studio.css?v=1" />
 </head>
@@ -4043,7 +4384,7 @@ div.choice-btn {
         <div class="nav-right-controls">
             <div class="tab-switch">
                 <button class="tab-btn active" id="btnNotes" onclick="switchTab('notes')">Notes</button>
-                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">278 Qs</span></button>
+                <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">180 Qs</span></button>
                 <button class="tab-btn" id="btnMajor2" onclick="switchTab('major2')">Major 2 Review</button>
             </div>
 
@@ -18956,6 +19297,11 @@ end</code></div></div>
                         <button type="button" class="status-pill-btn" data-status="CORRECT" onclick="setStatusFilter('CORRECT')">Correct</button>
                         <button type="button" class="status-pill-btn" data-status="INCORRECT" onclick="setStatusFilter('INCORRECT')">Incorrect</button>
                     </div>
+                    <div class="type-pills" role="group" aria-label="Question type filter">
+                        <button type="button" class="type-pill-btn active" data-qtype="ALL" onclick="setTypeFilter('ALL')">All Types</button>
+                        <button type="button" class="type-pill-btn" data-qtype="mcq" onclick="setTypeFilter('mcq')">MCQ</button>
+                        <button type="button" class="type-pill-btn" data-qtype="written" onclick="setTypeFilter('written')">Written</button>
+                    </div>
                     <button type="button" class="fx-drawer-toggle" id="btnToggleFilterDrawer" onclick="toggleFilterDrawer()" aria-expanded="true">
                         <span id="fxDrawerLabel">Filters</span>
                         <span class="fx-drawer-chevron">&#9662;</span>
@@ -18966,7 +19312,7 @@ end</code></div></div>
                 <div class="fx-block">
                     <div class="fx-block-head">
                         <span class="fx-title">Sections</span>
-                        <span class="fx-badge" id="sectionsSelectedBadge">13/13</span>
+                        <span class="fx-badge" id="sectionsSelectedBadge">7/7</span>
                         <div class="fx-links">
                             <button type="button" class="fx-link active" id="presetSecAll" onclick="setSectionPreset('ALL')">All</button>
                             <button type="button" class="fx-link" onclick="setSectionPreset('CLEAR')">Clear</button>
@@ -18989,7 +19335,7 @@ end</code></div></div>
                 <div class="fx-block">
                     <div class="fx-block-head">
                         <span class="fx-title">Exams</span>
-                        <span class="fx-badge" id="termsSelectedBadge">15/15</span>
+                        <span class="fx-badge" id="termsSelectedBadge">9/9</span>
                         <div class="fx-links">
                             <button type="button" class="fx-link active" id="presetTermAll" onclick="setTermPreset('ALL')">All</button>
                             <button type="button" class="fx-link" onclick="setTermPreset('CLEAR')">Clear</button>
@@ -19006,6 +19352,9 @@ end</code></div></div>
                         <button type="button" class="fx-link" id="btnClearAllFilters" onclick="resetAllFilters()" style="display: none;">Reset filters</button>
                     </div>
                     <div class="fx-foot-right">
+                        <button type="button" class="fx-shuffle-btn" id="btnToggleAllAnswers" onclick="toggleAllExamAnswers()" title="Instantly toggle all answers on or off">👁️ Show All Answers</button>
+                        <button type="button" class="fx-shuffle-btn" id="btnPrintUnsolved" onclick="printExamBank('unsolved')" title="Print filtered questions in M2 format without answers">🖨️ Print Unsolved</button>
+                        <button type="button" class="fx-shuffle-btn" id="btnPrintWithKey" onclick="printExamBank('key')" title="Print filtered questions in M2 format with red answer keys">🔑 Print Key</button>
                         <button type="button" class="fx-shuffle-btn" id="btnShufflePractice" onclick="shufflePracticeQuestions()" title="Shuffle the currently filtered questions">🔀 Shuffle</button>
                         <label class="fx-pagesize">
                             <span>Per page</span>
@@ -19087,8 +19436,7 @@ end</code></div></div>
                             <div class="sim-preset-bar">
                                 <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('ALL')">All</button>
                                 <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('Final')">Final (Ch10–13)</button>
-                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('M2')">Major 2 (Ch6–9)</button>
-                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('M1')">Major 1 (Ch1–5)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('Earlier')">Earlier (Ch4–9)</button>
                             </div>
                         </div>
                         <div class="sim-chip-grid" id="simSectionsRow"></div>
@@ -19096,15 +19444,19 @@ end</code></div></div>
 
                     <div class="sim-filter-group">
                         <div class="sim-filter-head">
-                            <span class="filter-label">4. Exams / Terms:</span>
+                            <span class="filter-label">4. Final Exams / Terms:</span>
                             <div class="sim-preset-bar">
-                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('ALL')">All</button>
-                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('recent')">Recent Finals (T242–T231)</button>
-                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('legacy')">Legacy Finals (T221–T141)</button>
-                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('practice')">Practice Only</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('ALL')">All (9 Finals)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('recent')">Recent (T242–T231)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('older')">Older (T222–T203)</button>
                             </div>
                         </div>
                         <div class="sim-chip-grid" id="simTermsRow"></div>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <span class="filter-label">5. Question Format:</span>
+                        <div class="sim-chip-grid" id="simTypeRow"></div>
                     </div>
 
                     <div class="sim-pool-bar">
@@ -19261,22 +19613,16 @@ end</code></div></div>
                     <div class="filter-group">
                         <span class="filter-label">Exam Set:</span>
                         <select class="select-input" id="printSetSelect" onchange="generatePrintLayout()">
-                            <option value="T261">Term 261 Exam 2 (0 Questions)</option>
-                            <option value="T242">Term 242 Final (0 Questions)</option>
-                            <option value="T241">Term 241 Final (0 Questions)</option>
-                            <option value="T232">Term 232 Final (0 Questions)</option>
-                            <option value="T231">Term 231 Final (0 Questions)</option>
-                            <option value="T221">Term 221 Exam (0 Questions)</option>
-                            <option value="T213">Term 213 Exam (0 Questions)</option>
-                            <option value="T201">Term 201 Exam (0 Questions)</option>
-                            <option value="T162">Term 162 Exam (0 Questions)</option>
-                            <option value="T161">Term 161 Exam (0 Questions)</option>
-                            <option value="T151">Term 151 Exam (0 Questions)</option>
-                            <option value="T142">Term 142 Exam (0 Questions)</option>
-                            <option value="T141">Term 141 Exam (0 Questions)</option>
-                            <option value="Verilog_L2">Verilog Lecture 2 Old Exams (0 Questions)</option>
-                            <option value="Practice">Chapter Practice Problems (0 Questions)</option>
-<option value="RANDOM_15">Balanced Random Final Mock (15 Questions)</option>
+                            <option value="T242">Term 242 Final Exam (17 Qs)</option>
+                            <option value="T241">Term 241 Final Exam (33 Qs)</option>
+                            <option value="T232">Term 232 Final Exam (28 Qs)</option>
+                            <option value="T231">Term 231 Final Exam (35 Qs)</option>
+                            <option value="T222">Term 222 Final Exam (16 Qs)</option>
+                            <option value="T221">Term 221 Final Exam (15 Qs)</option>
+                            <option value="T213">Term 213 Final Exam (8 Qs)</option>
+                            <option value="T211">Term 211 Final Exam (12 Qs)</option>
+                            <option value="T203">Term 203 Final Exam (16 Qs)</option>
+                            <option value="RANDOM_15">Balanced Random Final Mock (15 Questions)</option>
                             <option value="RANDOM_20">Balanced Random Final Mock (20 Questions)</option>
                         </select>
                         
@@ -21410,14 +21756,21 @@ function enhanceLessonInteractivity() {
         if (!page || page.dataset.navEnhanced === '1') continue;
         page.dataset.navEnhanced = '1';
         const info = TOPIC_TO_SECTION[vid];
-        const liveSecCount = info ? (getSectionQuestionCount(info.sec) || info.count) : 0;
+        const liveSecCount = info ? getSectionQuestionCount(info.sec) : 0;
         const chipsWrap = page.querySelector('.teleport-chips');
         if (chipsWrap && info && !chipsWrap.querySelector('.teleport-chip-practice')) {
             const pChip = document.createElement('button');
             pChip.type = 'button';
             pChip.className = 'teleport-chip teleport-chip-practice';
-            pChip.textContent = `Practice ${info.sec} (${liveSecCount} Qs) \u2192`;
-            pChip.onclick = () => practiceSectionInBank(info.sec);
+            if (liveSecCount > 0) {
+                pChip.textContent = `Practice ${info.sec} (${liveSecCount} Qs) \u2192`;
+                pChip.onclick = () => practiceSectionInBank(info.sec);
+            } else {
+                pChip.textContent = `${info.sec}: Not tested in Finals`;
+                pChip.disabled = true;
+                pChip.style.opacity = '0.5';
+                pChip.style.cursor = 'not-allowed';
+            }
             chipsWrap.appendChild(pChip);
         }
 
@@ -21473,8 +21826,14 @@ function enhanceLessonInteractivity() {
             midBtn.type = 'button';
             midBtn.className = 'lesson-nav-btn lesson-nav-btn-practice';
             if (info) {
-                midBtn.textContent = `Practice ${info.sec} in Exam Bank (${liveSecCount} Qs)`;
-                midBtn.onclick = () => practiceSectionInBank(info.sec);
+                if (liveSecCount > 0) {
+                    midBtn.textContent = `Practice ${info.sec} in Exam Bank (${liveSecCount} Qs)`;
+                    midBtn.onclick = () => practiceSectionInBank(info.sec);
+                } else {
+                    midBtn.textContent = `${info.sec}: Not in Final Exams`;
+                    midBtn.disabled = true;
+                    midBtn.style.opacity = '0.5';
+                }
             }
 
             const nextBtn = document.createElement('button');
@@ -22014,16 +22373,18 @@ function syncFilterDrawerState(forceState) {
         collapsed = card.classList.contains('filters-collapsed');
     } else {
         const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
-        const secAll = typeof APP !== 'undefined' && APP.selectedSections && APP.selectedSections.size === ALL_EXAM_SECTIONS.length;
+        const activeTotalSecs = (typeof getActiveExamSections === 'function') ? getActiveExamSections().length : ALL_EXAM_SECTIONS.length;
+        const secAll = typeof APP !== 'undefined' && APP.selectedSections && APP.selectedSections.size === activeTotalSecs;
         const termAll = typeof APP !== 'undefined' && APP.selectedTerms && APP.selectedTerms.size === ALL_EXAM_TERMS.length;
         collapsed = isMobile && secAll && termAll;
     }
     card.classList.toggle('filters-collapsed', collapsed);
     if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     if (lbl && typeof APP !== 'undefined') {
-        const sN = APP.selectedSections ? APP.selectedSections.size : 10;
-        const tN = APP.selectedTerms ? APP.selectedTerms.size : 8;
-        lbl.textContent = collapsed ? `Filters (${sN}/${ALL_EXAM_SECTIONS.length} · ${tN}/${ALL_EXAM_TERMS.length})` : 'Hide Filters';
+        const activeTotalSecs = (typeof getActiveExamSections === 'function') ? getActiveExamSections().length : ALL_EXAM_SECTIONS.length;
+        const sN = APP.selectedSections ? APP.selectedSections.size : activeTotalSecs;
+        const tN = APP.selectedTerms ? APP.selectedTerms.size : ALL_EXAM_TERMS.length;
+        lbl.textContent = collapsed ? `Filters (${sN}/${activeTotalSecs} · ${tN}/${ALL_EXAM_TERMS.length})` : 'Hide Filters';
     }
 }
 
@@ -22053,14 +22414,17 @@ function initExamBank() {
             filtered: [],
             term: 'ALL',
             section: 'ALL',
+            qType: 'ALL',
             activeConcept: null,
             lastConcept: null,
             status: 'ALL',
             search: '',
             page: 1,
             pageSize: 25,
-            progress: {}, // { [id]: { selected: 'A', correct: true/false } }
+            progress: {}, // { [id]: { selected: 'A'|'DONE', correct: true/false } }
             bookmarks: new Set(),
+            revealedAnswers: new Set(),
+            showAllAnswers: false,
             
             // Simulator State
             sim: {
@@ -22077,6 +22441,7 @@ function initExamBank() {
                 formatCount: 15,
                 durationMinutes: 75,
                 status: 'ALL',
+                qType: 'ALL',
                 selectedSections: null,
                 selectedTerms: null,
                 shuffle: true,
@@ -22102,7 +22467,7 @@ function initExamBank() {
         /* ========================================================
            EXAM PAPER HELPERS (display-style math, letters, theme)
            ======================================================== */
-        const CHOICE_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+        const CHOICE_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
         const PAPER_THEME_KEY = 'coe202_portal_paper_theme';
         // Alternation order matters: $$block$$ | escaped $\{f(x, y) \mid (x, y) \in D\}$ | inline $...$ (may contain \$ inside)
         const PAPER_MATH_RE = /(\$\$[\s\S]*?\$\$)|(\\\$)|\$((?:\\[\s\S]|[^$\\])+)\$/g;
@@ -22117,6 +22482,9 @@ function initExamBank() {
         
         function formatQuestionStem(stem) {
             if (!stem) return '';
+            if (/<(?:p|div|pre|table|figure|ul|ol)\b/i.test(stem)) {
+                return stem;
+            }
             let text = stem;
             text = text.replace(/([:?])\s*(\([I|V|X]+\)|[I|V|X]+\.)\s+/g, '$1\n$2 ');
             text = text.replace(/\s+(\([I|V|X]+\)|(?:I|II|III|IV|V|VI)\.)\s+/g, '\n$1 ');
@@ -22136,7 +22504,15 @@ function initExamBank() {
 
         function paperMath(text) {
             const src = ensureMathDelimiters(text);
-            return src.indexOf('$') === -1 ? src : src.replace(PAPER_MATH_RE, paperMathReplace);
+            if (src.indexOf('$') === -1) return src;
+            // Skip KaTeX auto-delimiter transformation inside <code> and <pre> blocks (e.g., Verilog $display / $finish)
+            if (/<(?:pre|code)\b/i.test(src)) {
+                return src.replace(/(<(?:pre|code)\b[\s\S]*?<\/(?:pre|code)>)|([^<]+)/gi, (full, codeBlk, txt) => {
+                    if (codeBlk) return codeBlk;
+                    return txt.indexOf('$') === -1 ? txt : txt.replace(PAPER_MATH_RE, paperMathReplace);
+                });
+            }
+            return src.replace(PAPER_MATH_RE, paperMathReplace);
         }
 
         
@@ -22182,7 +22558,7 @@ function initExamBank() {
             }
 
             // Auto-detect and asynchronously hot-swap if stale cached data is detected from browser disk cache
-            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_t261_v3' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
+            const hasStaleBoilerplate = window.COURSE_BANK_VERSION !== 'coe202_finals_m2_v4' || APP.questions.some(q => q.solution && q.solution.includes('For radical expressions'));
             if (hasStaleBoilerplate) {
                 fetch('course_bank.json?t=' + Date.now())
                     .then(res => res.json())
@@ -22285,7 +22661,7 @@ function initExamBank() {
         /* ========================================================
            PRACTICE MODE: EXTENSIVE MULTI-FILTERING & RENDERING
            ======================================================== */
-        const ALL_EXAM_TERMS = ["T261", "T242", "T241", "T232", "T231", "T221", "T213", "T201", "T162", "T161", "T151", "T142", "T141", "Verilog_L2", "Practice"];
+        const ALL_EXAM_TERMS = ["T242", "T241", "T232", "T231", "T222", "T221", "T213", "T211", "T203"];
         const ALL_EXAM_SECTIONS = [
     {
         "sec": "Ch01",
@@ -22363,6 +22739,7 @@ function initExamBank() {
                     selectedSections: Array.from(APP.selectedSections || []),
                     activeConcept: APP.activeConcept || null,
                     status: APP.status || 'ALL',
+                    qType: APP.qType || 'ALL',
                     search: APP.search || '',
                     pageSizeSetting: pageSizeSetting,
                     pageSize: APP.pageSize || 25,
@@ -22372,16 +22749,26 @@ function initExamBank() {
             } catch(e) {}
         }
 
+        function getActiveExamSections() {
+            const counts = (typeof getBankCounts === 'function') ? getBankCounts().sec : {};
+            const active = ALL_EXAM_SECTIONS.filter(s => (counts[s.sec] || 0) > 0);
+            return active.length > 0 ? active : ALL_EXAM_SECTIONS;
+        }
+
         function initFilterState() {
+            const activeSecs = getActiveExamSections();
+            const activeSecSet = new Set(activeSecs.map(s => s.sec));
             try {
                 const raw = localStorage.getItem('coe202_portal_filters');
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed.selectedTerms) && parsed.selectedTerms.length > 0) {
-                        APP.selectedTerms = new Set(parsed.selectedTerms.filter(t => ALL_EXAM_TERMS.includes(t)));
+                        const validTerms = parsed.selectedTerms.filter(t => ALL_EXAM_TERMS.includes(t));
+                        if (validTerms.length > 0) APP.selectedTerms = new Set(validTerms);
                     }
                     if (Array.isArray(parsed.selectedSections) && parsed.selectedSections.length > 0) {
-                        APP.selectedSections = new Set(parsed.selectedSections.filter(s => ALL_EXAM_SECTIONS.some(x => x.sec === s)));
+                        const validSecs = parsed.selectedSections.filter(s => activeSecSet.has(s));
+                        if (validSecs.length > 0) APP.selectedSections = new Set(validSecs);
                     }
                     if (parsed.activeConcept && parsed.activeConcept.id) {
                         const cEntry = getConceptIndex().byId[parsed.activeConcept.id];
@@ -22392,6 +22779,9 @@ function initExamBank() {
                     }
                     if (parsed.status && ['ALL', 'UNATTEMPTED', 'BOOKMARKED', 'CORRECT', 'INCORRECT'].includes(parsed.status)) {
                         APP.status = parsed.status;
+                    }
+                    if (parsed.qType && ['ALL', 'mcq', 'written'].includes(parsed.qType)) {
+                        APP.qType = parsed.qType;
                     }
                     if (typeof parsed.search === 'string') {
                         APP.search = parsed.search;
@@ -22408,9 +22798,10 @@ function initExamBank() {
                 }
             } catch(e) {}
 
-            if (!APP.selectedTerms) APP.selectedTerms = new Set(ALL_EXAM_TERMS);
-            if (!APP.selectedSections) APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            if (!APP.selectedTerms || APP.selectedTerms.size === 0) APP.selectedTerms = new Set(ALL_EXAM_TERMS);
+            if (!APP.selectedSections || APP.selectedSections.size === 0) APP.selectedSections = new Set(activeSecSet);
             if (!APP.status) APP.status = 'ALL';
+            if (!APP.qType) APP.qType = 'ALL';
             if (!APP.search) APP.search = '';
 
             const searchInput = document.getElementById('searchInput');
@@ -22423,6 +22814,9 @@ function initExamBank() {
 
             document.querySelectorAll('.status-pill-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.status === APP.status);
+            });
+            document.querySelectorAll('.type-pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.qtype === APP.qType);
             });
 
             renderSectionChips();
@@ -22447,35 +22841,23 @@ function initExamBank() {
         const TERM_GROUPS = [
     {
         "key": "recent",
-        "label": "T261 / T24x",
+        "label": "T24x–T23x",
         "terms": [
-            "T261",
             "T242",
-            "T241"
+            "T241",
+            "T232",
+            "T231"
         ]
     },
     {
-        "key": "mid",
-        "label": "T20x–T23x",
+        "key": "older",
+        "label": "T22x–T20x",
         "terms": [
-            "T232",
-            "T231",
+            "T222",
             "T221",
             "T213",
-            "T201"
-        ]
-    },
-    {
-        "key": "legacy",
-        "label": "Legacy & Practice",
-        "terms": [
-            "T162",
-            "T161",
-            "T151",
-            "T142",
-            "T141",
-            "Verilog_L2",
-            "Practice"
+            "T211",
+            "T203"
         ]
     }
 ];
@@ -22516,7 +22898,8 @@ function initExamBank() {
 
             let html = '';
             for (const g of SECTION_GROUPS) {
-                const secs = ALL_EXAM_SECTIONS.filter(s => s.ch === g.ch);
+                const secs = ALL_EXAM_SECTIONS.filter(s => s.ch === g.ch && (counts[s.sec] || 0) > 0);
+                if (!secs.length) continue;
                 let total = 0;
                 let active = 0;
                 let chips = '';
@@ -22597,8 +22980,9 @@ function initExamBank() {
         }
 
         function updateSectionsBadge() {
-            const count = APP.selectedSections.size;
-            const total = ALL_EXAM_SECTIONS.length;
+            const activeSecs = getActiveExamSections();
+            const count = APP.selectedSections ? Array.from(APP.selectedSections).filter(s => activeSecs.some(x => x.sec === s)).length : 0;
+            const total = activeSecs.length;
             const badge = document.getElementById('sectionsSelectedBadge');
             if (badge) badge.textContent = `${count}/${total}`;
             const allBtn = document.getElementById('presetSecAll');
@@ -22607,8 +22991,9 @@ function initExamBank() {
         }
 
         function toggleChapterMulti(chap, e) {
-            const chapSecs = ALL_EXAM_SECTIONS.filter(s => s.ch === chap).map(s => s.sec);
-            const allSelected = APP.selectedSections.size === ALL_EXAM_SECTIONS.length;
+            const activeSecs = getActiveExamSections();
+            const chapSecs = activeSecs.filter(s => s.ch === chap).map(s => s.sec);
+            const allSelected = APP.selectedSections.size === activeSecs.length;
             const multiKey = e && (e.shiftKey || e.ctrlKey || e.metaKey);
 
             if (allSelected && !multiKey) {
@@ -22629,7 +23014,8 @@ function initExamBank() {
         }
 
         function toggleSectionChip(sec, e) {
-            if (APP.selectedSections.size === ALL_EXAM_SECTIONS.length && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+            const activeSecs = getActiveExamSections();
+            if (APP.selectedSections.size === activeSecs.length && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
                 APP.selectedSections = new Set([sec]);
             } else {
                 if (APP.selectedSections.has(sec)) {
@@ -22649,7 +23035,7 @@ function initExamBank() {
 
         function setSectionPreset(presetKey) {
             if (presetKey === 'ALL') {
-                APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+                APP.selectedSections = new Set(getActiveExamSections().map(s => s.sec));
             } else if (presetKey === 'CLEAR') {
                 APP.selectedSections = new Set();
             }
@@ -22740,18 +23126,10 @@ function initExamBank() {
         function setTermPreset(presetKey) {
             if (presetKey === 'ALL') {
                 APP.selectedTerms = new Set(ALL_EXAM_TERMS);
-            } else if (presetKey === 'PT') {
-                APP.selectedTerms = new Set(['PT1', 'PT2']);
-            } else if (presetKey === '25x') {
-                APP.selectedTerms = new Set(['253', '252', '251']);
-            } else if (presetKey === '24x') {
-                APP.selectedTerms = new Set(['243', '242', '241']);
-            } else if (presetKey === '23x') {
-                APP.selectedTerms = new Set(['233', '232', '231']);
-            } else if (presetKey === '22x') {
-                APP.selectedTerms = new Set(['223', '221']);
-            } else if (presetKey === '221_223_242') {
-                APP.selectedTerms = new Set(['221', '223', '242']);
+            } else if (presetKey === 'recent') {
+                APP.selectedTerms = new Set(['T242', 'T241', 'T232', 'T231']);
+            } else if (presetKey === 'older') {
+                APP.selectedTerms = new Set(['T222', 'T221', 'T213', 'T211', 'T203']);
             } else if (presetKey === 'CLEAR') {
                 APP.selectedTerms = new Set();
             }
@@ -22768,6 +23146,17 @@ function initExamBank() {
             APP.page = 1;
             document.querySelectorAll('.status-pill-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.status === status);
+            });
+            applyFilters();
+            saveFilterState();
+            renderPracticeView();
+        }
+
+        function setTypeFilter(qType) {
+            APP.qType = qType || 'ALL';
+            APP.page = 1;
+            document.querySelectorAll('.type-pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.qtype === APP.qType);
             });
             applyFilters();
             saveFilterState();
@@ -22796,10 +23185,12 @@ function initExamBank() {
         }
 
         function resetAllFilters() {
-            APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            const activeSecs = getActiveExamSections();
+            APP.selectedSections = new Set(activeSecs.map(s => s.sec));
             APP.selectedTerms = new Set(ALL_EXAM_TERMS);
             APP.activeConcept = null;
             APP.status = 'ALL';
+            APP.qType = 'ALL';
             APP.search = '';
 
             const searchInput = document.getElementById('searchInput');
@@ -22807,6 +23198,9 @@ function initExamBank() {
 
             document.querySelectorAll('.status-pill-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.status === 'ALL');
+            });
+            document.querySelectorAll('.type-pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.qtype === 'ALL');
             });
 
             APP.practiceShuffleOrder = null;
@@ -22850,8 +23244,9 @@ function initExamBank() {
         }
 
         function applyFilters() {
+            const activeSecs = getActiveExamSections();
             if (!APP.selectedTerms) APP.selectedTerms = new Set(ALL_EXAM_TERMS);
-            if (!APP.selectedSections) APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            if (!APP.selectedSections) APP.selectedSections = new Set(activeSecs.map(s => s.sec));
 
             APP.filtered = APP.questions.filter(q => {
                 // 1. Multi-Term Filter
@@ -22863,6 +23258,12 @@ function initExamBank() {
                 // 2b. Concept Filter
                 if (APP.activeConcept && APP.activeConcept.id) {
                     if (!Array.isArray(q.conceptIds) || !q.conceptIds.includes(APP.activeConcept.id)) return false;
+                }
+
+                // 2c. Question Type Filter
+                if (APP.qType && APP.qType !== 'ALL') {
+                    const qt = (q.type || (Array.isArray(q.choices) && q.choices.length ? 'mcq' : 'written'));
+                    if (qt !== APP.qType) return false;
                 }
 
                 // 3. Status Filter
@@ -22877,12 +23278,13 @@ function initExamBank() {
                 // 4. Search Filter
                 if (APP.search) {
                     const s = APP.search;
-                    const matchQ = q.question.toLowerCase().includes(s);
+                    const plainQ = (q.question || '').replace(/<[^>]+>/g, ' ').toLowerCase();
+                    const matchQ = plainQ.includes(s);
                     const matchTopic = (q.topic || '').toLowerCase().includes(s);
                     const matchId = q.id.toLowerCase().includes(s);
                     const matchTerm = q.term.toLowerCase().includes(s);
                     const matchSec = q.section.toLowerCase().includes(s);
-                    const matchChoices = (q.choices || []).some(c => c.toLowerCase().includes(s));
+                    const matchChoices = (q.choices || []).some(c => String(c || '').replace(/<[^>]+>/g, ' ').toLowerCase().includes(s));
                     if (!matchQ && !matchTopic && !matchId && !matchTerm && !matchSec && !matchChoices) return false;
                 }
 
@@ -22903,9 +23305,10 @@ function initExamBank() {
             const resetBtn = document.getElementById('btnClearAllFilters');
             const isFiltered = (
                 APP.selectedTerms.size !== ALL_EXAM_TERMS.length ||
-                APP.selectedSections.size !== ALL_EXAM_SECTIONS.length ||
+                APP.selectedSections.size !== activeSecs.length ||
                 Boolean(APP.activeConcept && APP.activeConcept.id) ||
                 APP.status !== 'ALL' ||
+                (APP.qType && APP.qType !== 'ALL') ||
                 Boolean(APP.search)
             );
 
@@ -22914,12 +23317,13 @@ function initExamBank() {
                     const tags = [];
                     const sc = APP.selectedSections.size;
                     const tc = APP.selectedTerms.size;
-                    if (sc !== ALL_EXAM_SECTIONS.length) tags.push(`${sc} section${sc === 1 ? '' : 's'}`);
+                    if (sc !== activeSecs.length) tags.push(`${sc} section${sc === 1 ? '' : 's'}`);
                     if (APP.activeConcept && APP.activeConcept.label) {
                         const shortC = APP.activeConcept.label.replace(/^\d+\.\s*/, '');
                         tags.push(`Concept: ${shortC.length > 32 ? shortC.slice(0, 30).trim() + '\u2026' : shortC}`);
                     }
                     if (tc !== ALL_EXAM_TERMS.length) tags.push(`${tc} exam${tc === 1 ? '' : 's'}`);
+                    if (APP.qType && APP.qType !== 'ALL') tags.push(APP.qType === 'mcq' ? 'MCQ' : 'Written');
                     if (APP.status !== 'ALL') tags.push(APP.status.charAt(0) + APP.status.slice(1).toLowerCase());
                     if (APP.search) tags.push(`“${APP.search}”`);
                     summaryEl.textContent = tags.join(' · ');
@@ -22932,6 +23336,100 @@ function initExamBank() {
                 resetBtn.style.display = isFiltered ? 'inline-block' : 'none';
             }
             if (typeof renderConceptBanner === 'function') renderConceptBanner();
+        }
+
+        function getQuestionType(q) {
+            return (q && (q.type === 'written' || !Array.isArray(q.choices) || q.choices.length === 0)) ? 'written' : 'mcq';
+        }
+
+        function formatPtsBadge(pts) {
+            const val = Number(pts);
+            if (!val || isNaN(val)) return '';
+            const numStr = Number.isInteger(val) ? String(val) : String(val);
+            return `[${numStr} ${val === 1 ? 'pt' : 'pts'}]`;
+        }
+
+        function toggleQuestionAnswer(qid) {
+            const q = APP.questions.find(item => item.id === qid);
+            if (!q) return;
+            if (APP.revealedAnswers.has(qid)) {
+                APP.revealedAnswers.delete(qid);
+            } else {
+                APP.revealedAnswers.add(qid);
+            }
+            renderPracticeView();
+        }
+
+        function toggleAllExamAnswers() {
+            const btn = document.getElementById('btnToggleAllAnswers');
+            APP.showAllAnswers = !APP.showAllAnswers;
+            if (APP.showAllAnswers) {
+                (APP.filtered || []).forEach(q => APP.revealedAnswers.add(q.id));
+                if (btn) {
+                    btn.classList.add('active');
+                    btn.textContent = '🙈 Hide All Answers';
+                }
+            } else {
+                APP.revealedAnswers.clear();
+                if (btn) {
+                    btn.classList.remove('active');
+                    btn.textContent = '👁️ Show All Answers';
+                }
+            }
+            renderPracticeView();
+        }
+
+        function toggleWrittenDone(qid) {
+            const q = APP.questions.find(item => item.id === qid);
+            if (!q) return;
+            if (APP.progress[qid] && APP.progress[qid].correct) {
+                delete APP.progress[qid];
+            } else {
+                APP.progress[qid] = { selected: 'DONE', correct: true, timestamp: Date.now() };
+            }
+            try {
+                localStorage.setItem(getProfileProgressKey(), JSON.stringify(APP.progress));
+            } catch(e) {}
+            updateProgressStats();
+            scheduleCloudSync();
+            renderPracticeView();
+        }
+
+        function printExamBank(mode) {
+            const printMode = (mode === 'key') ? 'key' : 'unsolved';
+            if (!APP.filtered || APP.filtered.length === 0) {
+                alert('No questions match your current filters to print.');
+                return;
+            }
+            const prevPage = APP.page;
+            const prevSize = APP.pageSize;
+            const prevRevealed = new Set(APP.revealedAnswers);
+
+            document.body.classList.add('is-printing-exambank');
+            document.body.dataset.printMode = printMode;
+
+            APP.page = 1;
+            APP.pageSize = Math.max(APP.filtered.length, 1);
+            if (printMode === 'key') {
+                APP.filtered.forEach(q => APP.revealedAnswers.add(q.id));
+            } else {
+                APP.revealedAnswers.clear();
+            }
+            renderPracticeView();
+
+            const cleanup = () => {
+                document.body.classList.remove('is-printing-exambank');
+                delete document.body.dataset.printMode;
+                APP.page = prevPage;
+                APP.pageSize = prevSize;
+                APP.revealedAnswers = prevRevealed;
+                renderPracticeView();
+            };
+
+            window.addEventListener('afterprint', cleanup, { once: true });
+            setTimeout(() => {
+                window.print();
+            }, 60);
         }
 
         function renderPracticeView() {
@@ -22956,24 +23454,39 @@ function initExamBank() {
             const startIndex = (APP.page - 1) * APP.pageSize;
             const pageQuestions = APP.filtered.slice(startIndex, startIndex + APP.pageSize);
 
-            // Running page header: single term if uniform, otherwise "Mixed Terms"
             const firstTerm = pageQuestions[0].term;
-            const termLabel = pageQuestions.every(q => q.term === firstTerm) ? `Term ${firstTerm}` : 'Mixed Terms';
+            const termLabel = pageQuestions.every(q => q.term === firstTerm) ? `COE202 – ${firstTerm} – Final Exam` : 'COE202 – Final Exams Archive (T203–T242)';
+            const isKeyPrint = document.body.classList.contains('is-printing-exambank') && document.body.dataset.printMode === 'key';
 
-            // Build HTML
             let html = `
                 <div class="paper-pagehead">
-                    <span>${termLabel}, COE 202, Full Syllabus + Exam Bank + Major 2 Review</span>
+                    <span>${termLabel}</span>
                     <span class="paper-pagehead-end">
+                        ${isKeyPrint ? '<span style="color:#c80000;font-weight:700;margin-right:10px;">ANSWER KEY</span>' : ''}
                         <span>Page ${APP.page} of ${totalPages}</span>
-                        <span class="paper-master-tag">MASTER</span>
+                        <span class="paper-master-tag">M2 FORMAT</span>
                     </span>
                 </div>
             `;
 
+            let lastGroupKey = null;
             pageQuestions.forEach(q => {
                 const userProg = APP.progress[q.id];
                 const isBookmarked = APP.bookmarks.has(q.id);
+                const qType = getQuestionType(q);
+                const isRevealed = APP.revealedAnswers.has(q.id);
+                const ptsBadge = formatPtsBadge(q.points);
+                const grpKey = `${q.term}::${q.qGroup || ''}`;
+                let groupBannerHtml = '';
+                if (q.qGroupTitle && grpKey !== lastGroupKey) {
+                    const m = String(q.qGroupTitle).match(/^([^:\[]+:\s*(?:\[[^\]]+\]|\([^)]+\))?)\s*(.*)$/);
+                    if (m) {
+                        groupBannerHtml = `<div class="m2-q-group-header"><span class="m2-q-group-main">${m[1]}</span>${m[2] ? ` <span class="m2-q-group-sub">${m[2]}</span>` : ''}</div>`;
+                    } else {
+                        groupBannerHtml = `<div class="m2-q-group-header"><span class="m2-q-group-main">${q.qGroupTitle}</span></div>`;
+                    }
+                    lastGroupKey = grpKey;
+                }
 
                 let cardClass = 'q-card';
                 if (userProg) {
@@ -22981,35 +23494,77 @@ function initExamBank() {
                 }
                 if (isBookmarked) cardClass += ' is-bookmarked';
 
-                // Format choices
-                let choicesHtml = '';
-                q.choices.forEach((cText, idx) => {
-                    const ltr = CHOICE_LETTERS[idx];
-                    let btnClass = 'choice-btn';
-                    
-                    if (userProg) {
-                        if (userProg.selected === ltr) {
-                            btnClass += userProg.correct ? ' selected-correct' : ' selected-incorrect';
-                        } else if (!userProg.correct && ltr === q.correct_answer) {
-                            btnClass += ' reveal-correct';
+                let bodyInteractionHtml = '';
+                if (qType === 'mcq') {
+                    let choicesHtml = '';
+                    (q.choices || []).forEach((cText, idx) => {
+                        const ltr = CHOICE_LETTERS[idx] || String.fromCharCode(65 + idx);
+                        let btnClass = 'choice-btn';
+                        if (userProg) {
+                            if (userProg.selected === ltr) {
+                                btnClass += userProg.correct ? ' selected-correct' : ' selected-incorrect';
+                            } else if (!userProg.correct && ltr === q.correct_answer) {
+                                btnClass += ' reveal-correct';
+                            }
+                        } else if (isRevealed && ltr === q.correct_answer) {
+                            btnClass += ' m2-key-revealed';
                         }
-                    }
 
-                    choicesHtml += `
-                        <button class="${btnClass}" onclick="selectPracticeChoice('${q.id}', '${ltr}')">
-                            <span class="choice-letter">${ltr}</span>
-                            <span class="choice-text">${paperMath(cText)}</span>
-                        </button>
+                        choicesHtml += `
+                            <button class="${btnClass}" onclick="selectPracticeChoice('${q.id}', '${ltr}')">
+                                <span class="choice-letter">${ltr.toLowerCase()}.</span>
+                                <span class="choice-text">${paperMath(cText)}</span>
+                            </button>
+                        `;
+                    });
+                    const mcqKeyHtml = isRevealed ? `
+                        <div class="m2-mcq-key-box">
+                            <div class="m2-key-content">
+                                <div style="font-weight: 700; margin-bottom: 4px;">Official Answer: (${String(q.correct_answer || '').toLowerCase()})</div>
+                                ${q.solution || ''}
+                            </div>
+                        </div>
+                    ` : '';
+                    bodyInteractionHtml = `
+                        <div class="choices-grid">${choicesHtml}</div>
+                        ${mcqKeyHtml}
+                        <div class="q-card-qa-bar">
+                            <button type="button" class="btn-toggle-ans ${isRevealed ? 'is-open' : ''}" onclick="toggleQuestionAnswer('${q.id}')">
+                                ${isRevealed ? '🙈 Hide Answer' : '👁️ Show Answer'}
+                            </button>
+                        </div>
                     `;
-                });
+                } else {
+                    const boxH = q.answerBoxHeight || '160px';
+                    const isDone = Boolean(userProg && userProg.correct);
+                    const boxInner = isRevealed
+                        ? `<div class="m2-key-content">${q.solution || '<p><strong>Refer to official key.</strong></p>'}</div>`
+                        : `<div class="m2-answer-placeholder">Blank M2 workspace — solve on paper or click “Show Answer” to check the official red key.</div>`;
+                    bodyInteractionHtml = `
+                        <div class="m2-answer-box ${isRevealed ? 'revealed' : ''}" style="min-height: ${boxH};">
+                            ${boxInner}
+                        </div>
+                        <div class="q-card-qa-bar">
+                            <button type="button" class="btn-toggle-ans ${isRevealed ? 'is-open' : ''}" onclick="toggleQuestionAnswer('${q.id}')">
+                                ${isRevealed ? '🙈 Hide Answer' : '👁️ Show Answer'}
+                            </button>
+                            <button type="button" class="btn-mark-done ${isDone ? 'is-done' : ''}" onclick="toggleWrittenDone('${q.id}')">
+                                ${isDone ? '✓ Completed' : '○ Mark Done'}
+                            </button>
+                        </div>
+                    `;
+                }
 
+                const numDisplay = q.number ? `${q.number}.` : '';
                 html += `
+                    ${groupBannerHtml}
                     <div class="${cardClass}" id="card-${q.id}">
                         <div class="q-card-header">
                             <div class="q-meta-badges">
-                                <span class="badge-term">Term ${q.term} • Q${q.number}</span>
+                                <span class="badge-term">${q.term} • ${q.number || ''} ${ptsBadge}</span>
                                 <span class="badge-section">Sec ${q.section}</span>
                                 <span class="badge-topic">${q.topic || ''}</span>
+                                <span class="badge-qtype">${qType === 'mcq' ? 'MCQ' : 'Written'}</span>
                             </div>
 
                             <div class="q-header-actions">
@@ -23022,7 +23577,7 @@ function initExamBank() {
                                         <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                                     </svg>
                                 </button>
-                                <button class="btn-retry" onclick="resetAndScrambleQuestion('${q.id}')" title="Reset attempt & scramble choices" aria-label="Reset attempt & scramble choices">
+                                <button class="btn-retry" onclick="resetAndScrambleQuestion('${q.id}')" title="Reset attempt${qType === 'mcq' ? ' & scramble choices' : ''}" aria-label="Reset question">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="23 4 23 10 17 10"></polyline>
                                         <polyline points="1 20 1 14 7 14"></polyline>
@@ -23037,36 +23592,9 @@ function initExamBank() {
                             </div>
                         </div>
 
-                        <div class="q-body-text"><span class="q-num">${q.number}.&nbsp;</span><span class="q-stem">${paperMath(formatQuestionStem(q.question))}</span></div>
+                        <div class="q-body-text"><span class="q-num">${numDisplay}&nbsp;</span><span class="q-stem">${paperMath(formatQuestionStem(q.question))}</span></div>
 
-                        <div class="choices-grid">
-                            ${choicesHtml}
-                        </div>
-
-                        <!-- Collapsible Solution Accordion (blue-ink annotation) -->
-                        <div class="accordion-box" id="accordion-${q.id}">
-                            <div class="accordion-header" onclick="toggleAccordion('${q.id}')">
-                                <div class="accordion-title-group">
-                                    <span class="accordion-chevron">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="9 18 15 12 9 6"></polyline>
-                                        </svg>
-                                    </span>
-                                    <span>Step-by-Step Solution</span>
-                                </div>
-                                <span class="accordion-answer" id="ans-badge-${q.id}" style="${userProg ? '' : 'display: none;'}">
-                                    ${userProg ? `Answer: [${q.correct_answer}]` : ''}
-                                </span>
-                            </div>
-                            <div class="accordion-content">
-                                <div class="solution-inner">
-                                    <div class="sol-answer-key" style="font-weight: 700; color: var(--paper-blue, #2563eb); margin-block-end: 12px; font-size: 14px;">
-                                        Correct Answer: [${q.correct_answer}]
-                                    </div>
-                                    ${q.solution}
-                                </div>
-                            </div>
-                        </div>
+                        ${bodyInteractionHtml}
                     </div>
                 `;
             });
@@ -23092,6 +23620,7 @@ function initExamBank() {
                 correct: isCorrect,
                 timestamp: Date.now()
             };
+            APP.revealedAnswers.add(qid);
 
             // Save to localStorage
             try {
@@ -23103,38 +23632,17 @@ function initExamBank() {
             // Background cross-device sync
             scheduleCloudSync();
 
-            // Re-render card buttons smoothly without full re-render
-            const card = document.getElementById(`card-${qid}`);
-            if (card) {
-                card.className = `q-card ${isCorrect ? 'status-correct' : 'status-incorrect'} ${APP.bookmarks.has(qid) ? 'is-bookmarked' : ''}`;
-                const btns = card.querySelectorAll('.choice-btn');
-                const letters = ['A', 'B', 'C', 'D', 'E'];
-                btns.forEach((btn, idx) => {
-                    const ltr = letters[idx];
-                    btn.className = 'choice-btn';
-                    if (ltr === choiceLetter) {
-                        btn.className += isCorrect ? ' selected-correct' : ' selected-incorrect';
-                    } else if (!isCorrect && ltr === q.correct_answer) {
-                        btn.className += ' reveal-correct';
-                    }
-                });
-
-                // Reveal answer badge on accordion header
-                const ansBadge = document.getElementById(`ans-badge-${qid}`);
-                if (ansBadge) {
-                    ansBadge.textContent = `Answer: [${q.correct_answer}]`;
-                    ansBadge.style.display = 'inline-block';
-                }
-            }
+            renderPracticeView();
         }
 
-        /* Repeat / Reset Attempt & Scramble Choices */
+        /* Repeat / Reset Attempt & Scramble Choices (MCQ only) */
         function resetAndScrambleQuestion(qid) {
             const q = APP.questions.find(item => item.id === qid);
             if (!q) return;
 
-            // 1. Delete user progress for this question
+            // 1. Delete user progress & hide answer reveal for this question
             delete APP.progress[qid];
+            APP.revealedAnswers.delete(qid);
             try {
                 localStorage.setItem(getProfileProgressKey(), JSON.stringify(APP.progress));
             } catch(e) {}
@@ -23143,70 +23651,28 @@ function initExamBank() {
             updateProgressStats();
             scheduleCloudSync();
 
-            // 3. Scramble choices randomly while preserving correct answer tracking
-            const origCorrectLetter = q.correct_answer;
-            const correctIdx = CHOICE_LETTERS.indexOf(origCorrectLetter);
-            const correctText = q.choices[correctIdx];
+            // 3. Scramble choices randomly only when MCQ has >= 2 choices
+            if (getQuestionType(q) === 'mcq' && Array.isArray(q.choices) && q.choices.length >= 2) {
+                const origCorrectLetter = q.correct_answer;
+                const correctIdx = CHOICE_LETTERS.indexOf(origCorrectLetter);
+                const correctText = q.choices[correctIdx];
 
-            // Fisher-Yates shuffle
-            const indices = [0, 1, 2, 3, 4].slice(0, q.choices.length);
-            for (let i = indices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [indices[i], indices[j]] = [indices[j], indices[i]];
-            }
-            q.choices = indices.map(idx => q.choices[idx]);
-            const newCorrectIdx = q.choices.indexOf(correctText);
-            q.correct_answer = CHOICE_LETTERS[newCorrectIdx];
-            if (q.solution) {
-                q.solution = q.solution.replace(/Choice\s*<strong>\([A-E]\)<\/strong>/gi, `Choice <strong>(${q.correct_answer})</strong>`);
+                const indices = q.choices.map((_, idx) => idx);
+                for (let i = indices.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [indices[i], indices[j]] = [indices[j], indices[i]];
+                }
+                q.choices = indices.map(idx => q.choices[idx]);
+                const newCorrectIdx = q.choices.indexOf(correctText);
+                q.correct_answer = CHOICE_LETTERS[newCorrectIdx] || origCorrectLetter;
+                if (q.solution) {
+                    q.solution = q.solution.replace(/Choice\s*<strong>\([A-J]\)<\/strong>/gi, `Choice <strong>(${q.correct_answer})</strong>`);
+                }
             }
 
-            // 4. Update the card in DOM without jumping scroll
+            renderPracticeView();
             const card = document.getElementById(`card-${qid}`);
             if (card) {
-                card.className = `q-card ${APP.bookmarks.has(qid) ? 'is-bookmarked' : ''}`;
-                
-                // Close solution accordion
-                const accordion = document.getElementById(`accordion-${qid}`);
-                if (accordion) accordion.classList.remove('open');
-
-                // Clear & hide answer badge until student attempts again
-                const ansBadge = document.getElementById(`ans-badge-${qid}`);
-                if (ansBadge) {
-                    ansBadge.textContent = '';
-                    ansBadge.style.display = 'none';
-                }
-
-                // Update solution-inner with new scrambled correct answer
-                const solInner = card.querySelector('.solution-inner');
-                if (solInner) {
-                    solInner.innerHTML = `
-                        <div class="sol-answer-key" style="font-weight: 700; color: var(--paper-blue, #2563eb); margin-block-end: 12px; font-size: 14px;">
-                            Correct Answer: [${q.correct_answer}]
-                        </div>
-                        ${q.solution}
-                    `;
-                    renderMathOnElement(solInner);
-                }
-
-                // Re-render choices HTML
-                const choicesGrid = card.querySelector('.choices-grid');
-                if (choicesGrid) {
-                    let choicesHtml = '';
-                    q.choices.forEach((cText, idx) => {
-                        const ltr = CHOICE_LETTERS[idx];
-                        choicesHtml += `
-                            <button class="choice-btn" onclick="selectPracticeChoice('${q.id}', '${ltr}')">
-                                <span class="choice-letter">${ltr}</span>
-                                <span class="choice-text">${paperMath(cText)}</span>
-                            </button>
-                        `;
-                    });
-                    choicesGrid.innerHTML = choicesHtml;
-                    renderMathOnElement(choicesGrid);
-                }
-
-                // Trigger spin animation on retry icon
                 const retryBtn = card.querySelector('.btn-retry');
                 if (retryBtn) {
                     retryBtn.classList.add('spinning');
@@ -23474,13 +23940,15 @@ function initExamBank() {
            MOCK EXAM SIMULATOR LOGIC
            ======================================================== */
         function ensureSimFiltersInit() {
+            const activeSecs = (typeof getActiveExamSections === 'function') ? getActiveExamSections() : ALL_EXAM_SECTIONS;
             if (!APP.sim.selectedSections) {
-                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+                APP.sim.selectedSections = new Set(activeSecs.map(s => s.sec));
             }
             if (!APP.sim.selectedTerms) {
                 APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
             }
             if (!APP.sim.status) APP.sim.status = 'ALL';
+            if (!APP.sim.qType) APP.sim.qType = 'ALL';
             if (typeof APP.sim.shuffle !== 'boolean') APP.sim.shuffle = true;
         }
 
@@ -23493,12 +23961,18 @@ function initExamBank() {
             return true;
         }
 
+        function matchesSimType(q, qt) {
+            if (!qt || qt === 'ALL') return true;
+            return getQuestionType(q) === qt;
+        }
+
         function getSimMatchingPool() {
             ensureSimFiltersInit();
             return APP.questions.filter(q =>
                 APP.sim.selectedSections.has(q.section) &&
                 APP.sim.selectedTerms.has(q.term) &&
-                matchesSimStatus(q, APP.sim.status)
+                matchesSimStatus(q, APP.sim.status) &&
+                matchesSimType(q, APP.sim.qType)
             );
         }
 
@@ -23507,9 +23981,14 @@ function initExamBank() {
             const statusRow = document.getElementById('simStatusRow');
             const secRow = document.getElementById('simSectionsRow');
             const termRow = document.getElementById('simTermsRow');
+            const typeRow = document.getElementById('simTypeRow');
             if (!statusRow || !secRow || !termRow) return;
 
-            const baseByAxis = APP.questions.filter(q => APP.sim.selectedSections.has(q.section) && APP.sim.selectedTerms.has(q.term));
+            const baseByAxis = APP.questions.filter(q =>
+                APP.sim.selectedSections.has(q.section) &&
+                APP.sim.selectedTerms.has(q.term) &&
+                matchesSimType(q, APP.sim.qType)
+            );
             const statusOpts = [
                 ['ALL', 'All Questions'],
                 ['UNANSWERED', 'Unanswered'],
@@ -23522,19 +24001,37 @@ function initExamBank() {
                 return `<button type="button" class="sim-chip ${APP.sim.status === k ? 'active' : ''}" data-sim-status="${k}" onclick="setSimStatusFilter('${k}')"><span>${lbl}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
             }).join('');
 
-            const termAndStatusPool = APP.questions.filter(q => APP.sim.selectedTerms.has(q.term) && matchesSimStatus(q, APP.sim.status));
-            secRow.innerHTML = ALL_EXAM_SECTIONS.map(s => {
+            const activeSecs = getActiveExamSections();
+            const termAndStatusPool = APP.questions.filter(q => APP.sim.selectedTerms.has(q.term) && matchesSimStatus(q, APP.sim.status) && matchesSimType(q, APP.sim.qType));
+            secRow.innerHTML = activeSecs.map(s => {
                 const cnt = termAndStatusPool.filter(q => q.section === s.sec).length;
                 const on = APP.sim.selectedSections.has(s.sec);
                 return `<button type="button" class="sim-chip ${on ? 'active' : ''}" data-sim-sec="${s.sec}" onclick="toggleSimSection('${s.sec}')"><span>${s.sec}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
             }).join('');
 
-            const secAndStatusPool = APP.questions.filter(q => APP.sim.selectedSections.has(q.section) && matchesSimStatus(q, APP.sim.status));
+            const secAndStatusPool = APP.questions.filter(q => APP.sim.selectedSections.has(q.section) && matchesSimStatus(q, APP.sim.status) && matchesSimType(q, APP.sim.qType));
             termRow.innerHTML = ALL_EXAM_TERMS.map(t => {
                 const cnt = secAndStatusPool.filter(q => q.term === t).length;
                 const on = APP.sim.selectedTerms.has(t);
                 return `<button type="button" class="sim-chip ${on ? 'active' : ''}" data-sim-term="${t}" onclick="toggleSimTerm('${t}')"><span>${t}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
             }).join('');
+
+            if (typeRow) {
+                const baseAllType = APP.questions.filter(q =>
+                    APP.sim.selectedSections.has(q.section) &&
+                    APP.sim.selectedTerms.has(q.term) &&
+                    matchesSimStatus(q, APP.sim.status)
+                );
+                const typeOpts = [
+                    ['ALL', 'All Formats'],
+                    ['mcq', 'MCQ Only'],
+                    ['written', 'Written / Design Only']
+                ];
+                typeRow.innerHTML = typeOpts.map(([k, lbl]) => {
+                    const cnt = baseAllType.filter(q => matchesSimType(q, k)).length;
+                    return `<button type="button" class="sim-chip ${APP.sim.qType === k ? 'active' : ''}" data-sim-type="${k}" onclick="setSimTypeFilter('${k}')"><span>${lbl}</span><span class="sim-chip-cnt">${cnt}</span></button>`;
+                }).join('');
+            }
 
             const shuffleBtn = document.getElementById('simShuffleBtn');
             if (shuffleBtn) {
@@ -23562,14 +24059,20 @@ function initExamBank() {
             renderSimFilterUI();
         }
 
+        function setSimTypeFilter(qt) {
+            APP.sim.qType = qt || 'ALL';
+            renderSimFilterUI();
+        }
+
         function toggleSimSection(sec) {
             ensureSimFiltersInit();
-            if (APP.sim.selectedSections.size === ALL_EXAM_SECTIONS.length) {
+            const activeSecs = getActiveExamSections();
+            if (APP.sim.selectedSections.size === activeSecs.length) {
                 APP.sim.selectedSections = new Set([sec]);
             } else if (APP.sim.selectedSections.has(sec)) {
                 APP.sim.selectedSections.delete(sec);
                 if (APP.sim.selectedSections.size === 0) {
-                    APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+                    APP.sim.selectedSections = new Set(activeSecs.map(s => s.sec));
                 }
             } else {
                 APP.sim.selectedSections.add(sec);
@@ -23578,10 +24081,13 @@ function initExamBank() {
         }
 
         function setSimSectionPreset(chKey) {
+            const activeSecs = getActiveExamSections();
             if (chKey === 'ALL') {
-                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+                APP.sim.selectedSections = new Set(activeSecs.map(s => s.sec));
+            } else if (chKey === 'Earlier') {
+                APP.sim.selectedSections = new Set(activeSecs.filter(s => s.ch !== 'Final').map(s => s.sec));
             } else {
-                APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.filter(s => s.ch === chKey).map(s => s.sec));
+                APP.sim.selectedSections = new Set(activeSecs.filter(s => s.ch === chKey).map(s => s.sec));
             }
             renderSimFilterUI();
         }
@@ -23603,9 +24109,8 @@ function initExamBank() {
 
         function setSimTermPreset(presetKey) {
             if (presetKey === 'ALL') APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
-            else if (presetKey === 'recent') APP.sim.selectedTerms = new Set(['T261', 'T242', 'T241', 'T232', 'T231']);
-            else if (presetKey === 'legacy') APP.sim.selectedTerms = new Set(['T221', 'T213', 'T201', 'T162', 'T161', 'T151', 'T142', 'T141', 'Verilog_L2']);
-            else if (presetKey === 'practice') APP.sim.selectedTerms = new Set(['Practice']);
+            else if (presetKey === 'recent') APP.sim.selectedTerms = new Set(['T242', 'T241', 'T232', 'T231']);
+            else if (presetKey === 'older') APP.sim.selectedTerms = new Set(['T222', 'T221', 'T213', 'T211', 'T203']);
             renderSimFilterUI();
         }
 
@@ -23616,7 +24121,8 @@ function initExamBank() {
 
         function resetSimFilters() {
             APP.sim.status = 'ALL';
-            APP.sim.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+            APP.sim.qType = 'ALL';
+            APP.sim.selectedSections = new Set(getActiveExamSections().map(s => s.sec));
             APP.sim.selectedTerms = new Set(ALL_EXAM_TERMS);
             APP.sim.shuffle = true;
             renderSimFilterUI();
@@ -24427,24 +24933,40 @@ function initExamBank() {
             const pageNoEl = document.getElementById('simPageNo');
             if (pageNoEl) pageNoEl.textContent = `Page ${APP.sim.currentIndex + 1} of ${APP.sim.questions.length}`;
 
-            // Choices
+            // Choices or M2 Written Answer Workspace
             const container = document.getElementById('simChoicesContainer');
             const chosen = APP.sim.answers[APP.sim.currentIndex];
+            const qType = getQuestionType(q);
 
-            let html = '';
-            q.choices.forEach((cText, idx) => {
-                const ltr = CHOICE_LETTERS[idx];
-                const isSelected = (chosen === ltr);
-                const formattedChoice = paperMath(cText);
+            if (qType === 'mcq') {
+                let html = '';
+                (q.choices || []).forEach((cText, idx) => {
+                    const ltr = CHOICE_LETTERS[idx] || String.fromCharCode(65 + idx);
+                    const isSelected = (chosen === ltr);
+                    const formattedChoice = paperMath(cText);
 
-                html += `
-                    <button class="choice-btn ${isSelected ? 'selected-correct' : ''}" onclick="selectSimChoice('${ltr}')">
-                        <span class="choice-letter">${ltr}</span>
-                        <span class="choice-text">${formattedChoice}</span>
-                    </button>
+                    html += `
+                        <button class="choice-btn ${isSelected ? 'selected-correct' : ''}" onclick="selectSimChoice('${ltr}')">
+                            <span class="choice-letter">${ltr.toLowerCase()}.</span>
+                            <span class="choice-text">${formattedChoice}</span>
+                        </button>
+                    `;
+                });
+                container.innerHTML = html;
+            } else {
+                const noteVal = (chosen && typeof chosen === 'object') ? (chosen.note || '') : (typeof chosen === 'string' ? chosen : '');
+                const isDone = Boolean(chosen && typeof chosen === 'object' && chosen.done);
+                container.innerHTML = `
+                    <div class="m2-sim-written-box">
+                        <textarea class="m2-sim-textarea" placeholder="Write your solution steps / notes here (or solve on paper)..." oninput="saveSimWrittenNote(this.value)">${escapeSimHtml(noteVal)}</textarea>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <button type="button" class="btn-mark-done ${isDone ? 'is-done' : ''}" onclick="toggleSimWrittenDone()">
+                                ${isDone ? '✓ Completed (Written)' : '○ Mark Written Complete'}
+                            </button>
+                        </div>
+                    </div>
                 `;
-            });
-            container.innerHTML = html;
+            }
 
             // Nav buttons state
             document.getElementById('btnSimPrev').disabled = (APP.sim.currentIndex === 0);
@@ -24456,11 +24978,60 @@ function initExamBank() {
             renderSimPalette();
         }
 
+        function saveSimWrittenNote(val) {
+            const idx = APP.sim.currentIndex;
+            const prev = APP.sim.answers[idx];
+            const prevDone = Boolean(prev && typeof prev === 'object' && prev.done);
+            if (!val && !prevDone) {
+                delete APP.sim.answers[idx];
+            } else {
+                APP.sim.answers[idx] = { done: prevDone, note: val };
+            }
+            saveCurrentSimSession(APP.sim.paused ? 'paused' : 'running', { skipCloud: true });
+            renderSimPalette();
+        }
+
+        function toggleSimWrittenDone() {
+            const idx = APP.sim.currentIndex;
+            const q = APP.sim.questions[idx];
+            if (!q) return;
+            const prev = APP.sim.answers[idx];
+            const prevDone = Boolean(prev && typeof prev === 'object' && prev.done);
+            const note = (prev && typeof prev === 'object') ? (prev.note || '') : '';
+            const nextDone = !prevDone;
+            if (!nextDone && !note) {
+                delete APP.sim.answers[idx];
+            } else {
+                APP.sim.answers[idx] = { done: nextDone, note };
+            }
+            if (nextDone) {
+                recordSimulatorAnswerToBank(q, APP.sim.answers[idx], false);
+            }
+            saveCurrentSimSession(APP.sim.paused ? 'paused' : 'running');
+            renderSimActiveQuestion();
+        }
+
+        function isSimAnswerCorrect(q, userAns) {
+            if (!q) return false;
+            if (getQuestionType(q) === 'written') {
+                return Boolean(userAns && typeof userAns === 'object' && userAns.done);
+            }
+            return userAns === q.correct_answer;
+        }
+
         function recordSimulatorAnswerToBank(q, userAns, skipRender) {
             if (!q || !q.id || !userAns) return false;
-            const isCorrect = (userAns === q.correct_answer);
+            let isCorrect = false;
+            let selectedVal = userAns;
+            if (getQuestionType(q) === 'written') {
+                if (!(typeof userAns === 'object' && userAns.done)) return false;
+                isCorrect = true;
+                selectedVal = 'DONE';
+            } else {
+                isCorrect = (userAns === q.correct_answer);
+            }
             APP.progress[q.id] = {
-                selected: userAns,
+                selected: selectedVal,
                 correct: isCorrect,
                 timestamp: Date.now()
             };
@@ -24541,7 +25112,7 @@ function initExamBank() {
 
             APP.sim.questions.forEach((q, idx) => {
                 const userAns = APP.sim.answers[idx];
-                const isCorrect = (userAns === q.correct_answer);
+                const isCorrect = isSimAnswerCorrect(q, userAns);
                 if (isCorrect) correctCount++;
                 if (!secStats[q.section]) secStats[q.section] = { total: 0, correct: 0 };
                 secStats[q.section].total++;
@@ -24602,7 +25173,7 @@ function initExamBank() {
 
             APP.sim.questions.forEach((q, idx) => {
                 const userAns = APP.sim.answers[idx];
-                if (userAns === q.correct_answer) correctCount++;
+                if (isSimAnswerCorrect(q, userAns)) correctCount++;
                 if (userAns !== undefined && recordSimulatorAnswerToBank(q, userAns, true)) {
                     recordedAny = true;
                 }
@@ -24644,32 +25215,41 @@ function initExamBank() {
 
             APP.sim.questions.forEach((q, idx) => {
                 const userAns = APP.sim.answers[idx];
-                const isCorrect = (userAns === q.correct_answer);
+                const qType = getQuestionType(q);
+                const isCorrect = isSimAnswerCorrect(q, userAns);
 
-                let choicesHtml = '';
-                q.choices.forEach((cText, cIdx) => {
-                    const ltr = CHOICE_LETTERS[cIdx];
-                    let btnClass = 'choice-btn';
-
-                    if (userAns === ltr) {
-                        btnClass += isCorrect ? ' selected-correct' : ' selected-incorrect';
-                    } else if (ltr === q.correct_answer) {
-                        btnClass += ' reveal-correct';
-                    }
-
-                    choicesHtml += `
-                        <div class="${btnClass}">
-                            <span class="choice-letter">${ltr}</span>
-                            <span class="choice-text">${paperMath(cText)}</span>
-                        </div>
-                    `;
-                });
+                let middleHtml = '';
+                let statusBadge = '';
+                if (qType === 'mcq') {
+                    let choicesHtml = '';
+                    (q.choices || []).forEach((cText, cIdx) => {
+                        const ltr = CHOICE_LETTERS[cIdx] || String.fromCharCode(65 + cIdx);
+                        let btnClass = 'choice-btn';
+                        if (userAns === ltr) {
+                            btnClass += isCorrect ? ' selected-correct' : ' selected-incorrect';
+                        } else if (ltr === q.correct_answer) {
+                            btnClass += ' reveal-correct';
+                        }
+                        choicesHtml += `
+                            <div class="${btnClass}">
+                                <span class="choice-letter">${ltr.toLowerCase()}.</span>
+                                <span class="choice-text">${paperMath(cText)}</span>
+                            </div>
+                        `;
+                    });
+                    middleHtml = `<div class="choices-grid">${choicesHtml}</div>`;
+                    statusBadge = isCorrect ? '✓ Correct' : (userAns ? `✗ Incorrect (You chose ${userAns})` : '○ Unanswered');
+                } else {
+                    const note = (userAns && typeof userAns === 'object') ? (userAns.note || '') : '';
+                    middleHtml = note ? `<div class="m2-answer-box" style="margin-bottom:8px;"><strong>Your Notes:</strong><pre style="margin-top:6px;">${escapeSimHtml(note)}</pre></div>` : '';
+                    statusBadge = isCorrect ? '✓ Completed' : '○ Review Key';
+                }
 
                 html += `
                     <div class="q-card ${isCorrect ? 'status-correct' : 'status-incorrect'}">
                         <div class="q-card-header">
                             <div class="q-meta-badges">
-                                <span class="badge-term">Q${idx + 1} (${q.term} • Q${q.number})</span>
+                                <span class="badge-term">Q${idx + 1} (${q.term} • ${q.number})</span>
                                 <span class="badge-section">Sec ${q.section}</span>
                                 <span class="badge-topic">${q.topic || ''}</span>
                             </div>
@@ -24684,23 +25264,19 @@ function initExamBank() {
                                     </svg>
                                 </button>
                                 <span class="q-review-status ${isCorrect ? 'ok' : 'bad'}">
-                                    ${isCorrect ? '✓ Correct' : (userAns ? `✗ Incorrect (You chose ${userAns})` : '○ Unanswered')}
+                                    ${statusBadge}
                                 </span>
                             </div>
                         </div>
 
                         <div class="q-body-text"><span class="q-num">${idx + 1}.</span><span class="q-stem">${paperMath(formatQuestionStem(q.question))}</span></div>
 
-                        <div class="choices-grid">
-                            ${choicesHtml}
-                        </div>
+                        ${middleHtml}
 
-                        <div class="accordion-box open">
-                            <div class="accordion-header">
-                                <span class="accordion-title-group">Correct Answer: [${q.correct_answer}] — Step-by-Step Solution</span>
-                            </div>
-                            <div class="accordion-content">
-                                <div class="solution-inner">${q.solution}</div>
+                        <div class="m2-answer-box revealed">
+                            <div class="m2-key-content">
+                                ${qType === 'mcq' ? `<div style="font-weight:700;margin-bottom:4px;">Official Answer: (${String(q.correct_answer || '').toLowerCase()})</div>` : ''}
+                                ${q.solution || ''}
                             </div>
                         </div>
                     </div>
@@ -24746,30 +25322,41 @@ function initExamBank() {
             let keyHtml = '';
 
             printQs.forEach((q, idx) => {
-                let choicesHtml = '';
-                q.choices.forEach((cText, cIdx) => {
-                    choicesHtml += `
-                        <div class="print-choice-col">
-                            <strong>(${CHOICE_LETTERS[cIdx]})</strong>
-                            <span>${paperMath(cText)}</span>
+                const qType = getQuestionType(q);
+                let bodyPrintHtml = '';
+                if (qType === 'mcq') {
+                    let choicesHtml = '';
+                    (q.choices || []).forEach((cText, cIdx) => {
+                        const isCorr = (CHOICE_LETTERS[cIdx] === q.correct_answer);
+                        choicesHtml += `
+                            <div class="print-choice-col" style="${(incKey && isCorr) ? 'color:#b80000;font-weight:700;background:#fff3a1;padding:2px 4px;border-radius:3px;' : ''}">
+                                <strong>${String.fromCharCode(97 + cIdx)}.</strong>
+                                <span>${paperMath(cText)}</span>
+                            </div>
+                        `;
+                    });
+                    bodyPrintHtml = `<div class="print-choices-grid">${choicesHtml}</div>`;
+                } else {
+                    const boxH = q.answerBoxHeight || '160px';
+                    bodyPrintHtml = `
+                        <div class="m2-answer-box" style="min-height:${boxH};margin-inline-start:0;background:#fff;">
+                            ${incKey ? `<div class="m2-key-content">${q.solution || ''}</div>` : ''}
                         </div>
                     `;
-                });
+                }
 
                 qHtml += `
                     <div class="print-question-item">
-                        <div class="print-q-meta">[Term ${q.term} • Sec ${q.section} • ${q.topic || ''}]</div>
+                        <div class="print-q-meta">[${q.term} • ${q.number || ''} ${formatPtsBadge(q.points)} • Sec ${q.section} • ${q.topic || ''}]</div>
                         <div class="print-q-row"><span class="q-num">${idx + 1}.</span><span class="q-stem">${paperMath(formatQuestionStem(q.question))}</span></div>
-                        <div class="print-choices-grid">
-                            ${choicesHtml}
-                        </div>
+                        ${bodyPrintHtml}
                     </div>
                 `;
 
                 keyHtml += `
                     <tr>
                         <td><strong>${idx + 1}</strong></td>
-                        <td style="font-weight: 800; font-size: 13px;">${q.correct_answer}</td>
+                        <td style="font-weight: 800; font-size: 13px;">${qType === 'mcq' ? q.correct_answer : 'See Box'}</td>
                         <td>${q.section}</td>
                         <td style="text-align: start;">${q.topic || ''}</td>
                     </tr>

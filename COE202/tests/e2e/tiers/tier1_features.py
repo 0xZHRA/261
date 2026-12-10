@@ -306,11 +306,11 @@ class TestTier1Explanations(BaseE2ETestCase):
 
     def test_T1_EXPL_05_practice_in_exam_bank_teleport_link(self) -> None:
         _, page, _ = self.open_portal()
-        select_topic_via_modal(page, "v5")
+        select_topic_via_modal(page, "v11")
         btn = page.locator(
-            "#page-v5 .teleport-chip-practice, #page-v5 .lesson-nav-btn-practice"
+            "#page-v11 .teleport-chip-practice, #page-v11 .lesson-nav-btn-practice"
         ).first
-        self.assertEqual(btn.count(), 1, "Missing Practice teleport/footer button on v5")
+        self.assertEqual(btn.count(), 1, "Missing Practice teleport/footer button on v11")
         btn.click()
         page.wait_for_function(
             "() => getComputedStyle(document.getElementById('exambankView')).display !== 'none'",
@@ -681,12 +681,27 @@ class TestTier1ExamBank(BaseE2ETestCase):
             }""",
             timeout=3000,
         )
-        acc_header = first_card.locator(".accordion-header")
-        acc_header.click()
+        toggle_btn = first_card.locator(".btn-toggle-ans")
         page.wait_for_function(
             """() => {
-                const box = document.querySelector('#questionsContainer .q-card .accordion-box');
-                return box && box.classList.contains('open');
+                const c = document.querySelector('#questionsContainer .q-card');
+                return c && Boolean(c.querySelector('.m2-mcq-key-box, .m2-answer-box.revealed'));
+            }""",
+            timeout=3000,
+        )
+        toggle_btn.click()
+        page.wait_for_function(
+            """() => {
+                const c = document.querySelector('#questionsContainer .q-card');
+                return c && !c.querySelector('.m2-mcq-key-box, .m2-answer-box.revealed');
+            }""",
+            timeout=3000,
+        )
+        toggle_btn.click()
+        page.wait_for_function(
+            """() => {
+                const c = document.querySelector('#questionsContainer .q-card');
+                return c && Boolean(c.querySelector('.m2-mcq-key-box, .m2-answer-box.revealed'));
             }""",
             timeout=3000,
         )

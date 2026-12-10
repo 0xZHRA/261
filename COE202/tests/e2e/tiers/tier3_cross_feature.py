@@ -141,7 +141,7 @@ class TestTier3CrossFeature(BaseE2ETestCase):
             "() => document.querySelectorAll('#questionsContainer .q-card').length > 0",
             timeout=5000,
         )
-        page.locator("#questionsContainer .q-card .accordion-header").first.click()
+        page.locator("#questionsContainer .q-card .btn-toggle-ans").first.click()
         res_eb = audit_katex_in_container(page, "#exambankView")
         self.assertEqual(res_eb["katexErrors"], 0)
         self.assertFalse(res_eb["hasControlCorrupt"])
