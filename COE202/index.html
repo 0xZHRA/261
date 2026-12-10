@@ -3140,13 +3140,19 @@ html.auth-passed .auth-gate-screen {
     overflow-y: hidden;
 }
 
-/* 5 choices: 2-column grid matching KFUPM printed exams, collapsing to 1 column on mobile */
+/* 5 choices: 2-column grid matching KFUPM printed exams, collapsing to 1 column on mobile or rich media/code choices */
 .choices-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35em 28px;
     margin-block-end: 16px;
     margin-inline-start: var(--paper-indent, 2.1em);
+}
+.choices-grid.choices-grid--stack,
+.choices-grid:has(img),
+.choices-grid:has(pre) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
 }
 
 @media (max-width: 640px) {
@@ -3159,6 +3165,9 @@ html.auth-passed .auth-gate-screen {
     display: flex;
     align-items: baseline;
     inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
     padding-block: 0.28em;
     padding-inline: 4px;
     border: 0;
@@ -3173,6 +3182,11 @@ html.auth-passed .auth-gate-screen {
     position: relative;
     outline: none;
     transition: background-color 0.12s ease;
+}
+.choices-grid--stack .choice-btn,
+.choice-btn:has(img),
+.choice-btn:has(pre) {
+    align-items: flex-start;
 }
 div.choice-btn {
     cursor: default;
@@ -3209,9 +3223,23 @@ div.choice-btn {
 
 .choice-text {
     position: relative;
-    flex: 0 1 auto;
+    flex: 1 1 0;
     min-inline-size: 0;
+    max-inline-size: 100%;
     overflow-wrap: break-word;
+}
+.choice-text img,
+.print-choice-col img {
+    display: block;
+    max-width: min(100%, 560px);
+    width: auto;
+    height: auto;
+    margin: 2px 0 4px;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 6px;
+    border: 1px solid var(--border-subtle);
+    box-sizing: border-box;
 }
 
 /* Ink-mark states: green circle = right, red circle + strike = wrong, green circle + underline = right answer revealed */
@@ -3978,11 +4006,29 @@ div.choice-btn {
     margin-inline-start: var(--paper-indent, 2.2em);
     font-size: 15.5px;
 }
+.print-choices-grid.choices-grid--stack,
+.print-choices-grid:has(img),
+.print-choices-grid:has(pre) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
 .print-choice-col {
     display: flex;
     align-items: baseline;
     gap: 8px;
     line-height: 1.45;
+    min-width: 0;
+    max-width: 100%;
+}
+.print-choice-col > span {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.print-choices-grid.choices-grid--stack .print-choice-col,
+.print-choice-col:has(img),
+.print-choice-col:has(pre) {
+    align-items: flex-start;
 }
 
 .tool-icon-btn {
@@ -4039,18 +4085,20 @@ div.choice-btn {
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
-.q-stem pre.m2-code,
-.q-stem pre.m2-code code,
-.m2-key-content pre.m2-code,
-.m2-key-content pre.m2-code code,
-.solution-inner pre.m2-code,
 .q-stem pre,
-.q-stem pre code,
+.q-stem pre.m2-code,
+.choice-text pre,
+.choice-text pre.m2-code,
 .m2-key-content pre,
-.m2-key-content pre code {
+.m2-key-content pre.m2-code,
+.solution-inner pre,
+.solution-inner pre.m2-code,
+.print-q-row pre,
+.print-choice-col pre {
+    display: block;
     font-family: Consolas, "Courier New", monospace;
     font-size: 13.5px;
-    line-height: 1.45;
+    line-height: 1.5;
     background: var(--bg-subtle);
     color: var(--text-primary);
     border: 1px solid var(--border-subtle);
@@ -4064,20 +4112,45 @@ div.choice-btn {
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
 }
+.choice-text pre,
+.choice-text pre.m2-code,
+.print-choice-col pre {
+    margin: 2px 0 4px;
+    font-size: 13px;
+    padding: 8px 10px;
+}
 .q-stem pre code,
-.m2-key-content pre code {
-    border: none;
-    padding: 0;
-    margin: 0;
-    background: transparent;
+.q-stem pre.m2-code code,
+.choice-text pre code,
+.choice-text pre.m2-code code,
+.m2-key-content pre code,
+.m2-key-content pre.m2-code code,
+.solution-inner pre code,
+.solution-inner pre.m2-code code,
+.print-q-row pre code,
+.print-choice-col pre code {
+    display: block;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    font: inherit;
+    color: inherit;
+    white-space: inherit !important;
+    word-break: inherit !important;
+    overflow-wrap: inherit !important;
 }
 .q-stem table,
 .m2-key-content table,
 .solution-inner table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     margin: 8px 0;
     font-size: 14px;
-    max-width: 100%;
+    box-sizing: border-box;
 }
 .q-stem table th,
 .q-stem table td,
@@ -4231,6 +4304,19 @@ div.choice-btn {
     .fx-card .type-pill-btn {
         flex: 1 0 auto;
     }
+    .q-stem table,
+    .m2-key-content table,
+    .solution-inner table {
+        font-size: 12px;
+    }
+    .q-stem table th,
+    .q-stem table td,
+    .m2-key-content table th,
+    .m2-key-content table td,
+    .solution-inner table th,
+    .solution-inner table td {
+        padding: 3px 5px;
+    }
 }
 
 @media print {
@@ -4288,10 +4374,17 @@ div.choice-btn {
         border-color: #cccccc !important;
     }
     .q-stem pre,
-    .q-stem code {
+    .choice-text pre,
+    .print-choice-col pre {
         background: #fafafa !important;
         color: #000000 !important;
         border-color: #cccccc !important;
+    }
+    .q-stem pre code,
+    .choice-text pre code,
+    .print-choice-col pre code {
+        background: transparent !important;
+        border: none !important;
     }
     .m2-answer-box {
         background: #ffffff !important;
@@ -23574,8 +23667,9 @@ function initExamBank() {
                             </div>
                         </div>
                     ` : '';
+                    const hasRichChoices = (q.choices || []).some(c => /<(img|pre|table)\b/i.test(String(c || '')));
                     bodyInteractionHtml = `
-                        <div class="choices-grid">${choicesHtml}</div>
+                        <div class="choices-grid${hasRichChoices ? ' choices-grid--stack' : ''}">${choicesHtml}</div>
                         ${mcqKeyHtml}
                         <div class="q-card-qa-bar">
                             <button type="button" class="btn-toggle-ans ${isRevealed ? 'is-open' : ''}" onclick="toggleQuestionAnswer('${q.id}')">
@@ -24988,6 +25082,8 @@ function initExamBank() {
             const qType = getQuestionType(q);
 
             if (qType === 'mcq') {
+                const hasRichChoices = (q.choices || []).some(c => /<(img|pre|table)\b/i.test(String(c || '')));
+                container.classList.toggle('choices-grid--stack', hasRichChoices);
                 let html = '';
                 (q.choices || []).forEach((cText, idx) => {
                     const ltr = CHOICE_LETTERS[idx] || String.fromCharCode(65 + idx);
@@ -25003,6 +25099,7 @@ function initExamBank() {
                 });
                 container.innerHTML = html;
             } else {
+                container.classList.remove('choices-grid--stack');
                 const noteVal = (chosen && typeof chosen === 'object') ? (chosen.note || '') : (typeof chosen === 'string' ? chosen : '');
                 const isDone = Boolean(chosen && typeof chosen === 'object' && chosen.done);
                 container.innerHTML = `
@@ -25286,7 +25383,8 @@ function initExamBank() {
                             </div>
                         `;
                     });
-                    middleHtml = `<div class="choices-grid">${choicesHtml}</div>`;
+                    const hasRichChoices = (q.choices || []).some(c => /<(img|pre|table)\b/i.test(String(c || '')));
+                    middleHtml = `<div class="choices-grid${hasRichChoices ? ' choices-grid--stack' : ''}">${choicesHtml}</div>`;
                     statusBadge = isCorrect ? '✓ Correct' : (userAns ? `✗ Incorrect (You chose ${userAns})` : '○ Unanswered');
                 } else {
                     const note = (userAns && typeof userAns === 'object') ? (userAns.note || '') : '';
@@ -25384,7 +25482,8 @@ function initExamBank() {
                             </div>
                         `;
                     });
-                    bodyPrintHtml = `<div class="print-choices-grid">${choicesHtml}</div>`;
+                    const hasRichChoices = (q.choices || []).some(c => /<(img|pre|table)\b/i.test(String(c || '')));
+                    bodyPrintHtml = `<div class="print-choices-grid${hasRichChoices ? ' choices-grid--stack' : ''}">${choicesHtml}</div>`;
                 } else {
                     const boxH = q.answerBoxHeight || '160px';
                     bodyPrintHtml = `
