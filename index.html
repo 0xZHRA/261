@@ -37,23 +37,58 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
   .tab { flex:1; justify-content:center; padding:7px 6px; font-size:12.5px; }
   .tab .sub { display:none; }
 }
+
+body { display:block; }
+.stage { position:fixed; inset:0; }
+.fab { position:fixed; z-index:20; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); display:flex; align-items:center; gap:8px;
+  border:1px solid var(--border); background:var(--bar); color:var(--text); font:inherit; font-size:13px; font-weight:800;
+  padding:8px 13px 8px 9px; border-radius:999px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.18); opacity:.9; }
+.fab:hover { opacity:1; }
+.fab i { width:18px; height:18px; border-radius:6px; background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#c026d3); }
+.fab .cur { color:var(--muted); font-weight:700; }
+.picker { position:fixed; inset:0; z-index:30; display:none; place-items:center; background:rgba(5,7,15,.55); backdrop-filter:blur(6px); padding:18px; }
+.picker.open { display:grid; }
+.pbox { width:min(920px,100%); background:var(--bg); border:1px solid var(--border); border-radius:20px; padding:22px; }
+.pbox h1 { margin:0 0 4px; font-size:22px; letter-spacing:-.02em; } .pbox > p { margin:0 0 18px; color:var(--muted); font-size:14px; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.card { text-align:left; border:1px solid var(--border); background:var(--bar); color:var(--text); font:inherit; border-radius:16px; padding:18px;
+  cursor:pointer; display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden; transition:transform .12s, border-color .12s; }
+.card:hover { transform:translateY(-2px); }
+.card::before { content:""; position:absolute; left:0; top:0; right:0; height:5px; }
+.card[data-c="COE202"]::before { background:linear-gradient(90deg,#4f46e5,#7c3aed); } .card[data-c="COE202"]:hover { border-color:#7c3aed; }
+.card[data-c="MATH201"]::before { background:linear-gradient(90deg,#0f766e,#0891b2); } .card[data-c="MATH201"]:hover { border-color:#0891b2; }
+.card[data-c="EE201"]::before { background:linear-gradient(90deg,#b45309,#ea580c); } .card[data-c="EE201"]:hover { border-color:#ea580c; }
+.card b { font-size:20px; letter-spacing:-.02em; } .card span { color:var(--muted); font-size:13.5px; }
+.card em { font-style:normal; font-size:12px; font-weight:800; margin-top:6px; }
+.card[data-c="COE202"] em { color:#7c3aed; } .card[data-c="MATH201"] em { color:#0891b2; } .card[data-c="EE201"] em { color:#ea580c; }
+.card.cur { outline:2px solid var(--text); outline-offset:-2px; }
+.pclose { float:right; border:0; background:var(--pill); color:var(--text); font:inherit; font-weight:800; border-radius:999px; padding:6px 12px; cursor:pointer; }
+@media (max-width: 640px) { .cards { grid-template-columns:1fr; } .card { padding:14px 16px; } .fab .cur { display:none; } .fab { padding:7px 11px 7px 8px; bottom:calc(84px + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="brand"><i aria-hidden="true"></i><span>261</span></div>
-  <nav class="tabs" role="tablist" aria-label="Courses">
-    <button class="tab" role="tab" data-c="COE202"><span class="dot"></span>COE 202<span class="sub">Logic</span></button>
-    <button class="tab" role="tab" data-c="MATH201"><span class="dot"></span>MATH 201<span class="sub">Calc III</span></button>
-    <button class="tab" role="tab" data-c="EE201"><span class="dot"></span>EE 201<span class="sub">Circuits</span></button>
-  </nav>
-</header>
+<button class="fab" id="fab" aria-label="Switch course"><i aria-hidden="true"></i>261 <span class="cur" id="fabCur"></span></button>
+<div class="picker" id="picker" role="dialog" aria-label="Choose a course">
+  <div class="pbox">
+    <button class="pclose" id="pclose">Close</button>
+    <h1>Term 261</h1><p>Pick a course. You can switch any time with the small "261" button in the bottom-right corner.</p>
+    <div class="cards">
+      <button class="card" data-c="COE202"><b>COE 202</b><span>Digital Logic Design</span><span>Notes · Exam bank · Major 2 review · Quiz prep</span><em>Open COE 202 &rarr;</em></button>
+      <button class="card" data-c="MATH201"><b>MATH 201</b><span>Calculus III</span><span>Notes and practice</span><em>Open MATH 201 &rarr;</em></button>
+      <button class="card" data-c="EE201"><b>EE 201</b><span>Electric Circuits</span><span>Notes and practice</span><em>Open EE 201 &rarr;</em></button>
+    </div>
+  </div>
+</div>
 <main class="stage" id="stage"><div class="loading" id="loading">Loading&hellip;</div></main>
 <script>
 (function () {
   var COURSES = ['COE202', 'MATH201', 'EE201'], KEY = 'term261_course';
   var stage = document.getElementById('stage'), loading = document.getElementById('loading');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab')), frames = {}, activeCourse = null;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.card')), frames = {}, activeCourse = null;
+  var picker = document.getElementById('picker');
+  document.getElementById('fab').addEventListener('click', function () { picker.classList.add('open'); });
+  document.getElementById('pclose').addEventListener('click', function () { if (activeCourse) picker.classList.remove('open'); });
+  picker.addEventListener('click', function (e) { if (e.target === picker && activeCourse) picker.classList.remove('open'); });
   function notifyFrame(c, msgType) {
     if (!c || !frames[c] || !frames[c].contentWindow) return;
     try { frames[c].contentWindow.postMessage({ type: msgType }, '*'); } catch (e) {}
@@ -62,11 +97,13 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
     var h = (location.hash || '').replace('#', '').toUpperCase();
     if (COURSES.indexOf(h) >= 0) return h;
     try { var s = localStorage.getItem(KEY); if (COURSES.indexOf(s) >= 0) return s; } catch (e) {}
-    return COURSES[0];
+    return null;
   }
   function show(c) {
     var prev = activeCourse;
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-c') === c ? 'true' : 'false'); });
+    tabs.forEach(function (t) { t.classList.toggle('cur', t.getAttribute('data-c') === c); });
+    picker.classList.remove('open');
+    document.getElementById('fabCur').textContent = c.replace(/(\D+)(\d+)/, '$1 $2');
     if (prev && prev !== c) notifyFrame(prev, '261-frame-hide');
     if (!frames[c]) {                       // each course loads only the first time it is opened
       var f = document.createElement('iframe');
@@ -92,13 +129,14 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
     document.title = '261 · ' + c.replace(/(\D+)(\d+)/, '$1 $2');
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-c')); }); });
-  window.addEventListener('hashchange', function () { show(pick()); });
+  window.addEventListener('hashchange', function () { var c = pick(); if (c) show(c); });
   document.addEventListener('visibilitychange', function () {
     notifyFrame(activeCourse, document.visibilityState === 'hidden' ? '261-frame-hide' : '261-frame-show');
   });
   window.addEventListener('pagehide', function () { notifyFrame(activeCourse, '261-frame-hide'); });
   window.addEventListener('beforeunload', function () { notifyFrame(activeCourse, '261-frame-hide'); });
-  show(pick());
+  var first = pick();
+  if (first) show(first); else { loading.style.display = 'none'; picker.classList.add('open'); }
 })();
 </script>
 </body>

@@ -4259,7 +4259,8 @@ div.choice-btn {
     .print-config-bar,
     #viewSimulator,
     #notesView,
-    #major2View {
+    #major2View,
+    #quizView {
         display: none !important;
     }
     body.is-printing-exambank #viewPrint {
@@ -4386,6 +4387,7 @@ div.choice-btn {
                 <button class="tab-btn active" id="btnNotes" onclick="switchTab('notes')">Notes</button>
                 <button class="tab-btn" id="btnExams" onclick="switchTab('exambank')"><span>Exam Bank</span><span class="exam-bank-badge">180 Qs</span></button>
                 <button class="tab-btn" id="btnMajor2" onclick="switchTab('major2')">Major 2 Review</button>
+                <button class="tab-btn" id="btnQuiz" onclick="switchTab('quiz')">Quiz Prep</button>
             </div>
 
             <div class="theme-picker-wrap" id="themePickerWrap">
@@ -20142,6 +20144,33 @@ assign #2 Fout = Fin | Xi;</code></div>
     </section>
 </div>
 <!-- MAJOR2_REVIEW_END --></div>
+    <div id="quizView" style="display: none;">
+<style>
+.qp-head{margin:4px 0 18px} .qp-head h2{margin:0 0 6px;font-size:26px} .qp-head p{margin:0;opacity:.75}
+.qp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.qp-card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(127,127,160,.3);border-radius:14px;padding:16px 16px 14px;background:rgba(127,127,160,.06);transition:transform .12s,border-color .12s}
+.qp-card:hover{transform:translateY(-2px);border-color:#7c3aed}
+.qp-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:#7c3aed;color:#fff;margin-bottom:8px}
+.qp-card h3{margin:0 0 6px;font-size:17px} .qp-card p{margin:0;font-size:14px;opacity:.8;line-height:1.45}
+.qp-go{margin-top:10px;font-weight:800;font-size:13px;color:#7c3aed}
+.qp-now{background:#7c3aed;color:#fff;font-weight:800;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.qp-big{border:2px solid #7c3aed} .qp-big h3{font-size:20px}
+.qp-old{margin-top:28px} .qp-old summary{cursor:pointer;font-weight:700;opacity:.7;margin-bottom:12px} .qp-grey{background:#6b7280}
+</style>
+<div class="qp-head"><h2>Quiz Prep</h2><p>Only what you need for the next quiz. Each opens in a new tab.</p></div>
+<div class="qp-now">NEXT: Wednesday, Dec 9 — Quiz 9 Registers + Quiz 10 Counters</div>
+<div class="qp-grid">
+  <a class="qp-card qp-big" href="quiz9_registers_visual.html" target="_blank" rel="noopener"><span class="qp-tag">QUIZ 9 · STUDY THIS</span><h3>Registers, from zero</h3><p>Load enable, shift registers &amp; tracing, SIPO/PISO, universal register, pattern detection. Pictures + real exam questions.</p><div class="qp-go">Open &rarr;</div></a>
+  <a class="qp-card qp-big" href="quiz_crash_course.html#q10" target="_blank" rel="noopener"><span class="qp-tag">QUIZ 10 · STUDY THIS</span><h3>Counters</h3><p>Ripple vs synchronous, up/down rule, mod-N with clear/load, frequency division.</p><div class="qp-go">Open &rarr;</div></a>
+</div>
+<details class="qp-old"><summary>Earlier quizzes (6, 7, 8) — already done</summary>
+<div class="qp-grid">
+  <a class="qp-card" href="quiz678_gaps_visual.html" target="_blank" rel="noopener"><span class="qp-tag qp-grey">QUIZ 6 · 7 · 8</span><h3>Gaps, with pictures</h3><div class="qp-go">Open &rarr;</div></a>
+  <a class="qp-card" href="quiz78_exam_practice.html" target="_blank" rel="noopener"><span class="qp-tag qp-grey">QUIZ 7 · 8</span><h3>Exam practice (46 Qs)</h3><div class="qp-go">Open &rarr;</div></a>
+  <a class="qp-card" href="quiz_crash_course.html" target="_blank" rel="noopener"><span class="qp-tag qp-grey">QUIZ 6 – 10</span><h3>Crash course (all quizzes)</h3><div class="qp-go">Open &rarr;</div></a>
+</div></details>
+</div>
+    </div>
 
 </main>
 
@@ -20377,8 +20406,28 @@ function switchTopic(topicId) {
 function switchTab(tab) {
     if (tab === "exams") tab = "exambank";
     if (tab === "major2review" || tab === "m2") tab = "major2";
-    if (tab !== "notes" && tab !== "exambank" && tab !== "major2") {
+    if (tab !== "notes" && tab !== "exambank" && tab !== "major2" && tab !== "quiz") {
         tab = "notes";
+    }
+    const qView = document.getElementById("quizView");
+    const btnQ = document.getElementById("btnQuiz");
+    if (qView) qView.style.display = "none";
+    if (btnQ) btnQ.classList.remove("active");
+    if (tab === "quiz") {
+        portalState.activeTab = tab;
+        stopAllLessonVideos(null);
+        ["notesView", "exambankView", "major2View"].forEach(function (id) { const v = document.getElementById(id); if (v) v.style.display = "none"; });
+        ["btnNotes", "btnExams", "btnMajor2"].forEach(function (id) { const b = document.getElementById(id); if (b) b.classList.remove("active"); });
+        const mw = document.querySelector(".main-wrapper");
+        if (mw) { mw.style.maxWidth = "960px"; mw.style.padding = "24px 16px"; }
+        const tmb = document.getElementById("btnTopicSelect"); if (tmb) tmb.style.display = "none";
+        const qa = document.getElementById("quickAnchorsWrap"); if (qa) qa.style.display = "none";
+        if (qView) qView.style.display = "block";
+        if (btnQ) btnQ.classList.add("active");
+        window.scrollTo(0, 0);
+        invalidateScrollProgress();
+        savePortalStateImmediate();
+        return;
     }
 
     const curY = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
