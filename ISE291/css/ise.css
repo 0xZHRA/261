@@ -159,3 +159,13 @@ details.ise-walk-box:not([open]) > summary::after { content: " ▸"; }
     outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px;
 }
 .choice-btn.selected-pending .choice-letter { color: var(--accent); font-weight: 700; }
+
+/* line icons used instead of emoji */
+.ui-ico {
+    width: 1.05em; height: 1.05em; flex: none; display: inline-block; vertical-align: -0.16em;
+    margin-inline-end: 0.4em; fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+.ui-ico polygon { fill: currentColor; stroke: none; }
+.sim-bar-btn .ui-ico, .fx-shuffle-btn .ui-ico, .btn-toggle-ans .ui-ico { margin-inline-end: 0.35em; }
+details.ise-walk-box > summary .ui-ico { margin-inline-end: 0.45em; }

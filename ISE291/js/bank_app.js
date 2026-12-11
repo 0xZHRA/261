@@ -1100,7 +1100,7 @@ function initExamBank() {
             const shufBtn = document.getElementById('btnShufflePractice');
             if (shufBtn) {
                 shufBtn.classList.remove('active');
-                shufBtn.textContent = '🔀 Shuffle';
+                shufBtn.innerHTML = uiIcon('shuffle') + 'Shuffle';
             }
 
             APP.page = 1;
@@ -1128,10 +1128,10 @@ function initExamBank() {
             const btn = document.getElementById('btnShufflePractice');
             if (btn) {
                 btn.classList.add('active');
-                btn.textContent = '🔀 Shuffled!';
+                btn.innerHTML = uiIcon('shuffle') + 'Shuffled';
                 clearTimeout(practiceShuffleToastTimer);
                 practiceShuffleToastTimer = setTimeout(() => {
-                    btn.textContent = '🔀 Shuffle';
+                    btn.innerHTML = uiIcon('shuffle') + 'Shuffle';
                 }, 1200);
             }
         }
@@ -1261,13 +1261,13 @@ function initExamBank() {
                 (APP.filtered || []).forEach(q => APP.revealedAnswers.add(q.id));
                 if (btn) {
                     btn.classList.add('active');
-                    btn.textContent = '🙈 Hide All Answers';
+                    btn.innerHTML = uiIcon('eyeoff') + 'Hide All Answers';
                 }
             } else {
                 APP.revealedAnswers.clear();
                 if (btn) {
                     btn.classList.remove('active');
-                    btn.textContent = '👁️ Show All Answers';
+                    btn.innerHTML = uiIcon('eye') + 'Show All Answers';
                 }
             }
             renderPracticeView();
@@ -1431,7 +1431,7 @@ function initExamBank() {
                         ${mcqKeyHtml}
                         <div class="q-card-qa-bar">
                             <button type="button" class="btn-toggle-ans ${isRevealed ? 'is-open' : ''}" onclick="toggleQuestionAnswer('${q.id}')">
-                                ${isRevealed ? '🙈 Hide Answer' : '👁️ Show Answer'}
+                                ${isRevealed ? uiIcon('eyeoff') + 'Hide Answer' : uiIcon('eye') + 'Show Answer'}
                             </button>
                         </div>
                     `;
@@ -1447,7 +1447,7 @@ function initExamBank() {
                         </div>
                         <div class="q-card-qa-bar">
                             <button type="button" class="btn-toggle-ans ${isRevealed ? 'is-open' : ''}" onclick="toggleQuestionAnswer('${q.id}')">
-                                ${isRevealed ? '🙈 Hide Answer' : '👁️ Show Answer'}
+                                ${isRevealed ? uiIcon('eyeoff') + 'Hide Answer' : uiIcon('eye') + 'Show Answer'}
                             </button>
                             <button type="button" class="btn-mark-done ${isDone ? 'is-done' : ''}" onclick="toggleWrittenDone('${q.id}')">
                                 ${isDone ? '✓ Completed' : '○ Mark Done'}
@@ -2080,7 +2080,7 @@ function initExamBank() {
             badgeEl.classList.remove('sim-tab-badge-running', 'sim-tab-badge-paused');
             if (APP.sim.active) {
                 const str = formatSimClock(APP.sim.remainingSeconds);
-                badgeEl.textContent = (APP.sim.paused ? '⏸ ' : '● ') + str;
+                badgeEl.textContent = (APP.sim.paused ? 'Paused · ' : '● ') + str;
                 badgeEl.classList.add(APP.sim.paused ? 'sim-tab-badge-paused' : 'sim-tab-badge-running');
             } else {
                 badgeEl.textContent = APP.sim.formatCount >= 9999 ? 'ALL' : String(APP.sim.formatCount || 15);
@@ -2251,7 +2251,7 @@ function initExamBank() {
             }
             if (btnPause) {
                 btnPause.classList.toggle('paused', paused);
-                btnPause.textContent = paused ? '▶ Resume' : '⏸ Pause';
+                btnPause.innerHTML = paused ? uiIcon('play') + 'Resume' : uiIcon('pause') + 'Pause';
             }
             if (paused) {
                 if (titleEl && descEl) {
@@ -2632,7 +2632,7 @@ function initExamBank() {
                     const safeId = escapeSimHtml(top.id);
                     const statusLabel = isLiveRunning
                         ? '● Running Live'
-                        : (top.pauseReason === 'away' ? '⏸ Auto-Paused (Away)' : (top.pauseReason === 'closed' ? '⏸ Saved on Exit' : '⏸ Paused'));
+                        : (top.pauseReason === 'away' ? 'Auto-Paused (Away)' : (top.pauseReason === 'closed' ? 'Saved on Exit' : 'Paused'));
                     bannerEl.style.display = 'flex';
                     bannerEl.className = 'sim-resume-banner' + (isLiveRunning ? ' is-running' : '');
                     bannerEl.innerHTML = `
@@ -2644,8 +2644,8 @@ function initExamBank() {
                         <div class="sim-resume-actions">
                             ${isLiveRunning
                                 ? `<button type="button" class="sim-lib-btn-primary" onclick="returnToActiveSim()">Return to Exam</button>
-                                   <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">⏸ Pause</button>`
-                                : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${safeId}')">▶ Continue Exam</button>`}
+                                   <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">${uiIcon('pause')}Pause</button>`
+                                : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${safeId}')">${uiIcon('play')}Continue Exam</button>`}
                             <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${safeId}')">Discard</button>
                         </div>
                     `;
@@ -2730,7 +2730,7 @@ function initExamBank() {
                                    <button type="button" class="sim-lib-btn-secondary" onclick="retakeSimSession('${safeId}')">Retake</button>`
                                 : (isLive
                                     ? `<button type="button" class="sim-lib-btn-primary" onclick="returnToActiveSim()">Return</button>
-                                       <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">⏸ Pause</button>`
+                                       <button type="button" class="sim-lib-btn-secondary" onclick="pauseSimSessionFromLibrary('${safeId}')">${uiIcon('pause')}Pause</button>`
                                     : `<button type="button" class="sim-lib-btn-primary" onclick="continueSimSession('${safeId}')">Continue</button>`)}
                             <button type="button" class="sim-lib-btn-danger" onclick="deleteSimSession('${safeId}')">Delete</button>
                         </div>
