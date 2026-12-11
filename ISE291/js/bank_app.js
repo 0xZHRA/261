@@ -2821,6 +2821,14 @@ function initExamBank() {
 
             // Question body
             const bodyEl = document.getElementById('simQuestionBody');
+            /* shared data/figures for chained questions (e.g. Q66-77 on DF_C) shown above the stem */
+            let ctxEl = document.getElementById('simContextBlock');
+            if (!ctxEl) {
+                ctxEl = document.createElement('div');
+                ctxEl.id = 'simContextBlock';
+                bodyEl.parentNode.insertBefore(ctxEl, bodyEl);
+            }
+            ctxEl.innerHTML = contextBlockHtml(q, true);
             bodyEl.innerHTML = `<span class="q-num">${APP.sim.currentIndex + 1}.</span><span class="q-stem">${paperMath(formatQuestionStem(q.question))}</span>`;
             const pageNoEl = document.getElementById('simPageNo');
             if (pageNoEl) pageNoEl.textContent = `Page ${APP.sim.currentIndex + 1} of ${APP.sim.questions.length}`;
@@ -2869,6 +2877,7 @@ function initExamBank() {
 
             // Trigger math rendering
             renderMathOnElement(bodyEl);
+            const ctxBlk = document.getElementById('simContextBlock'); if (ctxBlk) renderMathOnElement(ctxBlk);
             renderMathOnElement(container);
             renderSimPalette();
         }
