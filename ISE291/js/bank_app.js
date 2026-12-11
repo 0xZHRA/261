@@ -1116,9 +1116,9 @@ function initExamBank() {
         function shufflePracticeQuestions() {
             if (!APP.filtered || APP.filtered.length < 2) return;
             const prevFirstId = APP.filtered[0].id;
-            const shuffled = shuffleArray([...APP.filtered]);
-            if (shuffled[0].id === prevFirstId && shuffled.length > 1) {
-                [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+            let shuffled = shuffleKeepingGroups([...APP.filtered]);
+            for (let tries = 0; tries < 5 && shuffled[0].id === prevFirstId; tries++) {
+                shuffled = shuffleKeepingGroups([...APP.filtered]);
             }
             APP.filtered = shuffled;
             APP.practiceShuffleOrder = new Map(shuffled.map((q, i) => [q.id, i]));
@@ -1187,6 +1187,7 @@ function initExamBank() {
             if (APP.practiceShuffleOrder && APP.practiceShuffleOrder.size) {
                 const order = APP.practiceShuffleOrder;
                 APP.filtered.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+                APP.filtered = regroupInOrder(APP.filtered);
             }
 
             const countEl = document.getElementById('filterStatsCount');
@@ -2317,7 +2318,7 @@ function initExamBank() {
                 alert('No questions match your current simulator filters. Reset or widen your filters.');
                 return;
             }
-            pool = (APP.sim.shuffle !== false) ? shuffleArray([...pool]) : [...pool];
+            pool = (APP.sim.shuffle !== false) ? shuffleKeepingGroups([...pool]) : regroupInOrder([...pool]);
             const count = APP.sim.formatCount >= 9999 ? pool.length : Math.min(APP.sim.formatCount, pool.length);
             const durMins = APP.sim.durationMinutes > 0 ? APP.sim.durationMinutes : Math.max(5, Math.round(count * MIN_PER_Q));
             const chosen = pool.slice(0, count);

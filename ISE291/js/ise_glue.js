@@ -243,3 +243,38 @@ function simTitleFor(qs) {
     const label = ts.length === 1 ? `Topic ${ts[0]}` : (ts.every((t, i) => i === 0 || t === ts[i - 1] + 1) ? `Topics ${ts[0]}–${ts[ts.length - 1]}` : `Topics ${ts.join(', ')}`);
     return `${label} mock (${n} Qs)`;
 }
+
+/* Grouped questions (shared data/figure blocks such as Q66–77) always stay together and in booklet order */
+function questionGroupKey(q) {
+    if (!q || !q.qGroup) return null;
+    return q.qGroup === 'RF' ? 'DF_C' : q.qGroup; /* Q76–77 also use DF_C, keep them with 66–75 */
+}
+
+/* Shuffle whole units: a lone question or a full group (members kept in booklet order) */
+function shuffleKeepingGroups(list) {
+    const units = [];
+    const byKey = new Map();
+    list.forEach(q => {
+        const k = questionGroupKey(q);
+        if (!k) { units.push([q]); return; }
+        if (!byKey.has(k)) { const u = []; byKey.set(k, u); units.push(u); }
+        byKey.get(k).push(q);
+    });
+    units.forEach(u => u.sort((a, b) => (a.examOrder || 0) - (b.examOrder || 0)));
+    return shuffleArray(units).flat();
+}
+
+/* Pull members of each group together (at the first member's position), in booklet order */
+function regroupInOrder(list) {
+    const byKey = new Map();
+    list.forEach(q => { const k = questionGroupKey(q); if (k) { if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(q); } });
+    byKey.forEach(u => u.sort((a, b) => (a.examOrder || 0) - (b.examOrder || 0)));
+    const out = [], done = new Set();
+    list.forEach(q => {
+        const k = questionGroupKey(q);
+        if (!k) { out.push(q); return; }
+        if (done.has(k)) return;
+        done.add(k); out.push(...byKey.get(k));
+    });
+    return out;
+}
