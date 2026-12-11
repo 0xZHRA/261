@@ -1,0 +1,108 @@
+/* ISE 291 bank-specific additions on top of the COE202 exam-bank styles (bank.css) */
+.ise-orig-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border-color, rgba(127,127,127,.3));
+    color: var(--text-main, inherit); text-decoration: none; font-size: .85rem; font-weight: 600;
+}
+.ise-orig-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* shared context blocks (data frames, figures, tables used by several questions) */
+details.q-context {
+    margin: 0 0 14px; border: 1px solid var(--border-color, rgba(127,127,127,.3));
+    border-left: 3px solid var(--accent); border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+details.q-context > summary {
+    cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: .9rem;
+    list-style: none; user-select: none; color: var(--accent);
+}
+details.q-context > summary::-webkit-details-marker { display: none; }
+details.q-context > summary::before { content: "▸ "; }
+details.q-context[open] > summary::before { content: "▾ "; }
+.q-context-body { padding: 0 14px 14px; overflow-x: auto; line-height: 1.55; }
+.q-context-body p { margin: 6px 0; }
+
+/* tables */
+table.q-table {
+    border-collapse: collapse; margin: 8px 0; font-size: .85rem;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+table.q-table th, table.q-table td {
+    border: 1px solid var(--border-color, rgba(127,127,127,.35));
+    padding: 3px 8px; text-align: center; white-space: nowrap;
+}
+table.q-table th { background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 700; }
+.q-table-row, .q-table-pair { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; overflow-x: auto; }
+.q-table-cap, .q-fig-cap { font-size: .8rem; font-weight: 600; opacity: .8; margin: 4px 0; text-align: center; }
+.q-export-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.q-export-grid pre { margin: 0; font-size: .75rem; }
+
+/* fill-in blank */
+.q-blank {
+    display: inline-block; min-width: 4.5em; height: 1em; vertical-align: baseline;
+    border-bottom: 1.5px solid currentColor; margin: 0 3px;
+}
+
+/* figures */
+figure.m2-fig { margin: 10px 0; text-align: center; }
+figure.m2-fig img {
+    max-width: 100%; height: auto; border-radius: 6px; background: #fff;
+    padding: 4px; border: 1px solid var(--border-color, rgba(127,127,127,.25));
+}
+.choice-text code, .q-stem code { font-size: .92em; }
+
+@media print {
+    details.q-context { border-left-width: 1px; background: none; }
+    details.q-context > summary::before { content: ""; }
+    .print-context-item { break-inside: avoid; }
+    figure.m2-fig img { max-height: 70mm; border: none; }
+}
+
+/* page frame (from COE202) */
+/* Main Document Content */
+.main-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+.page-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.page-meta-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+.page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+.page-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Subsection / Problem Teleport Chips */
+.main-wrapper.ise-bank-main { max-width: 1040px; }
+.ise-page-header { margin-bottom: 18px; padding-bottom: 14px; }
+.ise-page-header .page-desc { margin: 0; }
+/* long topic labels in filter rows */
+#exambankView .filter-row-label, #exambankView .filter-group-label { white-space: normal; }
+@media (min-width: 641px) { .fx-row { grid-template-columns: 170px minmax(0, 1fr); } }
+#exambankView .fx-group { block-size: auto; min-block-size: 30px; text-align: start; }
+[hidden] { display: none !important; }

@@ -1,0 +1,245 @@
+/* ISE 291 glue for the exam-bank engine ported from COE202 (js/bank_app.js).
+   Everything COE-specific (lesson pages, videos, chapter list) is replaced here by
+   data from bank.js: topics 6-9, their sections, concepts and the shared data blocks. */
+
+/* MCQ timing: about 1.5 minutes per question (the booklet is 120 single-answer MCQs) */
+const MIN_PER_Q = 1.5;
+
+/* "Official exams": the whole booklet, then each topic as its own set */
+const OFFICIAL_SETS = [{ key: 'T261', label: 'Final practice booklet (all topics)', topic: null }].concat(
+    Object.keys((window.ISE_BANK && window.ISE_BANK.topics) || {}).map(t => ({
+        key: 'T261-T' + t, label: `Topic ${t}: ${window.ISE_BANK.topics[t]}`, topic: Number(t)
+    }))
+);
+
+function getOfficialSetQuestions(key) {
+    const set = OFFICIAL_SETS.find(o => o.key === key);
+    const qs = (typeof APP !== 'undefined' && APP.questions && APP.questions.length) ? APP.questions : ((window.ISE_BANK && window.ISE_BANK.all_questions) || []);
+    if (!set) return qs.filter(q => q.term === key);
+    return set.topic == null ? qs.slice() : qs.filter(q => q.topicId === set.topic);
+}
+
+/* Random mock spread evenly over the four topics, printed in booklet order so shared data blocks stay together */
+function pickBalancedMock(n) {
+    const by = {};
+    APP.questions.forEach(q => { (by[q.topicId] = by[q.topicId] || []).push(q); });
+    const keys = Object.keys(by);
+    keys.forEach(k => shuffleArray(by[k]));
+    const out = [];
+    let i = 0;
+    while (out.length < n && keys.some(k => by[k].length)) {
+        const k = keys[i++ % keys.length];
+        if (by[k].length) out.push(by[k].pop());
+    }
+    return out.sort((a, b) => a.examOrder - b.examOrder);
+}
+
+function sectionTitle(sec) {
+    const s = ALL_EXAM_SECTIONS.find(x => x.sec === sec);
+    return s ? s.title : sec;
+}
+
+/* HTML -> readable plain text (for "copy question for AI chat"): keeps code lines and table rows */
+function htmlToPlain(html) {
+    const d = document.createElement('div');
+    d.innerHTML = String(html || '');
+    d.querySelectorAll('img').forEach(img => img.replaceWith(document.createTextNode(`\n[Figure: ${img.alt || 'see booklet'}]\n`)));
+    d.querySelectorAll('tr').forEach(tr => {
+        const cells = Array.from(tr.children).map(c => c.textContent.trim());
+        tr.replaceWith(document.createTextNode(cells.join(' | ') + '\n'));
+    });
+    d.querySelectorAll('pre').forEach(pre => pre.replaceWith(document.createTextNode('\n' + pre.textContent + '\n')));
+    d.querySelectorAll('p, div, figure').forEach(el => el.appendChild(document.createTextNode('\n')));
+    return d.textContent.replace(/\$\\?([^$]*)\$/g, '$1').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* Shared data (DF_A, DF_C, distance matrix, figures) shown above every question that needs it.
+   Open for the first question of a group on the page, folded for the rest. */
+function contextBlockHtml(q, open) {
+    if (!q || !q.context) return '';
+    return `<details class="q-context"${open ? ' open' : ''}><summary>${q.qGroupTitle || 'Shared data for this question'}</summary>` +
+        `<div class="q-context-body">${paperMath(q.context)}</div></details>`;
+}
+
+/* Progress saved by the previous ISE page (single profile) is moved into the shared-profile format once */
+function migrateLegacyIseProgress(prof) {
+    try {
+        const raw = localStorage.getItem('ise291_practice_v2');
+        if (!raw || localStorage.getItem('ise291_practice_v2_migrated')) return;
+        const old = JSON.parse(raw) || {};
+        const progKey = getProfileProgressKey(prof), bkKey = getProfileBookmarksKey(prof);
+        const prog = JSON.parse(localStorage.getItem(progKey) || '{}');
+        const bks = new Set(JSON.parse(localStorage.getItem(bkKey) || '[]'));
+        const byN = {};
+        ((window.ISE_BANK && window.ISE_BANK.all_questions) || []).forEach(q => { byN[q.examOrder] = q; });
+        Object.entries(old.a || {}).forEach(([n, letter]) => {
+            const q = byN[n];
+            if (q && !prog[q.id]) prog[q.id] = { selected: letter, correct: letter === q.correct_answer, timestamp: Date.now() };
+        });
+        Object.keys(old.saved || {}).forEach(n => { if (byN[n]) bks.add(byN[n].id); });
+        localStorage.setItem(progKey, JSON.stringify(prog));
+        localStorage.setItem(bkKey, JSON.stringify(Array.from(bks)));
+        localStorage.setItem('ise291_practice_v2_migrated', '1');
+    } catch (e) {}
+}
+
+/* ---------------- concepts (sub-topics inside a section) ---------------- */
+function escConceptHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getLiveBankList() {
+    if (typeof APP !== 'undefined' && Array.isArray(APP.questions) && APP.questions.length) return APP.questions;
+    return (window.ISE_BANK && window.ISE_BANK.all_questions) || [];
+}
+
+let conceptIndexCache = null;
+function getConceptIndex() {
+    const qs = getLiveBankList();
+    if (conceptIndexCache && conceptIndexCache.len === qs.length) return conceptIndexCache;
+    const counts = {};
+    qs.forEach(q => (q.conceptIds || []).forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+    const byId = {}, bySec = {};
+    ((window.ISE_BANK && window.ISE_BANK.concepts) || []).forEach(c => {
+        const entry = { id: c.id, label: c.label, shortLabel: c.label, sec: c.sec, vid: null, count: counts[c.id] || 0 };
+        byId[c.id] = entry;
+        (bySec[c.sec] = bySec[c.sec] || []).push(entry);
+    });
+    conceptIndexCache = { len: qs.length, byId, bySec, counts };
+    return conceptIndexCache;
+}
+
+function selectConceptChip(conceptId) {
+    const entry = getConceptIndex().byId[conceptId];
+    if (!entry) return;
+    if (APP.activeConcept && APP.activeConcept.id === conceptId) {
+        APP.activeConcept = null;
+    } else {
+        APP.activeConcept = { id: entry.id, label: entry.label, sec: entry.sec, vid: null };
+        APP.lastConcept = APP.activeConcept;
+        APP.selectedSections = new Set([entry.sec]);
+    }
+    APP.page = 1;
+    renderSectionChips();
+    renderConceptChips();
+    applyFilters();
+    saveFilterState();
+    renderPracticeView();
+}
+
+function clearConceptFilter(keepSection) {
+    const prevSec = APP.activeConcept && APP.activeConcept.sec;
+    APP.activeConcept = null;
+    if (!keepSection && prevSec) {
+        APP.selectedSections = new Set(ALL_EXAM_SECTIONS.map(s => s.sec));
+        renderSectionChips();
+    }
+    APP.page = 1;
+    renderConceptChips();
+    applyFilters();
+    saveFilterState();
+    renderPracticeView();
+}
+
+/* ---------------- themes (same five as the COE 202 portal) ---------------- */
+const PORTAL_THEMES = {
+    'light':        { label: 'Studio Paper',   shortLabel: 'Paper',       scheme: 'light' },
+    'sepia':        { label: 'Warm Parchment', shortLabel: 'Parchment',   scheme: 'light' },
+    'dark':         { label: 'Carbon OLED',    shortLabel: 'OLED',        scheme: 'dark'  },
+    'tokyo-night':  { label: 'Tokyo Night',    shortLabel: 'Tokyo Night', scheme: 'dark'  },
+    'gruvbox-dark': { label: 'Gruvbox Dark',   shortLabel: 'Gruvbox',     scheme: 'dark'  }
+};
+
+function normalizePortalTheme(theme) {
+    let t = String(theme || 'light').trim().toLowerCase();
+    if (t === 'paper') t = 'light';
+    if (t === 'oled') t = 'dark';
+    return PORTAL_THEMES[t] ? t : 'light';
+}
+
+function applyPortalTheme(theme) {
+    const t = normalizePortalTheme(theme);
+    const meta = PORTAL_THEMES[t];
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-scheme', meta.scheme);
+    document.documentElement.style.colorScheme = meta.scheme;
+    const btn = document.getElementById('btnThemeToggle');
+    if (btn) {
+        btn.setAttribute('aria-pressed', meta.scheme === 'dark' ? 'true' : 'false');
+        btn.title = 'Theme: ' + meta.label + ' (click to switch)';
+    }
+    const label = document.getElementById('themeToggleText');
+    if (label) label.textContent = meta.shortLabel;
+    document.querySelectorAll('.theme-opt-btn').forEach(opt => {
+        const isAct = (opt.getAttribute('data-theme-choice') === t);
+        opt.classList.toggle('active', isAct);
+        opt.setAttribute('aria-checked', isAct ? 'true' : 'false');
+    });
+}
+
+function closeThemeMenu() {
+    const menu = document.getElementById('themePickerMenu');
+    const btn = document.getElementById('btnThemeToggle');
+    if (menu) menu.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function toggleThemeMenu(e) {
+    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const menu = document.getElementById('themePickerMenu');
+    const btn = document.getElementById('btnThemeToggle');
+    if (!menu) return;
+    const willOpen = !menu.classList.contains('open');
+    menu.classList.toggle('open', willOpen);
+    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}
+
+function selectPortalTheme(theme) {
+    const t = normalizePortalTheme(theme);
+    applyPortalTheme(t);
+    try { localStorage.setItem(PAPER_THEME_KEY, t); } catch (e) {}
+    closeThemeMenu();
+}
+
+document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('themePickerWrap');
+    if (wrap && !wrap.contains(e.target)) closeThemeMenu();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeThemeMenu();
+        closeProfileSwitchModal();
+    }
+});
+
+/* ---------------- thin top scroll-progress bar ---------------- */
+let scrollProgressRaf = 0;
+function invalidateScrollProgress() {
+    if (scrollProgressRaf) return;
+    scrollProgressRaf = requestAnimationFrame(() => {
+        scrollProgressRaf = 0;
+        const bar = document.getElementById('scrollProgressBar');
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+    });
+}
+window.addEventListener('scroll', invalidateScrollProgress, { passive: true });
+window.addEventListener('resize', invalidateScrollProgress);
+
+/* KaTeX loads deferred; renderMathOnElement already retries until it is there */
+function initKaTeXWhenReady() {
+    ['questionsContainer', 'simQuestionBody', 'simChoicesContainer', 'simReviewQuestionsList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.innerHTML) renderMathOnElement(el);
+    });
+}
+
+/* Mock titles name the topics they cover, e.g. "Topic 7 mock (20 Qs)" or "Topics 6–9 mock (30 Qs)" */
+function simTitleFor(qs) {
+    const ts = Array.from(new Set((qs || []).map(q => q.topicId))).sort();
+    const n = (qs || []).length;
+    if (!ts.length) return `Custom Mock (${n} Qs)`;
+    const label = ts.length === 1 ? `Topic ${ts[0]}` : (ts.every((t, i) => i === 0 || t === ts[i - 1] + 1) ? `Topics ${ts[0]}–${ts[ts.length - 1]}` : `Topics ${ts.join(', ')}`);
+    return `${label} mock (${n} Qs)`;
+}
