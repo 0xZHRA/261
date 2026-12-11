@@ -1385,7 +1385,7 @@ function initExamBank() {
                 }
 
                 let cardClass = 'q-card';
-                if (userProg) {
+                if (userProg && (isRevealed || qType !== 'mcq')) {
                     cardClass += userProg.correct ? ' status-correct' : ' status-incorrect';
                 }
                 if (isBookmarked) cardClass += ' is-bookmarked';
@@ -1396,7 +1396,10 @@ function initExamBank() {
                     (q.choices || []).forEach((cText, idx) => {
                         const ltr = CHOICE_LETTERS[idx] || String.fromCharCode(65 + idx);
                         let btnClass = 'choice-btn';
-                        if (userProg) {
+                        if (userProg && !isRevealed) {
+                            /* answer stays hidden until "Show Answer" is pressed: only mark the pick */
+                            if (userProg.selected === ltr) btnClass += ' selected-pending';
+                        } else if (userProg) {
                             if (userProg.selected === ltr) {
                                 btnClass += userProg.correct ? ' selected-correct' : ' selected-incorrect';
                             } else if (!userProg.correct && ltr === q.correct_answer) {
@@ -1519,7 +1522,7 @@ function initExamBank() {
                 correct: isCorrect,
                 timestamp: Date.now()
             };
-            APP.revealedAnswers.add(qid);
+            /* do not reveal automatically: the user presses "Show Answer" when ready */
 
             // Save to localStorage
             try {
