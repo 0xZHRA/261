@@ -1420,6 +1420,7 @@ function initExamBank() {
                                 ${q.solution || ''}
                             </div>
                         </div>
+                        ${explanationHtml(q)}
                     ` : '';
                     const hasRichChoices = (q.choices || []).some(c => /<(img|pre|table)\b/i.test(String(c || '')));
                     bodyInteractionHtml = `
@@ -3172,6 +3173,7 @@ function initExamBank() {
                                 ${q.solution || ''}
                             </div>
                         </div>
+                        ${explanationHtml(q)}
                     </div>
                 `;
             });

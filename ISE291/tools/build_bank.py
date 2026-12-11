@@ -9,6 +9,8 @@ by hand below and checked against the rendered booklet pages.
 """
 import json, re, sys
 import pymupdf
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # for explanations.py next to this script
 
 BLANK = '<span class="q-blank"></span>'
 FIG = lambda name, alt: f'<figure class="m2-fig"><img src="figures/bank/{name}.png" alt="{alt}" loading="lazy"></figure>'
@@ -233,6 +235,43 @@ def answer_key(pdf):
             return {int(a): b for a, b in re.findall(r'(\d+)\s*:\s*([A-E])', t)}
     raise SystemExit('answer key page not found')
 
+LT = re.compile(r'<(?=[\s=\d])')   # a "<" that cannot start a tag (math such as $\beta_0 < 0$) must be escaped
+
+
+def fix_lt(h):
+    return LT.sub('&lt;', h)
+
+
+def plain(h):
+    return re.sub(r'<[^>]+>', '', h).replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&').strip()
+
+
+def render_explanation(n, choices):
+    from explanations import E
+    d = E[n]
+    out = ['<div class="ise-walk">',
+           '<div class="ise-walk-title">Step-by-step walkthrough</div>',
+           f'<p class="ise-walk-idea"><strong>Key idea.</strong> {d["idea"]}</p>',
+           '<ol class="ise-walk-steps">' + ''.join(f'<li>{x}</li>' for x in d['steps']) + '</ol>',
+           '<div class="ise-walk-sub">Why the other choices are wrong</div>', '<ul class="ise-walk-wrong">']
+    for L in 'ABCDE':
+        if L not in d['wrong']:
+            continue
+        w = d['wrong'][L]
+        if isinstance(w, tuple):
+            label, why = w
+        else:
+            c = choices['ABCDE'.index(L)]
+            label = c if '<pre' not in c and '<table' not in c else plain(c)
+            why = w
+        out.append(f'<li><span class="ise-walk-opt">{label}</span> <span class="ise-walk-why">{why}</span></li>')
+    out.append('</ul>')
+    if d.get('tip'):
+        out.append(f'<p class="ise-walk-tip"><strong>Exam tip.</strong> {d["tip"]}</p>')
+    out.append('</div>')
+    return fix_lt(''.join(out))
+
+
 def main(draft_path, pdf):
     draft = {q['n']: q for q in json.load(open(draft_path))}
     key = answer_key(pdf)
@@ -255,6 +294,7 @@ def main(draft_path, pdf):
             if 'fix' + L in o:
                 a, b = o['fix' + L]; assert a in choices[i], (n, L, a); choices[i] = choices[i].replace(a, b)
         assert len(choices) == 5 and all(c.strip() for c in choices), n
+        stem = fix_lt(stem); choices = [fix_lt(c) for c in choices]
         code, topic, title = sec_of[n]
         cid, clabel = concept_of[n]
         ans = key[n]
@@ -264,19 +304,20 @@ def main(draft_path, pdf):
             'section': code, 'topicId': topic, 'topicTitle': f'Topic {topic} – {TOPICS[topic]}', 'sectionTitle': title,
             'topic': clabel, 'conceptIds': [cid],
             'question': stem, 'choices': choices, 'correct_answer': ans,
-            'solution': f'<p class="m2-key-ans"><strong>Official Key:</strong> {ans.lower()}. {choices["ABCDE".index(ans)]}</p>',
-            'answerText': f'({ans.lower()}) ' + re.sub(r'<[^>]+>', '', choices['ABCDE'.index(ans)]),
+            'solution': f'<p class="m2-key-ans"><strong>Official Key:</strong> {choices["ABCDE".index(ans)]}</p>',
+            'explanation': render_explanation(n, choices),
+            'answerText': f'({ans.lower()}) ' + plain(choices['ABCDE'.index(ans)]),
             'page': d['page'],
         }
         if n in ctx_of:
             k = ctx_of[n]; title_c, html_c, _ = CONTEXTS[k]
-            q['qGroup'] = k; q['qGroupTitle'] = title_c; q['context'] = html_c
+            q['qGroup'] = k; q['qGroupTitle'] = title_c; q['context'] = fix_lt(html_c)
         if n in RF_QS:
             q['context'] = q['context'] + RF_INTRO
             q['qGroup'] = 'RF'; q['qGroupTitle'] = 'Questions 76–77: random forest and AdaBoost for DF_C'
         out.append(q)
     sec_meta = [{'sec': c, 'ch': f'T{t}', 'title': f'{c[1:]} {ti}'} for c, t, ti, _ in SECTIONS]
-    bank = {'version': 'ise291_final_practice_v3', 'title': 'ISE 291 Final Exam Practice Questions (Topics 6–9)',
+    bank = {'version': 'ise291_final_practice_v4', 'title': 'ISE 291 Final Exam Practice Questions (Topics 6–9)',
             'source': 'originals/ISE291_Final_Practice_Questions.pdf', 'terms': ['T261'],
             'topics': {str(k): v for k, v in TOPICS.items()}, 'sections': sec_meta,
             'concepts': [{'id': f'{c}-c{i + 1}', 'sec': c, 'label': lab, 'count': len(nums)} for c, _, _, cs in SECTIONS for i, (lab, nums) in enumerate(cs)],

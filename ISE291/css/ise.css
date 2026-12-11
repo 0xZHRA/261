@@ -106,3 +106,49 @@ figure.m2-fig img {
 @media (min-width: 641px) { .fx-row { grid-template-columns: 170px minmax(0, 1fr); } }
 #exambankView .fx-group { block-size: auto; min-block-size: 30px; text-align: start; }
 [hidden] { display: none !important; }
+
+/* tutorial walkthroughs */
+details.ise-walk-box {
+    margin: 12px 0 4px; border: 1px solid var(--border-color, rgba(127,127,127,.3));
+    border-radius: 10px; background: var(--bg-card, rgba(127,127,127,.04));
+    font-family: var(--font-sans, Inter, system-ui, sans-serif); font-size: .92rem; line-height: 1.6;
+    color: var(--text-main, inherit);
+}
+details.ise-walk-box > summary {
+    cursor: pointer; padding: 10px 14px; font-weight: 700; list-style: none; user-select: none;
+    color: var(--accent);
+}
+details.ise-walk-box > summary::-webkit-details-marker { display: none; }
+details.ise-walk-box > summary::after { content: " ▾"; font-size: .8em; }
+details.ise-walk-box:not([open]) > summary::after { content: " ▸"; }
+.ise-walk { padding: 0 16px 14px; }
+.ise-walk-title { display: none; }
+.ise-walk-idea {
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-left: 3px solid var(--accent);
+}
+.ise-walk-steps { margin: 0 0 12px; padding-inline-start: 1.4em; }
+.ise-walk-steps li { margin: 4px 0; padding-inline-start: 2px; }
+.ise-walk-steps li::marker { font-weight: 700; color: var(--accent); }
+.ise-walk-sub {
+    font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text-secondary, inherit); opacity: .85; margin: 6px 0 6px;
+}
+.ise-walk-wrong { list-style: none; margin: 0 0 10px; padding: 0; }
+.ise-walk-wrong li {
+    margin: 0 0 6px; padding: 6px 10px; border-radius: 8px;
+    background: color-mix(in srgb, #ef4444 6%, transparent);
+    border-left: 3px solid color-mix(in srgb, #ef4444 60%, transparent);
+}
+.ise-walk-opt { display: block; font-weight: 600; opacity: .8; font-size: .88em; }
+.ise-walk-opt::before { content: "✗ "; color: #ef4444; }
+.ise-walk-opt pre, .ise-walk-opt code { font-size: .85em; }
+.ise-walk-why { display: block; }
+.ise-walk-tip {
+    margin: 4px 0 0; padding: 8px 12px; border-radius: 8px;
+    background: color-mix(in srgb, #f59e0b 12%, transparent);
+    border-left: 3px solid #f59e0b;
+}
+.ise-walk code { font-size: .9em; }
+@media print { details.ise-walk-box { display: none; } }

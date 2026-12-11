@@ -278,3 +278,9 @@ function regroupInOrder(list) {
     });
     return out;
 }
+
+/* Tutorial walkthrough shown under a revealed answer (practice) and in mock-exam review */
+function explanationHtml(q) {
+    if (!q || !q.explanation) return '';
+    return `<details class="ise-walk-box" open><summary>📘 Walkthrough &amp; explanation</summary>${q.explanation}</details>`;
+}
