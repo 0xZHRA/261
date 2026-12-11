@@ -4057,6 +4057,47 @@ div.choice-btn {
 
 .q-figure { display: block; max-width: 100%; max-height: 320px; margin: 12px auto; border-radius: 8px; border: 1px solid var(--border-subtle); background: #fff; padding: 6px; }
 
+/* ===== Print view: PDF-viewer look (grey desk, white A4 pages, Times, page numbers) ===== */
+#viewPrint .print-sheet-paper { position: absolute !important; left: -20000px !important; top: 0; width: 794px; max-width: none; }
+.pdf-originals { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 10px 0 0; padding: 9px 14px;
+    background: #2b3038; color: #e9edf2; border-radius: 8px 8px 0 0; font-size: 13px; }
+.pdf-originals b { color: #9aa4b2; }
+.pdf-originals a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
+.pdf-originals a:hover { text-decoration: underline; }
+.pdf-originals-hint { flex-basis: 100%; color: #9aa4b2; font-size: 12px; }
+.pdf-viewer { background: #525659; padding: 24px 8px 40px; border-radius: 0 0 8px 8px; overflow: hidden; min-height: 400px; }
+.pdf-measure { position: absolute; left: -20000px; top: 0; visibility: hidden; }
+.pdf-page { width: 794px; height: 1123px; margin: 0 auto 22px; background: #fff; color: #000; position: relative; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .5); padding: 70px 70px 72px; box-sizing: border-box; transform-origin: top center;
+    font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 15px; line-height: 1.35;
+    --paper-ink: #000; --paper-ink-soft: #000; --paper-rule: #000; --paper-rule-faint: transparent; --paper-bg: #fff; }
+.pdf-page .pdf-content { height: 100%; }
+.pdf-page .pdf-runhead { position: absolute; left: 70px; right: 70px; top: 32px; display: flex; justify-content: space-between;
+    font-size: 11.5px; border-bottom: 0.8px solid #000; padding-bottom: 3px; }
+.pdf-page .pdf-foot { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: 12px; }
+.pdf-cover { text-align: center; margin-bottom: 18px; }
+.pdf-uni { font-size: 19px; font-weight: bold; }
+.pdf-dept { font-size: 16px; font-weight: bold; margin-top: 2px; }
+.pdf-course { font-size: 16px; font-weight: bold; margin-top: 12px; }
+.pdf-exam { font-size: 22px; font-weight: bold; margin-top: 4px; }
+.pdf-term { font-size: 15px; margin-top: 2px; }
+.pdf-info { width: 100%; border-collapse: collapse; margin: 18px 0 12px; text-align: left; font-size: 15px; }
+.pdf-info td { border: 1px solid #000; padding: 10px; }
+.pdf-info td.k { width: 20%; font-weight: bold; }
+.pdf-rules { text-align: left; border: 1.2px solid #000; padding: 8px 12px; font-size: 13.5px; }
+.pdf-rules ol { margin: 4px 0 0 18px; padding: 0; }
+.pdf-page .print-q-meta { display: none !important; }
+.pdf-page .print-question-item { border: 0 !important; padding-block-end: 0; margin-block-end: 18px; }
+.pdf-page .print-q-row { font-size: 15px; line-height: 1.4; }
+.pdf-page .print-q-row .q-num { font-weight: bold; }
+.pdf-page .print-choices-grid { font-size: 14.5px; }
+.pdf-page img { max-height: 400px; object-fit: contain; }
+.pdf-page .q-figure, .pdf-page img { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
+.pdf-page .m2-answer-box { border: 1px solid #000 !important; border-radius: 0 !important; background: #fff !important; }
+.pdf-page pre, .pdf-page code { background: #fff !important; color: #000 !important; border-color: #000 !important; border-radius: 0 !important; }
+.pdf-page table { color: #000; }
+.pdf-page .print-answer-key-section h2 { font-family: inherit; }
+
 /* ========================================================
    M2 FINAL EXAM FORMAT (Cards, Answer Boxes, Toggles & Print)
    ======================================================== */
@@ -4352,6 +4393,18 @@ div.choice-btn {
     body.is-printing-exambank #viewPrint {
         display: none !important;
     }
+    /* Exam paper printing: print exactly the paginated pages shown on screen */
+    #viewPrint .print-sheet-paper,
+    .pdf-originals,
+    .pdf-measure { display: none !important; }
+    .pdf-viewer { background: #fff !important; padding: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+    .pdf-page { width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+        box-shadow: none !important; transform: none !important; overflow: visible !important;
+        break-after: page; page-break-after: always; }
+    .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+    .pdf-page .pdf-content { height: auto !important; }
+    .pdf-page .pdf-runhead, .pdf-page .pdf-foot { display: none !important; }
+    @page { @bottom-center { content: "Page " counter(page) " of " counter(pages); font-family: "Times New Roman", serif; font-size: 10pt; } }
     body.is-printing-exambank #viewPractice {
         display: block !important;
     }
@@ -19739,7 +19792,13 @@ end</code></div></div>
                 </button>
             </div>
 
-            <!-- Print Paper Area -->
+            <!-- Original exam files for the chosen set (screen only) -->
+            <div class="pdf-originals" id="printOriginals"></div>
+
+            <!-- Paginated A4 pages built from #printSheetPaper (what you see is what prints) -->
+            <div class="pdf-viewer" id="printPages"></div>
+
+            <!-- Print Paper Area (source for the pages above; kept off-screen) -->
             <div class="print-sheet-paper" id="printSheetPaper">
                 <div class="paper-pagehead">
                     <span id="printPageHeadText">COE 202, Full Syllabus + Exam Bank + Major 2 Review</span>
@@ -25517,7 +25576,124 @@ function initExamBank() {
 
             // KaTeX render print area
             renderMathOnElement(document.getElementById('printSheetPaper'));
+            renderPrintOriginals(setVal);
+            buildPdfPages(setVal, incKey);
         }
+
+        /* ========================================================
+           PRINT VIEW: original PDFs + paginated "real exam" pages
+           ======================================================== */
+        function renderPrintOriginals(setVal) {
+            const box = document.getElementById('printOriginals');
+            if (!box) return;
+            if (setVal.startsWith('RANDOM_')) {
+                box.innerHTML = '<b>Original files:</b> <span>this is a mixed mock built from all nine finals. Pick a single term to get its original PDF.</span>';
+                return;
+            }
+            const t = setVal; // e.g. "T222"
+            box.innerHTML = '<b>Original files (Term ' + t.slice(1) + '):</b> ' +
+                '<a href="originals/COE202_' + t + '_Final_Unsolved.pdf" target="_blank" rel="noopener">Original exam PDF</a> &middot; ' +
+                '<a href="originals/COE202_' + t + '_Final_Key.pdf" target="_blank" rel="noopener">Answer key PDF</a>' +
+                '<span class="pdf-originals-hint">Open the original next to this page to check every question was copied correctly.</span>';
+        }
+
+        let pdfBuildToken = 0;
+        function buildPdfPages(setVal, incKey) {
+            const token = ++pdfBuildToken;
+            const src = document.getElementById('printSheetPaper');
+            const out = document.getElementById('printPages');
+            if (!src || !out) return;
+            const isMock = setVal.startsWith('RANDOM_');
+            const termLabel = isMock ? 'Mock Final Exam' : 'Final Exam – Term ' + setVal.slice(1);
+
+            const mkPage = (host) => {
+                const p = document.createElement('div');
+                p.className = 'pdf-page';
+                p.innerHTML = '<div class="pdf-runhead"><span>COE 202 – ' + termLabel + '</span><span>King Fahd University of Petroleum &amp; Minerals</span></div>' +
+                    '<div class="pdf-content"></div><div class="pdf-foot"><span class="pdf-pn"></span></div>';
+                host.appendChild(p);
+                return p;
+            };
+
+            const run = () => {
+                if (token !== pdfBuildToken) return;
+                // cover block: a clean, realistic header (no colored badges / study metadata)
+                const cover = document.createElement('div');
+                cover.className = 'pdf-cover';
+                cover.innerHTML =
+                    '<div class="pdf-uni">King Fahd University of Petroleum &amp; Minerals</div>' +
+                    '<div class="pdf-dept">Computer Engineering Department</div>' +
+                    '<div class="pdf-course">COE 202: Digital Logic Design</div>' +
+                    '<div class="pdf-exam">' + (isMock ? 'Mock Final Exam' : 'Final Exam') + '</div>' +
+                    '<div class="pdf-term">' + (isMock ? 'Mixed terms' : 'Term ' + setVal.slice(1)) + '</div>' +
+                    '<table class="pdf-info"><tr><td class="k">Name</td><td colspan="3"></td></tr>' +
+                    '<tr><td class="k">Student ID</td><td></td><td class="k" style="width:16%">Section</td><td style="width:18%"></td></tr></table>' +
+                    '<div class="pdf-rules"><b>Instructions:</b><ol><li>Write your name, ID and section above.</li>' +
+                    '<li>Show all your work. Answers without supporting work may not receive full credit.</li>' +
+                    '<li>Mobile phones and smart watches are <b>NOT</b> allowed in the exam hall.</li></ol></div>';
+                const blocks = [{ node: cover }];
+                src.querySelectorAll('#printQuestionsList > .print-question-item').forEach((q) => {
+                    const c = q.cloneNode(true);
+                    // many stems already carry the paper's own number ("2. [1 pt] ..."): don't print "2. 2."
+                    const stem = c.querySelector('.q-stem'), num = c.querySelector('.q-num');
+                    if (stem && num && /^\s*(Q\s*)?\d+\s*[\.\)]/i.test(stem.textContent)) num.textContent = '';
+                    blocks.push({ node: c });
+                });
+                const keySec = document.getElementById('printAnswerKeySection');
+                if (incKey && keySec) blocks.push({ node: keySec.cloneNode(true), newPage: true });
+
+                // measure inside an off-screen page so heights match the real page width
+                const meas = document.createElement('div');
+                meas.className = 'pdf-measure';
+                document.body.appendChild(meas);
+                const mc = mkPage(meas).querySelector('.pdf-content');
+                blocks.forEach((b) => { b.node.removeAttribute('id'); b.node.style.display = ''; mc.appendChild(b.node); });
+                const imgs = Array.from(mc.querySelectorAll('img'));
+                Promise.all(imgs.map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))).then(() => {
+                    if (token !== pdfBuildToken) { meas.remove(); return; }
+                    const limit = mc.clientHeight;
+                    const hs = blocks.map((b) => {
+                        const cs = getComputedStyle(b.node);
+                        return b.node.offsetHeight + parseFloat(cs.marginTop || 0) + parseFloat(cs.marginBottom || 0);
+                    });
+                    out.innerHTML = '';
+                    let page = mkPage(out), content = page.querySelector('.pdf-content'), used = 0;
+                    const pages = [page];
+                    blocks.forEach((b, i) => {
+                        if ((b.newPage && used > 0) || (used + hs[i] > limit && used > 0)) {
+                            page = mkPage(out); content = page.querySelector('.pdf-content'); used = 0; pages.push(page);
+                        }
+                        content.appendChild(b.node); used += hs[i];
+                        // a single question taller than A4 (long worked key): let this page grow rather than cut it
+                        if (used > limit) page.style.height = (used + 142) + 'px';
+                    });
+                    pages[0].querySelector('.pdf-runhead').style.visibility = 'hidden';
+                    pages.forEach((p, i) => { p.querySelector('.pdf-pn').textContent = 'Page ' + (i + 1) + ' of ' + pages.length; });
+                    meas.remove();
+                    fitPdfPages();
+                });
+            };
+            // let KaTeX finish (it may defer itself until the library loads)
+            setTimeout(run, typeof renderMathInElement === 'function' ? 60 : 400);
+        }
+
+        function fitPdfPages() {
+            const out = document.getElementById('printPages');
+            if (!out) return;
+            const avail = out.clientWidth - 16;
+            const s = Math.min(1, avail / 794);
+            out.querySelectorAll('.pdf-page').forEach((p) => {
+                if (s < 1 && s > 0) { p.style.transform = 'scale(' + s + ')'; p.style.marginBottom = (22 - 1123 * (1 - s)) + 'px'; }
+                else { p.style.transform = ''; p.style.marginBottom = ''; }
+            });
+        }
+        window.addEventListener('resize', fitPdfPages);
+        if (window.ResizeObserver) {
+            const pp = document.getElementById('printPages');
+            if (pp) new ResizeObserver(() => fitPdfPages()).observe(pp);
+        }
+        window.addEventListener('beforeprint', () => document.querySelectorAll('#printPages .pdf-page').forEach((p) => { p.style.transform = ''; p.style.marginBottom = ''; }));
+        window.addEventListener('afterprint', fitPdfPages);
 
         /* ========================================================
            UTILITY FUNCTIONS: KATEX & SHUFFLE

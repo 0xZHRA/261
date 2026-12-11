@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ISE 291 · Final Exams</title>
+<meta name="description" content="ISE 291 past final exams (T212, T213): practice with checked answers, and print them like the real paper." />
+<style>
+:root { --ui:#1f2329; --ui2:#2b3038; --ui-text:#e9edf2; --ui-muted:#9aa4b2; --accent:#0d9488; --ok:#15803d; --bad:#b91c1c;
+  --bg:#f3f4f6; --card:#ffffff; --line:#e3e6ea; --text:#15181d; --muted:#5b6472; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--text); font-family:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+button, select { font:inherit; }
+
+/* ---------- toolbar (looks like a PDF viewer bar) ---------- */
+.bar { position:sticky; top:0; z-index:10; background:var(--ui); color:var(--ui-text); display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:9px 16px; box-shadow:0 1px 0 rgba(0,0,0,.4); }
+.bar .brand { font-weight:800; letter-spacing:-.01em; font-size:15px; white-space:nowrap; }
+.bar .brand small { font-weight:600; color:var(--ui-muted); margin-left:6px; }
+.bar select { background:var(--ui2); color:var(--ui-text); border:1px solid #3a404a; border-radius:6px; padding:6px 8px; font-size:13px; }
+.seg { display:flex; background:var(--ui2); border:1px solid #3a404a; border-radius:7px; padding:2px; }
+.seg button { border:0; background:transparent; color:var(--ui-muted); font-size:13px; font-weight:700; padding:5px 12px; border-radius:5px; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:#e9edf2; color:#111; }
+.bar label { font-size:13px; color:var(--ui-muted); display:flex; align-items:center; gap:6px; cursor:pointer; white-space:nowrap; }
+.bar .grow { flex:1; }
+.btn { border:1px solid #3a404a; background:var(--ui2); color:var(--ui-text); border-radius:6px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.btn.primary { background:#e9edf2; color:#111; border-color:#e9edf2; }
+
+/* ---------- original files strip ---------- */
+.originals { background:#2b3038; color:var(--ui-text); font-size:13px; padding:8px 16px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; border-top:1px solid #3a404a; }
+.originals b { color:var(--ui-muted); font-weight:700; }
+.originals a { color:#7dd3fc; text-decoration:none; font-weight:600; }
+.originals a:hover { text-decoration:underline; }
+.originals .src { color:var(--ui-muted); flex-basis:100%; font-size:12px; }
+
+/* ---------- practice mode ---------- */
+#practice { max-width:860px; margin:0 auto; padding:22px 16px 80px; }
+.score { position:sticky; top:62px; z-index:5; display:flex; gap:10px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; margin-bottom:14px; }
+.score b { font-size:15px; }
+.score .reset { margin-left:auto; border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:12px; font-weight:700; }
+.h2 { font-size:18px; font-weight:800; margin:26px 0 10px; letter-spacing:-.01em; }
+.qcard { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:0 0 12px; }
+.qhead { display:flex; gap:8px; align-items:baseline; font-size:15.5px; line-height:1.5; }
+.qhead .no { font-weight:800; flex:0 0 auto; }
+.tag { display:inline-block; font-size:11px; font-weight:700; color:var(--muted); background:#f1f3f5; border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:middle; }
+.qfig { display:block; max-width:100%; max-height:360px; margin:12px auto 4px; }
+.choices { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.choices.stack { grid-template-columns:1fr; }
+.choice { text-align:left; border:1px solid var(--line); background:#fff; border-radius:8px; padding:9px 11px; cursor:pointer; font-size:14px; line-height:1.4; display:flex; gap:8px; color:var(--text); }
+.choice:hover { border-color:#9aa4b2; }
+.choice .L { font-weight:800; }
+.choice.right { border-color:var(--ok); background:#f0fdf4; }
+.choice.wrong { border-color:var(--bad); background:#fef2f2; }
+.why { display:none; margin-top:10px; font-size:14px; line-height:1.55; border-left:3px solid var(--accent); padding:6px 10px; background:#f7fafa; }
+.qcard.done .why { display:block; }
+.why .note { display:block; margin-top:6px; color:#92400e; font-size:13px; }
+.pcard { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:0 0 12px; font-size:14.5px; line-height:1.55; }
+.pcard .lead { color:var(--muted); margin-bottom:8px; }
+.part { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+.part .pid { font-weight:800; }
+.show { margin-top:8px; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; font-size:12.5px; font-weight:700; cursor:pointer; }
+.sol { display:none; margin-top:8px; }
+.sol.open { display:block; }
+.sol pre { background:#0f172a; color:#e2e8f0; border-radius:8px; padding:12px; overflow:auto; font-size:12.5px; line-height:1.45; margin:6px 0; }
+.sol pre.out { background:#f6f7f9; color:#111; border:1px solid var(--line); }
+.sol img { max-width:100%; border:1px solid var(--line); border-radius:6px; margin:6px 0; background:#fff; }
+.dl { font-size:12.5px; }
+.dl a { color:var(--accent); font-weight:700; }
+
+/* ---------- exam paper mode: PDF-viewer look ---------- */
+#paperWrap { display:none; background:#525659; min-height:calc(100vh - 100px); padding:26px 0 60px; }
+body.paper #paperWrap { display:block; }
+body.paper #practice { display:none; }
+body.paper { background:#525659; }
+.page { width:794px; height:1123px; margin:0 auto 22px; background:#fff; color:#000; box-shadow:0 2px 10px rgba(0,0,0,.45);
+  position:relative; padding:68px 72px 70px; overflow:hidden;
+  font-family:"Times New Roman", Times, "Liberation Serif", serif; font-size:15px; line-height:1.32; }
+.page .content { height:100%; }
+.page .foot { position:absolute; left:72px; right:72px; bottom:30px; display:flex; justify-content:space-between; font-size:12px; color:#000; }
+.page .runhead { position:absolute; left:72px; right:72px; top:30px; display:flex; justify-content:space-between; font-size:12px; border-bottom:.8px solid #000; padding-bottom:3px; }
+.page p { margin:0 0 6px; }
+.cover-uni { text-align:center; margin-top:4px; }
+.cover-uni .u1 { font-size:19px; font-weight:bold; }
+.cover-uni .u2 { font-size:16px; font-weight:bold; margin-top:2px; }
+.cover-uni .u3 { font-size:16px; margin-top:14px; font-weight:bold; }
+.cover-uni .u4 { font-size:22px; font-weight:bold; margin-top:6px; letter-spacing:.5px; }
+.cover-uni .u5 { font-size:15px; margin-top:4px; }
+.info { width:100%; border-collapse:collapse; margin:26px 0 18px; font-size:15px; }
+.info td { border:1px solid #000; padding:12px 10px; }
+.info td.k { width:22%; font-weight:bold; }
+.marks { border-collapse:collapse; margin:10px auto 18px; font-size:15px; min-width:60%; }
+.marks th, .marks td { border:1px solid #000; padding:8px 14px; text-align:center; }
+.marks th { font-weight:bold; }
+.rules { border:1.2px solid #000; padding:10px 14px 8px; margin-top:16px; font-size:14px; }
+.rules ol { margin:6px 0 2px 18px; padding:0; }
+.rules li { margin:2px 0; }
+.dont { text-align:center; font-weight:bold; font-size:16px; margin-top:26px; letter-spacing:.3px; }
+.part-title { text-align:center; font-weight:bold; font-size:18px; margin:4px 0 0; }
+.part-code { text-align:center; font-weight:bold; font-size:16px; margin:0 0 10px; }
+.instr-title { font-weight:bold; margin:6px 0 2px; }
+.instr { margin:0 0 14px 22px; padding:0; }
+.instr li { margin:1px 0; }
+.pq { margin:0 0 15px; }
+.pq .stem { display:flex; gap:10px; margin-bottom:6px; }
+.pq .stem .qn { font-weight:bold; flex:0 0 38px; }
+.pq img.fig { display:block; max-width:78%; max-height:330px; margin:6px auto 8px; }
+.pq img.optfig { display:block; width:94%; margin:4px auto 0; }
+.opt { width:calc(100% - 48px); margin-left:48px; border-collapse:collapse; table-layout:fixed; }
+.opt td { border:1px solid #000; padding:5px 8px; vertical-align:top; }
+.opt td .L { font-weight:bold; display:inline-block; width:22px; }
+.opt td.key { background:#e8e8e8; font-weight:bold; }
+.opt.stack td { width:100%; }
+.p2hr { border:0; border-top:1.2px solid #000; margin:12px 0 10px; }
+.prob { margin-bottom:6px; text-align:justify; }
+.prob .pl { font-weight:bold; }
+.prob .sub { margin:4px 0 0; }
+.ansbox { border:1px solid #000; height:60px; margin:6px 0 4px; }
+.keytbl { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+.keytbl td, .keytbl th { border:1px solid #000; padding:4px 6px; text-align:center; }
+.keytbl th { background:#eee; }
+.keysol { font-size:12px; }
+.keysol pre { font-family:Consolas, "Courier New", monospace; font-size:10.5px; white-space:pre-wrap; border:1px solid #000; padding:6px; margin:4px 0 8px; }
+.measure { position:absolute; left:-9999px; top:0; visibility:hidden; }
+
+@media (max-width: 840px) {
+  .choices { grid-template-columns:1fr; }
+  #paperWrap { overflow-x:auto; padding:14px 0; }
+  .page { transform-origin:top left; }
+}
+
+@media print {
+  @page { size:A4; margin:0; }
+  html, body, body.paper { background:#fff !important; }
+  .bar, .originals, #practice { display:none !important; }
+  #paperWrap { display:block !important; background:#fff !important; padding:0 !important; min-height:0 !important; }
+  .page { margin:0 !important; box-shadow:none !important; width:210mm; height:296.6mm; break-after:page; page-break-after:always; }
+  .page:last-child { break-after:auto; page-break-after:auto; }
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+  <div class="brand">ISE 291 <small>Final exams</small></div>
+  <select id="examSel" aria-label="Exam"></select>
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="mPractice" aria-pressed="true">Practice</button>
+    <button id="mPaper" aria-pressed="false">Exam paper</button>
+  </div>
+  <label id="keyLbl"><input type="checkbox" id="withKey" /> Answer key at the end</label>
+  <span class="grow"></span>
+  <button class="btn primary" id="printBtn">Print / Save as PDF</button>
+</div>
+<div class="originals" id="originals"></div>
+
+<main id="practice"></main>
+<div id="paperWrap"></div>
+<div class="measure" id="measure"></div>
+
+<script src="bank.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var BANK = window.ISE_BANK || [];
+  var L = ['A', 'B', 'C', 'D', 'E'];
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'ise291_final_state_v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.answers = state.answers || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  // exam selector: real exams + a shuffled mock
+  var sel = $('examSel');
+  BANK.forEach(function (ex) { sel.add(new Option('Term ' + ex.term + ' ' + ex.title + ' (' + ex.mcq.length + ' MCQ + Part-2)', ex.id)); });
+  sel.add(new Option('Mixed mock final (30 MCQ, shuffled)', 'MIX'));
+  var qs = new URLSearchParams(location.search);
+  sel.value = qs.get('exam') || state.exam || BANK[0].id;
+  if (!sel.value) sel.value = BANK[0].id;
+  $('withKey').checked = !!state.withKey;
+  var mode = qs.get('mode') || state.mode || 'practice';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function mixExam() {
+    var pool = [];
+    BANK.forEach(function (ex) { ex.mcq.forEach(function (q) { pool.push(Object.assign({ from: ex.id }, q)); }); });
+    // drop repeated questions (same stem start), then a seeded shuffle so the mock is stable for one day
+    var seen = {}; pool = pool.filter(function (q) { var k = q.stem.slice(0, 50).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    var seed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    return { id: 'MIX', term: 'Mixed', title: 'Mock Final Exam', code: null, mcq: pool.slice(0, 30).map(function (q, i) { return Object.assign({}, q, { n: i + 1 }); }),
+      part2: null, originals: [], sourceNote: 'Questions drawn from the real T212 and T213 finals; reshuffled once a day.' };
+  }
+  function current() { return sel.value === 'MIX' ? mixExam() : BANK.filter(function (e) { return e.id === sel.value; })[0]; }
+
+  // ---------- original files strip ----------
+  function renderOriginals(ex) {
+    var o = $('originals');
+    if (!ex.originals.length) { o.innerHTML = '<b>Original files:</b> <span>mixed mock, see each term for its original files</span><span class="src">' + ex.sourceNote + '</span>'; return; }
+    o.innerHTML = '<b>Original files:</b> ' + ex.originals.map(function (f) {
+      return '<a href="' + f[1] + '" target="_blank" rel="noopener">' + f[0] + '</a>';
+    }).join(' · ') + '<span class="src">' + ex.sourceNote + '</span>';
+  }
+
+  // ---------- practice mode ----------
+  function renderPractice(ex) {
+    var host = $('practice'); var h = [];
+    var ans = state.answers[ex.id] || {};
+    h.push('<div class="score" id="score"></div>');
+    h.push('<div class="h2">Part-1 &middot; Multiple choice (' + ex.mcq.length + ')</div>');
+    ex.mcq.forEach(function (q) {
+      var picked = ans[q.n];
+      h.push('<div class="qcard' + (picked ? ' done' : '') + '" data-n="' + q.n + '">');
+      h.push('<div class="qhead"><span class="no">Q' + q.n + '.</span><span>' + q.stem + ' <span class="tag">' + q.topic + (q.from ? ' &middot; T' + q.from.slice(1) : '') + '</span></span></div>');
+      if (q.fig) h.push('<img class="qfig" src="' + q.fig + '" alt="Figure for Q' + q.n + '" loading="lazy" />');
+      if (q.choicesFig) h.push('<img class="qfig" src="' + q.choicesFig + '" alt="Options A to D" loading="lazy" />');
+      h.push('<div class="choices' + (q.stack ? ' stack' : '') + '">');
+      q.choices.forEach(function (c, i) {
+        var cls = '';
+        if (picked) { if (L[i] === q.ans) cls = ' right'; else if (L[i] === picked) cls = ' wrong'; }
+        h.push('<button class="choice' + cls + '" data-l="' + L[i] + '"><span class="L">' + L[i] + ':</span><span>' + c + '</span></button>');
+      });
+      h.push('</div><div class="why"><b>Answer: ' + q.ans + '.</b> ' + q.why + (q.note ? '<span class="note">Note: ' + q.note + '</span>' : '') + '</div></div>');
+    });
+    if (ex.part2) {
+      h.push('<div class="h2">Part-2 &middot; Programming (Jupyter)</div>');
+      h.push('<div class="pcard"><div class="lead">Open the blank notebook from the <b>Original files</b> bar, load the data, and try each part before you look. Shared setup code:</div><div class="sol open"><pre>' + esc(ex.part2.setup) + '</pre></div></div>');
+      ex.part2.problems.forEach(function (p) {
+        h.push('<div class="pcard"><div class="pid"><b>Problem-' + p.id + '</b></div><div class="lead">' + p.lead + ' <span class="dl">Data: <a href="originals/data/' + ex.id + '/' + p.data + '" download>' + p.data + '</a></span></div>');
+        p.parts.forEach(function (pt) {
+          var s = pt.solution;
+          h.push('<div class="part"><span class="pid">' + pt.id + (pt.marks ? ' [' + pt.marks + ' marks]' : '') + ':</span> ' + pt.text);
+          if (s) {
+            h.push('<div><button class="show">Show worked solution</button></div><div class="sol"><pre>' + esc(s.code) + '</pre>');
+            if (s.output) h.push('<pre class="out">' + esc(s.output) + '</pre>');
+            (s.figures || []).forEach(function (f) { h.push('<img src="figures/' + f + '" alt="output plot" loading="lazy" />'); });
+            h.push('</div>');
+          }
+          h.push('</div>');
+        });
+        h.push('</div>');
+      });
+    }
+    host.innerHTML = h.join('');
+    updateScore(ex);
+  }
+  function updateScore(ex) {
+    var ans = state.answers[ex.id] || {}, done = 0, right = 0;
+    ex.mcq.forEach(function (q) { if (ans[q.n]) { done++; if (ans[q.n] === q.ans) right++; } });
+    var el = $('score'); if (!el) return;
+    el.innerHTML = '<span>Answered <b>' + done + '</b>/' + ex.mcq.length + '</span><span>Correct <b>' + right + '</b></span>' +
+      (done ? '<span>(' + Math.round(100 * right / done) + '%)</span>' : '') + '<button class="reset">Reset this exam</button>';
+  }
+  $('practice').addEventListener('click', function (e) {
+    var ex = current();
+    var c = e.target.closest('.choice');
+    if (c) {
+      var card = c.closest('.qcard'); var n = card.getAttribute('data-n');
+      state.answers[ex.id] = state.answers[ex.id] || {};
+      if (state.answers[ex.id][n]) return;            // first answer counts
+      state.answers[ex.id][n] = c.getAttribute('data-l'); save();
+      var q = ex.mcq.filter(function (x) { return String(x.n) === n; })[0];
+      card.classList.add('done');
+      card.querySelectorAll('.choice').forEach(function (b) {
+        var l = b.getAttribute('data-l');
+        if (l === q.ans) b.classList.add('right'); else if (l === state.answers[ex.id][n]) b.classList.add('wrong');
+      });
+      updateScore(ex); return;
+    }
+    if (e.target.classList.contains('show')) {
+      var sol = e.target.parentNode.nextElementSibling; sol.classList.toggle('open');
+      e.target.textContent = sol.classList.contains('open') ? 'Hide worked solution' : 'Show worked solution'; return;
+    }
+    if (e.target.classList.contains('reset')) { delete state.answers[ex.id]; save(); renderPractice(ex); }
+  });
+
+  // ---------- exam paper mode (paginated A4 pages) ----------
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+
+  function paperBlocks(ex, withKey) {
+    var B = [];   // {html, newPage}
+    var termTxt = ex.term === 'Mixed' ? 'Mock' : 'Term ' + ex.term;
+    var hasPts = !!ex.part1Pts;
+    // cover
+    B.push({ html:
+      '<div><div class="cover-uni"><div class="u1">King Fahd University of Petroleum &amp; Minerals</div>' +
+      '<div class="u2">Industrial and Systems Engineering Department</div>' +
+      '<div class="u3">ISE 291: Introduction to Data Science</div>' +
+      '<div class="u4">' + (ex.term === 'Mixed' ? 'Mock Final Exam' : 'Final Exam') + '</div>' +
+      '<div class="u5">' + termTxt + '</div></div>' +
+      '<table class="info"><tr><td class="k">Name</td><td colspan="3"></td></tr>' +
+      '<tr><td class="k">Student ID</td><td></td><td class="k" style="width:16%">Section</td><td style="width:18%"></td></tr></table>' +
+      (hasPts ? '<table class="marks"><tr><th>Part</th><th>Max. Points</th><th>Points Obtained</th></tr>' +
+        '<tr><td>Part-1 (MCQ)</td><td>30</td><td></td></tr><tr><td>Part-2 (Programming)</td><td>30</td><td></td></tr>' +
+        '<tr><th>Total</th><th>60</th><td></td></tr></table>' : '') +
+      '<div class="rules"><b>General Instructions:</b><ol>' +
+      '<li>Write your name, ID and section on this page.</li>' +
+      '<li>Part-1 is <b>closed book/notes</b>' + (ex.part1Mins ? ' and is for <b>' + ex.part1Mins + ' mins</b>' : '') + '. Fill the answers of Part-1 in the <b>bubble sheet ONLY</b>.</li>' +
+      (ex.part2 ? '<li>Part-2 is <b>open book/notes</b> and is answered in the <b>.ipynb</b> file only.</li>' : '') +
+      '<li>Mobile phones, smart watches and any communication devices are <b>NOT</b> allowed.</li>' +
+      '<li>Any form of cheating will be dealt with according to the University regulations.</li></ol></div>' +
+      '<div class="dont">DO NOT OPEN THIS EXAM UNTIL YOU ARE TOLD TO DO SO</div></div>' });
+    // part 1
+    B.push({ newPage: true, html: '<div><div class="part-title">Part-1 (to be answered in the bubble sheet ONLY)</div>' +
+      (ex.code ? '<div class="part-code">CODE: ' + ex.code + '</div>' : '<div class="part-code">&nbsp;</div>') +
+      '<div class="instr-title">Part-1 Instructions:</div><ol class="instr"><li>Part-1 is <b>close book/notes</b> part of the exam.</li>' +
+      (ex.part1Mins ? '<li>Part-1 is for <b>' + ex.part1Mins + ' mins</b> and <b>' + ex.part1Pts + ' points</b>.</li>' : '') +
+      '<li>Fill the answer to <b>Part-1</b> questions in the <b>bubble sheet</b>.</li></ol></div>' });
+    ex.mcq.forEach(function (q, idx) {
+      var h = '<div class="pq"><div class="stem"><span class="qn">Q' + (idx + 1) + '.</span><span>' + q.stem + '</span></div>';
+      if (q.fig) h += '<img class="fig" src="' + q.fig + '" alt="" />';
+      if (q.choicesFig) {
+        h += '<img class="optfig" src="' + q.choicesFig + '" alt="" />';
+      } else {
+        var long = q.choices.some(function (c) { return c.replace(/<[^>]+>/g, '').length > 135; });
+        h += '<table class="opt' + (long ? ' stack' : '') + '">';
+        var cells = q.choices.map(function (c, i) { return '<td' + (withKey && L[i] === q.ans ? ' class="key"' : '') + '><span class="L">' + L[i] + ':</span>' + c + '</td>'; });
+        if (long) cells.forEach(function (c) { h += '<tr>' + c + '</tr>'; });
+        else for (var i = 0; i < cells.length; i += 2) h += '<tr>' + cells[i] + (cells[i + 1] || '<td></td>') + '</tr>';
+        h += '</table>';
+      }
+      B.push({ html: h + '</div>' });
+    });
+    // part 2
+    if (ex.part2) {
+      B.push({ newPage: true, html: '<div><div class="part-title" style="font-size:20px">Part-2 (to be answered in the .ipynb file ONLY)</div><div class="part-code">&nbsp;</div>' +
+        '<div class="instr-title">Part-2 Instructions:</div><ol class="instr">' + ex.part2.intro.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol></div>' });
+      ex.part2.problems.forEach(function (p) {
+        var h = '<div><hr class="p2hr" /><div class="prob"><span class="pl">Problem-' + p.id + ':</span> ' + p.lead + '</div>';
+        p.parts.forEach(function (pt) { h += '<div class="prob sub"><span class="pl">' + pt.id + ':</span> ' + (pt.marks ? '<b>[' + pt.marks + ' marks]</b> ' : '') + pt.text + '</div>'; });
+        B.push({ html: h + '</div>' });
+      });
+    }
+    // answer key
+    if (withKey) {
+      var rows = '', per = 10, n = ex.mcq.length;
+      for (var r = 0; r < per; r++) {
+        rows += '<tr>';
+        for (var c = 0; c * per + r < n || c < Math.ceil(n / per); c++) {
+          var k = c * per + r; if (c >= Math.ceil(n / per)) break;
+          rows += k < n ? '<td><b>Q' + (k + 1) + '</b></td><td>' + ex.mcq[k].ans + '</td>' : '<td></td><td></td>';
+        }
+        rows += '</tr>';
+      }
+      var head = ''; for (var c2 = 0; c2 < Math.ceil(n / per); c2++) head += '<th>Q</th><th>Ans</th>';
+      B.push({ newPage: true, html: '<div><div class="part-title">Answer Key &mdash; Part-1</div><div class="part-code">' + (ex.code ? 'CODE: ' + ex.code : '&nbsp;') + '</div>' +
+        '<table class="keytbl"><tr>' + head + '</tr>' + rows + '</table></div>' });
+      if (ex.part2) {
+        ex.part2.problems.forEach(function (p, i) {
+          var h = '<div class="keysol">' + (i === 0 ? '<div class="part-title" style="margin:6px 0 8px">Part-2 Worked Solutions</div>' : '') + '<b>Problem-' + p.id + '</b>';
+          p.parts.forEach(function (pt) {
+            if (!pt.solution) return;
+            h += '<div><b>' + pt.id + '</b><pre>' + esc(pt.solution.code) + (pt.solution.output ? '\n\n# Output:\n' + esc(pt.solution.output) : '') + '</pre></div>';
+          });
+          B.push({ html: h + '</div>' });
+        });
+      }
+    }
+    return B;
+  }
+
+  function newPage(wrap, ex) {
+    var p = el('<div class="page"><div class="runhead"><span>ISE 291 &ndash; ' + (ex.term === 'Mixed' ? 'Mock Final' : 'Final Exam &ndash; Term ' + ex.term) + '</span><span>' + (ex.code ? 'CODE: ' + ex.code : '') + '</span></div><div class="content"></div><div class="foot"><span></span><span class="pn"></span><span></span></div></div>');
+    wrap.appendChild(p); return p;
+  }
+
+  function waitImages(root) {
+    var imgs = Array.prototype.slice.call(root.querySelectorAll('img'));
+    return Promise.all(imgs.map(function (i) { return i.complete ? Promise.resolve() : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+  }
+
+  var paperToken = 0;
+  function renderPaper(ex) {
+    var token = ++paperToken;
+    var wrap = $('paperWrap'); wrap.innerHTML = '';
+    var blocks = paperBlocks(ex, $('withKey').checked);
+    // pre-render all blocks off-screen inside a page-sized box so images load and heights are real
+    var meas = $('measure'); meas.innerHTML = '';
+    var mp = newPage(meas, ex); var mc = mp.querySelector('.content');
+    var nodes = blocks.map(function (b) { var n = el(b.html); mc.appendChild(n); return n; });
+    waitImages(mc).then(function () {
+      if (token !== paperToken) return;
+      var limit = mc.clientHeight;   // usable height of one page
+      var heights = nodes.map(function (n) { var cs = getComputedStyle(n); return n.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); });
+      var page = newPage(wrap, ex), content = page.querySelector('.content'), used = 0, pages = [page];
+      blocks.forEach(function (b, i) {
+        var h = heights[i];
+        if ((b.newPage && used > 0) || (used + h > limit && used > 0)) {
+          page = newPage(wrap, ex); content = page.querySelector('.content'); used = 0; pages.push(page);
+        }
+        content.appendChild(nodes[i]); used += h;
+      });
+      pages[0].querySelector('.runhead').style.visibility = 'hidden';    // cover page has no running head
+      pages.forEach(function (p, i) { p.querySelector('.pn').textContent = 'Page ' + (i + 1) + ' of ' + pages.length; });
+      meas.innerHTML = '';
+      fitPages();
+    });
+  }
+  function fitPages() {
+    var w = window.innerWidth, s = Math.min(1, (w - 16) / 794);
+    document.querySelectorAll('#paperWrap .page').forEach(function (p) {
+      if (s < 1) { p.style.transform = 'scale(' + s + ')'; p.style.marginBottom = (22 - 1123 * (1 - s)) + 'px'; p.style.marginLeft = '8px'; }
+      else { p.style.transform = ''; p.style.marginBottom = ''; p.style.marginLeft = ''; }
+    });
+  }
+  window.addEventListener('resize', fitPages);
+  window.addEventListener('beforeprint', function () { document.querySelectorAll('#paperWrap .page').forEach(function (p) { p.style.transform = ''; p.style.margin = ''; }); });
+  window.addEventListener('afterprint', fitPages);
+
+  // ---------- wiring ----------
+  function setMode(m) {
+    mode = m; state.mode = m; save();
+    document.body.classList.toggle('paper', m === 'paper');
+    $('mPractice').setAttribute('aria-pressed', m === 'practice'); $('mPaper').setAttribute('aria-pressed', m === 'paper');
+    $('keyLbl').style.display = m === 'paper' ? '' : 'none';
+    render();
+  }
+  function render() {
+    var ex = current();
+    state.exam = sel.value; save();
+    renderOriginals(ex);
+    if (mode === 'paper') renderPaper(ex); else renderPractice(ex);
+  }
+  sel.addEventListener('change', render);
+  $('withKey').addEventListener('change', function () { state.withKey = this.checked; save(); render(); });
+  $('mPractice').addEventListener('click', function () { setMode('practice'); });
+  $('mPaper').addEventListener('click', function () { setMode('paper'); });
+  $('printBtn').addEventListener('click', function () {
+    if (mode !== 'paper') { setMode('paper'); setTimeout(function () { window.print(); }, 900); } else window.print();
+  });
+  setMode(mode === 'paper' ? 'paper' : 'practice');
+})();
+</script>
+</body>
+</html>
