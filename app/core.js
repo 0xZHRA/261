@@ -42,6 +42,9 @@
 
     /* ---------------- icons (line icons, 24px grid) ---------------- */
     var IC = {
+        sidebar: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/><path d="M5.8 9h1.4M5.8 12h1.4"/>',
+        video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
+        lab: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
         search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
         sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
         moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
@@ -121,6 +124,7 @@
         if (['full', 'reduced', 'off'].indexOf(p.motion) >= 0) o.motion = p.motion;
         if (['s', 'm', 'l', 'xl'].indexOf(p.size) >= 0) o.size = p.size;
         var fx = p.effects || p.transparency; if (['on', 'off'].indexOf(fx) >= 0) o.effects = fx;
+        o.rail = p.rail === 'hide' ? 'hide' : 'show';
         return o;
     }
     A.prefs = readPrefs();
@@ -140,6 +144,7 @@
         root.setAttribute('data-motion', A.prefs.motion);
         root.setAttribute('data-size', A.prefs.size);
         root.setAttribute('data-effects', A.prefs.effects);
+        root.setAttribute('data-rail', A.prefs.rail || 'show');
         var m = doc.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES[t].meta);
         if (!fontsDone[A.prefs.style]) {
             fontsDone[A.prefs.style] = 1;
@@ -399,7 +404,8 @@
     /* ---------------- shortcut sheet ---------------- */
     A.SHORTCUTS = [
         ['Everywhere', [[[A.mod, 'K'], 'Search and commands (also /)'], [['?'], 'This list'], [['Esc'], 'Close or go back'], [['Alt', '1–5'], 'Open a course'], [['Alt', '0'], 'All courses'],
-            [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Appearance'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
+            [['\\'], 'Hide or show the sidebar'], [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Appearance'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
+        ['Notes', [[['[', ']'], 'Previous or next chapter'], [['C'], 'Chapter list'], [['J', 'K'], 'Next or previous heading']]],
         ['Practice', [[['J', 'K'], 'Next or previous question (also arrows)'], [['A–E'], 'Choose an option (or 1–5)'], [['Space'], 'Show or hide the solution'], [['S'], 'Save the question'],
             [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
         ['Mock exam', [[['J', 'K'], 'Next or previous'], [['A–E'], 'Answer'], [['X'], 'Flag for review'], [['P'], 'Pause or resume']]]
@@ -511,6 +517,7 @@
         if (mod || e.altKey) return;
         if (A.view && A.view.keys && A.view.keys(e)) { e.preventDefault(); return; }
         if (k === '?') { e.preventDefault(); A.openKeys(); return; }
+        if (k === '\\') { e.preventDefault(); A.toggleRail(); return; }
         if (k === '/') { e.preventDefault(); A.openPalette(); return; }
         if (e.shiftKey && (k === 'D' || k === 'd')) { e.preventDefault(); A.toggleDark(); return; }
         if (e.shiftKey && (k === 'T' || k === 't')) { e.preventDefault(); A.openAppearance(); return; }
@@ -524,6 +531,13 @@
             return;
         }
     });
+
+    /* ---------------- sidebar (rail) ---------------- */
+    A.toggleRail = function (show) {
+        if (typeof show !== 'boolean') show = A.prefs.rail === 'hide';
+        A.prefs.rail = show ? 'show' : 'hide'; A.savePrefs(); A.applyPrefs();
+        A.toast(show ? 'Sidebar shown' : 'Sidebar hidden. Press \\ to bring it back.', 'layers');
+    };
 
     /* ---------------- focus mode ---------------- */
     A.setFocus = function (on) {
@@ -545,7 +559,7 @@
         var parts = h.split('/').filter(Boolean), params = {};
         qs.split('&').forEach(function (kv) { if (!kv) return; var p = kv.split('='); params[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
         var c = parts[0] ? A.COURSES.filter(function (x) { return x.slug === parts[0].toLowerCase() || x.id.toLowerCase() === parts[0].toLowerCase(); })[0] : null;
-        return { course: c || null, page: c ? (parts[1] || 'overview') : 'home', params: params, bad: !!parts[0] && !c };
+        return { course: c || null, page: c ? (parts[1] || 'overview') : 'home', sub: parts[2] ? decodeURIComponent(parts[2]) : '', params: params, bad: !!parts[0] && !c };
     };
     A.setParams = function (p) {
         var base = location.hash.split('?')[0], qs = Object.keys(p).filter(function (k) { return p[k] !== '' && p[k] != null; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');

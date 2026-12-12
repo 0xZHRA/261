@@ -17,6 +17,7 @@
         toTop = A.el('<button class="to-top" type="button" aria-label="Back to top">' + I('up') + '</button>');
         doc.body.appendChild(rail); main.appendChild(topbar); doc.body.appendChild(main); doc.body.appendChild(tabbar); doc.body.appendChild(toTop);
         doc.body.appendChild(A.el('<div id="printRoot"></div>'));
+        doc.body.appendChild(A.el('<button class="rail-peek" type="button" data-act="rail" title="Show sidebar (\\)" aria-label="Show sidebar">' + I('sidebar') + '</button>'));
         toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: A.motionOK() ? 'smooth' : 'auto' }); });
         var lastY = 0, raf = 0;
         window.addEventListener('scroll', function () {
@@ -32,7 +33,7 @@
             var b = e.target.closest('[data-act]'); if (!b) return;
             var a = b.dataset.act;
             if (a === 'pal') A.openPalette(); else if (a === 'appear') A.openAppearance(); else if (a === 'keys') A.openKeys();
-            else if (a === 'dark') A.toggleDark(); else if (a === 'profile') A.openProfile();
+            else if (a === 'dark') A.toggleDark(); else if (a === 'profile') A.openProfile(); else if (a === 'rail') A.toggleRail();
         });
         doc.addEventListener('visibilitychange', function () { root.classList.toggle('paused', doc.hidden); });
         A.on('prefs', function () { var d = A.$('[data-act="dark"]', topbar); if (d) d.innerHTML = I(A.THEMES[A.theme()].dark ? 'sun' : 'moon'); });
@@ -47,22 +48,24 @@
             '<div class="rail-grow"></div><button class="rbtn" data-act="pal" title="Search (' + A.mod + ' K)">' + I('search') + 'Search</button>' +
             '<button class="rbtn" data-act="appear" title="Appearance (Shift T)">' + I('palette') + 'Theme</button>' +
             '<button class="rbtn" data-act="keys" title="Shortcuts (?)">' + I('keyboard') + 'Keys</button>' +
-            '<button class="rbtn" data-act="profile" title="Profile">' + I('user') + (A.profile() ? A.profile().toUpperCase() : 'Profile') + '</button>';
+            '<button class="rbtn" data-act="profile" title="Profile">' + I('user') + (A.profile() ? A.profile().toUpperCase() : 'Profile') + '</button>' +
+            '<div class="rail-sep"></div><button class="rbtn" data-act="rail" title="Hide sidebar (\\)" aria-label="Hide sidebar">' + I('sidebar') + 'Hide</button>';
         topbar.innerHTML = '<a class="mark" href="#/" aria-label="All courses">261</a><div class="topbar-title">' + (c ? esc(c.code) + '<small>' + esc(c.name) + '</small>' : 'Term 261<small>Study portal</small>') + '</div>' +
             '<button class="btn icon ghost" data-act="pal" aria-label="Search">' + I('search') + '</button><button class="btn icon ghost" data-act="dark" aria-label="Light or dark">' + I(A.THEMES[A.theme()].dark ? 'sun' : 'moon') + '</button><button class="btn icon ghost" data-act="appear" aria-label="Appearance">' + I('palette') + '</button>';
         if (c) {
-            var t = [['', 'overview', 'Overview'], ['/practice', 'practice', 'Practice'], ['/mock', 'clock', 'Mock'], ['/print', 'printer', 'Print']];
-            tabbar.innerHTML = t.map(function (x) { var pg = x[0] ? x[0].slice(1) : 'overview'; return '<a href="#/' + c.slug + x[0] + '"' + (r.page === pg ? ' aria-current="page"' : '') + '>' + I(x[1]) + x[2] + '</a>'; }).join('') +
-                '<a href="#/">' + I('grid') + 'Courses</a>';
+            var t = [['', 'overview', 'Overview'], ['/notes', 'book', c.notes ? 'Notes' : 'Papers'], ['/practice', 'practice', 'Practice'], ['/mock', 'clock', 'Mock'], ['/print', 'printer', 'Print']];
+            tabbar.innerHTML = t.map(function (x) { var pg = x[0] ? x[0].slice(1) : 'overview'; return '<a href="#/' + c.slug + x[0] + '"' + (r.page === pg ? ' aria-current="page"' : '') + '>' + I(x[1]) + x[2] + '</a>'; }).join('');
             tabbar.hidden = false;
         } else tabbar.hidden = true;
     }
     function subnav(c, page) {
-        var t = [['', 'overview', 'Overview'], ['/practice', 'practice', 'Practice'], ['/mock', 'mock', 'Mock exam'], ['/print', 'print', 'Print']];
-        return '<div class="subnav"><div class="seg" data-seg><span class="seg-ind"></span>' + t.map(function (x) {
-            return '<a href="#/' + c.slug + x[0] + '"' + (page === x[1] ? ' aria-current="page"' : '') + '>' + x[2] + '</a>';
-        }).join('') + '</div></div>';
+        var t = [['', 'overview', 'Overview'], ['/notes', 'notes', c.notes ? 'Notes' : 'Papers'], ['/practice', 'practice', 'Practice'], ['/mock', 'mock', 'Mock exam'], ['/print', 'print', 'Print']];
+        return '<header class="cbar"><a class="cbar-id" href="#/' + c.slug + '" title="' + esc(c.code + ' overview') + '"><span class="cbar-mono">' + c.short + '</span><span class="cbar-name"><b>' + esc(c.code) + '</b><small>' + esc(c.name) + '</small></span></a>' +
+            '<span class="cbar-div"></span><nav class="seg cbar-tabs" data-seg aria-label="' + esc(c.code) + ' sections"><span class="seg-ind"></span>' + t.map(function (x) {
+                return '<a href="#/' + c.slug + x[0] + '"' + (page === x[1] ? ' aria-current="page"' : '') + '>' + x[2] + '</a>';
+            }).join('') + '</nav><span class="sp"></span><button class="cbar-search" type="button" data-act="pal">' + I('search') + '<span>Search</span><span class="kbd">' + A.mod + ' K</span></button></header>';
     }
+    function notes(h, c, S, params) { A.notesView(h, c, S, params); }
     function segInd(scope, still) {
         A.$$('[data-seg]', scope).forEach(function (s) {
             var ind = s.querySelector('.seg-ind'), cur = s.querySelector('[aria-current="page"], [aria-pressed="true"]');
@@ -72,7 +75,7 @@
             ind.style.width = cur.offsetWidth + 'px'; ind.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
         });
     }
-    A.segInd = segInd;
+    A.segInd = segInd; A.subnav = subnav;
     window.addEventListener('resize', A.debounce(function () { segInd(doc, true); }, 120));
 
     /* ---------------- render ---------------- */
@@ -84,15 +87,16 @@
         A.route = r; A.view = null;
         if (prevView && prevView.destroy) prevView.destroy();
         root.classList.remove('in-exam', 'map-open');
-        if (!r.course || r.page !== 'practice') root.classList.remove('focus', 'view-list');
+        if (!r.course || (r.page !== 'practice' && r.page !== 'notes')) root.classList.remove('focus');
+        if (!r.course || r.page !== 'practice') root.classList.remove('view-list');
         drawChrome();
-        var key = (r.course ? r.course.id : '') + '/' + r.page;
+        var key = (r.course ? r.course.id : '') + '/' + r.page + (r.page === 'notes' ? '/' + (r.sub || '') : '');
         var same = key === lastKey; lastKey = key;
         var holder = A.el('<div class="' + (same ? '' : 'view-enter') + '"></div>');
         A.$$('.main > :not(.topbar)').forEach(function (n) { n.remove(); });
         main.appendChild(holder);
         if (!same) window.scrollTo(0, 0);
-        document.title = r.course ? r.course.code + ' · ' + ({ overview: 'Overview', practice: 'Practice', mock: 'Mock exam', print: 'Print' }[r.page] || '') + ' · 261' : '261 · Term 261 study portal';
+        document.title = r.course ? r.course.code + ' · ' + ({ overview: 'Overview', notes: 'Notes', practice: 'Practice', mock: 'Mock exam', print: 'Print' }[r.page] || '') + ' · 261' : '261 · Term 261 study portal';
         if (!r.course) return home(holder);
         var c = r.course;
         try { localStorage.setItem('term261_course', c.id); } catch (e) {}
@@ -102,7 +106,8 @@
             if (A.route !== r) return;
             var S = A.store(c);
             if (!S._pulled) { S._pulled = true; S.pull(); }
-            var V = { overview: overview, practice: practice, mock: mock, print: print }[r.page];
+            if (c.notes && !c._nlist) A.notesIndex(c).then(function (l) { c._nlist = l; }).catch(function () {});
+            var V = { overview: overview, notes: notes, practice: practice, mock: mock, print: print }[r.page];
             if (!V) { A.go('#/' + c.slug, true); return; }
             holder.innerHTML = '';
             V(holder, c, S, r.params);
@@ -139,8 +144,9 @@
     /* ---------------- shared question rendering ---------------- */
     var LET = 'ABCDEFGH';
     function head(q, c, extra) {
-        return '<div class="q-head"><span class="q-num">' + esc(q.n || '') + '</span><span class="chip mono">' + esc(c.secs[q.sec].label) + '</span><span class="chip">' + esc(q.src) + '</span>' +
-            (q.points ? '<span class="chip">' + q.points + ' pt' + (q.points > 1 ? 's' : '') + '</span>' : '') + '<span class="sp"></span>' + (extra || '') + '</div>';
+        var s = c.secs[q.sec];
+        return '<div class="q-head"><div class="q-meta"><span class="q-num">' + esc(q.n || '') + '</span><span class="q-sec"><b>' + esc(s.label) + '</b>' + esc(s.title) + '</span></div>' + (extra || '') + '</div>' +
+            '<div class="q-src">' + esc(q.src) + (q.points ? ' · ' + q.points + ' pt' + (q.points > 1 ? 's' : '') : '') + (q.tag ? ' · ' + esc(q.tag) : '') + '</div>';
     }
     function body(q) {
         return (q.ctx ? '<div class="q-ctx rich"><span class="lbl">' + esc(q.ctxTitle || 'Shared information') + '</span>' + q.ctx + '</div>' : '') +
@@ -210,9 +216,19 @@
                 var p = A.pct(m.correct, m.n);
                 return '<a href="#/' + c.slug + '/mock?r=' + m.id + '"><span class="ring" style="--p:' + p + '">' + p + '</span><span><b>' + m.correct + ' / ' + m.n + ' correct</b><small>' + A.ago(m.ts) + ' · ' + A.fmtTime(m.time) + '</small></span></a>';
             }).join('') + '</div>' : '<p class="muted" style="margin:0;font-size:14px">Timed papers with a score and a full review at the end.</p>') + '</div>' +
-            '<div class="card pad"><div class="card-title">' + I('book') + 'Resources</div><div class="links">' + c.links.map(function (l) {
-                return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + I(l[2]) + esc(l[0]) + I('ext', 'ext') + '</a>';
-            }).join('') + '</div></div></div></div>';
+            '<div class="card pad" data-ovnotes><div class="card-title">' + I('book') + (c.notes ? 'Notes' : 'Papers') + '</div>' +
+            (c.notes ? '<p class="muted" style="margin:0 0 14px;font-size:14px">Every chapter with worked examples, exam traps and figures.</p>' : '<p class="muted" style="margin:0 0 14px;font-size:14px">The original question booklet as a PDF.</p>') +
+            '<div class="links" data-ovlinks></div><a class="btn" style="margin-top:12px" href="#/' + c.slug + '/notes">' + (c.notes ? 'Open notes' : 'Open papers') + I('arrow') + '</a></div></div></div>';
+        if (c.notes) A.notesIndex(c).then(function (list) {
+            var box = h.querySelector('[data-ovlinks]'); if (!box) return;
+            var last = A.lastNote(c), read = A.notesRead(c), lc = last && list.filter(function (x) { return x.id === last.id; })[0];
+            var picks = lc ? [lc] : [];
+            list.forEach(function (x) { if (picks.length < 4 && picks.indexOf(x) < 0 && !read[x.id] && x.group !== 'Exam and quiz guides') picks.push(x); });
+            box.innerHTML = picks.map(function (x, i) { return '<a href="#/' + c.slug + '/notes/' + x.id + '">' + I(i === 0 && lc ? 'book' : 'notes') + '<span>' + (i === 0 && lc ? '<small class="muted" style="display:block;font-size:11.5px;font-weight:500">Continue reading</small>' : '') + esc((x.label ? x.label + ' · ' : '') + x.short) + '</span></a>'; }).join('');
+            var done = list.filter(function (x) { return read[x.id]; }).length;
+            if (done) box.insertAdjacentHTML('beforebegin', '<div class="meter" style="margin:-4px 0 12px"><i style="width:' + A.pct(done, list.length) + '%"></i></div>');
+        }).catch(function () {});
+        else h.querySelector('[data-ovlinks]').innerHTML = (c.papers || []).map(function (p) { return '<a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + I('file') + esc(p[1]) + I('ext', 'ext') + '</a>'; }).join('');
         A.view = { name: 'overview' };
     }
 
@@ -262,15 +278,20 @@
         root.classList.toggle('map-open', p.map);
 
         h.innerHTML = subnav(c, 'practice') +
-            '<header class="ph"><div class="ph-kicker"><i></i>' + esc(c.code) + ' · Practice</div><h1>Practice</h1></header>' +
-            '<div class="pbar"><div class="field">' + I('search') + '<input class="input" type="search" data-search placeholder="Search questions, sections, sources" aria-label="Search questions" value="' + esc(p.q) + '"></div>' +
-            '<button class="btn" data-filters>' + I('filter') + 'Filters<span class="chip hue" data-fc hidden></span></button>' +
-            '<div class="seg small" data-seg data-status><span class="seg-ind"></span>' + [['all', 'All'], ['unattempted', 'New'], ['incorrect', 'Wrong'], ['saved', 'Saved']].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (p.status === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-            '<span class="sp"></span><span class="count" data-count></span>' +
-            '<button class="btn icon" data-shuffle title="Shuffle order" aria-label="Shuffle order">' + I('shuffle') + '</button>' +
-            '<button class="btn icon" data-layout title="One at a time or list (L)" aria-label="Layout">' + I(p.view === 'list' ? 'single' : 'list') + '</button>' +
-            '<button class="btn icon" data-map title="Question map (M)" aria-label="Question map">' + I('map') + '</button>' +
-            '<button class="btn icon focus-keep" data-focus title="Focus mode (F)" aria-label="Focus mode">' + I('focus') + '</button></div>' +
+            '<header class="ph compact"><div class="ph-kicker"><i></i>' + esc(c.code) + ' · Practice</div><h1>Practice questions</h1></header>' +
+            '<section class="tools" aria-label="Practice controls">' +
+            '<div class="tools-main"><div class="field">' + I('search') + '<input class="input" type="search" data-search placeholder="Search questions, sections or sources" aria-label="Search questions" value="' + esc(p.q) + '"><span class="kbd field-kbd">/</span></div>' +
+            '<button class="btn" data-filters>' + I('filter') + 'Filters<span class="chip hue" data-fc hidden></span></button></div>' +
+            '<div class="tools-sub">' +
+            '<div class="tgroup"><span class="tlabel">Show</span><div class="seg small" data-seg data-status><span class="seg-ind"></span>' + [['all', 'All'], ['unattempted', 'New'], ['incorrect', 'Wrong'], ['saved', 'Saved']].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (p.status === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+            '<span class="count" data-count></span><span class="sp"></span>' +
+            '<div class="tgroup"><span class="tlabel">View</span><div class="iset" role="group" aria-label="Layout">' +
+            '<button type="button" data-layout="one" title="One at a time (L)" aria-label="One at a time" aria-pressed="' + (p.view === 'one') + '">' + I('single') + '</button>' +
+            '<button type="button" data-layout="list" title="List (L)" aria-label="List" aria-pressed="' + (p.view === 'list') + '">' + I('list') + '</button></div>' +
+            '<span class="tdiv"></span><button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
+            '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button></div>' +
+            '</div></section>' +
+            '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button>' +
             '<div class="active-filters" data-af></div>' +
             '<div class="pwrap"><div class="reader" data-reader></div><aside class="qmap-panel"' + (p.map ? '' : ' hidden') + '><div class="card qmap"><div class="card-title">Question map<span class="sp"></span><span class="lbl" data-mapn></span></div><div class="qmap-grid" data-grid></div>' +
             '<div class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--warn)"></i>Saved</span></div></div></aside></div>';
@@ -283,7 +304,7 @@
             var at = -1; if (cur) for (var i = 0; i < list.length; i++) if (list[i].id === cur) { at = i; break; }
             idx = at >= 0 ? at : 0;
             if (p.view === 'list') p.page = Math.floor(idx / PER);
-            h.querySelector('[data-count]').textContent = list.length + ' of ' + c.questions.length;
+            h.querySelector('[data-count]').textContent = list.length === c.questions.length ? list.length + ' questions' : list.length + ' of ' + c.questions.length + ' questions';
             drawFilters(); draw(); drawMap(); persist();
         }
         function fcount() { return (p.secs ? 1 : 0) + (p.srcs ? 1 : 0) + (p.tags ? 1 : 0); }
@@ -297,7 +318,6 @@
             if (p.shuffle) chips.push(['shuffle', 'Shuffled']);
             h.querySelector('[data-af]').innerHTML = chips.map(function (x) { return '<span class="chip hue">' + esc(x[1]) + '<button type="button" data-clear="' + x[0] + '" aria-label="Remove">' + I('close') + '</button></span>'; }).join('') +
                 (chips.length > 1 ? '<button class="btn ghost sm" data-clear="all">Clear all</button>' : '');
-            h.querySelector('[data-shuffle]').classList.toggle('on', p.shuffle);
             segInd(h, false);
         }
         function qCard(q, pos) {
@@ -307,12 +327,11 @@
             if (q.format === 'mcq' && picked) verdict = picked === q.answer ? '<div class="verdict ok">' + I('check') + 'Correct. The answer is ' + q.answer + '.</div>' : '<div class="verdict bad">' + I('x') + 'Not quite. You chose ' + picked + ', the answer is ' + q.answer + '.</div>';
             if (q.format === 'written' && r) verdict = '<div class="verdict done">' + I('check') + 'Marked as done.</div>';
             return '<article class="q' + (picked && q.format === 'mcq' ? ' done' : '') + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
-                head(q, c, '<div class="q-acts"><button class="btn' + (saved ? ' saved' : '') + '" data-save title="Save (S)" aria-label="Save">' + I('star') + '</button><button class="btn" data-reset title="Reset (R)" aria-label="Reset">' + I('reset') + '</button><button class="btn" data-share title="Copy link" aria-label="Copy link">' + I('link') + '</button></div>') +
-                (q.tag ? '<div class="lbl" style="margin:-8px 0 14px;text-transform:none;letter-spacing:0;font-family:var(--f-ui);font-weight:500">' + esc(q.tag) + '</div>' : '') +
+                head(q, c, '<div class="q-acts" role="group" aria-label="Question actions"><button class="btn' + (saved ? ' saved' : '') + '" data-save title="' + (saved ? 'Saved (S)' : 'Save (S)') + '" aria-label="Save" aria-pressed="' + saved + '">' + I('star') + '</button><button class="btn" data-reset title="Reset (R)" aria-label="Reset">' + I('reset') + '</button><button class="btn" data-share title="Copy link" aria-label="Copy link">' + I('link') + '</button></div>') +
                 body(q) + optsHTML(q, picked, 'practice') + verdict +
                 '<div class="q-foot"><button class="btn sm" data-reveal>' + I('eye') + (open ? 'Hide solution' : (q.format === 'written' ? 'Show answer and solution' : 'Show solution')) + '</button>' +
                 (q.format === 'written' ? '<button class="btn sm' + (r ? ' on' : '') + '" data-done>' + I('check') + (r ? 'Done' : 'Mark as done') + '</button>' : '') +
-                '<span class="sp"></span>' + (pos ? '<span class="muted" style="font:600 12px var(--f-mono)">' + pos + '</span>' : '') + '</div>' +
+                '<span class="sp"></span>' + (pos && p.view === 'list' ? '<span class="q-pos">' + pos + '</span>' : '') + '</div>' +
                 (open ? '<div class="exp">' + solutionHTML(q) + '</div>' : '') + '</article>';
         }
         function draw(anim) {
@@ -371,7 +390,7 @@
         function drawMapCur() { A.$$('button', grid).forEach(function (b) { b.classList.toggle('cur', +b.dataset.go === idx); }); }
         function refreshCard(q) {
             var el = reader.querySelector('[data-q="' + CSS.escape(q.id) + '"]'); if (!el) return;
-            var pos = el.querySelector('.q-foot .muted'); var nw = A.el(qCard(q, pos ? pos.textContent : ''));
+            var pos = list.indexOf(q); var nw = A.el(qCard(q, pos >= 0 ? (pos + 1) + ' / ' + list.length : ''));
             el.replaceWith(nw); A.typeset(nw); if (p.view === 'list') markCur();
             var b = grid.querySelector('[data-go="' + list.indexOf(q) + '"]'); if (b) b.className = S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (list.indexOf(q) === idx ? ' cur' : '');
         }
@@ -405,8 +424,7 @@
             if ((b = t.closest('[data-pg]'))) { p.page = +b.dataset.pg; idx = p.page * PER; draw(); persist(); window.scrollTo({ top: reader.offsetTop - 80 }); return; }
             if ((b = t.closest('[data-st]'))) { p.status = b.dataset.st; A.$$('[data-st]', h).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); rebuild(); return; }
             if (t.closest('[data-filters]')) return openFilters();
-            if (t.closest('[data-shuffle]')) { p.shuffle = !p.shuffle; p.seed = (Math.random() * 1e9) | 0; idx = 0; list = []; rebuild(false); A.toast(p.shuffle ? 'Shuffled' : 'Original order', 'shuffle'); return; }
-            if (t.closest('[data-layout]')) return toggleLayout();
+            if ((b = t.closest('[data-layout]'))) { if (b.dataset.layout !== p.view) toggleLayout(); return; }
             if (t.closest('[data-map]')) return toggleMap();
             if (t.closest('[data-focus]')) return A.setFocus(!root.classList.contains('focus'));
             if ((b = t.closest('[data-clear]'))) {
@@ -421,14 +439,16 @@
         search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search.blur(); } });
         function toggleLayout() {
             p.view = p.view === 'one' ? 'list' : 'one'; root.classList.toggle('view-list', p.view === 'list');
-            h.querySelector('[data-layout]').innerHTML = I(p.view === 'list' ? 'single' : 'list');
+            A.$$('[data-layout]', h).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.layout === p.view); });
             if (p.view === 'list') p.page = Math.floor(idx / PER);
             draw(); persist(); if (p.view === 'list') goTo(idx); A.toast(p.view === 'list' ? 'List view' : 'One at a time', p.view === 'list' ? 'list' : 'single');
         }
-        function toggleMap() { p.map = !p.map; root.classList.toggle('map-open', p.map); h.querySelector('.qmap-panel').hidden = !p.map; drawMap(); persist(); }
+        function toggleMap() { p.map = !p.map; root.classList.toggle('map-open', p.map); h.querySelector('.qmap-panel').hidden = !p.map; h.querySelector('[data-map]').setAttribute('aria-pressed', p.map); drawMap(); persist(); }
+        function syncFocus() { var f = h.querySelector('.tools [data-focus]'); if (f) f.setAttribute('aria-pressed', root.classList.contains('focus')); }
+        A.on('focus', syncFocus);
 
         function openFilters() {
-            var tmp = { secs: p.secs ? p.secs.slice() : null, srcs: p.srcs ? p.srcs.slice() : null, tags: p.tags ? p.tags.slice() : null };
+            var tmp = { secs: p.secs ? p.secs.slice() : null, srcs: p.srcs ? p.srcs.slice() : null, tags: p.tags ? p.tags.slice() : null, shuffle: p.shuffle };
             var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Filters</h2><button class="btn icon ghost" data-close aria-label="Close">' + I('close') + '</button></div><div class="panel-body" data-fb></div>' +
                 '<div class="panel-foot"><button class="btn ghost" data-reset-f>Reset</button><span class="sp"></span><button class="btn primary" data-apply>Show questions</button></div></div>', { label: 'Filters' });
             var fb = L.querySelector('[data-fb]');
@@ -438,7 +458,8 @@
             }
             function drawF() {
                 var allSec = Object.keys(c.secs);
-                fb.innerHTML = '<div class="psec"><div class="lbl"><span>Sections</span><button type="button" data-all="secs">' + (tmp.secs ? 'Select all' : 'Clear') + '</button></div>' +
+                fb.innerHTML = '<div class="psec"><div class="lbl"><span>Order</span></div><div class="wrap-tog"><button type="button" class="tog" data-order="0" aria-pressed="' + !tmp.shuffle + '">Original order</button><button type="button" class="tog" data-order="1" aria-pressed="' + !!tmp.shuffle + '">' + I('shuffle') + 'Shuffled</button></div></div>' +
+                    '<div class="psec"><div class="lbl"><span>Sections</span><button type="button" data-all="secs">' + (tmp.secs ? 'Select all' : 'Clear') + '</button></div>' +
                     c.topics.map(function (t) {
                         var on = t.secs.filter(function (s) { return has(tmp.secs, s.key); }).length;
                         return '<div class="topic-row"><button type="button" class="topic" data-topic="' + esc(t.key) + '" aria-pressed="' + (on === t.secs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(t.title) + ' <span class="n">' + t.n + '</span></button><div class="wrap-tog">' +
@@ -458,7 +479,8 @@
             fb.addEventListener('click', function (e) {
                 var b = e.target.closest('button'); if (!b) return;
                 var allSecs = Object.keys(c.secs), allSrc = c.srcs.map(function (s) { return s.key; });
-                if (b.dataset.sec) tog('secs', b.dataset.sec, allSecs);
+                if (b.dataset.order != null) tmp.shuffle = b.dataset.order === '1';
+                else if (b.dataset.sec) tog('secs', b.dataset.sec, allSecs);
                 else if (b.dataset.src) tog('srcs', b.dataset.src, allSrc);
                 else if (b.dataset.tag) { var t = tmp.tags ? tmp.tags.slice() : [], j = t.indexOf(b.dataset.tag); if (j >= 0) t.splice(j, 1); else t.push(b.dataset.tag); tmp.tags = t.length ? t : null; }
                 else if (b.dataset.topic) {
@@ -469,8 +491,11 @@
                 } else if (b.dataset.all) { tmp[b.dataset.all] = tmp[b.dataset.all] ? null : []; }
                 drawF();
             });
-            L.querySelector('[data-reset-f]').addEventListener('click', function () { tmp = { secs: null, srcs: null, tags: null }; drawF(); });
-            L.querySelector('[data-apply]').addEventListener('click', function () { p.secs = tmp.secs && tmp.secs.length ? tmp.secs : (tmp.secs ? [] : null); p.srcs = tmp.srcs; p.tags = tmp.tags; A.closeLayer(); rebuild(false); });
+            L.querySelector('[data-reset-f]').addEventListener('click', function () { tmp = { secs: null, srcs: null, tags: null, shuffle: false }; drawF(); });
+            L.querySelector('[data-apply]').addEventListener('click', function () {
+                if (tmp.shuffle && !p.shuffle) p.seed = (Math.random() * 1e9) | 0;
+                p.secs = tmp.secs && tmp.secs.length ? tmp.secs : (tmp.secs ? [] : null); p.srcs = tmp.srcs; p.tags = tmp.tags; p.shuffle = tmp.shuffle; A.closeLayer(); rebuild(false);
+            });
             drawF();
         }
 
@@ -478,7 +503,7 @@
             name: 'practice',
             onScroll: trackScroll,
             onProgress: function () { drawMap(); },
-            destroy: function () { persist(); },
+            destroy: function () { persist(); A.off('focus', syncFocus); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k, q = curQ();
                 if (e.shiftKey && k !== '?') return false;
@@ -761,7 +786,7 @@
         A.COURSES.forEach(function (x, i) { out.push({ group: 'Courses', label: x.code + ' · ' + x.name, sub: 'Alt ' + (i + 1), ic: 'book', rank: x === c ? -5 : 0, run: function () { A.go('#/' + x.slug); } }); });
         out.push({ group: 'Courses', label: 'All courses', sub: 'Alt 0', ic: 'grid', run: function () { A.go('#/'); } });
         if (c) {
-            [['Overview', '', 'overview', 'G O'], ['Practice', '/practice', 'practice', 'G P'], ['Mock exam', '/mock', 'clock', 'G M'], ['Print', '/print', 'printer', 'G R']].forEach(function (p) {
+            [['Overview', '', 'overview', 'G O'], [c.notes ? 'Notes' : 'Papers', '/notes', 'book', 'G N'], ['Practice', '/practice', 'practice', 'G P'], ['Mock exam', '/mock', 'clock', 'G M'], ['Print', '/print', 'printer', 'G R']].forEach(function (p) {
                 out.push({ group: c.code, label: p[0], sub: p[3], ic: p[2], run: function () { A.go('#/' + c.slug + p[1]); } });
             });
             out.push({ group: c.code, label: 'Search questions', ic: 'search', dyn: true, run: function (q) { A.go('#/' + c.slug + '/practice?search=' + encodeURIComponent(q)); } });
@@ -769,13 +794,22 @@
                 out.push({ group: c.code, label: s[0], ic: 'target', run: function () { A.go('#/' + c.slug + '/practice?status=' + s[1]); } });
             });
             if (c.topics) c.topics.forEach(function (t) { t.secs.forEach(function (s) { out.push({ group: 'Sections', label: s.label + ' ' + s.title, hint: s.n + ' Qs', ic: 'layers', run: function () { A.go('#/' + c.slug + '/practice?sec=' + encodeURIComponent(s.key)); } }); }); });
-            c.links.forEach(function (l) { out.push({ group: 'Resources', label: l[0], ic: l[2], run: function () { window.open(l[1], '_blank', 'noopener'); } }); });
+            if (c._nlist) {
+                c._nlist.forEach(function (ch) { out.push({ group: 'Notes', label: (ch.label ? ch.label + ' · ' : '') + ch.short, hint: ch.group === 'Exam and quiz guides' ? 'Guide' : '', ic: 'book', run: function () { A.go('#/' + c.slug + '/notes/' + ch.id); } }); });
+                out.push({ group: 'Notes', label: 'Search notes', ic: 'search', dyn: true, run: function (q) {
+                    q = q.toLowerCase(); var hit = null;
+                    c._nlist.some(function (ch) { return (ch.heads || []).some(function (hd) { if (hd.toLowerCase().indexOf(q) >= 0) { hit = [ch, hd]; return true; } }); });
+                    if (hit) A.go('#/' + c.slug + '/notes/' + hit[0].id + '?h=' + encodeURIComponent(hit[1])); else A.toast('No heading matches "' + q + '"', 'search');
+                } });
+            } else if (c.notes) A.notesIndex(c).then(function (l) { c._nlist = l; }).catch(function () {});
+            (c.papers || []).forEach(function (p) { out.push({ group: 'Papers', label: p[1], ic: 'file', run: function () { window.open(p[2], '_blank', 'noopener'); } }); });
         }
         out.push({ group: 'Settings', label: 'Appearance', sub: 'Shift T', ic: 'palette', run: A.openAppearance });
         out.push({ group: 'Settings', label: 'Light or dark', sub: 'Shift D', ic: 'moon', run: A.toggleDark });
         out.push({ group: 'Settings', label: 'Keyboard shortcuts', sub: '?', ic: 'keyboard', run: A.openKeys });
+        out.push({ group: 'Settings', label: A.prefs.rail === 'hide' ? 'Show the sidebar' : 'Hide the sidebar', sub: '\\', ic: 'sidebar', run: function () { A.toggleRail(); } });
         out.push({ group: 'Settings', label: 'Profile and sync', ic: 'user', run: A.openProfile });
-        if (c && A.route.page === 'practice') out.push({ group: 'Settings', label: 'Focus mode', sub: 'F', ic: 'focus', run: function () { A.setFocus(!root.classList.contains('focus')); } });
+        if (c && (A.route.page === 'practice' || A.route.page === 'notes')) out.push({ group: 'Settings', label: 'Focus mode', sub: 'F', ic: 'focus', run: function () { A.setFocus(!root.classList.contains('focus')); } });
         Object.keys(A.STYLES).forEach(function (s) { A.STYLES[s].themes.forEach(function (t) { out.push({ group: 'Themes', label: A.STYLES[s].label + ' ' + A.THEMES[t].label, ic: 'palette', run: function () { A.setTheme(t); } }); }); });
         return out;
     };

@@ -1,0 +1,43 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Slope of a line = Rise/Run ($\Delta i / \Delta t$), Area of Rectangle ($b \cdot h$) &amp; Triangle ($\frac{1}{2} b \cdot h$), and Unit Prefixes ($\text{mH} = 10^{-3}\text{ H}$, $\text{ms} = 10^{-3}\text{ s}$).
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> A resistor turns energy into heat immediately. An <strong>inductor</strong> (coil of wire) stores energy in a magnetic field like a heavy spinning flywheel: <strong>you CANNOT change its current $i_L$ instantaneously</strong> (because jumping current in zero time would mean infinite $di/dt$, requiring infinite voltage!). So $i_L(0^+) = i_L(0^-)$ ALWAYS holds across any switch click. Meanwhile, if $i_L$ is steady (flat DC, slope $= 0$), $v_L = L(0) = 0\text{ V}$ — so under DC steady state, an inductor acts like a plain wire (<strong>Short Circuit</strong>)!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$v_L(t) = L\frac{di_L}{dt} \quad\text{(Slope of }i_L\text{ graph} \times L\text{)}$$</div><div class="n-box n-formula">$$i_L(t) = \frac{1}{L}\int_{t_0}^{t} v_L(\tau)\,d\tau + i_L(t_0) \quad\text{(Signed area under }v_L\text{ graph}\div L + \text{initial }i_L\text{)}$$</div><div class="n-box n-formula">$$p_L(t) = v_L(t) i_L(t),\qquad w_L(t) = \frac{1}{2}L i_L^2(t) \ge 0$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Example ($v_L \to i_L$ from a Piecewise Graph):</strong><br>
+Given $L = 0.5\text{ H}$, initial current $i_L(0) = 0\text{ A}$, and $v_L(t)$ goes linearly from $(0, 100\text{ V}) \to (1\text{ s}, 0\text{ V})$ and then holds constant $-200\text{ V}$ on $[1\text{ s}, 2\text{ s}]$, then $0\text{ V}$ for $t &gt; 2\text{ s}$. Find $i_L(2.5\text{ s})$!<br>
+<strong>Step 1 (Understand the formula):</strong> $i_L(t) = i_L(0) + \frac{1}{L}\int_0^t v_L(\tau)\,d\tau$. Remember: a definite integral is literally just the <strong>geometric area</strong> under the curve!<br>
+<strong>Step 2 (Find Area 1 on $[0, 1\text{ s}]$):</strong> It's a triangle with base $1\text{ s}$ and height $100\text{ V}$, so $\text{Area}_1 = \frac{1}{2}(1)(100) = +50\text{ V}\cdot\text{s}$.<br>
+<strong>Step 3 (Find Area 2 on $[1\text{ s}, 2\text{ s}]$):</strong> It's a rectangle BELOW the axis: base $1\text{ s}$, height $-200\text{ V}$, so $\text{Area}_2 = (1)(-200) = -200\text{ V}\cdot\text{s}$.<br>
+<strong>Step 4 (Find Area 3 on $[2\text{ s}, 2.5\text{ s}]$):</strong> Height is $0\text{ V}$, so $\text{Area}_3 = 0$.<br>
+<strong>Step 5 (Divide Total Area by $L$ and add $i_L(0)$):</strong> Total area $= +50 - 200 + 0 = -150\text{ V}\cdot\text{s}$. Dividing by $L = 0.5\text{ H}$ is multiplying by $\frac{1}{0.5} = 2$:
+$$i_L(2.5\text{ s}) = 0 + \frac{-150}{0.5} = \mathbf{-300\text{ A}}.$$</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex6_2.png" alt="Section 6.1 diagram" loading="lazy">
+                            <figcaption>Textbook Example 6.2: Accumulated area divided by $L$ gives smooth continuous current $i_L(t)$ even when voltage has sharp jumps.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Given formula $i_L(t)$, find $v_L(t)$:</strong> Take the derivative $\frac{di_L}{dt}$ carefully (use product/chain rule if exponential), multiply by $L$, and plug in $t$.</li><li><strong>Given graph of $v_L(t)$, find $i_L(t)$:</strong> Break time into shapes (triangles $\frac{1}{2}bh$, rectangles $bh$, trapezoids $\frac{h_1+h_2}{2}b$), watch negative areas below the axis, divide total area by $L$, and <strong>ALWAYS add $i_L(t_0)$</strong>!</li><li><strong>Even if $v_L(t) = 0$ after $t_1$:</strong> Do NOT think $i_L$ drops to $0$! Zero voltage just means zero <em>change</em>, so $i_L(t)$ stays flat at $i_L(t_1)$!</li><li><strong>Absorbing vs. Delivering Check:</strong> Calculate $p_L = v_L \cdot i_L$. Positive ($&gt;0$) means storing/absorbing; negative ($&lt;0$) means releasing/delivering back into the circuit!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Forgetting $+i_L(t_0)$:</strong> In T232 Q6, $i(0) = 100\text{ A}$! Finding area$/L = 750\text{ A}$ and forgetting to add $100\text{ A}$ (making $850\text{ A}$) is a classic MCQ distractor!</div><div class="n-box n-trap"><strong>Series KVL Black-Box ($v_o = v_L + v_C$):</strong> Notice T253 M2 P1b puts $L$ and $C$ in series: apply $v_L = L di/dt$ and $v_C = \frac{1}{C}\int_0^t i\,d\tau + v_C(0^+)$, then add them!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Not standalone in Term 261 HW3/HW4 (remaining 20% topic — master all 9 derivative, area-integral &amp; energy drills below!)
+                        </div>
+                    </div>
+                </div>
+            

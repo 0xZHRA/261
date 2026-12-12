@@ -1,0 +1,46 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sec 9.4–9.6 Complex Impedances + Ch. 4 Nodal/Mesh Rules + Cramer's Rule / Complex Matrix Inversion.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Nodal and Mesh Analysis in Chapter 9 follow the <strong>100% identical KCL/KVL recipe as Chapters 2–4</strong> — you literally just swap real resistors $R$ for complex impedances $Z$ (keep the exact signs on $jX_L$ and $-jX_C$!) and real battery numbers for phasors $V_m\angle\theta$! Once your $2\times 2$ complex matrix $A\mathbf{x} = \mathbf{b}$ is built, Cramer's Rule ($\det(A) = a_{11}a_{22} - a_{12}a_{21}$) solves complex numbers cleanly on any scientific calculator.
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$\text{Nodal KCL: }\sum \frac{V_{\text{node}} - V_{\text{nbr}}}{Z_{\text{branch}}} + \sum I_{\text{leaving}} = 0, \qquad \text{Cramer }2\times 2:\ x_1 = \frac{b_1 a_{22} - b_2 a_{12}}{a_{11}a_{22} - a_{12}a_{21}}$$</div><div class="n-box n-formula">$$\text{Inductor in Series w/ Current Source: } I_{\text{branch}} = I_s\text{ directly (only drops voltage across }I_s\text{!)}$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip AC Nodal Walkthrough (Term 131 Final Q3 — 18 Points!):</strong><br>
+See `f131_q3.png`: $\omega=200\text{ rad/s}$, $v_a = 100\cos(200t + 30^\circ)\text{ V}$ ($+$ at top), $v_b = 50\cos(200t)\text{ V}$ ($-$ at top, $+$ at bottom!!). Top $1\text{ mF}$ capacitor bridges from left ($v_a$) to node $V_2$; $8\,\Omega$ goes from $v_a$ to $V_1$; $30\text{ mH}$ goes from $V_1$ to ground; $20\text{ mH}$ goes from $V_1$ to $V_2$; $0.25\text{ mF}$ goes from $V_2$ to ground; $30\,\Omega$ goes from $V_2$ to $v_b$.<br>
+<strong>Step 1 — Convert Every Element to $\mathbf{j\omega}$ Impedance ($\omega = 200$):</strong><br>
+• $1\text{ mF} \to \frac{-j}{200(10^{-3})} = \mathbf{-j5\,\Omega}$, $\quad 0.25\text{ mF} \to \frac{-j}{200(0.25\times 10^{-3})} = \mathbf{-j20\,\Omega}$.<br>
+• $30\text{ mH} \to j(200)(0.03) = \mathbf{j6\,\Omega}$, $\quad 20\text{ mH} \to j(200)(0.02) = \mathbf{j4\,\Omega}$.<br>
+• Sources: Left node $= \mathbf{100\angle 30^\circ\text{ V}}$; Right node $= \mathbf{-50\angle 0^\circ\text{ V}}$ (watch polarity: $+$ at ground!).<br>
+<strong>Step 2 — Write KCL at Nodes $V_1$ and $V_2$:</strong><br>
+• At $V_1$: $\frac{V_1 - 100\angle 30^\circ}{8} + \frac{V_1}{j6} + \frac{V_1 - V_2}{j4} = 0$<br>
+• At $V_2$: $\frac{V_2 - V_1}{j4} + \frac{V_2}{-j20} + \frac{V_2 - 100\angle 30^\circ}{-j5} + \frac{V_2 - (-50\angle 0^\circ)}{30} = 0$<br>
+<strong>Step 3 — Solve $2\times 2$ System &amp; Inverse-Phasor:</strong><br>
+$V_1 = 82.77\angle 45.44^\circ\text{ V} \implies \mathbf{v_1(t) = 82.77\cos(200t + 45.44^\circ)\text{ V}}$, and $\mathbf{v_2(t) = 124.83\cos(200t + 42.31^\circ)\text{ V}}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/f131_q3.png" alt="Section 9.8–9.9 diagram" loading="lazy">
+                            <figcaption>Term 131 Final Q3: Convert all elements at $\omega=200\text{ rad/s}$, notice $v_b$ has $-$ on top ($V_{\text{right}} = -50\angle 0^\circ$), and solve the $2\times 2$ complex Nodal system!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Check Source Polarities BEFORE Writing KCL:</strong> Notice in F131 Q3 that $v_b$ has $-$ on top, making the right node voltage $-50\angle 0^\circ$, so KCL uses $V_2 + 50\angle 0^\circ$!</li><li><strong>Step 2 — Label Admittances Clearly ($1/j = -j$):</strong> Simplifying $\frac{1}{j4} = -j0.25$ and $\frac{1}{-j5} = +j0.20$ turns fraction-filled equations into clean $a+jb$ matrix entries for Cramer's Rule!</li><li><strong>Step 3 — Spot Series-with-Current-Source Traps (F212 Q11!):</strong> An inductor or resistor in series with an ideal current source does NOT affect current entering the rest of the circuit—only use its impedance if asked for the voltage across the current source itself!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Sign Flip on $1/(-jX_C)$:</strong> Remember $\frac{1}{-jX_C} = \mathbf{+\frac{j}{X_C}}$ (PLUS $j$, not minus $j$!). Checking $\frac{1}{-j} = +j$ saves half of all AC nodal errors!</div><div class="n-box n-trap"><strong>Missing Phase Angle Conversion in Final Answer:</strong> Read the prompt carefully—does it ask for the phasor $\mathbf{V_x}$ or time domain $v_x(t) = V_m\cos(\omega t + \theta)$?</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Week 12 (Final Exam): Full complex Nodal (supernodes) and Mesh (supermeshes) systems on multi-source AC networks with dependent sources.
+                        </div>
+                    </div>
+                </div>
+            

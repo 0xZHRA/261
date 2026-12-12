@@ -1,0 +1,49 @@
+
+    <div class="n-head">
+        <div>
+            <span class="n-kick">Prerequisite Emergency Toolkit</span>
+        </div>
+        <div>Read this once before touching Section 4.9. Nothing in Ch. 4, 6, or 7 is magic—it all boils down to these 6 tools.</div>
+    </div>
+    <div class="n-body">
+        <ol>
+            <li>
+                <strong>Ohm's Law &amp; Passive Sign Convention ($v = iR$):</strong>
+                Imagine current $i$ is water flowing downhill from a higher pressure ($+$) to a lower pressure ($-$).
+                When current $i$ enters the <strong>$+$ terminal</strong> of a resistor $R$, Ohm's Law says $v = +iR$. If $i$ enters the <strong>$-$ terminal</strong>, flip the sign: $v = -iR$.<br>
+                <em>Power rule:</em> $p = v \cdot i$ (with $i$ entering $+$). If $p &gt; 0$, the element <strong>absorbs</strong> (uses/stores) power; if $p &lt; 0$, it <strong>delivers</strong> (supplies) power.
+            </li>
+            <li>
+                <strong>KCL (Kirchhoff's Current Law — "What Flows In Must Flow Out"):</strong>
+                A <em>node</em> is ANY continuous copper wire (even if it bends around corners or splits into 3 branches!). Because charge cannot pile up at a dot:
+                $$\sum i_{\text{entering node}} = \sum i_{\text{leaving node}} \quad\text{or in Nodal Analysis:}\quad \sum_{k} \frac{v_{\text{node}} - v_{\text{neighbor}}}{R_k} + \sum i_{\text{leaving sources}} = 0.$$
+                <em>Golden check:</em> Always verify signs by asking: "Is this arrow pointing INTO my node (put $-$) or OUT OF my node (put $+$)?"
+            </li>
+            <li>
+                <strong>KVL (Kirchhoff's Voltage Law — "Around Any Closed Loop, Pressure Changes Sum to Zero"):</strong>
+                Pick a starting corner and walk clockwise around one closed path: if you hit $-$ then $+$ (a battery rise), write $-V$; if you hit $+$ then $-$ (a voltage drop), write $+V$. Sum $= 0$.
+            </li>
+            <li>
+                <strong>Series vs. Parallel &amp; Exact Divider Formulas (Zero Guesswork):</strong>
+                <ul>
+                    <li><strong>Series (same current $i$ flows through both, no branch split in between):</strong> $R_{\text{eq}} = R_1 + R_2$. Voltage splits directly by size (<strong>Voltage Divider Rule — VDR</strong>):
+                    $$v_{R_1} = V_{\text{total}} \cdot \frac{R_1}{R_1 + R_2}$$</li>
+                    <li><strong>Parallel (both ends touch the SAME two nodes, so same voltage $v$ across both):</strong> $R_{\text{eq}} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}$. Current splits inversely (the <strong>other</strong> resistor goes on top! <strong>Current Divider Rule — CDR</strong>):
+                    $$i_{R_1} = I_{\text{total}} \cdot \frac{R_2}{R_1 + R_2}$$</li>
+                </ul>
+            </li>
+            <li>
+                <strong>Short Circuit ($0\,\Omega$) vs. Open Circuit ($\infty\,\Omega$) — Don't Confuse Them!</strong>
+                <ul>
+                    <li><strong>Short Circuit (plain wire):</strong> Voltage across it is <strong>ALWAYS $0\text{ V}$</strong> ($v = 0$), while current $i$ can be ANY value dictated by the rest of the circuit. <em>Wait: anything wired in parallel with a short has $0\text{ V}$ across it, so it gets bypassed (zero current)!</em></li>
+                    <li><strong>Open Circuit (broken wire):</strong> Current through it is <strong>ALWAYS $0\text{ A}$</strong> ($i = 0$), while voltage $v$ across the gap can be anything! <em>So any resistor in series with an open branch has $v_R = 0 \cdot R = 0\text{ V}$ (zero voltage drop—just read the node voltage right across it!).</em></li>
+                </ul>
+            </li>
+            <li>
+                <strong>Independent Sources (Circles) vs. Dependent Sources (Diamonds):</strong>
+                A <strong>circle</strong> ($10\text{ V}$ or $3\text{ A}$) pushes a fixed constant value no matter what. When you "turn off / deactivate" an independent source (for Superposition or $R_{Th}$):
+                <strong>Voltage source ($0\text{ V}$) $\to$ replace with a wire (Short); Current source ($0\text{ A}$) $\to$ erase it (Open).</strong><br>
+                A <strong>diamond</strong> ($2 v_x$ or $4 i_a$) is controlled by another voltage/current in the circuit—<strong>NEVER erase or deactivate a diamond dependent source</strong> during Superposition or $R_{Th}$!
+            </li>
+        </ol>
+    </div>

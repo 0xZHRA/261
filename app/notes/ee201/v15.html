@@ -1,0 +1,47 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Euler's identity $e^{j\theta} = \cos\theta + j\sin\theta$, Rectangular $a + jb \leftrightarrow$ Polar $M\angle\theta$, and DEG vs RAD calculator care!
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Solving differential equations ($L\frac{di}{dt}, \frac{1}{C}\int i\,dt$) when sources wiggle as $\cos(\omega t + \phi)$ is painful. Instead, since EVERY steady-state voltage/current shares the SAME frequency $\omega$, freeze just the <strong>amplitude and angle</strong> into one complex arrow (a <strong>Phasor</strong> $\mathbf{V} = V_m\angle\phi$). Now derivatives multiply by $j\omega$, integrals divide by $j\omega$, inductors become resistors with impedance $j\omega L$, and capacitors become $-\frac{j}{\omega C}$ — turning calculus back into Ch. 2–4 Ohm's Law!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$V_m\cos(\omega t + \theta) \Longleftrightarrow \mathbf{V} = V_m\angle\theta, \qquad \sin(\theta) = \cos(\theta - 90^\circ), \qquad -\sin(\theta) = \cos(\theta + 90^\circ)$$</div><div class="n-box n-formula">$$Z_R = R, \qquad Z_L = j\omega L, \qquad Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$$</div><div class="n-box n-formula">$$\text{Conjugate \&amp; Magnitude: }(a + jb)^* = a - jb, \qquad |a + jb| = \sqrt{a^2 + b^2}, \qquad \frac{1}{j} = -j$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Phasor Conversion Checklist:</strong><br>
+Given $v_1(t) = 12\cos(5000t + 30^\circ)\text{ V}$ and $i_2(t) = -8\sin(5000t - 20^\circ)\text{ A}$:<br>
+<strong>Step 1 — Convert EVERY function to POSITIVE COSINE first!</strong><br>
+• Rule 1 (Sine $\to$ Cosine): $\sin(\theta) = \cos(\theta - 90^\circ)$.<br>
+• Rule 2 (Negative sign): $-\cos(\theta) = \cos(\theta \pm 180^\circ)$, and $-\sin(\theta) = \cos(\theta + 90^\circ)$!<br>
+Check $i_2$: $-8\sin(5000t - 20^\circ) = 8\cos(5000t - 20^\circ + 90^\circ) = \mathbf{8\cos(5000t + 70^\circ)\text{ A}} \implies \mathbf{I_2 = 8\angle +70^\circ\text{ A}}$.<br>
+<strong>Step 2 — Convert every $R, L, C$ at $\omega = 5000\text{ rad/s}$:</strong><br>
+• $Z_R = R$<br>
+• $Z_L = j\omega L$ (inductor: $+90^\circ$, current LAGS voltage!)<br>
+• $Z_C = \frac{1}{j\omega C} = \mathbf{-j\frac{1}{\omega C}}$ (capacitor: $-90^\circ$, current LEADS voltage — <em>ELI the ICE man</em>!)<br>
+<strong>Step 3 — Solve Complex Algebra in Polar/Rect, then Inverse Transform:</strong><br>
+$\mathbf{X} = M\angle\theta \implies x(t) = M\cos(\omega t + \theta)$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/onl_p2q1.png" alt="Section 9.1–9.4 diagram" loading="lazy">
+                            <figcaption>KFUPM Online Final Part 2 Q1: Read phasor magnitudes and angles from the complex plane, write phasor KVL, and convert $V_C = -1\angle 0^\circ = 1\angle 180^\circ\text{ V}$.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Lock Calculator to Complex Mode (CMPLX on Casio fx-991):</strong> Practice typing $50\angle 30^\circ$ and converting $\to r\angle\theta$ vs $a+bi$ cleanly before the exam!</li><li><strong>Step 2 — Fix Signs &amp; Trig BEFORE Phasors:</strong> Always bring every source to $+A\cos(\omega t + \phi)$ with $A &gt; 0$.</li><li><strong>Step 3 — Numerical Time Evaluation Trap:</strong> When asked for $v(t=1\text{ s})$ like T212 Q3 or Q12, remember $\omega t$ inside $\cos(\omega t + \theta)$ is in <strong>RADIANS</strong> while $\theta$ is in <strong>DEGREES</strong>! Convert $\omega t \times \frac{180^\circ}{\pi}$ first!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Adding $\sin$ and $\cos$ Without Converting (F133 Q8 &amp; T212 Q11):</strong> NEVER read a $\sin$ term directly as a phasor alongside $\cos$! Always convert $\sin \to \cos(\dots - 90^\circ)$ first.</div><div class="n-box n-trap"><strong>Forgetting $\omega = 2\pi f$:</strong> If given $f = 60\text{ Hz}$, plug $\omega = 120\pi \approx 377\text{ rad/s}$ (NOT $60$) into $j\omega L$ and $-j/(\omega C)$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Weeks 11–12 (Final Exam): $\sin \leftrightarrow \cos$ conversion ($-90^\circ$), App. B complex arithmetic, and $Z_R = R,\ Z_L = j\omega L,\ Z_C = -j/(\omega C)$.
+                        </div>
+                    </div>
+                </div>
+            

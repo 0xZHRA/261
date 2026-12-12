@@ -1,0 +1,50 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sec 9.1–9.4 Phasor domain + Ch. 4 Source Trans / Thévenin / Superposition rules generalized to complex numbers $Z$.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Once every $R, L, C$ becomes a complex impedance $Z$, EVERY DC theorem from Chapters 3 &amp; 4 works identically: VDR, CDR, Source Transformation ($V_s = I_s Z_s$), and Thévenin/Norton ($V_{Th}, Z_{Th}$)!<br>
+<strong>TWO MASSIVE FINAL EXAM SECRETS:</strong><br>
+1. <strong>Purely Resistive Input ($Z_{\text{in}}$):</strong> Setting imaginary part $\text{Im}(Z_{\text{in}}) = 0$ solves resonant tuning questions (F212 Q10)!<br>
+2. <strong>AC + DC (or Two Different $\omega$) Superposition (F212 Q3, F131 Q4, F071 P3):</strong> You <strong>CANNOT add phasors of different frequencies</strong>! Solve the DC circuit ($\omega=0$: $L\to\text{Short}$, $C\to\text{Open}$) to get $x_1(t) = \text{const}$, solve the AC phasor circuit at $\omega$ to get $x_2(t) = M\cos(\omega t + \theta)$, and ONLY add them in the <strong>time domain</strong>: $x(t) = \text{const} + M\cos(\omega t + \theta)$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$Z_{\text{series}} = \sum Z_k, \qquad \frac{1}{Z_{\text{parallel}}} = \sum \frac{1}{Z_k}, \qquad Z_{\text{purely resistive}} \iff \text{Im}(Z) = 0$$</div><div class="n-box n-formula">$$Z_{Th} = \frac{V_{oc}}{I_{sc}} = \frac{V_{\text{test}}}{I_{\text{test}}}\ (\text{with dependent sources}), \qquad V_{Th} = V_{oc}$$</div><div class="n-box n-formula">$$\text{AC+DC: } x(t) = X_{\text{DC}} + |X_{\text{AC}}|\cos(\omega t + \theta) \quad (\text{NEVER add DC to AC phasor!})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip AC + DC Superposition Walkthrough (Term 212 Final Q3!):</strong><br>
+$100\cos(10t)\text{ V}$ pushes through $5\,\Omega + 1.5\text{ H}$ ($i(t)\to$) into parallel $(10\text{ mF} \parallel 10\,\Omega \parallel 30\text{ A DC}\uparrow)$. Find $i(1\text{ s})$!<br>
+<strong>Pass 1 — DC Source ($30\text{ A}$) Alone ($\omega = 0$):</strong><br>
+Short $100\cos(10t)\text{ V}$, replace $1.5\text{ H} \to$ Short wire, $10\text{ mF} \to$ Open gap! Now $30\text{ A}\uparrow$ splits between $10\,\Omega$ and $5\,\Omega$ to ground. By CDR (watch arrow: $i$ points LEFT-to-RIGHT INTO the node, opposite the branch current!):
+$$i_{\text{DC}} = -30 \cdot \frac{10}{10 + 5} = \mathbf{-20\text{ A}}.$$
+<strong>Pass 2 — AC Source ($100\angle 0^\circ\text{ V}$) Alone ($\omega = 10\text{ rad/s}$):</strong><br>
+Open $30\text{ A}$. Compute $Z_L = j(10)(1.5) = j15\,\Omega$ and $Z_C = \frac{-j}{10(0.01)} = -j10\,\Omega$.<br>
+Parallel $(10\,\Omega \parallel -j10\,\Omega) = \frac{10(-j10)}{10 - j10} = \mathbf{5 - j5\,\Omega}$.<br>
+Add series $5 + j15$: $Z_{\text{tot}} = (5 + j15) + (5 - j5) = \mathbf{10 + j10\,\Omega} = 10\sqrt{2}\angle 45^\circ\,\Omega$.<br>
+So $\mathbf{I_{\text{AC}}} = \frac{100\angle 0^\circ}{10\sqrt{2}\angle 45^\circ} = 5\sqrt{2}\angle -45^\circ = \mathbf{7.071\angle -45^\circ\text{ A}} \implies i_{\text{AC}}(t) = 7.071\cos(10t - 45^\circ)\text{ A}$.<br>
+<strong>Pass 3 — Sum ONLY in Time Domain &amp; Evaluate at $t=1\text{ s}$:</strong><br>
+$i(t) = -20 + 7.071\cos(10t - 45^\circ)\text{ A}$. At $t = 1\text{ s}$, $10\text{ rad} = 572.96^\circ \implies i(1) = -20 + 7.071\cos(527.96^\circ) = \mathbf{-26.92\text{ A}}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/f212_q3.png" alt="Section 9.5–9.7 diagram" loading="lazy">
+                            <figcaption>Term 212 Final Q3: Textbook AC + DC Superposition — solve $30\text{ A}$ DC ($L \to \text{short}, C \to \text{open}$) separately from $100\cos(10t)$ AC, then add in time domain!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Series/Parallel ($9.6$):</strong> Combine impedances with complex arithmetic. <em>(Note: Term 261 syllabus explicitly excludes $\Delta$-to-Y impedance conversions!)</em></li><li><strong>Step 2 — AC Thévenin ($9.7$):</strong> Zero independent circle sources; keep dependent diamond sources active using $1\angle 0^\circ\text{ V}$ test source or $V_{oc}/I_{sc}$ (like F131 P2 &amp; F133 Q5–Q6!).</li><li><strong>Step 3 — Different Frequencies:</strong> Partition sources by $\omega$: solve $\omega=0$, solve $\omega_1$, solve $\omega_2$, convert EACH to $\cos(\omega_k t + \theta_k)$, then sum $x_0 + x_1(t) + x_2(t)$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Adding $5 + 100\angle 120^\circ$ Directly (F131 Rubric Warning!):</strong> KFUPM Final 131 Q4 grading key gives <strong>0/3 points</strong> if you add DC scalar and AC phasor before converting back to time domain!</div><div class="n-box n-trap"><strong>Parallel Reactance Resonance Formula Error:</strong> $(L \parallel C)$ at $\omega$ is $\frac{j\omega L (-j/\omega C)}{j\omega L - j/\omega C} = \frac{L/C}{j(\omega L - 1/\omega C)}$ — check sign carefully when tuning $\text{Im}(Z)=0$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Week 12 (Final Exam): Series/Parallel impedances (**Delta-to-Wye EXCLUDED** on Term 261 syllabus), AC Source Trans &amp; Thévenin, and Multi-Frequency / AC+DC Superposition.
+                        </div>
+                    </div>
+                </div>
+            

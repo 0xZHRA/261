@@ -1,0 +1,42 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Independent source deactivation (V-source $\to$ Short wire, I-source $\to$ Open gap), VDR, CDR, and Keeping Dependent Diamond Sources Active.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> When 3 different batteries/current sources push electricity at once, solving everything simultaneously gets messy. Superposition lets you solve <strong>ONE independent source at a time</strong> (turn off the other circles cleanly), find the partial current $i'$ from Source 1, then $i''$ from Source 2, then $i'''$ from Source 3, and <strong>ADD them together at the end</strong>: $i = i' + i'' + i'''$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$v_{\text{total}} = v' + v'' + \dots,\qquad i_{\text{total}} = i' + i'' + \dots$$</div><div class="n-box n-formula">$$\text{Deactivate V-source } \longrightarrow \text{ Short Wire }(0\text{ V}),\qquad \text{Deactivate I-source } \longrightarrow \text{ Open Gap }(0\text{ A})$$</div><div class="n-box n-formula">$$P_{\text{total}} = R\,(i' + i'' + \dots)^2 \neq P' + P'' + \dots\quad (\text{NEVER add partial powers!})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 2 — With Dependent Source $v_x\uparrow$ &amp; Supernode $\{T,R\}$!):</strong><br>
+See `t261_hw3_p2.png`: Three independent sources ($10\text{ V}$, $6\text{ V}$, $3\text{ A}$) PLUS dependent CCCS $v_x\uparrow$ from center node $M$ to top node $T$, where $v_x = -v_M$ ($+$ at ground, $-$ at $M$). Find $v_x$ and $i_y = \frac{v_T - v_L}{2}$!<br>
+<strong>Step 1 (Write general equations ONCE keeping $v_x\uparrow$ active!):</strong><br>
+• At node $M$ (currents leaving): $\frac{v_M - v_L}{2} + \frac{v_M - v_R}{2} + \frac{v_M}{2} + v_x = 0$. Plug $v_x = -v_M$ &amp; multiply by $2$: $\mathbf{v_M = v_L + v_R}\ (\text{I})$.
+• At Supernode $\{T, R\}$ ($6\text{ V}$ floats between them): $\frac{v_T - v_L}{2} - v_x + \frac{v_R - v_M}{2} - I_3 = 0 \xrightarrow{v_x = -v_M,\times 2} \mathbf{v_T - v_L + v_M + v_R = 2I_3}\ (\text{II})$.<br>
+<strong>Step 2 (Solve 3 Cases — one circle ON at a time, diamond $v_x$ stays ON in ALL 3!):</strong><br>
+• <strong>$10\text{ V}$ alone</strong> ($6\text{ V}\to\text{short } v_T=v_R,\ 3\text{ A}\to\text{open } I_3=0$): $v_M=10+v_R$, $3v_R=0 \implies v_R=v_T=0,\ v_M=10 \implies v_x'=\mathbf{-10\text{ V}},\ i_y'=\mathbf{-5\text{ A}}$.<br>
+• <strong>$6\text{ V}$ alone</strong> ($v_L=0, I_3=0, v_T=v_R+6$): $v_M=v_R$, $3v_R=-6 \implies v_R=-2, v_T=4 \implies v_x''=\mathbf{+2\text{ V}},\ i_y''=\mathbf{+2\text{ A}}$.<br>
+• <strong>$3\text{ A}$ alone</strong> ($v_L=0, v_T=v_R, I_3=3$): $v_M=v_R$, $3v_R=6 \implies v_R=v_T=2 \implies v_x'''=\mathbf{-2\text{ V}},\ i_y'''=\mathbf{+1\text{ A}}$.<br>
+<strong>Step 3 (Sum linearly!):</strong> $v_x = -10 + 2 - 2 = \mathbf{-10\text{ V}}$ and $i_y = -5 + 2 + 1 = \mathbf{-2\text{ A}}$. (Check Power Trap: never add partial powers $p_1 + p_2$ because $P = I^2 R$ is nonlinear!)</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/t261_hw3_p2.png" alt="Section 4.13 diagram" loading="lazy">
+                            <figcaption>Term 261 HW3 Problem 2: Solve $10\text{ V}$, $6\text{ V}$, and $3\text{ A}$ one by one using Supernode $\{T, R\}$, keeping dependent source $v_x\uparrow$ active in all 3 cases!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Count Independent Circle Sources ONLY:</strong> If there are 3 circles and 1 diamond, you do <strong>3 sub-circuits</strong> (the diamond stays inside ALL 3 sub-circuits!).</li><li><strong>Step 2 — Draw Each Sub-Circuit Explicitly (For Partial Credit in Slot 1!):</strong> Redraw the circuit clearly with the deactivated V-sources shorted and I-sources erased/open. Watch arrows: keeping track of $+$ vs $-$ direction in each sub-circuit prevents 90% of errors.</li><li><strong>Step 3 — Solve Each Sub-Circuit with VDR/CDR/Nodal:</strong> Label your answers with primes ($v_x', v_x'', v_x'''$) and state units consistently (never mix $\text{k}\Omega$ with $\text{A}$ without converting to $\text{mA}$!).</li><li><strong>Step 4 — Sum Algebraically (Keep Minus Signs!):</strong> Total response is $v_x = v_x' + v_x'' + v_x'''$. Only square AFTER summing if power is asked.</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Turning Off a Dependent Source:</strong> NEVER replace a diamond ($3 v_x$ or $0.2 i_x$) with a short or open! Recompute $v_x'$ inside Pass 1, $v_x''$ inside Pass 2.</div><div class="n-box n-trap"><strong>Mixing $\text{k}\Omega$ and $\text{A}$ (Term 252 W3 Errata!):</strong> Even the official Term 252 W3 solution slipped $10^3$ when mixing $\text{k}\Omega$ with $2\text{ A}$! Convert every resistor to $\Omega$ (or every current source to $\text{mA}$) before writing KCL!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P2 (10 V, 6 V, 3 A + active dependent CCCS v_x + Supernode {T, R})! Remaining 20% Gap: Black-box scaling y = k1*a + k2*b (M2 201 Q3) &amp; why power cannot superpose!
+                        </div>
+                    </div>
+                </div>
+            

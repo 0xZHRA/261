@@ -1,0 +1,40 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sections 7.1–7.2 PLUS $t = 0^+$ Snapshot Rule (freeze $C$ as a fixed battery $v_C(0^+)$, freeze $L$ as a fixed current source $i_L(0^+)$) and DC Steady State as $t \to \infty$.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Now a DC battery or current source STAYS connected after $t = 0$! You do NOT need to solve a differential equation on an exam—EVERY single first-order variable $x(t)$ (inductor current, capacitor voltage, OR any resistor voltage/current!) obeys ONE magic universal recipe for $t \ge t_0^+$:
+$$x(t) = x(\infty) + \bigl[x(t_0^+) - x(\infty)\bigr]\,e^{-(t - t_0)/\tau}$$
+All you ever do is find <strong>3 numbers</strong>: (1) Starting value right after click $x(0^+)$, (2) Final steady-state value $x(\infty)$, and (3) Time constant $\tau$ after $t = 0$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$\boxed{x(t) = x(\infty) + \bigl[x(t_0^+) - x(\infty)\bigr]\,e^{-(t - t_0)/\tau},\qquad t \ge t_0^+}$$</div><div class="n-box n-formula">$$\tau = \frac{L}{R_{Th}}\ \text{($RL$)},\qquad \tau = R_{Th} C\ \text{($RC$)}$$</div><div class="n-box n-formula">$$\text{Always Continuous Across Switch: } v_C(0^+) = v_C(0^-),\qquad i_L(0^+) = i_L(0^-)$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Recipe (Even When Asked for a Resistor Voltage $v_o$ or Current $i_o$!):</strong><br>
+Suppose a switch changes at $t = 0$, and the question asks for a <strong>resistor voltage $v_o(t)$</strong> (NOT $v_C$ or $i_L$!) for $t \ge 0^+$. Follow these 4 exact snapshots:<br>
+<strong>Snapshot 1 ($t = 0^-$, BEFORE switch clicks):</strong> Treat $L$ as a Short (or $C$ as an Open) and solve ONLY for the <em>state variable</em> $i_L(0^-)$ or $v_C(0^-)$. Then lock it: $i_L(0^+) = i_L(0^-)$ or $v_C(0^+) = v_C(0^-)$. <em>(Do NOT solve $v_o(0^-)$ — it doesn't matter because $v_o$ can jump!)</em><br>
+<strong>Snapshot 2 ($t = 0^+$, 1 microsecond AFTER switch clicks):</strong> Draw the NEW post-switch circuit, replace $C$ with a constant battery of value $v_C(0^+)$ (or replace $L$ with a constant current arrow $i_L(0^+)$), and solve that simple DC circuit to get $\mathbf{v_o(0^+)}$!<br>
+<strong>Snapshot 3 ($t \to \infty$, NEW circuit at DC steady state):</strong> In that SAME post-switch circuit, now replace $L \to$ Short (or $C \to$ Open) and solve for $\mathbf{v_o(\infty)}$!<br>
+<strong>Snapshot 4 (Find $\tau$ in the NEW post-switch circuit):</strong> Zero all independent circle sources, compute $R_{Th}$ seen by $L$ or $C$, get $\tau = L/R_{Th}$ or $R_{Th}C$, and plug all 3 numbers into $v_o(t) = v_o(\infty) + [v_o(0^+) - v_o(\infty)]e^{-t/\tau}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex7_5.png" alt="Section 7.3–7.4 diagram" loading="lazy">
+                            <figcaption>Textbook Example 7.5: Make-before-break carries $i(0^+)=-8\text{ A}$ against a $+24\text{ V}$ battery ($i_\infty = +12\text{ A}$), causing $v_L(0^+) = +40\text{ V}$!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — State at $t = 0^-$:</strong> Find $v_C(0^-)$ or $i_L(0^-)$. Copy directly to $0^+$.</li><li><strong>Step 2 — If asked for $v_C(t)$ or $i_L(t)$ directly:</strong> You already have $x(0^+)$! Skip Snapshot 2 and jump straight to $x(\infty)$ and $\tau$.</li><li><strong>Step 3 — If asked for $v_R(t)$, $i_R(t)$, $v_L(t)$, $i_C(t)$, or switch current $i_s(t)$:</strong> You MUST either solve the Snapshot 2 resistive circuit for $x(0^+)$, OR solve $v_C(t)/i_L(t)$ first and then apply $i_C = C\frac{dv_C}{dt}$ / $v_L = L\frac{di_L}{dt}$ / VDR / KCL for $t \ge 0^+$!</li><li><strong>Step 4 — Check Your Formula at Two Points!</strong> Plug $t = 0^+$ into your answer: do you get $x(0^+)$? Plug $t = \infty$ ($e^{-\infty} = 0$): do you get $x(\infty)$? This 5-second sanity check catches almost every sign mistake!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Using $x(0^-)$ for Resistor/Switch Variables:</strong> NEVER set $i_o(0^+) = i_o(0^-)$—resistor currents jump! Always use the $0^+$ battery/current-source replacement for $C$ or $L$!</div><div class="n-box n-trap"><strong>Official M2 212 W2 PDF Errata:</strong> That official PDF summary table printed $e^{+(20/3)t}$ (positive exponent!)—remember passive $RL/RC$ circuits ALWAYS decay with a MINUS sign ($e^{-t/\tau}$).</div><div class="n-box n-trap"><strong>Inverse Extraction (T253 M2 P2a — HW Gap!):</strong> Given $i(t) = I_\infty + A e^{-t/\tau}$ and $v_R(t)$, read $R = v_R(t)/i(t)$, $\tau = L/R \implies L = R\tau$, and $v_s = I_\infty R$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P3 (RL Step) &amp; HW4 P4 (RC Step with dependent $0.5\,i_\Delta$ Thévenin)! Remaining 20% Gap: Inverse waveform extraction (T253 M2 P2a) &amp; switch-current KCL (M2 222 Q18).
+                        </div>
+                    </div>
+                </div>
+            

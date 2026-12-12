@@ -1,0 +1,897 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;Mp_5-KUKr-g&quot;,&quot;title&quot;:&quot;Play Lecture Here&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I and II, you computed plane areas between two curves $y = g_2(x)$ and $y = g_1(x)$ on $[a, b]$ using vertical slices, or between $x = h_2(y)$ and $x = h_1(y)$ on $[c, d]$ using horizontal slices:</p>
+            $$A = \int_a^b [g_2(x) - g_1(x)]\,dx$$
+            $$A = \int_c^d [h_2(y) - h_1(y)]\,dy$$
+            <p>You also evaluated definite integrals with $u$-substitution, integration by parts, and the inverse tangent rule:</p>
+            $$\int \frac{dx}{x^2 + a^2} = \frac{1}{a}\arctan\!\left(\frac{x}{a}\right) + C \quad (a &gt; 0)$$
+            <p>In Chapter 13, you learned partial differentiation: differentiating $f(x, y)$ with respect to one variable while holding the other constant. Section 14.1 reverses that process into <strong>partial integration</strong> and stacks two definite integrals into an <strong>iterated integral</strong>.</p>
+        </div>
+        <!-- SECTION 1: PARTIAL INTEGRATION & ITERATED INTEGRALS -->
+        <section id="v5-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Partial Integration &amp; Evaluating Iterated Integrals</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Just as partial differentiation freezes one variable while differentiating the other, <strong>partial integration</strong> holds the outer variable fixed while integrating the inner variable. When you integrate with respect to $y$ first, $x$ behaves like an ordinary constant (such as $5$ or $a$).</p>
+                <p>Evaluating the inner limits $g_1(x)$ and $g_2(x)$ replaces $y$ and produces a single-variable function of $x$ alone. You then feed that function into the outer definite integral from $a$ to $b$ to obtain a real number.</p>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Region R for integral from 1 to 2 and 1 to x, plus inside-out evaluation flow">
+                        <defs>
+                            <marker id="v5-arrAx-1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v5-arrB-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                            <marker id="v5-arrG-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#16a34a"></polygon></marker>
+                        </defs>
+                        <!-- Divider -->
+                        <line x1="295" y1="15" x2="295" y2="230" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: Region R: 1<=x<=2, 1<=y<=x -->
+                        <text x="148" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Region R: 1 ≤ x ≤ 2, 1 ≤ y ≤ x</text>
+                        <!-- Axes: origin (55, 205), scale x: 85/unit, y: 70/unit -->
+                        <line x1="35" y1="205" x2="270" y2="205" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-1)"></line>
+                        <line x1="55" y1="225" x2="55" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-1)"></line>
+                        <!-- Shaded triangle (1,1)->(2,1)->(2,2) -->
+                        <polygon points="140,135 225,135 225,65" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2"></polygon>
+                        <!-- Line y = x -->
+                        <line x1="55" y1="205" x2="255" y2="40" stroke="#2563eb" stroke-width="2.2"></line>
+                        <!-- Dashed guides -->
+                        <line x1="140" y1="205" x2="140" y2="135" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                        <line x1="225" y1="205" x2="225" y2="135" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                        <line x1="55" y1="135" x2="140" y2="135" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"></line>
+                        <line x1="55" y1="65" x2="225" y2="65" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 3"></line>
+                        <!-- Vertical arrow inside R at x=1.65 -->
+                        <line x1="195" y1="135" x2="195" y2="92" stroke="#16a34a" stroke-width="2.6" marker-end="url(#v5-arrG-1)"></line>
+                        <!-- Corner dots -->
+                        <circle cx="140" cy="135" r="3.5" fill="#dc2626"></circle>
+                        <circle cx="225" cy="135" r="3.5" fill="#dc2626"></circle>
+                        <circle cx="225" cy="65" r="3.5" fill="#dc2626"></circle>
+                        <!-- Labels -->
+                        <text x="274" y="209" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="61" y="45" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="140" y="220" text-anchor="middle" fill="currentColor" font-size="11">1</text>
+                        <text x="225" y="220" text-anchor="middle" fill="currentColor" font-size="11">2</text>
+                        <text x="44" y="139" text-anchor="end" fill="currentColor" font-size="11">1</text>
+                        <text x="44" y="69" text-anchor="end" fill="currentColor" font-size="11">2</text>
+                        <text x="234" y="50" fill="#2563eb" font-size="11.5" font-weight="700">y = x</text>
+                        <text x="95" y="128" fill="#d97706" font-size="11" font-weight="600">y = 1</text>
+                        <text x="203" y="118" fill="#16a34a" font-size="11" font-weight="700">dy</text>
+                        <text x="188" y="152" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">1 ≤ y ≤ x</text>
+                        <!-- Right Panel: Inside-Out Evaluation Pipeline -->
+                        <text x="468" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Inside-Out Evaluation Flow</text>
+                        <!-- Step 1 box -->
+                        <rect x="320" y="42" width="295" height="54" rx="8" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.6"></rect>
+                        <text x="468" y="62" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">1. Inner Integral (hold x constant)</text>
+                        <text x="468" y="83" text-anchor="middle" fill="currentColor" font-size="12">Replace y with 1 and x → 2x³ − x − 1</text>
+                        <!-- Arrow down -->
+                        <line x1="468" y1="96" x2="468" y2="122" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v5-arrB-1)"></line>
+                        <!-- Step 2 box -->
+                        <rect x="320" y="125" width="295" height="54" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.6"></rect>
+                        <text x="468" y="145" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">2. Outer Integral (constant bounds 1 to 2)</text>
+                        <text x="468" y="166" text-anchor="middle" fill="currentColor" font-size="12">Integrate 2x³ − x − 1 wrt x → Real number 5</text>
+                        <!-- Rule box -->
+                        <rect x="320" y="192" width="295" height="36" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.4"></rect>
+                        <text x="468" y="214" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">Rule: Outer limits MUST be constants!</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Region $R$: $1 \le x \le 2$, $1 \le y \le x$</span>
+                        <span class="n-lgi">Inner $dy$-integration (variable limits $1$ to $x$)</span>
+                        <span class="n-lgi">Outer $dx$-integration (constant limits $1$ to $2$)</span>
+                    </figcaption>
+                    <p>For the iterated integral of 2xy plus 3y squared, the inner integral runs vertically from y = 1 to y = x and outputs a function of x alone, which the outer integral from x = 1 to x = 2 collapses to the constant 5.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Partial Integration &amp; Iterated Integrals</div>
+                    <p>Holding the outer variable constant, the Fundamental Theorem of Calculus defines definite partial integrals:</p>
+                    $$\int_{h_1(y)}^{h_2(y)} f_x(x, y)\,dx = f(x, y)\Big]_{h_1(y)}^{h_2(y)} = f(h_2(y), y) - f(h_1(y), y)$$
+                    $$\int_{g_1(x)}^{g_2(x)} f_y(x, y)\,dy = f(x, y)\Big]_{g_1(x)}^{g_2(x)} = f(x, g_2(x)) - f(x, g_1(x))$$
+                    <p>For a vertically simple region ($a \le x \le b$ and $g_1(x) \le y \le g_2(x)$), the $dy\,dx$ iterated integral is:</p>
+                    $$\int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx = \int_a^b \left[\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\right] dx$$
+                    <p>For a horizontally simple region ($c \le y \le d$ and $h_1(y) \le x \le h_2(y)$), the $dx\,dy$ iterated integral is:</p>
+                    $$\int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy = \int_c^d \left[\int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\right] dy$$
+                    <p><strong>Condition:</strong> Outside limits ($a, b$ or $c, d$) must be constants, and the inner variable of integration can never appear in its own limits.</p>
+                    <span class="n-src">Textbook pp. 970–971</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Rectangle Separability Shortcut</div>
+                    <p>When all four limits are constants ($a \le x \le b$ and $c \le y \le d$) and the integrand factors as $f(x, y) = p(x)\,q(y)$:</p>
+                    $$\int_a^b \int_c^d p(x)\,q(y)\,dy\,dx = \left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right)$$
+                    <span class="n-src">Textbook p. 976, Exercise 32 • KFUPM Final 251 Q14 &amp; 241 Q13</span>
+                </div>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy’s notes highlight factoring separable integrands over constant or infinite rectangles as a high-yield exam shortcut (“important and easy”), replacing $\infty$ with $\lim_{t \to \infty}$ for improper integrals:
+                    $$\int_0^\infty \int_0^\infty x y e^{-(x^2+y^2)}\,dx\,dy = \left(\int_0^\infty x e^{-x^2}\,dx\right)\left(\int_0^\infty y e^{-y^2}\,dy\right) = \frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4}$$
+                    <span class="n-src">Instructor Notes • Textbook p. 976, Exercise 32</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Evaluating a Nested Iterated Integral</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral:
+                        $$\int_1^2 \int_1^x (2xy + 3y^2)\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Evaluate the inner integral with respect to $y$.</strong> Hold $x$ constant and integrate from $y = 1$ to $y = x$:
+                        $$\int_1^x (2xy + 3y^2)\,dy = \big[xy^2 + y^3\big]_{y=1}^{y=x} = (x^3 + x^3) - (x + 1) = 2x^3 - x - 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the outer integral with respect to $x$.</strong> Integrate the resulting function of $x$ from $x = 1$ to $x = 2$:
+                        $$\int_1^2 (2x^3 - x - 1)\,dx = \left[\frac{x^4}{2} - \frac{x^2}{2} - x\right]_1^2 = (8 - 2 - 2) - \left(\frac{1}{2} - \frac{1}{2} - 1\right) = 4 - (-1) = 5$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> On the triangle $1 \le x \le 2$ and $1 \le y \le x$ (whose area is $\tfrac{1}{2}$), the integrand satisfies $5 \le 2xy + 3y^2 \le 20$. Multiplying by the area bounds the integral between $\tfrac{5}{2}$ and $10$, consistent with $5$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$5$$
+                    </div>
+                    <span class="n-src">Textbook p. 971, Examples 1–2</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Parameterized Fundamental Theorem</div>
+                    <p>An iterated integral is a nested definite integral whose inner integrand depends on the outer variable as a fixed parameter. For each fixed outer value, the Fundamental Theorem of Calculus evaluates the inner integral into a single-variable function.</p>
+                    <p>Because the inner variable is integrated out, it can never appear in its own integration limits; an expression such as $\int_0^x y\,dx$ is meaningless.</p>
+                    <span class="n-src">Textbook p. 970</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Evaluate the iterated integral:</p>
+                    $$\int_0^1 \int_0^2 (2x - y^2)\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $\tfrac{8}{3}$</div>
+                        <div>(B) $-\tfrac{2}{3}$</div>
+                        <div>(C) $\tfrac{4}{3}$</div>
+                        <div>(D) $2$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Integrating with respect to $y$ first gives the inner function of $x$:</p>
+                            $$\int_0^2 (2x - y^2)\,dy = \left[2xy - \frac{y^3}{3}\right]_{y=0}^{y=2} = 4x - \frac{8}{3}$$
+                            <p>Then integrating with respect to $x$ from $0$ to $1$ yields:</p>
+                            $$\int_0^1 \left(4x - \frac{8}{3}\right)dx = \left[2x^2 - \frac{8}{3}x\right]_0^1 = 2 - \frac{8}{3} = -\frac{2}{3}$$
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final 253, Q14</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: VERTICALLY SIMPLE VS HORIZONTALLY SIMPLE REGIONS -->
+        <section id="v5-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Vertically Simple ($dy\,dx$) vs. Horizontally Simple ($dx\,dy$) Regions</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> To set up limits of integration over a planar region $R$, scan $R$ with slices. If every <strong>vertical slice</strong> enters $R$ along one bottom curve $y = g_1(x)$ and exits along one top curve $y = g_2(x)$ across $a \le x \le b$, the region is <strong>vertically simple</strong> and uses order $dy\,dx$.</p>
+                <p>If every <strong>horizontal slice</strong> enters along one left curve $x = h_1(y)$ and exits along one right curve $x = h_2(y)$ across $c \le y \le d$, the region is <strong>horizontally simple</strong> and uses order $dx\,dy$.</p>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Comparison of vertically simple dy dx region and horizontally simple dx dy region">
+                        <defs>
+                            <marker id="v5-arrAx-2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v5-arrB-2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                            <marker id="v5-arrO-2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="14" x2="320" y2="236" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: Vertically Simple (dy dx) -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) Vertically Simple: dy dx</text>
+                        <line x1="30" y1="210" x2="295" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-2)"></line>
+                        <line x1="48" y1="226" x2="48" y2="40" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-2)"></line>
+                        <!-- Region bounded by x=90 (a), x=255 (b), g2 top, g1 bottom -->
+                        <path d="M 90 155 Q 170 182 255 148 L 255 78 Q 170 50 90 88 Z" fill="#0ea5e9" fill-opacity="0.16" stroke="none"></path>
+                        <path d="M 72 95 Q 170 46 272 84" fill="none" stroke="#0284c7" stroke-width="2.2"></path>
+                        <path d="M 72 150 Q 170 185 272 142" fill="none" stroke="#16a34a" stroke-width="2.2"></path>
+                        <line x1="90" y1="210" x2="90" y2="88" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                        <line x1="255" y1="210" x2="255" y2="78" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                        <!-- Vertical strip + arrow at x=172 -->
+                        <rect x="166" y="67" width="12" height="99" fill="#2563eb" fill-opacity="0.20" stroke="#2563eb" stroke-width="1.2"></rect>
+                        <line x1="172" y1="164" x2="172" y2="70" stroke="#2563eb" stroke-width="2.6" marker-end="url(#v5-arrB-2)"></line>
+                        <text x="90" y="224" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">a</text>
+                        <text x="255" y="224" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">b</text>
+                        <text x="268" y="70" fill="#0284c7" font-size="11.5" font-weight="700">y = g<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">(x) (top)</tspan></text>
+                        <text x="205" y="182" fill="#16a34a" font-size="11.5" font-weight="700">y = g<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(x) (bottom)</tspan></text>
+                        <text x="128" y="122" fill="#2563eb" font-size="11.5" font-weight="700">R</text>
+                        <text x="184" y="122" fill="#2563eb" font-size="11" font-weight="700">Δx</text>
+                        <!-- Right Panel: Horizontally Simple (dx dy) -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) Horizontally Simple: dx dy</text>
+                        <line x1="350" y1="210" x2="615" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-2)"></line>
+                        <line x1="368" y1="226" x2="368" y2="40" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-2)"></line>
+                        <!-- Region bounded by y=68 (d), y=172 (c), h1 left, h2 right -->
+                        <path d="M 442 172 Q 410 120 448 68 L 570 68 Q 542 120 562 172 Z" fill="#f59e0b" fill-opacity="0.16" stroke="none"></path>
+                        <path d="M 454 52 Q 405 120 448 188" fill="none" stroke="#7c3aed" stroke-width="2.2"></path>
+                        <path d="M 578 52 Q 538 120 568 188" fill="none" stroke="#0d9488" stroke-width="2.2"></path>
+                        <line x1="368" y1="68" x2="570" y2="68" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                        <line x1="368" y1="172" x2="562" y2="172" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                        <!-- Horizontal strip + arrow at y=120 -->
+                        <rect x="424" y="114" width="131" height="12" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.2"></rect>
+                        <line x1="426" y1="120" x2="552" y2="120" stroke="#d97706" stroke-width="2.6" marker-end="url(#v5-arrO-2)"></line>
+                        <text x="358" y="72" text-anchor="end" fill="currentColor" font-size="11.5" font-weight="600">d</text>
+                        <text x="358" y="176" text-anchor="end" fill="currentColor" font-size="11.5" font-weight="600">c</text>
+                        <text x="380" y="96" fill="#7c3aed" font-size="11" font-weight="700">h<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(y)</tspan></text>
+                        <text x="562" y="96" fill="#0d9488" font-size="11" font-weight="700">h<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">(y)</tspan></text>
+                        <text x="488" y="96" fill="#d97706" font-size="11.5" font-weight="700">R</text>
+                        <text x="572" y="124" fill="#d97706" font-size="11" font-weight="700">Δy</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Vertical arrow ($\Delta x$, $dy\,dx$): bottom $g_1(x)$ to top $g_2(x)$</span>
+                        <span class="n-lgi">Horizontal arrow ($\Delta y$, $dx\,dy$): left $h_1(y)$ to right $h_2(y)$</span>
+                    </figcaption>
+                    <p>A vertical slice dictates the dy dx order with inner limits from y = g1(x) to y = g2(x), whereas a horizontal slice dictates the dx dy order with inner limits from x = h1(y) to x = h2(y).</p>
+                </figure>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Larson draws thin shaded rectangles ($\Delta x$ or $\Delta y$), whereas Dr. Alhumaidy’s handwritten notes draw a directional arrow inside the sketched region: an <em>upward vertical arrow</em> ($\uparrow$) for $dy\,dx$ (tail = lower bound, head = upper bound) and a <em>rightward horizontal arrow</em> ($\rightarrow$) for $dx\,dy$ (tail = left bound, head = right bound). Both methods capture the exact same boundary order.
+                    <span class="n-src">Textbook p. 972 • Instructor Notes</span>
+                </div>
+                <p><strong>Choosing the Easier Order:</strong> Even when a region is rectangular (both vertically and horizontally simple), one order can make the integration dramatically easier than the other.</p>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Picking the Easier Order on a Rectangle</div>
+                    <div class="n-problem">
+                        Evaluate $\displaystyle \iint_R y e^{xy}\,dA$ on the rectangle $R$:
+                        $$R = \{(x, y) : 0 \le x \le 1,\; 0 \le y \le \ln 3\}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Choose the integration order.</strong> Integrating with respect to $y$ first forces integration by parts on $y e^{xy}$. Choosing $dx\,dy$ instead holds $y$ constant so $y e^{xy}$ is immediately the $x$-derivative of $e^{xy}$:
+                        $$\iint_R y e^{xy}\,dA = \int_0^{\ln 3} \int_0^1 y e^{xy}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner and outer integrals.</strong>
+                        $$\begin{aligned}
+                        \int_0^{\ln 3} \int_0^1 y e^{xy}\,dx\,dy &amp;= \int_0^{\ln 3} \big[e^{xy}\big]_{x=0}^{x=1}\,dy \\
+                        &amp;= \int_0^{\ln 3} (e^y - 1)\,dy \\
+                        &amp;= \big[e^y - y\big]_0^{\ln 3} = (3 - \ln 3) - (1 - 0) = 2 - \ln 3
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> On $R$, the integrand satisfies $0 \le y e^{xy} \le 3\ln 3$, and the area of $R$ is $\ln 3$:
+                        $$0 &lt; 2 - \ln 3 \approx 0.901 &lt; 3(\ln 3)^2 \approx 3.62$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$2 - \ln 3$$
+                    </div>
+                    <span class="n-src">KFUPM Final 242, Q14 • Textbook p. 974 principle</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: No Vertical Side Lines Required</div>
+                    <p>A region does not need vertical straight-line sides to be vertically simple: it only needs a single top curve $g_2(x)$ and a single bottom curve $g_1(x)$ over $[a, b]$. Likewise, it needs only a single left curve $h_1(y)$ and a single right curve $h_2(y)$ over $[c, d]$ to be horizontally simple.</p>
+                    <p>Reversing the order on a rectangle changes the ease of integration without changing the value of the double integral.</p>
+                    <span class="n-src">Textbook pp. 973–974</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>Which order makes the following iterated integral evaluate in two mental lines?</p>
+                    $$\int_0^2 \int_0^{\sqrt{4 - y^2}} \frac{2}{\sqrt{4 - y^2}}\,dx\,dy$$
+                    <div class="n-opts">
+                        <div>(A) Leave as $dx\,dy$: the inner integral cancels the radical and gives $4$.</div>
+                        <div>(B) Reverse to $dy\,dx$: it gives $2\pi$.</div>
+                        <div>(C) Leave as $dx\,dy$: it requires trig substitution and gives $\pi$.</div>
+                        <div>(D) Reverse to $dy\,dx$: it gives $2$.</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> Holding $y$ constant, the entire integrand is constant in $x$, so the inner integral cancels the square root:</p>
+                            $$\int_0^{\sqrt{4 - y^2}} \frac{2}{\sqrt{4 - y^2}}\,dx = \frac{2}{\sqrt{4 - y^2}} \cdot \sqrt{4 - y^2} = 2$$
+                            <p>Integrating $2$ from $y = 0$ to $y = 2$ gives $4$ immediately.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 976, Exercise 23 • Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: AREA OF A PLANE REGION & SPLITTING REGIONS -->
+        <section id="v5-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Area of a Plane Region &amp; Splitting Regions</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Setting the integrand $f(x, y) = 1$ in an iterated integral sums the lengths of every vertical (or horizontal) slice across $R$, recovering the area of $R$. When a region’s top, bottom, left, or right boundary switches from one curve to another partway across, a single iterated integral cannot cover it in that order.</p>
+                <p>In that case, split $R$ at the corner or boundary switch into subregions $R_1, R_2, \dots$ and add their integrals, or check whether switching to the perpendicular order merges them into one integral.</p>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Area of a Region in the Plane</div>
+                    <p>1. If $R$ is vertically simple ($a \le x \le b$ and $g_1(x) \le y \le g_2(x)$, with $g_1, g_2$ continuous on $[a, b]$), then:</p>
+                    $$A = \int_a^b \int_{g_1(x)}^{g_2(x)} dy\,dx = \int_a^b [g_2(x) - g_1(x)]\,dx$$
+                    <p>2. If $R$ is horizontally simple ($c \le y \le d$ and $h_1(y) \le x \le h_2(y)$, with $h_1, h_2$ continuous on $[c, d]$), then:</p>
+                    $$A = \int_c^d \int_{h_1(y)}^{h_2(y)} dx\,dy = \int_c^d [h_2(y) - h_1(y)]\,dy$$
+                    <span class="n-src">Textbook p. 972</span>
+                </div>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 270" role="img" aria-label="Region R split into R1 and R2 at x=2 under y=4x-x^2 and above y=-3x+6 and y=0">
+                        <defs>
+                            <marker id="v5-arrAx-3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v5-arrB-3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                            <marker id="v5-arrO-3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"></polygon></marker>
+                        </defs>
+                        <!-- Axes: origin (110, 230), x: 95/unit, y: 45/unit -->
+                        <line x1="75" y1="230" x2="545" y2="230" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-3)"></line>
+                        <line x1="110" y1="252" x2="110" y2="18" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-3)"></line>
+                        <!-- R1 fill: 1<=x<=2 between y=-3x+6 and y=4x-x^2 -->
+                        <polygon points="205,95 252.5,61.25 300,50 300,230 252.5,162.5" fill="#0ea5e9" fill-opacity="0.20"></polygon>
+                        <!-- R2 fill: 2<=x<=4 between y=0 and y=4x-x^2 -->
+                        <polygon points="300,50 347.5,61.25 395,95 442.5,151.25 490,230 300,230" fill="#f59e0b" fill-opacity="0.20"></polygon>
+                        <!-- Parabola y = 4x - x^2 for 0 <= x <= 4 -->
+                        <polyline points="110,230 133.75,187.8 157.5,151.25 181.25,120.3 205,95 228.75,75.3 252.5,61.25 276.25,52.8 300,50 323.75,52.8 347.5,61.25 371.25,75.3 395,95 418.75,120.3 442.5,151.25 466.25,187.8 490,230" fill="none" stroke="#0284c7" stroke-width="2.5"></polyline>
+                        <!-- Line y = -3x + 6 from x=0.6 to x=2.15 -->
+                        <line x1="167" y1="41" x2="314.25" y2="250.25" stroke="#dc2626" stroke-width="2.2"></line>
+                        <!-- Split line x = 2 -->
+                        <line x1="300" y1="50" x2="300" y2="230" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 4"></line>
+                        <!-- Slice arrow in R1 at x=1.55 -->
+                        <line x1="257" y1="169" x2="257" y2="62" stroke="#2563eb" stroke-width="2.4" marker-end="url(#v5-arrB-3)"></line>
+                        <!-- Slice arrow in R2 at x=3.1 -->
+                        <line x1="405" y1="230" x2="405" y2="107" stroke="#d97706" stroke-width="2.4" marker-end="url(#v5-arrO-3)"></line>
+                        <!-- Key points -->
+                        <circle cx="205" cy="95" r="4.2" fill="#dc2626"></circle>
+                        <circle cx="300" cy="230" r="4" fill="#dc2626"></circle>
+                        <circle cx="490" cy="230" r="4" fill="#dc2626"></circle>
+                        <circle cx="300" cy="50" r="3.5" fill="#0284c7"></circle>
+                        <!-- Ticks & Labels -->
+                        <text x="552" y="234" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="118" y="25" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="205" y="246" text-anchor="middle" fill="currentColor" font-size="11">1</text>
+                        <text x="300" y="246" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">2</text>
+                        <text x="395" y="246" text-anchor="middle" fill="currentColor" font-size="11">3</text>
+                        <text x="490" y="246" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+                        <text x="100" y="99" text-anchor="end" fill="currentColor" font-size="11">3</text>
+                        <text x="100" y="54" text-anchor="end" fill="currentColor" font-size="11">4</text>
+                        <text x="165" y="96" fill="#dc2626" font-size="11.5" font-weight="700">(1, 3)</text>
+                        <text x="148" y="34" fill="#dc2626" font-size="11.5" font-weight="700">y = −3x + 6</text>
+                        <text x="398" y="58" fill="#0284c7" font-size="12" font-weight="700">y = 4x − x²</text>
+                        <text x="275" y="138" fill="#2563eb" font-size="13" font-weight="700">R<tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="360" y="156" fill="#d97706" font-size="13" font-weight="700">R<tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="306" y="218" fill="#475569" font-size="10.5" font-weight="600">split at x = 2</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">$R_1$: $1 \le x \le 2$, $-3x+6 \le y \le 4x-x^2$</span>
+                        <span class="n-lgi">$R_2$: $2 \le x \le 4$, $0 \le y \le 4x-x^2$</span>
+                        <span class="n-lgi">Boundary switch at $(2, 0)$</span>
+                    </figcaption>
+                    <p>Because the lower boundary switches from the line y = -3x + 6 to the x-axis y = 0 at x = 2, vertical slices require splitting the region R into R1 and R2.</p>
+                </figure>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy adds two crucial exam warnings on regions: (1) on a shaded trapezoid under $y = 6 - 2x$ from $x = 0$ to $x = 2$, read the vertical cutoff $x = 2$ from the figure rather than extending to the $x$-intercept $x = 3$; and (2) two separate $dy\,dx$ integrals can collapse into a <em>single</em> $dx\,dy$ integral when you switch orders:
+                    $$\int_0^2 \int_0^x dy\,dx + \int_2^4 \int_0^{4-x} dy\,dx = \int_0^2 \int_y^{4-y} dx\,dy$$
+                    <span class="n-src">Instructor Notes • Textbook pp. 976–977, Exercises 34 &amp; 57</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Area Between Sine and Cosine</div>
+                    <div class="n-problem">
+                        Find the area of the region bounded by $f(x) = \sin x$ and $g(x) = \cos x$ between $x = \tfrac{\pi}{4}$ and $x = \tfrac{5\pi}{4}$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Identify upper and lower curves.</strong> On the interval $[\pi/4, 5\pi/4]$, $\sin x \ge \cos x$ throughout, so a single vertical slice covers the entire region:
+                        $$A = \int_{\pi/4}^{5\pi/4} \int_{\cos x}^{\sin x} dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the iterated integral.</strong>
+                        $$\begin{aligned}
+                        A &amp;= \int_{\pi/4}^{5\pi/4} (\sin x - \cos x)\,dx \\
+                        &amp;= \big[-\cos x - \sin x\big]_{\pi/4}^{5\pi/4} \\
+                        &amp;= \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}\right) - \left(-\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}\right) = 2\sqrt{2}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> The curves meet at $x = \tfrac{\pi}{4}$ and $x = \tfrac{5\pi}{4}$ (width $\pi \approx 3.14$), and the maximum vertical thickness at $x = \tfrac{3\pi}{4}$ bounds the area below $\pi$ times that thickness:
+                        $$\sin\frac{3\pi}{4} - \cos\frac{3\pi}{4} = \sqrt{2} \approx 1.414$$
+                        $$0 &lt; 2\sqrt{2} \approx 2.828 &lt; \pi\sqrt{2} \approx 4.44$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$2\sqrt{2}$$
+                    </div>
+                    <span class="n-src">Textbook p. 973, Example 4</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Additivity of Area</div>
+                    <p>When $R = R_1 \cup R_2$ has non-overlapping interiors, additivity of area guarantees that the total area is the sum of the subregion integrals:</p>
+                    $$\iint_R 1\,dA = \iint_{R_1} 1\,dA + \iint_{R_2} 1\,dA$$
+                    <p>If a region requires splitting in one order only because a boundary kinks, reversing to the perpendicular order can eliminate the split altogether.</p>
+                    <span class="n-src">Textbook p. 975</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>Which single iterated integral equals the sum below?</p>
+                    $$\int_0^2 \int_0^x f(x, y)\,dy\,dx + \int_2^4 \int_0^{4-x} f(x, y)\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $$\int_0^2 \int_{4-y}^{y} f(x, y)\,dx\,dy$$</div>
+                        <div>(B) $$\int_0^2 \int_y^{4-y} f(x, y)\,dx\,dy$$</div>
+                        <div>(C) $$\int_0^4 \int_y^{4-y} f(x, y)\,dx\,dy$$</div>
+                        <div>(D) $$\int_0^2 \int_0^{4-y} f(x, y)\,dx\,dy$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> The two subregions form the single triangle with vertices $(0, 0)$, $(4, 0)$, and $(2, 2)$, bounded below by $y = 0$, on the left by $x = y$, and on the right by $x = 4 - y$.</p>
+                            <p>Horizontal slices span $0 \le y \le 2$ and run from $x = y$ to $x = 4 - y$:</p>
+                            $$\int_0^2 \int_y^{4-y} f(x, y)\,dx\,dy$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 977, Exercise 57 • Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: REVERSING THE ORDER OF INTEGRATION -->
+        <section id="v5-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Reversing the Order of Integration (Non-Elementary Integrands)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Many exam integrals look impossible at first glance because the inner integrand has <strong>no elementary antiderivative</strong>. Common non-elementary triggers include:</p>
+                $$e^{y^2},\; e^{-y^2},\; \cos(y^2),\; \sin(x^2),\; \sqrt{1 + y^3}$$
+                <p>Instead of forcing the given order, read the region $R$ from the given limits, <strong>sketch $R$</strong>, and re-slice $R$ in the perpendicular direction. Integrating the other variable first generates a variable factor (like $x$ or $y$) that unlocks a standard $u$-substitution on the outer integral.</p>
+                <!-- DIAGRAM 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Reversing order of integration for Example 5 between dx dy and dy dx">
+                        <defs>
+                            <marker id="v5-arrAx-4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v5-arrO-4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706"></polygon></marker>
+                            <marker id="v5-arrB-4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="15" x2="320" y2="230" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: dx dy (y from 0 to 2, x from y^2 to 4) -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Original Order: dx dy</text>
+                        <line x1="30" y1="200" x2="290" y2="200" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-4)"></line>
+                        <line x1="50" y1="220" x2="50" y2="40" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-4)"></line>
+                        <!-- Region bounded by x=y^2 (left), x=4 (right), y=0 (bottom) -->
+                        <polygon points="50,200 62.5,165 100,130 162.5,95 250,60 250,200" fill="#f59e0b" fill-opacity="0.18"></polygon>
+                        <polyline points="50,200 62.5,165 100,130 162.5,95 250,60" fill="none" stroke="#0284c7" stroke-width="2.4"></polyline>
+                        <line x1="250" y1="60" x2="250" y2="200" stroke="#dc2626" stroke-width="2.2"></line>
+                        <line x1="50" y1="60" x2="250" y2="60" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                        <!-- Horizontal slice at y=1.1 -->
+                        <line x1="110.5" y1="123" x2="247" y2="123" stroke="#d97706" stroke-width="2.6" marker-end="url(#v5-arrO-4)"></line>
+                        <circle cx="250" cy="60" r="4" fill="#dc2626"></circle>
+                        <text x="294" y="204" fill="#64748b" font-size="11" font-weight="700">x</text>
+                        <text x="56" y="45" fill="#64748b" font-size="11" font-weight="700">y</text>
+                        <text x="250" y="216" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+                        <text x="41" y="64" text-anchor="end" fill="currentColor" font-size="11">2</text>
+                        <text x="102" y="102" fill="#0284c7" font-size="11.5" font-weight="700">x = y²</text>
+                        <text x="256" y="136" fill="#dc2626" font-size="11.5" font-weight="700">x = 4</text>
+                        <text x="225" y="50" fill="currentColor" font-size="11" font-weight="600">(4, 2)</text>
+                        <text x="176" y="142" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">y² ≤ x ≤ 4</text>
+                        <!-- Right Panel: dy dx (x from 0 to 4, y from 0 to sqrt(x)) -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Reversed Order: dy dx</text>
+                        <line x1="350" y1="200" x2="610" y2="200" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-4)"></line>
+                        <line x1="370" y1="220" x2="370" y2="40" stroke="#64748b" stroke-width="1.5" marker-end="url(#v5-arrAx-4)"></line>
+                        <polygon points="370,200 382.5,165 420,130 482.5,95 570,60 570,200" fill="#0ea5e9" fill-opacity="0.18"></polygon>
+                        <polyline points="370,200 382.5,165 420,130 482.5,95 570,60" fill="none" stroke="#0284c7" stroke-width="2.4"></polyline>
+                        <line x1="570" y1="60" x2="570" y2="200" stroke="#dc2626" stroke-width="2.2"></line>
+                        <!-- Vertical slice at x=2.25 -->
+                        <line x1="482.5" y1="200" x2="482.5" y2="98" stroke="#2563eb" stroke-width="2.6" marker-end="url(#v5-arrB-4)"></line>
+                        <circle cx="570" cy="60" r="4" fill="#dc2626"></circle>
+                        <text x="614" y="204" fill="#64748b" font-size="11" font-weight="700">x</text>
+                        <text x="376" y="45" fill="#64748b" font-size="11" font-weight="700">y</text>
+                        <text x="570" y="216" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+                        <text x="361" y="64" text-anchor="end" fill="currentColor" font-size="11">2</text>
+                        <text x="422" y="102" fill="#0284c7" font-size="11.5" font-weight="700">y = √x</text>
+                        <text x="545" y="50" fill="currentColor" font-size="11" font-weight="600">(4, 2)</text>
+                        <text x="526" y="160" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">0 ≤ y ≤ √x</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Horizontal slice ($dx\,dy$): $0 \le y \le 2$, $y^2 \le x \le 4$</span>
+                        <span class="n-lgi">Vertical slice ($dy\,dx$): $0 \le x \le 4$, $0 \le y \le x^{1/2}$</span>
+                    </figcaption>
+                    <p>The same parabolic region sliced two ways: horizontal slices run from y squared to 4 for y between 0 and 2, while vertical slices run from 0 to the square root of x for x between 0 and 4.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">4-Step Reversal Recipe</div>
+                    <ol>
+                        <li><strong>Extract the inequalities:</strong> Write down both the constant outer bounds and the variable inner bounds from the given integral.</li>
+                        <li><strong>Sketch $R$ and find intersections:</strong> Plot every boundary curve, identify which quadrant $R$ lies in (crucial for square-root signs), and compute corner intersections.</li>
+                        <li><strong>Invert boundary equations:</strong> Solve $y = g(x) \leftrightarrow x = h(y)$ using the sign matching $R$’s quadrant.</li>
+                        <li><strong>Re-slice in the new order:</strong> Read the new constant outer span first, then trace a perpendicular arrow through $R$ from lower/left bound to upper/right bound.</li>
+                    </ol>
+                    <span class="n-src">Textbook p. 974 • Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Reversing Order to Integrate an Exponential</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral:
+                        $$\int_0^1 \int_{2x}^2 4e^{y^2}\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Sketch $R$ and reverse the order.</strong> Since $e^{y^2}$ has no elementary antiderivative in $y$, sketch $0 \le x \le 1$ and $2x \le y \le 2$ (the triangle bounded below by $y = 2x$, above by $y = 2$, and on the left by $x = 0$). Re-slicing horizontally gives $0 \le y \le 2$ and $0 \le x \le \tfrac{y}{2}$:
+                        $$\int_0^1 \int_{2x}^2 4e^{y^2}\,dy\,dx = \int_0^2 \int_0^{y/2} 4e^{y^2}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner and outer integrals.</strong>
+                        $$\begin{aligned}
+                        \int_0^2 \int_0^{y/2} 4e^{y^2}\,dx\,dy &amp;= \int_0^2 4e^{y^2}\left(\frac{y}{2}\right)dy \\
+                        &amp;= \int_0^2 2y\,e^{y^2}\,dy \\
+                        &amp;= \big[e^{y^2}\big]_0^2 = e^4 - 1
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> Differentiating the outer antiderivative gives $\tfrac{d}{dy}(e^{y^2}) = 2y e^{y^2}$, matching the integrand after the inner $x$-step. Also, on the triangle (area $1$) we have $4 \le 4e^{y^2} \le 4e^4$, so the value lies strictly between $4$ and $4e^4 \approx 218.4$, consistent with $e^4 - 1 \approx 53.6$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$e^4 - 1$$
+                    </div>
+                    <span class="n-src">KFUPM Final 243, Q2 • Textbook p. 977, Exercise 63</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Same Region, Different Slices</div>
+                    <p>Both iterated integrals integrate $f(x, y)$ over the exact same 2D point set $R$ in the $xy$-plane. As long as $f$ is continuous on $R$, changing the slicing direction leaves the value unchanged while turning an impossible inner integral into an elementary one.</p>
+                    <span class="n-src">Textbook p. 974</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>Determine whether the following reversal statement is always true:</p>
+                    $$\int_0^1 \int_0^x f(x, y)\,dy\,dx = \int_0^1 \int_0^y f(x, y)\,dx\,dy$$
+                    <div class="n-opts">
+                        <div>(A) True — swapping $dy\,dx$ to $dx\,dy$ always swaps $x$ and $y$ in the limits.</div>
+                        <div>(B) False — the correct reversal is $$\int_0^1 \int_y^1 f(x, y)\,dx\,dy$$</div>
+                        <div>(C) False — the correct reversal is $$\int_0^1 \int_1^y f(x, y)\,dx\,dy$$</div>
+                        <div>(D) True whenever $f(x, y)$ is continuous on $[0, 1] \times [0, 1]$.</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> The left integral covers $0 \le y \le x \le 1$, which is the lower-right triangle under $y = x$. Slicing horizontally runs from $x = y$ on the left to $x = 1$ on the right:</p>
+                            $$\int_0^1 \int_y^1 f(x, y)\,dx\,dy$$
+                            <p>By contrast, the right-hand integral in the prompt covers the complementary upper-left triangle $0 \le x \le y \le 1$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 977, Exercise 80 • Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v5-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 14.1 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Core Order Rules &amp; Continuity Conditions</div>
+                    <p>Suppose $f$ is continuous on $R$, $g_1, g_2$ are continuous on $[a, b]$, and $h_1, h_2$ are continuous on $[c, d]$.</p>
+                    <p>Vertically Simple (Type I) order:</p>
+                    $$\int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx$$
+                    <p>Horizontally Simple (Type II) order:</p>
+                    $$\int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$$
+                    <p><strong>Condition:</strong> Outside limits ($a, b$ or $c, d$) must be constants, and the variable of integration can never appear in its own inner limits.</p>
+                    <span class="n-src">Textbook pp. 970–972</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Rectangular Order Equivalence &amp; Separability</div>
+                    <p>On a rectangular region $R = [a, b] \times [c, d]$ with continuous $f$, both orders give the same value:</p>
+                    $$\int_a^b \int_c^d f(x, y)\,dy\,dx = \int_c^d \int_a^b f(x, y)\,dx\,dy$$
+                    <p>If the integrand factors as $f(x, y) = p(x)\,q(y)$, the double integral separates into two single integrals:</p>
+                    $$\int_a^b \int_c^d p(x)\,q(y)\,dy\,dx = \left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right)$$
+                    <span class="n-src">Textbook p. 973, Example 3 • p. 977, Exercise 79</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Essential Antiderivatives, Improper Limits &amp; Reversal Triggers</div>
+                    <p>Inverse tangent antiderivative for $a &gt; 0$:</p>
+                    $$\int \frac{dx}{x^2 + a^2} = \frac{1}{a}\arctan\!\left(\frac{x}{a}\right) + C$$
+                    <p>Improper iterated integral over an infinite domain:</p>
+                    $$\int_0^\infty \int_0^\infty f(x, y)\,dx\,dy = \lim_{t \to \infty} \int_0^t \left(\lim_{s \to \infty} \int_0^s f(x, y)\,dx\right) dy$$
+                    <p><strong>Edge Cases &amp; Reversal Triggers:</strong> If a boundary curve kinks or intersects, split $R = R_1 \cup R_2$ or check whether the reverse order needs only one integral. The following inner integrands signal immediate order reversal:</p>
+                    $$e^{\pm y^2},\; \sin(x^2),\; \cos(y^2),\; \sqrt{1 + y^3},\; \frac{1}{2 + y^3},\; \sqrt{x}\sin x$$
+                    <span class="n-src">Textbook p. 977, Exercises 61–66 • p. 976, Exercises 29–32</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v5-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Blindly swapping variable limits without sketching the region:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong">
+                        <span class="n-tl">Wrong</span>
+                        <p>Rewriting $\int_0^2 \int_{y^2}^4 f\,dx\,dy$ without sketching as:</p>
+                        $$\int_{y^2}^4 \int_0^2 f\,dy\,dx$$
+                        <p>or keeping the upper limit $2$ on $y$:</p>
+                        $$\int_0^4 \int_{\sqrt{x}}^2 f\,dy\,dx$$
+                    </div>
+                    <div class="n-right">
+                        <span class="n-tl">Right</span>
+                        <p>Outer limits must be constants! Sketch $0 \le y \le 2$ and $y^2 \le x \le 4$, then re-slice vertically:</p>
+                        $$\int_0^4 \int_0^{\sqrt{x}} f\,dy\,dx$$
+                    </div>
+                </div>
+                <span class="n-src">Textbook p. 977, Exercise 80</span>
+                <p><strong>Trap 2 — Picking the positive square root in Quadrant II or III:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong">
+                        <span class="n-tl">Wrong</span>
+                        <p>Solving $y = -4x^2$ on $-1 \le x \le 0$ as positive because square roots are positive:</p>
+                        $$x = +\sqrt{-\frac{y}{4}}$$
+                    </div>
+                    <div class="n-right">
+                        <span class="n-tl">Right</span>
+                        <p>Check the quadrant! On $-1 \le x \le 0$, we have $x \le 0$, so solving $x^2 = -y/4$ selects the negative branch:</p>
+                        $$x = -\sqrt{-\frac{y}{4}}$$
+                    </div>
+                </div>
+                <span class="n-src">KFUPM Final 252, Q15</span>
+                <p><strong>Trap 3 — Confusing bottom-to-top ($dy\,dx$) with left-to-right ($dx\,dy$) or flipping inner limits:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong">
+                        <span class="n-tl">Wrong</span>
+                        <p>Putting $x = \text{left curve}$ as the inner limits of $dy\,dx$, or writing $\int_4^{y^2} \cdots dx$ when $y^2 \le x \le 4$.</p>
+                    </div>
+                    <div class="n-right">
+                        <span class="n-tl">Right</span>
+                        <p>$dy\,dx$ integrates from <em>bottom</em> $y$ to <em>top</em> $y$; $dx\,dy$ integrates from <em>left</em> $x$ to <em>right</em> $x$ (smaller bound always on the bottom).</p>
+                    </div>
+                </div>
+                <p><strong>Trap 4 — Ignoring a boundary switch or shaded cutoff in area graphs:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong">
+                        <span class="n-tl">Wrong</span>
+                        <p>Integrating across the kink at $x = 2$ with one integral, or ignoring a vertical cutoff in a shaded trapezoid:</p>
+                        $$\int_1^4 \int_{-3x+6}^{4x-x^2} dy\,dx$$
+                    </div>
+                    <div class="n-right">
+                        <span class="n-tl">Right</span>
+                        <p>Split whenever the top or bottom curve changes (or check whether $dx\,dy$ avoids splitting):</p>
+                        $$\int_1^2 \int_{-3x+6}^{4x-x^2} dy\,dx + \int_2^4 \int_0^{4x-x^2} dy\,dx$$
+                    </div>
+                </div>
+                <span class="n-src">Textbook p. 975, Example 6 • p. 976, Exercise 34</span>
+                <p><strong>Trap 5 — Treating the non-integrated variable as $0$ or forcing non-elementary inner integrals:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong">
+                        <span class="n-tl">Wrong</span>
+                        <p>Plugging $x$-limits into $y$, or claiming an elementary power-rule antiderivative for $e^{y^2}$:</p>
+                        $$\int e^{y^2}\,dy = \frac{e^{y^2}}{2y}$$
+                    </div>
+                    <div class="n-right">
+                        <span class="n-tl">Right</span>
+                        <p>Hold the outer variable constant (not zero), and reverse the order to $dx\,dy$ so $x$-integration produces the $y$ factor needed for $u = y^2$.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v5-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v5-ex-1">
+                    <div class="n-bt">Example 1: Choosing $dx\,dy$ Over $dy\,dx$ to Dodge Integration by Parts</div>
+                    <div class="n-problem">
+                        Evaluate $\displaystyle \iint_R y e^{xy}\,dA$ on the rectangle $R$:
+                        $$R = \{(x, y) : 0 \le x \le 1,\; 0 \le y \le \ln 3\}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Select the order that avoids integration by parts.</strong> Because $R = [0, 1] \times [0, \ln 3]$ is a rectangle with constant bounds, either order gives the same result. Integrating $dy$ first requires integration by parts on $y e^{xy}$, so integrate $dx$ first (order $dx\,dy$) to treat $y$ as a constant:
+                        $$\iint_R y e^{xy}\,dA = \int_0^{\ln 3} \int_0^1 y e^{xy}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner $x$-integral.</strong> Since $\partial/\partial x(e^{xy}) = y e^{xy}$, we integrate directly:
+                        $$\int_0^1 y e^{xy}\,dx = \big[e^{xy}\big]_{x=0}^{x=1} = e^{1\cdot y} - e^{0\cdot y} = e^y - 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the outer $y$-integral.</strong>
+                        $$\int_0^{\ln 3} (e^y - 1)\,dy = \big[e^y - y\big]_{0}^{\ln 3} = (e^{\ln 3} - \ln 3) - (e^0 - 0) = (3 - \ln 3) - 1 = 2 - \ln 3$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> On $R$, the integrand is bounded above by $(\ln 3)e^{\ln 3} = 3\ln 3$, and the area of $R$ is $\ln 3$:
+                        $$0 \le y e^{xy} \le 3\ln 3$$
+                        $$0 &lt; 2 - \ln 3 \approx 0.901 &lt; 3(\ln 3)^2 \approx 3.62$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$2 - \ln 3$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 242, Q14 • Textbook p. 977, Exercise 79</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v5-ex-2">
+                    <div class="n-bt">Example 2: Integrating an Arctangent Form Holding $y$ Constant</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral:
+                        $$\int_1^e \int_0^y \frac{4}{x^2 + y^2}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Evaluate the inner integral with respect to $x$.</strong> On the outer interval $1 \le y \le e$, $y$ is a positive constant ($a = y &gt; 0$). Apply the standard $\arctan$ antiderivative:
+                        $$\begin{aligned}
+                        \int_0^y \frac{4}{x^2 + y^2}\,dx &amp;= \frac{4}{y}\left[\arctan\!\left(\frac{x}{y}\right)\right]_{x=0}^{x=y} \\
+                        &amp;= \frac{4}{y}\big(\arctan(1) - \arctan(0)\big) \\
+                        &amp;= \frac{4}{y}\left(\frac{\pi}{4} - 0\right) = \frac{\pi}{y}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the outer integral with respect to $y$.</strong>
+                        $$\int_1^e \frac{\pi}{y}\,dy = \pi\big[\ln y\big]_1^e = \pi(\ln e - \ln 1) = \pi(1 - 0) = \pi$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> Differentiating the inner antiderivative with respect to $x$ confirms the integrand:
+                        $$\frac{\partial}{\partial x}\left[\frac{4}{y}\arctan\!\left(\frac{x}{y}\right)\right] = \frac{4}{y} \cdot \frac{1/y}{1 + (x/y)^2} = \frac{4}{x^2 + y^2}$$
+                        <p>Moreover, on $0 \le x \le y$ the integrand satisfies $2/y^2 \le 4/(x^2+y^2) \le 4/y^2$, so the integral lies between $\int_1^e (2/y)\,dy = 2$ and $\int_1^e (4/y)\,dy = 4$, consistent with $\pi \approx 3.14$.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\pi$$
+                    </div>
+                    <span class="n-src">KFUPM Final 252, Q14 &amp; 243, Q1 • cf. Textbook p. 976, Exercise 24</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v5-ex-3">
+                    <div class="n-bt">Example 3: Splitting a Region into $R_1$ and $R_2$ at a Boundary Switch</div>
+                    <div class="n-problem">
+                        Find the area of the region $R$ that lies below the parabola $y = 4x - x^2$, above the $x$-axis ($y = 0$), and above the line $y = -3x + 6$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find all boundary intersections.</strong> The parabola crosses $y = 0$ at $4x - x^2 = x(4 - x) = 0$, giving $x = 0$ and $x = 4$, while the line crosses $y = 0$ at $-3x + 6 = 0$, giving $x = 2$. Intersecting the parabola and the line gives:
+                        $$4x - x^2 = -3x + 6 \implies x^2 - 7x + 6 = 0 \implies (x - 1)(x - 6) = 0$$
+                        <p>At $x = 1$, $y = 3 &gt; 0$ (valid corner $(1, 3)$). At $x = 6$, $y = -12 &lt; 0$ (below the $x$-axis, rejected).</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Split $R = R_1 \cup R_2$ at $x = 2$ and set up $dy\,dx$.</strong> On $1 \le x \le 2$, the lower curve is $y = -3x + 6$; on $2 \le x \le 4$, the lower curve is $y = 0$:
+                        $$A = \int_1^2 \int_{-3x+6}^{4x-x^2} dy\,dx + \int_2^4 \int_0^{4x-x^2} dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate both integrals.</strong>
+                        $$\begin{aligned}
+                        A &amp;= \int_1^2 \big[(4x - x^2) - (-3x + 6)\big]\,dx + \int_2^4 (4x - x^2)\,dx \\
+                        &amp;= \int_1^2 (7x - x^2 - 6)\,dx + \int_2^4 (4x - x^2)\,dx \\
+                        &amp;= \left[\frac{7x^2}{2} - \frac{x^3}{3} - 6x\right]_1^2 + \left[2x^2 - \frac{x^3}{3}\right]_2^4 \\
+                        &amp;= \left(14 - \frac{8}{3} - 12 - \frac{7}{2} + \frac{1}{3} + 6\right) + \left(32 - \frac{64}{3} - 8 + \frac{8}{3}\right) \\
+                        &amp;= \left(\frac{9}{2} - \frac{7}{3}\right) + \left(24 - \frac{56}{3}\right) = \frac{13}{6} + \frac{16}{3} = \frac{45}{6} = \frac{15}{2}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Re-slicing horizontally ($dx\,dy$) splits $R$ at $y = 3$:
+                        $$\begin{aligned}
+                        0 \le y \le 3 &amp;: \quad 2 - \frac{y}{3} \le x \le 2 + \sqrt{4 - y} \\
+                        3 \le y \le 4 &amp;: \quad 2 - \sqrt{4 - y} \le x \le 2 + \sqrt{4 - y}
+                        \end{aligned}$$
+                        $$\int_0^3 \left(\frac{y}{3} + \sqrt{4-y}\right)dy + \int_3^4 2\sqrt{4-y}\,dy = \left(\frac{3}{2} + \frac{14}{3}\right) + \frac{4}{3} = \frac{37}{6} + \frac{8}{6} = \frac{15}{2}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\frac{15}{2} \text{ square units}$$
+                    </div>
+                    <span class="n-src">Textbook p. 975, Example 6 • Instructor Notes</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v5-ex-4">
+                    <div class="n-bt">Example 4: Unlocking a Non-Elementary Radical by Switching to $dx\,dy$</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral:
+                        $$\int_0^2 \int_x^2 x\sqrt{1 + y^3}\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Recognize why reversal is required and sketch $R$.</strong> Holding $x$ constant, the radical factor has no elementary antiderivative in $y$. From $0 \le x \le 2$ and $x \le y \le 2$, $R$ is the upper-left triangle with vertices $(0, 0)$, $(0, 2)$, and $(2, 2)$, bounded below by $y = x$, above by $y = 2$, and on the left by $x = 0$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Re-slice horizontally ($dx\,dy$).</strong> Across $R$, $y$ spans $0 \le y \le 2$, and for each fixed $y$, a horizontal arrow enters at $x = 0$ and exits at $x = y$:
+                        $$\int_0^2 \int_x^2 x\sqrt{1 + y^3}\,dy\,dx = \int_0^2 \int_0^y x\sqrt{1 + y^3}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Integrate with respect to $x$ first, then use $u = 1 + y^3$.</strong> With $u = 1 + y^3$, we have $du = 3y^2\,dy$, while $y = 0 \implies u = 1$ and $y = 2 \implies u = 9$:
+                        $$\begin{aligned}
+                        \int_0^2 \int_0^y x\sqrt{1 + y^3}\,dx\,dy &amp;= \int_0^2 \sqrt{1 + y^3}\left[\frac{x^2}{2}\right]_{x=0}^{x=y}\,dy \\
+                        &amp;= \frac{1}{2}\int_0^2 y^2\sqrt{1 + y^3}\,dy \\
+                        &amp;= \frac{1}{6}\int_1^9 u^{1/2}\,du \\
+                        &amp;= \frac{1}{6}\left[\frac{2}{3}u^{3/2}\right]_1^9 = \frac{1}{9}(27 - 1) = \frac{26}{9}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Differentiating the outer antiderivative recovers the inner result:
+                        $$\frac{d}{dy}\left[\frac{1}{9}(1 + y^3)^{3/2}\right] = \frac{1}{9} \cdot \frac{3}{2}(1 + y^3)^{1/2} \cdot 3y^2 = \frac{1}{2}y^2\sqrt{1 + y^3}$$
+                        <p>Also, on $0 \le y \le 2$ we have $1 \le (1+y^3)^{1/2} \le 3$, so bounding the outer integral confirms our value lies in $[\tfrac{4}{3}, 4]$:</p>
+                        $$\int_0^2 \frac{1}{2}y^2\,dy = \frac{4}{3} &lt; \frac{26}{9} \approx 2.89 &lt; 4$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\frac{26}{9}$$
+                    </div>
+                    <span class="n-src">Textbook p. 977, Exercise 61 • KFUPM Final 232, Q17</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v5-ex-5">
+                    <div class="n-bt">Example 5: Reversing Order on a Negative-Coordinate Region</div>
+                    <div class="n-problem">
+                        Reverse the order of integration for:
+                        $$\int_{-1}^{0} \int_{4x}^{-4x^2} f(x, y)\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Locate the quadrant and find corner intersections.</strong> The given $dy\,dx$ limits are $-1 \le x \le 0$ and $4x \le y \le -4x^2$. For $x \in [-1, 0]$, both $4x \le 0$ and $-4x^2 \le 0$, so $R$ lies entirely in <strong>Quadrant III</strong> ($x \le 0$ and $y \le 0$). Setting the lower and upper curves equal gives:
+                        $$4x = -4x^2 \implies 4x(x + 1) = 0$$
+                        <p>Solving gives $x = 0$ and $x = -1$, so the corners are $(0, 0)$ and $(-1, -4)$, and $y$ spans $-4 \le y \le 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Invert both boundary curves with the Quadrant III sign.</strong> Solving the line $y = 4x$ for $x$ gives $x = y/4$. For the parabola $y = -4x^2$, we have $x^2 = -y/4$ (note $-y/4 \ge 0$ because $y \le 0$); since $x \le 0$ in Quadrant III, we must take the negative root:
+                        $$x = -\sqrt{-\frac{y}{4}}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Determine left vs. right bounds using a horizontal slice.</strong> Test $y = -1$: on the parabola, $x = -\tfrac{1}{2}$; on the line, $x = -\tfrac{1}{4}$. Because $-\tfrac{1}{2} &lt; -\tfrac{1}{4}$, the parabola is on the <strong>left</strong> and the line is on the <strong>right</strong>:
+                        $$\int_{-1}^{0} \int_{4x}^{-4x^2} f(x, y)\,dy\,dx = \int_{-4}^{0} \int_{-\sqrt{-y/4}}^{y/4} f(x, y)\,dx\,dy$$
+                    </div>
+                    <!-- DIAGRAM 5: Exact Q-III geometry -->
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 265" role="img" aria-label="Quadrant III region bounded by y=-4x^2 and y=4x from (-1,-4) to (0,0)">
+                            <defs>
+                                <marker id="v5-arrAx-5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                                <marker id="v5-arrG-5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#16a34a"></polygon></marker>
+                            </defs>
+                            <!-- Origin at (440, 45); scale x: 240/unit, y: 45/unit -->
+                            <line x1="120" y1="45" x2="540" y2="45" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-5)"></line>
+                            <line x1="440" y1="252" x2="440" y2="14" stroke="#64748b" stroke-width="1.6" marker-end="url(#v5-arrAx-5)"></line>
+                            <!-- Shaded region R -->
+                            <polygon points="440,45 392,52.2 344,73.8 320,90 296,109.8 248,160.2 200,225" fill="#0ea5e9" fill-opacity="0.18"></polygon>
+                            <!-- Parabola y = -4x^2 -->
+                            <polyline points="440,45 416,46.8 392,52.2 368,61.2 344,73.8 320,90 296,109.8 272,133.2 248,160.2 224,190.8 200,225" fill="none" stroke="#0284c7" stroke-width="2.5"></polyline>
+                            <!-- Line y = 4x -->
+                            <line x1="440" y1="45" x2="200" y2="225" stroke="#d97706" stroke-width="2.4"></line>
+                            <!-- Dashed guides for (-1, -4) -->
+                            <line x1="200" y1="45" x2="200" y2="225" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                            <line x1="200" y1="225" x2="440" y2="225" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                            <!-- Horizontal slice at y = -1.44 -->
+                            <line x1="296" y1="109.8" x2="351" y2="109.8" stroke="#16a34a" stroke-width="2.6" marker-end="url(#v5-arrG-5)"></line>
+                            <circle cx="440" cy="45" r="4" fill="#dc2626"></circle>
+                            <circle cx="200" cy="225" r="4.5" fill="#dc2626"></circle>
+                            <text x="546" y="49" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                            <text x="448" y="22" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                            <text x="200" y="36" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">−1</text>
+                            <text x="450" y="229" fill="currentColor" font-size="11" font-weight="600">−4</text>
+                            <text x="448" y="60" fill="#dc2626" font-size="11" font-weight="700">(0, 0)</text>
+                            <text x="150" y="239" fill="#dc2626" font-size="11.5" font-weight="700">(−1, −4)</text>
+                            <text x="148" y="112" fill="#0284c7" font-size="12" font-weight="700">x = −√(−y/4)</text>
+                            <text x="355" y="168" fill="#d97706" font-size="12" font-weight="700">x = y/4 (right)</text>
+                            <text x="322" y="102" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="700">dx</text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">Left boundary: parabola $y = -4x^2$ ($x \le 0$)</span>
+                            <span class="n-lgi">Right boundary: line $x = y/4$</span>
+                            <span class="n-lgi">Horizontal slice ($dx\,dy$) at fixed $y \in [-4, 0]$</span>
+                        </figcaption>
+                        <p>Exact Quadrant III geometry where x is non-positive throughout the region, so the parabola y = -4x squared gives the left boundary strictly to the left of the line x = y divided by 4.</p>
+                    </figure>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Compute the area ($f(x, y) = 1$) in both orders to confirm they agree:
+                        $$\begin{aligned}
+                        \text{Original: } &amp;\int_{-1}^0 (-4x^2 - 4x)\,dx = \left[-\frac{4}{3}x^3 - 2x^2\right]_{-1}^0 = -\left(\frac{4}{3} - 2\right) = \frac{2}{3} \\
+                        \text{Reversed: } &amp;\int_{-4}^0 \left(\frac{y}{4} + \frac{1}{2}(-y)^{1/2}\right)dy = \left[\frac{y^2}{8} - \frac{1}{3}(-y)^{3/2}\right]_{-4}^0 = -\left(2 - \frac{8}{3}\right) = \frac{2}{3}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\int_{-4}^{0} \int_{-\sqrt{-y/4}}^{y/4} f(x, y)\,dx\,dy$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 252, Q15</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v5-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Integrate inside-out and keep outer bounds constant:</strong> Hold the outer variable fixed during the inner integration; the inner result depends only on the outer variable, and the outer limits must always be constants.</li>
+                    <li><strong>Match slice direction to integration order:</strong> $dy\,dx$ scans vertically ($\uparrow$, inner limits $y_{\text{bottom}}(x)$ to $y_{\text{top}}(x)$); $dx\,dy$ scans horizontally ($\rightarrow$, inner limits $x_{\text{left}}(y)$ to $x_{\text{right}}(y)$).</li>
+                    <li><strong>Never reverse variable limits without sketching first:</strong> Plot all bounding curves, locate every corner intersection, and check which quadrant $R$ sits in so solving for $x$ or $y$ gets the right $+$ or $-$ sign on any square root.</li>
+                    <li><strong>Spot non-elementary integrands immediately:</strong> Seeing any of these expressions on the inner integral is your green light to reverse the order of integration rather than forcing an antiderivative:
+                        $$e^{\pm y^2},\; \cos(y^2),\; \sin(x^2),\; \sqrt{1+y^3},\; \frac{1}{2+y^3}$$
+                    </li>
+                    <li><strong>Exploit rectangle separability and splitting/merging:</strong> Over constant rectangular limits, a product $p(x)q(y)$ splits into separate single integrals, and a region split into two integrals in one order often merges into one integral in the reverse order:
+                        $$\int_a^b \int_c^d p(x)q(y)\,dy\,dx = \left(\int_a^b p(x)\,dx\right)\left(\int_c^d q(y)\,dy\right)$$
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </div>

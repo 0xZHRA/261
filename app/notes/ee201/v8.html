@@ -1,0 +1,42 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Mesh KVL, Derivative of exponential/polynomial functions ($t^2, e^{-2t}$), and Right-Hand Grip Rule on physical core windings.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> When two coils sit near each other (or share an iron core), changing current in Coil 1 sends magnetic flux through Coil 2 and creates an extra voltage $M\frac{di_1}{dt}$ in Coil 2! Because windings can wrap clockwise or counterclockwise around the core, engineers put a <strong>Dot ($\bullet$)</strong> on one terminal of each coil to tell you the voltage sign:<br>
+<strong>THE ONLY SENTENCE YOU NEED:</strong> <em>'When reference current $i_1$ ENTERS Coil 1's dotted terminal, the induced voltage on Coil 2 is POSITIVE ($+$) AT Coil 2's dotted terminal!'</em>
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$M = k\sqrt{L_1 L_2},\qquad 0 \le k \le 1$$</div><div class="n-box n-formula">$$v_1 = \pm L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt},\qquad v_2 = \pm M\frac{di_1}{dt} \pm L_2\frac{di_2}{dt}$$</div><div class="n-box n-formula">$$w(t) = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2 \ge 0$$</div><div class="n-box n-formula">$$L_{\text{series}} = L_1 + L_2 \pm 2M,\qquad L_{\text{parallel}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 \mp 2M}\quad (\text{aiding uses }-2M\text{ below!})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Sign Walkthrough (Never Guess $\pm M$ Again!):</strong><br>
+<strong>Scenario A — Terminal Voltages $v_1, v_2$:</strong> Suppose $L_1 = 1\text{ H}$, $L_2 = 3\text{ H}$, $k = 0.8$.<br>
+1. <strong>Compute $M$:</strong> $M = k\sqrt{L_1 L_2} = 0.8\sqrt{1 \times 3} = 0.8\sqrt{3} = \mathbf{1.386\text{ H}}$.<br>
+2. <strong>Check Self Signs ($L\,di/dt$):</strong> Look at $i_1$ relative to $+v_1$: if $i_1$ enters $+$ of $v_1$, write $+L_1\frac{di_1}{dt}$. (If $i_1$ enters $-$, write $-L_1\frac{di_1}{dt}$.)<br>
+3. <strong>Check Mutual Sign ($\pm M\,di_2/dt$ inside $v_1$'s formula):</strong> Look at <em>two</em> things: Does $i_2$ ENTER or LEAVE Coil 2's dot? Does $+v_1$ sit AT or OPPOSITE Coil 1's dot? <strong>If BOTH are the SAME (both enter dot, OR both at/away from dot in aiding polarity $\to$ i.e. $i_2$ enters Coil 2's dot AND $+v_1$ is at Coil 1's dot): put $+M$! If ONE is at dot and the OTHER is at undotted: put $-M$!</strong><br>
+<strong>Scenario B — Coupled Energy $w(t)$:</strong> Look ONLY at the two current arrows $i_1, i_2$!<br>
+• Both $i_1$ and $i_2$ ENTER their dots (or both LEAVE their dots) $\implies$ $+M i_1 i_2$.<br>
+• One ENTERS its dot and the other LEAVES $\implies$ $-M i_1 i_2$.<br>
+So $w = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 \pm M i_1 i_2$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/t261_hw3_p4.png" alt="Section 6.4–6.5 diagram" loading="lazy">
+                            <figcaption>Term 261 HW3 Problem 4: Track $(i_1 - i_2)$ entering the $11\text{ H}$ dot while $i_3$ leaves the $2\text{ H}$ dot, giving $-8\,di_3/dt$ in Mesh 1 and $-8\,d(i_1-i_2)/dt$ in Mesh 3!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Right-Hand Rule for Physical Coils (Like T232 EE213 Q3!):</strong> Put your right hand over the wire wrapped across the <em>front</em> of the iron core with fingers pointing along current. Your thumb points inside the core along magnetic flux $\Phi$. Two terminals are both dotted if entering current at BOTH creates flux in the SAME direction around the core!</li><li><strong>Step 2 — 3-Coil Series Formula (T232 EE213 Q1!):</strong> Every pair $(i, j)$ adds $\pm 2 M_{ij}$! Sum $L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{13}$ checking whether traversal enters both dots ($+$) or enters-then-leaves ($-$) for EACH pair!</li><li><strong>Step 3 — Experimental Battery Dot Test (TB P6.42):</strong> If opening the primary switch makes $i_1$ <em>decrease</em> ($di_1/dt &lt; 0$), trace which secondary terminal becomes negative when the voltmeter kicks downscale to locate the dot!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Parallel Coupled Denominator Trap (TB P6.41):</strong> When BOTH dots are at the top (aiding), $L_{\text{parallel}} = \frac{L_1 L_2 - M^2}{L_1 + L_2 - 2M}$ (MINUS $2M$ in the denominator, NOT $+2M$, and numerator is $L_1 L_2 - M^2$, NOT $L_1 L_2$!).</div><div class="n-box n-trap"><strong>Max Stored-Energy Cancel Check (T232 EE213 Q4):</strong> At $k = 1$, $M = \sqrt{L_1 L_2}$, so $W = \frac{1}{2}\left(\sqrt{L_1}i_1 \pm \sqrt{L_2}i_2\right)^2 = 0$ hits when $i_2 = \mp \sqrt{L_1/L_2}\,i_1$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P4 (3-Mesh $M=8\text{ H}$) &amp; HW3 P5 (4-Mesh dual couplings $M_1=8\text{ H}, M_2=7\text{ H}$)! Remaining 20% Gap: Numeric $M=k\sqrt{L_1L_2}$, coupled energy $W$, 3-coil series &amp; parallel $L_{\text{eq}}$.
+                        </div>
+                    </div>
+                </div>
+            
