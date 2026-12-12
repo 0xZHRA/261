@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+    /* Theme before first paint (same five themes as COE 202) */
+    (function () {
+        var schemes = { 'light': 'light', 'sepia': 'light', 'dark': 'dark', 'tokyo-night': 'dark', 'gruvbox-dark': 'dark' };
+        var t = 'light';
+        try {
+            var q = (new URLSearchParams(window.location.search).get('theme') || '').toLowerCase();
+            var c = q || (localStorage.getItem('engl214_theme') || '').toLowerCase();
+            if (c === 'paper') c = 'light';
+            if (c === 'oled') c = 'dark';
+            if (schemes[c]) t = c;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-scheme', schemes[t]);
+        document.documentElement.style.colorScheme = schemes[t];
+    })();
+</script>
+<title>ENGL 214 — Final Exam Bank</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
+<link rel="stylesheet" href="css/bank.css?v=3" />
+<link rel="stylesheet" href="css/ise.css?v=6" />
+</head>
+<body>
+
+<div id="scrollProgressBar"></div>
+
+<nav class="top-nav-bar">
+    <div class="nav-inner-container">
+        <div class="brand-group">
+            <span class="brand-text">ENGL 214</span>
+            <span class="brand-badge">FINAL EXAM BANK</span>
+        </div>
+
+        <div class="nav-right-controls">
+            <a class="ise-orig-link" href="originals/" target="_blank" rel="noopener" title="Open the folder with the original exam papers (PDF)">Original papers</a>
+            <div class="theme-picker-wrap" id="themePickerWrap">
+                <button type="button" class="btn-theme-toggle" id="btnThemeToggle" onclick="toggleThemeMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Choose Color Theme" title="Choose Color Theme">
+                    <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <span class="theme-text" id="themeToggleText">Paper</span>
+                    <span style="font-size:10px;opacity:0.7;">&#9662;</span>
+                </button>
+                <div class="theme-picker-menu" id="themePickerMenu" role="menu" aria-label="Color Themes">
+                    <div class="theme-group-label">Daylight</div>
+                    <button type="button" class="theme-opt-btn" data-theme-choice="light" role="menuitemradio" aria-checked="false" onclick="selectPortalTheme('light')">
+                        <span class="theme-swatch-pair"><span style="background:#ffffff"></span><span style="background:#2563eb"></span></span>
+                        <span class="theme-opt-meta"><span class="theme-opt-title">Studio Paper</span><span class="theme-opt-sub">Crisp white textbook</span></span>
+                        <span class="theme-opt-check">&#10003;</span>
+                    </button>
+                    <button type="button" class="theme-opt-btn" data-theme-choice="sepia" role="menuitemradio" aria-checked="false" onclick="selectPortalTheme('sepia')">
+                        <span class="theme-swatch-pair"><span style="background:#f3ece0"></span><span style="background:#b45309"></span></span>
+                        <span class="theme-opt-meta"><span class="theme-opt-title">Warm Parchment</span><span class="theme-opt-sub">Low-glare cream study</span></span>
+                        <span class="theme-opt-check">&#10003;</span>
+                    </button>
+                    <div class="theme-group-divider"></div>
+                    <div class="theme-group-label">Night</div>
+                    <button type="button" class="theme-opt-btn" data-theme-choice="dark" role="menuitemradio" aria-checked="false" onclick="selectPortalTheme('dark')">
+                        <span class="theme-swatch-pair"><span style="background:#09090b"></span><span style="background:#60a5fa"></span></span>
+                        <span class="theme-opt-meta"><span class="theme-opt-title">Carbon OLED</span><span class="theme-opt-sub">Pure deep black</span></span>
+                        <span class="theme-opt-check">&#10003;</span>
+                    </button>
+                    <button type="button" class="theme-opt-btn" data-theme-choice="tokyo-night" role="menuitemradio" aria-checked="false" onclick="selectPortalTheme('tokyo-night')">
+                        <span class="theme-swatch-pair"><span style="background:#1a1b26"></span><span style="background:#7aa2f7"></span></span>
+                        <span class="theme-opt-meta"><span class="theme-opt-title">Tokyo Night</span><span class="theme-opt-sub">Indigo slate &amp; neon ice</span></span>
+                        <span class="theme-opt-check">&#10003;</span>
+                    </button>
+                    <button type="button" class="theme-opt-btn" data-theme-choice="gruvbox-dark" role="menuitemradio" aria-checked="false" onclick="selectPortalTheme('gruvbox-dark')">
+                        <span class="theme-swatch-pair"><span style="background:#282828"></span><span style="background:#fabd2f"></span></span>
+                        <span class="theme-opt-meta"><span class="theme-opt-title">Gruvbox Dark</span><span class="theme-opt-sub">Warm charcoal &amp; ochre</span></span>
+                        <span class="theme-opt-check">&#10003;</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-profile-pill" id="btnProfileSwitch" onclick="openProfileSwitchModal()" aria-label="Switch User Profile" title="Switch User Profile (pass / pine / full)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span class="profile-prefix">Profile:</span>
+                <strong class="profile-name" id="activeProfileLabel">pass</strong>
+                <span class="profile-sync-dot" aria-hidden="true"></span>
+                <span class="profile-sync-status profile-sync-text" id="profileSyncStatus" title="Cross-Device Cloud Sync Status">• synced</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Popup Profile Switch Modal -->
+<div class="profile-modal-overlay" id="profileModalOverlay" onclick="closeProfileSwitchModal(event)">
+    <div class="profile-modal-box" onclick="event.stopPropagation()">
+        <div class="profile-modal-header">
+            <span class="profile-modal-title">Switch User Profile</span>
+            <button class="profile-modal-close" onclick="closeProfileSwitchModal()" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="profile-modal-body">
+            <p class="profile-modal-desc">Select a profile to load local and cross-device cloud progress:</p>
+            <div class="profile-options-grid">
+                <button class="profile-option-card" id="profCard-pass" onclick="switchActiveProfile('pass')">
+                    <div class="profile-card-top">
+                        <strong class="profile-card-name">pass</strong>
+                        <span class="profile-card-badge">Primary</span>
+                    </div>
+                    <span class="profile-card-sub">Your personal progress synced across devices</span>
+                </button>
+                <button class="profile-option-card" id="profCard-pine" onclick="switchActiveProfile('pine')">
+                    <div class="profile-card-top">
+                        <strong class="profile-card-name">pine</strong>
+                        <span class="profile-card-badge">Secondary</span>
+                    </div>
+                    <span class="profile-card-sub">Alternative profile with independent progress</span>
+                </button>
+                <button class="profile-option-card" id="profCard-full" onclick="switchActiveProfile('full')">
+                    <div class="profile-card-top">
+                        <strong class="profile-card-name">full</strong>
+                        <span class="profile-card-badge complete">100% Complete</span>
+                    </div>
+                    <span class="profile-card-sub">Every bank question answered correctly (reference key)</span>
+                </button>
+            </div>
+            <div class="profile-cloud-meta">
+                <span>Cloud sync: KV Store active</span>
+                <span id="profileCloudDetails">• connected</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="main-wrapper ise-bank-main">
+    <header class="page-header ise-page-header">
+        <span class="page-meta-badge">Term 261 · Final exam</span>
+        <h1 class="page-title">Final Exam Bank</h1>
+        <p class="page-desc">Every past final and practice paper we have (T261 official practice, T192 official final, T251, T202 reviews, the grammar review, the student prep set and the APA 7 quiz), merged and de-duplicated: 454 questions, each solved with an explanation. Practice, timed mock exams and print-ready papers.</p>
+    </header>
+
+        <div id="exambankView">
+        <!-- Mode Tabs -->
+        <nav class="mode-tabs-container" aria-label="Exam bank modes">
+            <button class="mode-tab-button active" id="tabPractice" onclick="switchBankTab('practice')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>Practice</span>
+                <span class="badge" id="bankCountBadge">454 Qs</span>
+            </button>
+
+            <button class="mode-tab-button" id="tabSimulator" onclick="switchBankTab('simulator')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Mock Exam</span>
+                <span class="badge" id="simTabBadge">30</span>
+            </button>
+
+            <button class="mode-tab-button" id="tabPrint" onclick="switchBankTab('print')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Print</span>
+            </button>
+        </nav>
+
+        <section class="bank-view-panel active" id="viewPractice">
+            <!-- Stats Strip -->
+            <div class="stats-strip">
+                <div class="stats-cell">
+                    <div class="stats-head">
+                        <span class="stats-label">Progress</span>
+                        <span class="stats-meta" id="statAttemptedPercent">0%</span>
+                    </div>
+                    <span class="stats-value" id="statAttempted">0 / 0</span>
+                    <div class="stats-bar"><span id="statProgressBar"></span></div>
+                </div>
+                <div class="stats-cell">
+                    <span class="stats-label">Accuracy</span>
+                    <span class="stats-value" id="statAccuracy">0%</span>
+                    <span class="stats-meta" id="statScoreRatio">0/0 correct</span>
+                </div>
+                <div class="stats-cell">
+                    <span class="stats-label">Saved</span>
+                    <span class="stats-value" id="statBookmarks">0</span>
+                    <span class="stats-meta">bookmarks</span>
+                </div>
+                <button type="button" class="stats-reset" onclick="resetAllProgress()" title="Reset progress" aria-label="Reset progress">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Filter Card -->
+            <div class="fx-card" id="fxCard">
+                <div class="fx-top">
+                    <div class="search-input-wrapper fx-search">
+                        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search questions, code, topics, Q numbers" aria-label="Search questions" oninput="handleSearchInput()" />
+                    </div>
+                    <div class="status-pills" role="group" aria-label="Status filter">
+                        <button type="button" class="status-pill-btn active" data-status="ALL" onclick="setStatusFilter('ALL')">All</button>
+                        <button type="button" class="status-pill-btn" data-status="UNATTEMPTED" onclick="setStatusFilter('UNATTEMPTED')">Unattempted</button>
+                        <button type="button" class="status-pill-btn" data-status="BOOKMARKED" onclick="setStatusFilter('BOOKMARKED')">Saved</button>
+                        <button type="button" class="status-pill-btn" data-status="CORRECT" onclick="setStatusFilter('CORRECT')">Correct</button>
+                        <button type="button" class="status-pill-btn" data-status="INCORRECT" onclick="setStatusFilter('INCORRECT')">Incorrect</button>
+                    </div>
+                    <div class="type-pills" role="group" aria-label="Question type filter" hidden>
+                        <button type="button" class="type-pill-btn active" data-qtype="ALL" onclick="setTypeFilter('ALL')">All Types</button>
+                        <button type="button" class="type-pill-btn" data-qtype="mcq" onclick="setTypeFilter('mcq')">MCQ</button>
+                        <button type="button" class="type-pill-btn" data-qtype="written" onclick="setTypeFilter('written')">Written</button>
+                    </div>
+                    <button type="button" class="fx-drawer-toggle" id="btnToggleFilterDrawer" onclick="toggleFilterDrawer()" aria-expanded="true">
+                        <span id="fxDrawerLabel">Filters</span>
+                        <span class="fx-drawer-chevron">&#9662;</span>
+                    </button>
+                </div>
+
+                <div class="fx-collapsible" id="fxCollapsibleBody">
+                <div class="fx-block">
+                    <div class="fx-block-head">
+                        <span class="fx-title">Sections</span>
+                        <span class="fx-badge" id="sectionsSelectedBadge">7/7</span>
+                        <div class="fx-links">
+                            <button type="button" class="fx-link active" id="presetSecAll" onclick="setSectionPreset('ALL')">All</button>
+                            <button type="button" class="fx-link" onclick="setSectionPreset('CLEAR')">Clear</button>
+                        </div>
+                    </div>
+                    <div class="fx-rows" id="sectionsChipsContainer"></div>
+                </div>
+
+                <div class="fx-block" id="conceptsFilterBlock" style="display: none;">
+                    <div class="fx-block-head">
+                        <span class="fx-title">Concepts</span>
+                        <span class="fx-badge" id="conceptsSelectedBadge">All</span>
+                        <div class="fx-links">
+                            <button type="button" class="fx-link active" id="presetConceptAll" onclick="clearConceptFilter(true)">All in section</button>
+                        </div>
+                    </div>
+                    <div class="fx-rows fx-rows-inline" id="conceptsChipsContainer"></div>
+                </div>
+
+                <div class="fx-block">
+                    <div class="fx-block-head">
+                        <span class="fx-title">Source</span>
+                        <span class="fx-badge" id="termsSelectedBadge">9/9</span>
+                        <div class="fx-links">
+                            <button type="button" class="fx-link active" id="presetTermAll" onclick="setTermPreset('ALL')">All</button>
+                            <button type="button" class="fx-link" onclick="setTermPreset('CLEAR')">Clear</button>
+                        </div>
+                    </div>
+                    <div class="fx-rows fx-rows-inline" id="termsChipsGrid"></div>
+                </div>
+                </div>
+
+                <div class="fx-foot">
+                    <div class="fx-foot-left">
+                        <span class="fx-results" id="filterStatsCount">0 of 0 questions</span>
+                        <span class="fx-tags" id="filterTagsSummary"></span>
+                        <button type="button" class="fx-link" id="btnClearAllFilters" onclick="resetAllFilters()" style="display: none;">Reset filters</button>
+                    </div>
+                    <div class="fx-foot-right">
+                        <button type="button" class="fx-shuffle-btn" id="btnToggleAllAnswers" onclick="toggleAllExamAnswers()" title="Instantly toggle all answers on or off"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Show All Answers</button>
+                        <button type="button" class="fx-shuffle-btn" id="btnPrintUnsolved" onclick="printExamBank('unsolved')" title="Print the filtered questions without answers"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Unsolved</button>
+                        <button type="button" class="fx-shuffle-btn" id="btnPrintWithKey" onclick="printExamBank('key')" title="Print the filtered questions with the answer key marked"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>Print Key</button>
+                        <button type="button" class="fx-shuffle-btn" id="btnShufflePractice" onclick="shufflePracticeQuestions()" title="Shuffle the currently filtered questions"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>Shuffle</button>
+                        <label class="fx-pagesize">
+                            <span>Per page</span>
+                            <select class="select-input" id="pageSizeSelect" onchange="changePageSize()">
+                                <option value="15">15</option>
+                                <option value="25" selected>25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                                <option value="ALL">All</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination Bar (Top) -->
+            <div class="concept-filter-banner" id="conceptFilterBanner" style="display: none;" role="region" aria-label="Active concept filter"></div>
+            <div class="pagination-container" id="paginationTop"></div>
+
+            <!-- Question Cards Container -->
+            <div class="questions-list paper-sheet" id="questionsContainer"></div>
+
+            <!-- Pagination Bar (Bottom) -->
+            <div class="pagination-container" id="paginationBottom"></div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: MOCK SIMULATOR
+             ========================================== -->
+        <section class="bank-view-panel" id="viewSimulator">
+            <!-- Setup Screen -->
+            <div id="simSetupContainer">
+                <div id="simResumeBanner" style="display: none;"></div>
+                <div class="simulator-setup-card">
+                    <div class="sim-hero-header">
+                        <h2 class="sim-hero-title">ENGL 214 Exam Simulator</h2>
+                        <p class="sim-hero-desc">Simulate authentic exam conditions with real countdown timer, palette navigation, and instant diagnostic performance analytics.</p>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <span class="filter-label">1. Select Exam Format:</span>
+                        <div class="sim-options-grid">
+                            <div class="sim-option-card" id="optFormat10" onclick="selectSimFormat(10, 10)">
+                                <div class="sim-option-num">10 Qs</div>
+                                <div class="sim-option-time">10 Minutes</div>
+                                <div class="sim-option-sub">Fast Sprint</div>
+                            </div>
+                            <div class="sim-option-card" id="optFormat20" onclick="selectSimFormat(20, 20)">
+                                <div class="sim-option-num">20 Qs</div>
+                                <div class="sim-option-time">20 Minutes</div>
+                                <div class="sim-option-sub">Quick Practice Drill</div>
+                            </div>
+                            <div class="sim-option-card selected" id="optFormat30" onclick="selectSimFormat(30, 30)">
+                                <div class="sim-option-num">30 Qs</div>
+                                <div class="sim-option-time">30 Minutes</div>
+                                <div class="sim-option-sub">Final Standard (1m/Q)</div>
+                            </div>
+                            <div class="sim-option-card" id="optFormat40" onclick="selectSimFormat(40, 40)">
+                                <div class="sim-option-num">40 Qs</div>
+                                <div class="sim-option-time">40 Minutes</div>
+                                <div class="sim-option-sub">Full Exam Drill</div>
+                            </div>
+                            <div class="sim-option-card" id="optFormatAll" onclick="selectSimFormat(9999, 0)">
+                                <div class="sim-option-num">All Match</div>
+                                <div class="sim-option-time">Auto Time (1m/Q)</div>
+                                <div class="sim-option-sub">Entire Filtered Pool</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <span class="filter-label">2. Question Status:</span>
+                        <div class="sim-chip-grid" id="simStatusRow"></div>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <div class="sim-filter-head">
+                            <span class="filter-label">3. Topics &amp; Sections:</span>
+                            <div class="sim-preset-bar">
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('ALL')">All</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('WRITE')">Writing (1, 2, 6)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('JOBS')">Jobs &amp; talks (3–5)</button>
+                                <button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T1')">T1</button>
+<button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T2')">T2</button>
+<button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T3')">T3</button>
+<button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T4')">T4</button>
+<button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T5')">T5</button>
+<button type="button" class="sim-preset-btn" onclick="setSimSectionPreset('T6')">T6</button>
+                            </div>
+                        </div>
+                        <div class="sim-chip-grid" id="simSectionsRow"></div>
+                    </div>
+
+                    <div class="sim-filter-group">
+                        <div class="sim-filter-head">
+                            <span class="filter-label">4. Source:</span>
+                            <div class="sim-preset-bar">
+                                <button type="button" class="sim-preset-btn" onclick="setSimTermPreset('ALL')">All</button>
+                            </div>
+                        </div>
+                        <div class="sim-chip-grid" id="simTermsRow"></div>
+                    </div>
+
+                    <div class="sim-filter-group" hidden>
+                        <span class="filter-label">5. Question Format:</span>
+                        <div class="sim-chip-grid" id="simTypeRow"></div>
+                    </div>
+
+                    <div class="sim-pool-bar">
+                        <span id="simPoolSummary">Matched 0 questions</span>
+                        <div class="sim-pool-controls">
+                            <button type="button" class="sim-chip active" id="simShuffleBtn" onclick="toggleSimShuffle()">Shuffle: ON</button>
+                            <button type="button" class="sim-preset-btn" onclick="resetSimFilters()">Reset Filters</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-start-exam" id="btnStartSimExam" onclick="startSimulatorExam()">Start Mock Exam Now</button>
+                </div>
+
+                <!-- Mock Exam Library -->
+                <div class="simulator-setup-card sim-library-card" id="simLibrarySection">
+                    <div class="sim-lib-header">
+                        <div>
+                            <h3 style="margin: 0 0 3px; font-size: 17px; font-weight: 800; color: var(--text-primary);">Mock Exam Library</h3>
+                            <p style="margin: 0; font-size: 12.5px; color: var(--text-secondary);">Pause/resume runs anytime or launch complete past exams.</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="sim-chip active" id="simAutoPauseBtn" onclick="toggleSimAutoPauseAway()" title="Auto-pause if you leave the tab or course for 5+ minutes so your timer doesn't drain while away">Auto-pause away (5m): ON</button>
+                            <div class="sim-lib-tabs" role="tablist">
+                                <button type="button" class="sim-lib-tab active" id="simLibTabRuns" onclick="switchSimLibraryTab('runs')">My Runs</button>
+                                <button type="button" class="sim-lib-tab" id="simLibTabOfficial" onclick="switchSimLibraryTab('official')">Official Exams</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="simLibraryBody"></div>
+                </div>
+            </div>
+
+            <!-- Active Test-Taking Screen -->
+            <div id="simActiveContainer" style="display: none;">
+                <div class="simulator-active-container">
+                    <!-- Top Floating Bar -->
+                    <div class="sim-top-bar">
+                        <div class="sim-top-bar-left">
+                            <div class="sim-timer-pill" id="simTimerDisplay">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                <span id="simTimeRemaining">45:00</span>
+                            </div>
+                            <span class="sim-pause-badge" id="simPauseBadge">Paused</span>
+                            <span style="font-size: 13.5px; color: var(--text-secondary); font-weight: 600;" id="simQuestionIndicator">Question 1 of 30</span>
+                        </div>
+
+                        <div class="sim-top-bar-right">
+                            <button type="button" class="sim-bar-btn" id="btnSimPause" onclick="togglePauseSimulator()" title="Pause or resume countdown timer"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pause</button>
+                            <button type="button" class="sim-bar-btn" id="btnSimLibrary" onclick="openSimLibrary()" title="View exam library (exam keeps running)">← Library</button>
+                            <button class="tool-icon-btn" id="btnSimFlag" onclick="toggleSimFlag()" title="Flag question for review">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                                </svg>
+                            </button>
+                            <button class="btn-sim-submit" onclick="confirmSubmitSimulator()">Submit Exam</button>
+                        </div>
+                    </div>
+
+                    <!-- Paused Guard Overlay -->
+                    <div class="sim-paused-overlay" id="simPausedOverlay">
+                        <h3 class="sim-paused-title" id="simPausedTitle">Mock Exam Paused</h3>
+                        <p class="sim-paused-desc" id="simPausedDesc">Countdown timer is frozen and questions are hidden while paused. Your answers are saved locally and synced to your profile.</p>
+                        <div class="sim-paused-stats">
+                            <span class="sim-stat-pill" id="simPausedProgressPill">0 / 30 Answered</span>
+                            <span class="sim-stat-pill" id="simPausedTimePill">45:00 Left</span>
+                        </div>
+                        <div class="sim-resume-actions">
+                            <button type="button" class="btn-start-exam" style="padding-block: 9px; padding-inline: 20px; font-size: 13.5px;" onclick="resumeSimulatorExam()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Resume Exam</button>
+                            <button type="button" class="sim-bar-btn" onclick="openSimLibrary()">Back to Library</button>
+                        </div>
+                    </div>
+
+                    <!-- Question Navigator Palette -->
+                    <div class="sim-palette-grid" id="simPaletteContainer"></div>
+
+                    <!-- Active Question Card -->
+                    <div class="q-card paper-sheet" id="simQuestionCard">
+                        <div class="paper-pagehead">
+                            <span>ENGL 214, Final Exam Bank</span>
+                            <span class="paper-pagehead-end"><span id="simPageNo">Page 1 of 30</span></span>
+                        </div>
+                        <div class="q-card-header">
+                            <div class="q-meta-badges">
+                                <span class="badge-term" id="simBadgeTerm">Mock Exam • Question 1</span>
+                                <span class="badge-section" id="simBadgeSection" style="display: none;"></span>
+                                <span class="badge-topic" id="simBadgeTopic" style="display: none;"></span>
+                            </div>
+                            <div class="q-header-actions">
+                                <button class="btn-share" id="btnSimShare" onclick="shareSimActiveQuestion(this)" title="Copy question for AI chat" aria-label="Copy question for AI chat">
+                                    <svg class="icon-share" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="18" cy="5" r="3"></circle>
+                                        <circle cx="6" cy="12" r="3"></circle>
+                                        <circle cx="18" cy="19" r="3"></circle>
+                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="q-body-text" id="simQuestionBody"></div>
+
+                        <div class="choices-grid" id="simChoicesContainer"></div>
+
+                    </div>
+
+                    <div class="sim-nav-actions">
+                            <button class="page-btn" id="btnSimPrev" onclick="navigateSimQuestion(-1)">← Previous</button>
+                            <button class="btn-reset-progress" onclick="clearSimChoice()" style="align-self: center;">Clear Choice</button>
+                            <button class="page-btn" id="btnSimNext" onclick="navigateSimQuestion(1)">Next →</button>
+                        </div>
+                </div>
+            </div>
+
+            <!-- Results & Diagnostics Screen -->
+            <div id="simResultsContainer" style="display: none;">
+                <div class="results-container">
+                    <div class="results-score-banner">
+                        <span style="font-size: 13px; font-weight: 700; color: var(--accent-sky); letter-spacing: 0.8px; text-transform: uppercase;">KFUPM Mock Exam Results</span>
+                        <div class="score-donut-number" id="simFinalScore">0 / 30</div>
+                        <div class="score-percent-badge pass" id="simScorePercentBadge">–</div>
+                        <span style="font-size: 13px; color: var(--text-secondary);" id="simTimeElapsedText"></span>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="btn-start-exam" style="padding-block: 8px; padding-inline: 18px; font-size: 13px;" onclick="retakeSimulator()">Retake Mock Exam</button>
+                            <button class="page-btn" onclick="switchBankTab('practice')">Review in Practice Bank</button>
+                        </div>
+                    </div>
+
+                    <!-- Topic / Section Breakdown -->
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main);">Performance by Section:</h3>
+                        <div class="section-breakdown-grid" id="simSectionBreakdown"></div>
+                    </div>
+
+                    <!-- Question-by-Question Diagnostic Review -->
+                    <div style="display: flex; flex-direction: column; gap: 14px;">
+                        <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main);">Detailed Question-by-Question Review:</h3>
+                        <div class="questions-list paper-sheet" id="simReviewQuestionsList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: PRINTABLE MOCK EXAM
+             ========================================== -->
+        <section class="bank-view-panel" id="viewPrint">
+            <div class="print-config-bar">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div class="filter-group">
+                        <span class="filter-label">Exam Set:</span>
+                        <select class="select-input" id="printSetSelect" onchange="generatePrintLayout()">
+                            <!-- source-paper options are added by js from ISE_BANK.terms -->
+                            <option value="RANDOM_25">Balanced Random Final Mock (25 Questions)</option>
+                            <option value="RANDOM_40">Balanced Random Final Mock (40 Questions)</option>
+                            <option value="RANDOM_50">Balanced Random Final Mock (50 Questions)</option>
+                        </select>
+                        
+                    </div>
+
+                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="printIncludeKey" checked onchange="generatePrintLayout()" />
+                        <span>Include Answer Key on New Page</span>
+                    </label>
+                </div>
+
+                <button class="btn-print-action" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Print Exam / Save as PDF</span>
+                </button>
+            </div>
+
+            <!-- Original exam files for the chosen set (screen only) -->
+            <div class="pdf-originals" id="printOriginals"></div>
+
+            <!-- Paginated A4 pages built from #printSheetPaper (what you see is what prints) -->
+            <div class="pdf-viewer" id="printPages"></div>
+
+            <!-- Print Paper Area (source for the pages above; kept off-screen) -->
+            <div class="print-sheet-paper" id="printSheetPaper">
+                <div class="paper-pagehead">
+                    <span id="printPageHeadText">ENGL 214, Final Exam Bank</span>
+                    <span class="paper-pagehead-end"><span class="paper-master-tag">MASTER</span></span>
+                </div>
+                <div class="kfupm-print-header">
+                    <h1>King Fahd University of Petroleum & Minerals</h1>
+                    <h2>Department of English</h2>
+                    <h3>ENGL 214 — FINAL EXAM PRACTICE</h3>
+                    <table class="student-fill-table">
+                        <tr>
+                            <td style="width: 50%;">Student Name: _____________________________________</td>
+                            <td style="width: 28%;">Student ID: _________________</td>
+                            <td style="width: 22%;">Section: _________</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="printQuestionsList"></div>
+
+                <div class="print-answer-key-section print-page-break" id="printAnswerKeySection">
+                    <h2 style="font-size: 15px; font-weight: 800; text-align: center; margin-bottom: 8px;">ANSWER KEY — ENGL 214</h2>
+                    <table class="print-answer-key-table" id="printAnswerKeyTable">
+                        <thead>
+                            <tr>
+                                <th>Q #</th>
+                                <th>Correct Choice</th>
+                                <th>Source #</th>
+                                <th>Topic</th>
+                            </tr>
+                        </thead>
+                        <tbody id="printAnswerKeyBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+</main>
+
+<script src="bank.js?v=4"></script>
+<script src="js/bank_app.js?v=8"></script>
+<script src="js/ise_glue.js?v=7"></script>
+</body>
+</html>

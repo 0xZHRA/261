@@ -1,0 +1,759 @@
+Q: Before you start to write any e-mail, memo letter, blog proposal or report, you'll need to do some __________.
+ID: T202-K1
+A. consultation at conferences
+B. interpretation of facts
+C. logical presentation
+D. research for right information
+KEY: D
+
+Q: Which is the best order for the steps of the writing process?
+ID: T202-K2
+A. drafting, revising, planning, researching, editing
+B. editing, revising, researching, planning, drafting
+C. planning, researching, drafting, editing, revising
+D. researching, planning, drafting, revising, editing
+KEY: D
+
+Q: In the planning stage of writing, you can NOT use __________ to get ideas.
+ID: T202-K3
+A. brainstorming
+B. clustering
+C. drafting
+D. outlining
+KEY: C
+
+Q: To prepare an descriptive abstract, think of your report's __________ as a concise and accurate outline of your report.
+ID: T202-K4
+A. table of contents
+B. list of illustrations
+C. introduction
+D. references
+KEY: A
+
+Q: In the __________ section of the introduction you inform readers about what you will include in the report and what you won't.
+ID: T202-K5
+A. background
+B. problem
+C. purpose statement
+D. scope
+KEY: D
+
+Q: Documentation is NOT meant to _________.
+ID: T202-K6
+A. demonstrate that you consulted experts on the subject
+B. ethically give proper credit to the experts used in your report
+C. impress readers with the amount of work put into the research
+D. provide information so facts in your report can be verified
+KEY: C
+
+Q: You should NOT include __________ in APA reference lists.
+ID: T202-K7
+A. direct quotations
+B. personal interviews
+C. statistical data
+D. visuals
+KEY: B
+
+Q: Which of the following SHOULD you document?
+ID: T202-K8
+A. commonly known scientific facts (e.g. H2O is the chemical formula for water)
+B. geographical data (e.g. The total land boundaries of Saudi Arabia amount to 4,415 km.)
+C. historical facts (e.g. George W. Bush was the 43rd President of the United States)
+D. patchworking (various pieces of information from different sources in one paragraph)
+KEY: D
+
+Q: According to APA format the list of sources at the end of the report should be titled __________.
+ID: T202-K9
+A. Bibliography
+B. Index
+C. References
+D. Works Cited
+KEY: C
+
+Q: Which of the following is correct according to APA format when you mention an author's name in a sentence?
+ID: T202-K10
+A. Moscovi claims that "tourism increased 21 per cent" (76).
+B. Moscovi (2011) claims that "tourism increased 21 per cent" (p. 76).
+C. Moscovi (2011) claims that "tourism increased 21 per cent" (Moscovi, p. 76).
+D. Moscovi (2011) claims that tourism increased 21 per cent" (Moscovi, 76).
+KEY: B
+
+Q: For unsigned articles (with no author's name given), which of the following is an appropriate APA documentation?
+ID: T202-K11
+A. ("Working Smarter" 33)
+B. ("Working Smarter", 2010)
+C. (Unsigned, "Working Smarter", 2010, p. 33)
+D. ("Working Smarter", 2010, p.33)
+KEY: D
+
+Q: The __________ at the end of a business letter makes it a legal document.
+ID: T202-K12
+A. complimentary close
+B. enclosure notation
+C. salutation
+D. signature
+KEY: D
+
+Q: A company's name and logo, business and Web addresses, fax and telephone numbers, and sometimes the names of the executives, which are printed at the top of stationery (i.e. writing paper) is called a/an __________.
+ID: T202-K13
+A. heading
+B. inside address
+C. letterhead
+D. salutation
+KEY: C
+
+Q: Semi-block format for letters has __________
+ID: T202-K14
+A. modified block format plus indents to paragraphs in the body of the letter.
+B. block format plus indents to paragraphs in the body of the letter.
+C. modified block format with double spacing between paragraphs.
+D. block format with double spacing between paragraphs.
+KEY: A
+
+Q: The typical way for Americans to write the date line in a letter is __________.
+ID: T202-K15
+A. Mar. 18, 2013
+B. 3/18/2013
+C. March 18, 2013
+D. 18 March 2013
+KEY: C
+
+Q: Other countries, for example in Europe and most of Asia, write the date line as follows:
+ID: T202-K16
+A. 5-9-11
+B. 5/9/2011
+C. 2011, May 9
+D. 9 May 2011
+KEY: D
+
+Q: Which is the most appropriate salutation for a business letter?
+ID: T202-K17
+A. Dear Assistant Manager Brown,
+B. Dear Mr. Brown,
+C. Dear Mr. Brown:
+D. Dear Mr. John Brown:
+KEY: C
+
+Q: If a letter continues beyond one page, the __________ should NOT be written at the top of the subsequent (i.e. continuing) pages.
+ID: T202-K18
+A. date of the letter
+B. page number
+C. receiver's name
+D. writer's name
+KEY: D
+
+Q: For business correspondence, which of these is NOT an acceptable close?
+ID: T202-K19
+A. Sincerely
+B. Sincerely yours,
+C. Yours sincerely,
+D. Sincerely Yours,
+KEY: D
+
+Q: If you know your reader well through a business relationship only, you should NOT close a letter with __________
+ID: T202-K20
+A. Best wishes,
+B. Cordially,
+C. Forever yours,
+D. Regards,
+KEY: C
+
+Q: At the end of a letter, Enclosure informs the reader that _________ inside the envelope with the letter.
+ID: T202-K21
+A. a copy has been sent to someone
+B. one item is enclosed
+C. some items are enclosed
+D. the letter is enclosed
+KEY: B
+
+Q: The "You attitude" in letters involves _____________
+ID: T202-K22
+A. avoiding the words "you" or "your"
+B. explaining that your standards are high
+C. implying that you respect the reader
+D. putting your best points forward
+KEY: C
+
+Q: Examples of neutral letters include __________ letters.
+ID: T202-K23
+A. adjustment and complaint
+B. application and inquiry
+C. inquiry and special request
+D. special request and sales letters
+KEY: C
+
+Q: A/An __________ letter requests information about a product, service or procedure.
+ID: T202-K24
+A. adjustment
+B. complaint
+C. inquiry
+D. special request
+KEY: C
+
+Q: A/An __________ letter accompanies a document (e.g. a proposal, a report, a catalogue, a portfolio) that you send to readers.
+ID: T202-K25
+A. cover
+B. inquiry
+C. sales
+D. special request
+KEY: A
+
+Q: In a special request the only reward that the person or company being asked for help stands to gain is __________.
+ID: T202-K26
+A. financial
+B. goodwill
+C. products
+D. service
+KEY: B
+
+Q: An example of a special request letter is someone __________.
+ID: T202-K27
+A. applying for a job
+B. requesting special information
+C. offering a special discount
+D. responding to a complaint
+KEY: B
+
+Q: In an adjustment letter (i.e. customer relations letter) a positive response to the complaint that gives the customer good news should be direct. That is, the good news should be _____________.
+ID: T202-K28
+A. at the start of the letter
+B. near the end of the letter
+C. begin with a detailed description
+D. state exactly what is wrong
+KEY: A
+
+Q: The MAIN goal of an adjustment letter, whether positive or negative, is to __________.
+ID: T202-K29
+A. explain what happened wrong
+B. keep the customer for continued business
+C. reassure the customer that you understand
+D. thank the customer for complaining
+KEY: B
+
+Q: According to APA format ____________ must be included in the references list.
+ID: T202-K30
+A. blogs
+B. conversations
+C. e-mail
+D. interviews
+KEY: A
+
+Q: When referencing ___________, APA style is to provide the URL in the body of the text and not list it in the References list.
+ID: T202-K31
+A. a page from a website
+B. a section in a website
+C. an entire website
+D. an article in an online magazine
+KEY: C
+
+Q: The third paragraph of the introduction in a report is __________.
+ID: T202-K32
+A. Background
+B. Problem
+C. Purpose
+D. Scope
+KEY: C
+
+Q: A progress report does NOT include _________.
+ID: T202-K33
+A. Problems
+B. Recommendations
+C. Review of Work
+D. Work Remaining
+KEY: B
+
+Q: An abstract must NOT appear on __________.
+ID: T202-K34
+A. the first page of the report
+B. References page
+C. the page after the title page
+D. the title page
+KEY: B
+
+Q: A way to make your report more attractive is called "chunking". It means using _____________.
+ID: T202-K35
+A. smaller paragraphs
+B. various sources
+C. bullets
+D. lists
+KEY: A
+
+Q: "White space", a feature of good page layout, does NOT include ____________
+ID: T202-K36
+A. margins
+B. open areas on a page
+C. space around visuals
+D. text and visuals
+KEY: D
+
+Q: To write a report, you must __________ in order.
+ID: T202-K37
+A. draft, edit, plan, revise
+B. edit, plan, revise, draft
+C. plan, draft, revise, edit
+D. draft, plan, revise, edit
+KEY: C
+
+Q: In fact, __________ per cent of your audience's perceptions of your oral presentation is influenced by your body language.
+ID: T202-K38
+A. 25
+B. 50
+C. 75
+D. 90
+KEY: C
+
+Q: At the top of the first page of a letter the correct order for its parts is
+ID: T202-K39
+A. date line, inside address, heading (letterhead), salutation
+B. heading (letterhead), date line, inside address, salutation
+C. inside address, salutation, date line, inside address
+D. salutation, heading (letterhead), date line, inside address
+KEY: B
+
+Q: The correct order at the end of a letter is
+ID: T202-K40
+A. complimentary close, signature, enclosure(s) line, copy notation
+B. enclosure(s) line, copy notation, signature, complimentary close
+C. enclosure(s) line, copy notation, signature, complimentary close
+D. signature, complimentary close, enclosure(s) line, copy notation
+KEY: A
+
+Q: Primary research includes usingBB1b, p.2
+ID: T202-B1
+A. databases
+B. internet
+C. surveys
+D. Summons search engine
+KEY: C
+
+Q: A procedure that continually go back and repeat itself is called __________.
+ID: T202-B2
+A. recessive
+B. recursive
+C. regressive
+D. repulsive
+KEY: B
+
+Q: You can find electronic databases, encyclopedias and some current magazines and periodicals __________ in the KFUPM library.
+ID: T202-B3
+A. in the stacks
+B. on the first and second flour
+C. on the fourth floor
+D. on the plateau level
+KEY: D
+
+Q: The Library uses the _____________ classification system to arrange its books.
+ID: T202-B4
+A. British Catalogue
+B. Dewey Decimal
+C. Library of Congress
+D. Universal Decimal
+KEY: C
+
+Q: Every book and periodical in the library is assigned a number in order to locate it in the stacks. This number is known as the __________ number.
+ID: T202-B5
+A. call
+B. collect
+C. classification
+D. consult
+KEY: A
+
+Q: The call number assigned to every book and periodical in the KFUPM library usually consists of __________ lines.
+ID: T202-B6
+A. twoor three
+B. three or four
+C. four or five
+D. five or six
+KEY: B
+
+Q: In the Library of Congress classification system there are _________ major subject divisions indicated by one, two or (unusually) three __________.
+ID: T202-B7
+A. 12 ….. letters
+B. 12 ….. numbers
+C. 21 ….letters
+D. 21 …. numbers
+KEY: C
+
+Q: The call number of a book is usually found on its __________.
+ID: T202-B8
+A. cover
+B. first page
+C. last page
+D. spine
+KEY: D
+
+Q: In the KFUPM library most books are located __________.
+ID: T202-B9
+A. on the fourth floor in the stacks
+B. on the plateau level in the databases
+C. on the second and third floors
+D. on the plateau level on the walls
+KEY: A
+
+Q: The first two lines, third line and last line of a call number indicate __________, ____________, and __________ respectively .
+ID: T202-B10
+A. subject, detail, author, publication date
+B. detail, subject, author, publication date
+C. author, subject, detail, publication date
+D. author, publication date, subject, detail
+KEY: A
+
+Q: Which one of these call numbers would come first in the Library of Congress classification system?
+ID: T202-B11
+A. RC 57
+B. RC 589
+C. RC 5
+D. RB 5
+KEY: D
+
+Q: In a progress report we need to include the provisional title of the report.1C p.16
+ID: T202-B12
+A. capitalized
+B. permanent
+C. recursive
+D. temporary
+KEY: D
+
+Q: Which of the following formats for names of authors and editors is INCORRECT according to APA format for references?
+ID: T202-B13
+A. John Smithson
+B. Kolin, P.C.
+C. Thompson, K.A., Jones, B.B., &amp; Wilson, C.D.
+D. Williams, J.C. (Ed.)
+KEY: A
+
+Q: Both the descriptive and informative abstract begin with _________.
+ID: T202-B14
+A. a summary of the article's main ideas
+B. a description of the parts of the report
+C. the main overall idea of the report
+D. the bibliographical details of the source
+KEY: C
+
+Q: A summary is comparable to
+ID: T202-B15
+A. a descriptive abstract
+B. a process description
+C. a progress report
+D. an informative abstract
+KEY: D
+
+Q: It is very important that a source should be current.
+ID: T202-B16
+A. advanced
+B. technical
+C. reliable
+D. up-to-date
+KEY: D
+
+Q: A/an __________ is not necessarily wrong but it needs to be supported by credible evidence.
+ID: T202-B17
+A. bias
+B. fact
+C. opinion
+D. summary
+KEY: C
+
+Q: An unbiased article __________.
+ID: T202-B18
+A. explains arguments of opponents fairly
+B. is written from one particular point of view
+C. is written with a joking, informal tone.
+D. is found on a website that promotes a product
+KEY: A
+
+Q: A source is relevant to your report if __________.
+ID: T202-B19
+A. it contains a lot of technical information
+B. the author is a well-known expert in the field
+C. the source is unbiased explaining both sides
+D. it contains information needed for your report
+KEY: D
+
+Q: Information from a biased source can be introduced using a signal word such as __________.
+ID: T202-B20
+A. claim
+B. explain
+C. observe
+D. state
+KEY: A
+
+Q: A notecard for a report usually does NOT include the
+ID: T202-B21
+A. citation or source
+B. notes of information
+C. figures and tables
+D. topic or heading
+KEY: C
+
+Q: A long quotation of 40 words __________.
+ID: T202-B22
+A. has quotation marks
+B. is not indented
+C. is single-spaced
+D. starts on a new line
+KEY: D
+
+Q: A short quotation (of fewer than 40 words) __________.
+ID: T202-B23
+A. is enclosed in punctuation marks
+B. is indented
+C. is introduced by a colon
+D. is printed in italics
+KEY: A
+
+Q: We use __________ to indicate omissions (i.e. removed words) in a quotation.
+ID: T202-B24
+A. a colon
+B. brackets
+C. ellipses
+D. quotation marks
+KEY: C
+
+Q: Changed words in a quotation are indicated by __________.
+ID: T202-B25
+A. a colon
+B. brackets
+C. ellipses
+D. quotation marks
+KEY: B
+
+Q: To indicate an omission (i.e. original words removed) at the end of a sentence or that consists of more than one sentence, use __________.
+ID: T202-B26
+A. three ellipsis points in brackets
+B. italics print in bold
+C. a full stop and three ellipses
+D. quotation marks
+KEY: C
+
+Q: To emphasize a word or phrase in the quotation to draw the reader's attention to it, you can italicize it and place ____________ after it.
+ID: T202-B27
+A. (emphasized)
+B. [emphasized]
+C. [emphasis added]
+D. (emphasis added)
+KEY: C
+
+Q: To indicate a mistake in a quotation you can use [sic] which in Latin means __________.
+ID: T202-B28
+A. careless
+B. mistake
+C. thus
+D. true
+KEY: C
+
+Q: The elements of the report that occur before the introduction (e.g. cover page, table of contents, list of illustrations, etc.) are called __________ parts.
+ID: T202-B29
+A. beginning
+B. first
+C. introductory
+D. prefatory
+KEY: D
+
+Q: The introduction aims to give the reader __________ pieces of information.
+ID: T202-B30
+A. two
+B. three
+C. three
+D. four
+KEY: D
+
+Q: The main part of the introduction is usually the __________.
+ID: T202-B31
+A. background
+B. problem
+C. purpose
+D. scope
+KEY: A
+
+Q: If you wish to use a quotation that appears in one of your secondary sources, mention the original writer and his work and then use the words __________ followed by the details of the secondary source where the original words are quoted.
+ID: T202-B32
+A. as cited in
+B. et al
+C. retrieved from
+D. sic
+KEY: A
+
+Q: Graphs are considered to be __________.
+ID: T202-B33
+A. citations
+B. figures
+C. illustrations
+D. references
+KEY: B
+
+Q: The number and heading (i.e. title) of a figure is placed __________ it.
+ID: T202-B34
+A. above
+B. below
+C. beside
+D. nearby
+KEY: B
+
+Q: Secondary sources are found ___________.
+ID: T202-B35
+A. in conversations and e-mail with professors
+B. in interviews with experts
+C. on field trips and on-site tours
+D. on the Internet and in the library
+KEY: D
+
+Q: In a reference the abbreviation doi means _____________.
+ID: T202-B36
+A. digital object identifier
+B. digital ordinal identification
+C. document original item
+D. direct order isolate
+KEY: A
+
+Q: On a References page, which list of references is in the correct order?
+ID: T202-B37
+A. Havaz, M. (2005) / Havaz, M. (2006) / Havaz, M. &amp; Steltzer, D. (2004)
+B. Havaz, M. (2006) / Havaz, M. Steltzer, D. (2004) / Havaz, M. (2005)
+C. Havaz, M. &amp; Steltzer, D. (2004) / Havaz, M. (2005) / Havaz, M. (2006)
+D. Havaz, M. (2006) / Havaz, M. (2005) / Havaz, M. &amp; Steltzer, D. (2004)
+KEY: A
+
+Q: A lay audience is __________.
+ID: T202-B38
+A. academic
+B. expert
+C. non-expert
+D. professional
+KEY: C
+
+Q: Oral presentations can also be called __________.
+ID: T202-B39
+A. impromptu speeches
+B. memorized speeches
+C. oral reports
+D. read speeches
+KEY: C
+
+Q: The acceptable way to do your 214 oral presentation is ____________.
+ID: T202-B40
+A. impromptu
+B. extemporaneous
+C. memorized
+D. reading
+KEY: B
+
+Q: An impromptu speech means that it is __________.
+ID: T202-B41
+A. extemporaneous
+B. memorized
+C. unprepared
+D. written out
+KEY: C
+
+Q: Impromptu speeches are most appropriate for __________ presentations.
+ID: T202-B42
+A. detailed
+B. formal
+C. short
+D. technical
+KEY: C
+
+Q: Speeches that are written out and read out from the page are most acceptable for an audience of __________ because every word must be correct.
+ID: T202-B43
+A. colleagues
+B. experts
+C. laymen
+D. students
+KEY: B
+
+Q: When a speaker reads out a written speech, the disadvantage is he loses rapport with the audience.
+ID: T202-B44
+A. attention of
+B. connection with
+C. interest in
+D. organization for
+KEY: B
+
+Q: The strength of a memorized speech is that the speaker can __________.
+ID: T202-B45
+A. adjust his speech to different audience needs
+B. easily repeat the same speech often
+C. forget a word but continue with the speech
+D. sound natural and unmechanical
+KEY: B
+
+Q: An extemporaneous speech is ___________.
+ID: T202-B46
+A. inflexible
+B. unmemorized
+C. robotic
+D. unprepared
+KEY: B
+
+Q: A well-prepared oral report should contain __________ main part(s).
+ID: T202-B47
+A. one
+B. two
+C. three
+D. four
+KEY: C
+
+Q: In the introduction of the oral presentation a "hook" to catch the audience's attention can be a piece of realia.
+ID: T202-B48
+A. an anecdote
+B. real objects
+C. statistics
+D. a question
+KEY: B
+
+Q: To help the audience to follow the organization of your oral presentation, you should use ___________.
+ID: T202-B49
+A. definitions
+B. examples
+C. illustrations
+D. transitions
+KEY: D
+
+Q: Research shows that audience's attention is greatest ___________________ of an oral presentation.
+ID: T202-B50
+A. at the beginning and at the end
+B. at the beginning and in the middle
+C. at the beginning and transition
+D. in the middle and at the end
+KEY: A
+
+Q: During an oral presentation, realia should be __________.
+ID: T202-B51
+A. kept at the front of the room
+B. kept in the speaker's hands
+C. passed round the audience
+D. revealed at the end of the talk
+KEY: A
+
+Q: Some experts say that an oral presentation requires ___________ of preparation for every minute of speaking.
+ID: T202-B52
+A. a minute
+B. an hour
+C. half an hour
+D. ten minutes
+KEY: B
+
+Q: Which of the following in-text citations refers to a source that has no author's name given?
+ID: T202-B53
+A. (as cited in NFAM, n.d., p.2)
+B. ("Dirty electricity," n.d., para.4)
+C. (Havas, 2006, p. 259)
+D. (p. 260)
+KEY: B
+
+Q: Which of the following in-text citations refers to the quotation of an original work in a secondary source?
+ID: T202-B54
+A. (as cited in NFAM, n.d., p.2)
+B. ("Dirty electricity," n.d., para.4)
+C. (Havas, 2006, p. 259)
+D. (p. 260)
+KEY: A
+
+Q: The title for a table should be placed _____________ the table.
+ID: T202-B55
+A. above
+B. below
+C. beside
+D. near
+KEY: A

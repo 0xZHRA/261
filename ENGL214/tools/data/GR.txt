@@ -1,0 +1,317 @@
+Q: The student couldn't pass the course _____________ his decision to withdraw from it.
+ID: GR-A1
+A. hence
+B. despite
+C. nevertheless
+D. furthermore
+KEY: B
+
+Q: Which of the following sentences is CORRECT?
+ID: GR-A2
+A. This computer doesn't make sense to me, it came without a manual.
+B. The next chapter has a lot of difficult information in it; you should start studying right away.
+C. There are many famous Hungarian inventors. For example, Biró, Rubik, and Bláthy.
+D. Rewrite the following paragraph, correcting the sentence fragment.
+KEY: ?
+
+Q: _____________ he was tired, he scored poorly on the exam and didn't get into the university.
+ID: GR-A3
+A. Despite
+B. Due to
+C. Because
+D. Consequently
+KEY: C
+
+Q: Which of the following sentences is CORRECT?
+ID: GR-A4
+A. Ali did not get high marks; he didn't study hard enough.
+B. Ali did not get high marks although he didn't study hard enough.
+C. Ali didn't study hard enough resulting in he did not get high marks.
+D. Ali did not get high marks; because he didn't study hard enough.
+KEY: A
+
+Q: A rhombus is a simple quadrilateral ___________ four sides all ________ the same length.
+ID: GR-A5
+A. which ... have
+B. whose ... has
+C. which its ... has
+D. whose ... have
+KEY: D
+
+Q: A compass is a device ________ to determine geographic direction.
+ID: GR-A6
+A. it is used
+B. used
+C. which it is used
+D. that used
+KEY: B
+
+Q: Testing of the aircraft was delayed _______ a week before the first flight was made.
+ID: GR-A7
+A. which it took
+B. it took
+C. however it took
+D. and it took
+KEY: D
+
+Q: Refrigerating meat ________ the spread of bacteria.
+ID: GR-A8
+A. retards
+B. retarding
+C. to retard
+D. is retarded
+KEY: A
+
+Q: Which of the following sentences is INCORRECT?
+ID: GR-A9
+A. An all-volunteer fire department posed some problems especially for residents.
+B. Because safety precautions were taken, 10 construction workers escaped injury.
+C. The machine, which processes all new accounts, is in the computer department.
+D. Unless we agreed to the plan; the project manager would discontinue the operation.
+KEY: D
+
+Q: Which of the following sentences is INCORRECT?
+ID: GR-A10
+A. Gasoline prices have risen by 15 percent in the last month. We will drive our car less often.
+B. Maria approved the plan; she liked its cost-effective approach.
+C. The machine, running in the computer department, processes all of the new accounts.
+D. She approved the plan. Which had a cost-effective approach.
+KEY: D
+
+Q: Which of the following sentences is INCORRECT?
+ID: GR-A11
+A. Because gasoline prices have risen by 10 percent in the last month, we will drive the car less often.
+B. Gasoline prices have risen by 15 percent in the last month, consequently we will drive the car less often.
+C. Gasoline prices have risen by 15 percent in the last month, so we will drive the car less often.
+D. Gasoline prices have risen by 15 percent in the last month. We will drive the car less often.
+KEY: B
+
+Q: Which of the following sentences is CORRECT?
+ID: GR-A12
+A. Either the residents or the manager are going to file the complaint.
+B. The customer who ordered three parts want them shipped this afternoon.
+C. The engineering department and the safety committee prefers to develop new guidelines.
+D. The staff were unable to agree on the best model.
+KEY: D
+
+Q: Which of the following sentences is INCORRECT?
+ID: GR-A13
+A. A pair of trousers were available in his size.
+B. Each of the programmers has completed the seminar.
+C. The data conclusively prove my point.
+D. Three-fourths of her research was finished.
+KEY: A
+
+Q: Which of the following sentences is INCORRECT?
+ID: GR-A14
+A. His calculator fell off the table as he answered the question.
+B. When answering the question, he knocked his calculator off the table.
+C. When answering the question, his calculator fell off the table.
+D. When he answered the question, his calculator fell off the table.
+KEY: C
+
+Q: Which of the following is INCORRECT?
+ID: GR-A15
+A. Its untrue.
+B. The boss's schedule is full.
+C. The library lends children's books.
+D. You cannot separate a dog and its bone.
+KEY: A
+
+Q: Which of the following is INCORRECT?
+ID: GR-A16
+A. computers' speed
+B. its' wheels
+C. Jones's account
+D. the class's project
+KEY: B
+
+Q: Choose the best word to fill in the gap.
+ID: GR-A17
+[Passage]
+All my colleagues are very friendly, and __________, the company has excellent facilities for the employees.
+A. therefore
+B. what's more
+C. on the other hand
+D. to summarize
+KEY: B
+
+Q: Choose the best word to fill in the gap.
+ID: GR-A18
+[Passage]
+Our company also has excellent facilities. __________, there is a gym and running track and lots of other things.
+A. For instance,
+B. However,
+C. Provided that,
+D. Simultaneously,
+KEY: A
+
+Q: Choose the best word to fill in the gap.
+ID: GR-A19
+[Passage]
+In my job, I estimate what the different departments will need, and __________, I order it from the suppliers.
+A. at the same time
+B. currently
+C. formerly
+D. then
+KEY: D
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B1
+[Passage]
+<u>If</u><sup>A</sup> you <u>go</u><sup>B</sup> to a gym <u>or</u><sup>C</sup> a sports club. <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u><sup>D</sup>
+A. If
+B. go
+C. or
+D. (the missing part at the end of the sentence)
+KEY: D
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B2
+[Passage]
+Exercise <u>is</u><sup>A</sup> important in our <u>lives</u><sup>B</sup> as we grow <u>older in</u><sup>C</sup> this essay I will try <u>to show</u><sup>D</sup> that.
+A. is
+B. lives
+C. older in
+D. to show
+KEY: C
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B3
+[Passage]
+Although Ali did <u>not</u><sup>A</sup> exercise and ate <u>lots of</u><sup>B</sup> junk food, <u>but</u><sup>C</sup> he <u>was</u><sup>D</sup> very thin.
+A. not
+B. lots of
+C. but
+D. was
+KEY: C
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B4
+[Passage]
+Nowadays, <u>most young</u><sup>A</sup> people prefer <u>playing</u><sup>B</sup> video games rather than playing sports. <u>However</u><sup>C</sup>, <u>many are</u><sup>D</sup> overweight.
+A. most young
+B. playing
+C. However
+D. many are
+KEY: C
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B5
+[Passage]
+<u>Even though</u><sup>A</sup> we are <u>aware of</u><sup>B</sup> the consequences of global <u>warming. We</u><sup>C</sup> continue to <u>pollute</u><sup>D</sup> the atmosphere.
+A. Even though
+B. aware of
+C. warming. We
+D. pollute
+KEY: ?
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B6
+[Passage]
+<u>People who stay active</u><sup>A</sup> when they are <u>older considerably</u><sup>B</sup> <u>reduces</u><sup>C</sup> <u>their</u><sup>D</sup> risk of mental illness.
+A. People who stay active
+B. older considerably
+C. reduces
+D. their
+KEY: C
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B7
+[Passage]
+We know <u>these</u><sup>A</sup> <u>exercise</u><sup>B</sup> is able to help young people, so a young <u>person</u><sup>C</sup> <u>should be</u><sup>D</sup> encouraged to do it.
+A. these
+B. exercise
+C. person
+D. should be
+KEY: A
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B8
+[Passage]
+<u>She approved</u><sup>A</sup> the <u>plan.</u><sup>B</sup> Which had <u>a</u><sup>C</sup> cost-effective <u>approach.</u><sup>D</sup>
+A. She approved
+B. plan.
+C. a
+D. approach.
+KEY: ?
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B9
+[Passage]
+<u>Health benefits of exercise.</u><sup>A</sup> <u>Exercising regularly</u><sup>B</sup> <u>has been shown</u><sup>C</sup> to reduce the <u>effects</u><sup>D</sup> of aging.
+A. Health benefits of exercise.
+B. Exercising regularly
+C. has been shown
+D. effects
+KEY: A
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B10
+[Passage]
+Only <u>one of</u><sup>A</sup> the diets <u>offers</u><sup>B</sup> good <u>advice, the</u><sup>C</sup> others are not scientific and <u>may even be</u><sup>D</sup> dangerous.
+A. one of
+B. offers
+C. advice, the
+D. may even be
+KEY: C
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B11
+[Passage]
+The committee, <u>after much discussion</u><sup>A</sup>, handed in <u>their</u><sup>B</sup> criticisms. They <u>were</u><sup>C</sup> surprised <u>it</u><sup>D</sup> was so well received.
+A. after much discussion
+B. their
+C. were
+D. it
+KEY: D
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B12
+[Passage]
+<u>Regular</u><sup>A</sup> exercise <u>can minimize</u><sup>B</sup> the <u>risks of</u><sup>C</sup> many <u>diseases. Such</u><sup>D</sup> as diabetes, heart disease and strokes.
+A. Regular
+B. can minimize
+C. risks of
+D. diseases. Such
+KEY: D
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B13
+[Passage]
+<u>The different</u><sup>A</sup> between <u>those who exercise</u><sup>B</sup> and those <u>who do</u><sup>C</sup> not <u>is</u><sup>D</sup> obvious for everyone to see.
+A. The different
+B. those who exercise
+C. who do
+D. is
+KEY: A
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B14
+[Passage]
+After all of the <u>consequences</u><sup>A</sup> of the junk food ban <u>were examined</u><sup>B</sup>, the university <u>decided</u><sup>C</sup> against <u>them</u><sup>D</sup>.
+A. consequences
+B. were examined
+C. decided
+D. them
+KEY: D
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B15
+[Passage]
+<u>One of the reasons</u><sup>A</sup> I <u>chose</u><sup>B</sup> to come to KFUPM is that <u>its</u><sup>C</sup> near to my family and home town, so I can visit <u>them</u><sup>D</sup> regularly.
+A. One of the reasons
+B. chose
+C. its
+D. them
+KEY: ?
+
+Q: Choose the underlined part that contains the mistake.
+ID: GR-B16
+[Passage]
+<u>Electrical</u><sup>A</sup> disturbances on earth <u>are frequently</u><sup>B</sup> caused <u>as</u><sup>C</sup> storms <u>on the surface</u><sup>D</sup> of the sun.
+A. Electrical
+B. are frequently
+C. as
+D. on the surface
+KEY: ?

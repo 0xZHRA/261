@@ -1,0 +1,470 @@
+Q: Which of the following could be an example of primary research?
+ID: T251-1
+A. asking ChatGPT for sources
+B. listening to an academic podcast
+C. reading newspaper articles online
+D. surveying other students at your university
+KEY: D
+
+Q: Which of the following is an example of narrowing a research topic?
+ID: T251-2
+A. chemistry narrowed to food packaging
+B. heat exchangers narrowed to chemical engineering
+C. HVAC systems narrowed to mechanical engineering
+D. insulation materials narrowed to architecture
+KEY: A
+
+Q: Which of the following titles would be acceptable for an English 214 problem-solution report?
+ID: T251-3
+A. An Argument for Increasing Government Funding of Universities in Oman
+B. Employing Nanomaterials in Residential Buildings to Reduce Heating Costs in Moscow, Russia
+C. How Solar Power Can Advance the Environment in Saudi Arabia
+D. Using AI Solutions to Reduce Road Traffic Congestion in Dammam
+KEY: B
+
+Q: Which of the following words would you NOT expect to see in an academic problem-solution report title?
+ID: T251-4
+A. advantage
+B. impact
+C. limitation
+D. maintenance
+KEY: A
+
+Q: The introduction of the English 214 Report should NOT include ...
+ID: T251-5
+A. a purpose statement.
+B. a recommendation.
+C. an audience statement.
+D. background information.
+KEY: B
+
+Q: Which of the following verbs would you NOT expect to see in the purpose statement of a problem-solution report?
+ID: T251-6
+A. address
+B. examine
+C. present
+D. talk
+KEY: D
+
+Q: How does a "parameter statement" differ from a "purpose statement"?
+ID: T251-7
+A. The parameter statement explains the reason for writing the report; the purpose statement does not.
+B. The parameter statement is optional; the purpose statement is not.
+C. The parameter statement can mention topics which will be excluded from the report; the purpose statement does not.
+D. The parameter statement provides a key statistic; the purpose statement does not.
+KEY: C
+
+Q: Which two statements are included in the "scope" paragraph of the English 214 Report?
+ID: T251-8
+A. parameter statement and audience statement
+B. problem statement and audience statement
+C. purpose statement and parameter statement
+D. purpose statement and problem statement
+KEY: A
+
+Q: Why is the following audience statement inappropriate for an English 214 report?
+ID: T251-9
+[Passage]
+This report is intended for the educated lay reader and policymakers who are interested in addressing environmental issues in
+innovative ways.
+A. Neither the problem nor the solution is stated.
+B. No one has a casual interest in agriculture; such people do not exist.
+C. The report is unlikely to be useful for policymakers.
+D. The report should not be written for the educated lay reader.
+KEY: C
+
+Q: An "educated lay reader" is someone who ...
+ID: T251-10
+A. has an interest in the specific topics of undergraduate reports.
+B. has graduated from university and still reads a lot in their free time.
+C. is conducting secondary research about a subject for a university course.
+D. is well educated but not an expert in a particular subject.
+KEY: D
+
+Q: Which of the following criteria is NOT covered in the abbreviation "TRAAP"?
+ID: T251-11
+A. authenticity
+B. purpose
+C. relevance
+D. timeliness
+KEY: A
+
+Q: Which of the following is the LEAST important when evaluating a source?
+ID: T251-12
+A. the date of publication
+B. the length of the source
+C. the quality of evidence
+D. the style and tone of language
+KEY: B
+
+Q: Which of the following is NOT considered plagiarism?
+ID: T251-13
+A. copying a short paragraph from a source and using a paraphrasing tool to rewrite it
+B. forgetting to add quotation marks before and after a direct quotation
+C. not including a page number in an in-text citation
+D. using your own words to explain an expert's opinion and not citing their name
+KEY: C
+
+Q: When including words from a direct quotation and not correcting errors in the source wording, writers use ...
+ID: T251-14
+A. ...
+B. ( )
+C. [ ]
+D. the word "sic".
+KEY: D
+
+Q: What is the most appropriate paraphrase for the sentence below?
+ID: T251-15
+[Passage]
+Coffee drinkers are 42% more likely to have feelings of anxiety.
+A. Coffee is not beneficial to our mental health.
+B. Feeling anxious is a result of drinking coffee in 42% of people.
+C. Half the number of people who are depressed like to drink coffee.
+D. People who do drink coffee are over 40% more likely to feel worried.
+KEY: D
+
+Q: How could the following English 214 report recommendation be improved?
+ID: T251-16
+[Passage]
+The Ministry of Agriculture should issue fines to companies that pollute rivers.
+Report Writing 2: APA Style
+A. Supporting evidence with a citation should be provided.
+B. The reason or intended effect should be stated in the recommendation.
+C. There should be a specific action stated in the recommendation.
+D. There should be a specific agent for the recommendation.
+KEY: B
+
+Q: Which is the correct APA-style in-text citation for an audiovisual source?
+ID: T251-17
+A. (BBC News, 2021, 3:16)
+B. (BBC News, 2021, 3m 16s)
+C. (BBC News, 2021, p. 3.16)
+D. (BBC News, 3:16-3:33)
+KEY: A
+
+Q: What is the correct APA-style in-text citation for paragraph 5 of this source?
+ID: T251-18
+[Passage]
+Arbenz, R. (2021, May 14). Large language models' emergent abilities are a mirage. Wired.
+https://www.wired.com/story/how-quickly-do-large-language-models-learn-unexpected-skills/
+A. (Arbenz, 2021, p. 5)
+B. (Arbenz, 2021, para. 5)
+C. (Arbenz, 2021, paras. 5)
+D. (Arbenz, R., 2021, p. 5)
+KEY: B
+
+Q: The APA reference below is for which kind of source?
+ID: T251-19
+[Passage]
+Letza, S. R., Smallman, C., & Sun, X. (2024). Reframing privatization: Deconstructing the myth of efficiency. Policy Sciences,
+37, Article e002112. https://doi.org/10.1023/b:olic.0000048530.30139.98
+A. a conference paper
+B. a government report
+C. a newspaper article
+D. an academic journal article
+KEY: D
+
+Q: You have found a source with 2 authors. According to APA 7th edition rules, in what order should you write the authors' names in the in-text citation?
+ID: T251-20
+A. alphabetical, by surname
+B. first surname written in the source with the phrase "et al."
+C. in the same order as written in the source
+D. shortest surname first
+KEY: C
+
+Q: You have found a source with 32 authors. According to APA 7th edition rules, how many authors must you include in the reference?
+ID: T251-21
+A. 1, with the phrase "et al."
+B. 15
+C. 20
+D. you must include all of the authors' names
+KEY: C
+
+Q: According to APA style, a diagram is classified as ...
+ID: T251-22
+A. a figure.
+B. a table.
+C. an illustration.
+D. an image.
+KEY: A
+
+Q: In an APA-style reference, a journal article's volume and issue numbers are written in which format?
+ID: T251-23
+A. 11-3
+B. 11,3
+C. 11(3)
+D. 11(3)
+KEY: D
+
+Q: In an APA-style reference, if the source has no date information, you should write ...
+ID: T251-24
+A. (n.d.)
+B. (N.D.)
+C. (no date)
+D. (nullum diem)
+KEY: A
+
+Q: What is the main issue with the following table of contents (TOC)?
+ID: T251-25
+[Passage]
+1. The Plastic Pollution Problem in Bali ........................................ 1
+1.1. Main Causes of Plastic Pollution ...................................... 1
+1.1.1. Single-Use Plastic Packaging ................................... 2
+1.1.2. Lack of Recycling ............................................ 2
+1.2. Factors Contributing to Plastic Pollution Growth .................... 3
+1.2.1. Tourist Activities .......................................... 3
+1.2.2. Fast Food Restaurants ....................................... 4
+2. Initiatives to Address Plastic Pollution ................................ 5
+2.1. Financial Penalties for Polluters ................................. 6
+2.2. Recycling Incentives .............................................. 6
+2.3. Volunteer Trash Collectors ........................................ 7
+3. Challenges of Implementing Fines ........................................ 9
+4. Conclusion ............................................................ 10
+5. Recommendations ....................................................... 10
+References ............................................................... 11
+Delivering Formal Presentations
+A. A three-level TOC means that the report contains three main sections.
+B. Level-three headings should be written in italics.
+C. The first heading should be titled "Introduction."
+D. The headings should not be written in title case.
+KEY: B
+
+Q: When using PowerPoint for presentations, it is NOT recommended to ...
+ID: T251-26
+A. choose a contrasting background color.
+B. limit the number of bullet points per slide.
+C. use a consistent font type and size on every slide.
+D. write headings and bullet points in full sentences.
+KEY: D
+
+Q: In an English 214 presentation, ...
+ID: T251-27
+A. any slides showing data in charts or graphs require titles and citations.
+B. finishing the presentation with a references slide is advised, but optional.
+C. it is important to include as much information as possible on every slide.
+D. the presenter should invite the audience to ask questions after each slide.
+KEY: A
+
+Q: In an English 214 presentation, the presenter should NOT ...
+ID: T251-28
+A. finish the presentation with a references slide.
+B. include an image or graphic on every slide.
+C. provide an overview or outline of the presentation content.
+D. read from note cards or the screen.
+KEY: D
+
+Q: When delivering a presentation, "posture" refers to the way a person ...
+ID: T251-29
+A. dresses.
+B. looks at the audience.
+C. speaks.
+D. stands.
+KEY: D
+
+Q: When using graphics in a presentation, which of the following is NOT true?
+ID: T251-30
+[Passage]
+Job Skills
+A. Animated images (GIFs) are always preferable to still photographs.
+B. Images should not cover or shadow text.
+C. Images should relate to the text on the slide.
+D. There should not be more than one graphic on a slide.
+KEY: A
+
+Q: When writing an email to a professor, which of the following email subject lines might be appropriate?
+ID: T251-31
+A. Help Please!
+B. Important
+C. Question
+D. Reference Request
+KEY: D
+
+Q: Review the following letter of application. For questions 32 and 33, choose two of the following options to label the part of the application letter:
+ID: T251-32
+[Passage]
+Heading: Ali Al-Mansour
+Jubail, KSA | +966 5554 3289 | a.manso9@gmail.com
+Date line: March 8, 2024
+Mr. Fahad Al-Qahtani
+Recruitment Manager, SABIC
+Industrial Area, Building 21
+Riyadh 11564, Saudi Arabia
+Salutation: Hi Al-Qahtani,
+Opening paragraph:
+I am writing to apply for the Mechanical Engineering internship advertised on the SABIC careers portal on February 20, 2024. I am currently pursuing a B
+Body:
+As a final-year student, I have developed a strong foundation in thermodynamics, materials science, and fluid mechanics. I am proficient in using AutoCA
+Closing paragraph:
+Please find my résumé attached for further details about my academic background and experience. Thank you for considering my application, and I look
+Yours sincerely,
+Signature: Ali Al-Mansour
+Name: Ali Al-Mansour
+A. complimentary close
+B. enclosure
+C. inside address
+D. introduction
+KEY: C
+
+Q: Review the letter of application above. Choose the correct label for question 33.
+ID: T251-33
+A. complimentary close
+B. enclosure
+C. inside address
+D. introduction
+KEY: A
+
+Q: What is the most significant problem with the salutation in the example letter?
+ID: T251-34
+A. It is not capitalized correctly.
+B. It is too informal for an application letter.
+C. It should end with a period (.), not a comma (,).
+D. It should include the first name of the recipient.
+KEY: B
+
+Q: What is the most significant problem with the BODY paragraph in the example letter?
+ID: T251-35
+A. No statements are supported with examples or evidence.
+B. Some points are repeated.
+C. The language is too informal.
+D. The pronoun "I" is used.
+KEY: A
+
+Q: When writing the OPENING paragraph of a letter of application, which of the following is NOT advisable?
+ID: T251-36
+A. stating how you learned about the vacancy
+B. stating the specific job title for which you are applying
+C. stating why you are writing the letter
+D. stating your expected salary
+KEY: D
+
+Q: When writing the BODY paragraph of a letter of application, which of the following is NOT advisable?
+ID: T251-37
+A. Adopt a "you attitude."
+B. Highlight your most relevant qualifications by citing specific achievements.
+C. List your hobbies and interests.
+D. Match your experience to the requirements in the job advertisement.
+KEY: C
+
+Q: When writing the CLOSING paragraph of a letter of application, which of the following is NOT advisable?
+ID: T251-38
+A. asking for an interview or phone call
+B. indicating when you are available for an interview
+C. informing the reader that you need a quick reply
+D. thanking the reader
+KEY: C
+
+Q: Which of the following is the WEAKEST to write in the "skills" section of a résumé?
+ID: T251-39
+A. Databases: Oracle and Microsoft SQL Server
+B. Japanese language (fluent)
+C. leadership and time-management
+D. Python, JavaScript, and Go
+KEY: C
+
+Q: Why is the following objective statement inappropriate for a résumé?
+ID: T251-40
+[Passage]
+Motivated and detail-oriented King Fahd University of Petroleum and Minerals graduate seeking to apply strong analytical and
+problem-solving skills in a dynamic organization that values innovation and professional growth.
+Vocabulary and Grammar
+A. The statement contains grammar errors.
+B. The statement is too short.
+C. The statement is vague and generic.
+D. The statement should be written for the educated lay reader.
+KEY: C
+
+Q: Select the most appropriate verb for reporting speech in the following context:
+ID: T251-41
+[Passage]
+Proctor (2021) ______ that once a social media company is mainly focused on increasing profits for shareholders, and the
+users are locked in, the platform no longer has any incentive to provide a quality service to its users.
+A. compares
+B. defines
+C. dissuades
+D. suggests
+KEY: D
+
+Q: Select the most appropriate verb for reporting speech in the following context:
+ID: T251-42
+[Passage]
+Liu (2023) ______ that more unequal societies are usually less happy than more equal societies.
+A. advises
+B. argues
+C. compares
+D. contrasts
+KEY: B
+
+Q: Choose the correct words to fill the gap.
+ID: T251-43
+[Passage]
+Generative AI applications ______ content that is grammatically correct but is essentially nonsensical.
+A. always producing
+B. often produce
+C. which produce
+D. while producing
+KEY: B
+
+Q: Choose the correct word to fill the gap.
+ID: T251-44
+[Passage]
+One of the most common reasons employers reject applicants is because the answers they provide in interviews are generic,
+______ that they do not display evidence of research into the company and position.
+A. meaning
+B. meant
+C. provided
+D. providing
+KEY: A
+
+Q: Which of the following is an example of a "sentence fragment"?
+ID: T251-45
+A. After the crash, gold prices increased.
+B. Because of the pressure from stakeholders.
+C. She then understood why.
+D. Over time, the issue has worsened considerably.
+KEY: B
+
+Q: When redrafting your English 214 report, you come across an error in one of your sentences. Identify the error.
+ID: T251-46
+[Passage]
+Most infections occur after eating contaminated food or water or after contact with an already infected person or animal during
+the contagious period, and typically last in four to seven days.
+A. after
+B. during
+C. in
+D. to
+KEY: C
+
+Q: Which of the following sentences is correct?
+ID: T251-47
+A. The report, which was completed last week, has already been submitted.
+B. The report, that was completed last week, has already been submitted.
+C. The report, completing last week, has already been submitted.
+D. The report, who was completed last week, has already been submitted.
+KEY: A
+
+Q: Which of the following phrases does NOT contain redundant or repetitious language?
+ID: T251-48
+A. All participants must complete the form in advance beforehand.
+B. The presentation was postponed until later.
+C. The report included past history of the company's growth.
+D. The researchers collected data from multiple sources.
+KEY: D
+
+Q: What is the main problem in the paragraph above?
+ID: T251-49
+[Passage]
+Read the paragraph below and use it to answer questions 49 and 50.
+People will only drive safely if they are forced to, and one way to ensure people behave responsibly in their cars is to monitor them with cameras and issu
+A. The evidence used does not include citation information.
+B. The same idea is repeated multiple times.
+C. The tone is very informal.
+D. The topic sentence is missing.
+KEY: B
+
+Q: Which of the underlined words and phrases is NOT used correctly?
+ID: T251-50
+A. 1
+B. 2
+C. 3
+D. 4
+KEY: D

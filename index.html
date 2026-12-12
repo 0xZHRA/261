@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>261</title>
-<meta name="description" content="Term 261 study portal: COE 202, ISE 291, MATH 201 and EE 201 in one page." />
+<meta name="description" content="Term 261 study portal: COE 202, ISE 291, MATH 201, EE 201 and ENGL 214 in one page." />
 <style>
 :root { --bg:#f5f6fb; --bar:#ffffff; --text:#141726; --muted:#5d6380; --border:#e4e7f0; --pill:#eff1f8; }
 @media (prefers-color-scheme: dark) { :root { --bg:#090b12; --bar:#0c0f18; --text:#e8eaf4; --muted:#9aa0ba; --border:#222739; --pill:#161a27; } }
@@ -25,6 +25,7 @@ body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflo
 .tab[data-c="COE202"] .dot { background:#7c3aed; } .tab[data-c="COE202"][aria-selected="true"] { background:linear-gradient(135deg,#4f46e5,#7c3aed); }
 .tab[data-c="MATH201"] .dot { background:#0891b2; } .tab[data-c="MATH201"][aria-selected="true"] { background:linear-gradient(135deg,#0f766e,#0891b2); }
 .tab[data-c="ISE291"] .dot { background:#0d9488; }
+.tab[data-c="ENGL214"] .dot { background:#db2777; } .tab[data-c="ENGL214"][aria-selected="true"] { background:linear-gradient(135deg,#be185d,#db2777); }
 .tab[data-c="EE201"] .dot { background:#ea580c; } .tab[data-c="EE201"][aria-selected="true"] { background:linear-gradient(135deg,#b45309,#ea580c); }
 .tab[aria-selected="true"] .dot { background:#fff; }
 .stage { flex:1 1 auto; position:relative; min-height:0; }
@@ -59,10 +60,11 @@ body { display:block; }
 .card[data-c="COE202"]::before { background:linear-gradient(90deg,#4f46e5,#7c3aed); } .card[data-c="COE202"]:hover { border-color:#7c3aed; }
 .card[data-c="MATH201"]::before { background:linear-gradient(90deg,#0f766e,#0891b2); } .card[data-c="MATH201"]:hover { border-color:#0891b2; }
 .card[data-c="ISE291"]::before { background:linear-gradient(90deg,#115e59,#0d9488); } .card[data-c="ISE291"]:hover { border-color:#0d9488; }
+.card[data-c="ENGL214"]::before { background:linear-gradient(90deg,#be185d,#db2777); } .card[data-c="ENGL214"]:hover { border-color:#db2777; }
 .card[data-c="EE201"]::before { background:linear-gradient(90deg,#b45309,#ea580c); } .card[data-c="EE201"]:hover { border-color:#ea580c; }
 .card b { font-size:20px; letter-spacing:-.02em; } .card span { color:var(--muted); font-size:13.5px; }
 .card em { font-style:normal; font-size:12px; font-weight:800; margin-top:6px; }
-.card[data-c="COE202"] em { color:#7c3aed; } .card[data-c="MATH201"] em { color:#0891b2; } .card[data-c="EE201"] em { color:#ea580c; } .card[data-c="ISE291"] em { color:#0d9488; }
+.card[data-c="COE202"] em { color:#7c3aed; } .card[data-c="MATH201"] em { color:#0891b2; } .card[data-c="EE201"] em { color:#ea580c; } .card[data-c="ISE291"] em { color:#0d9488; } .card[data-c="ENGL214"] em { color:#db2777; }
 .card.cur { outline:2px solid var(--text); outline-offset:-2px; }
 .pclose { float:right; border:0; background:var(--pill); color:var(--text); font:inherit; font-weight:800; border-radius:999px; padding:6px 12px; cursor:pointer; }
 @media (max-width: 640px) { .cards { grid-template-columns:1fr; } .card { padding:14px 16px; } .fab .cur { display:none; } .fab { padding:7px 11px 7px 8px; bottom:calc(84px + env(safe-area-inset-bottom)); } }
@@ -78,6 +80,7 @@ body { display:block; }
       <button class="card" data-c="COE202"><b>COE 202</b><span>Digital Logic Design</span><span>Notes · Exam bank · Major 2 review · Quiz prep</span><em>Open COE 202 &rarr;</em></button>
       <button class="card" data-c="ISE291"><b>ISE 291</b><span>Introduction to Data Science</span><span>Final practice booklet (120 Qs) &middot; practice &middot; mock exams &middot; print</span><em>Open ISE 291 &rarr;</em></button>
       <button class="card" data-c="MATH201"><b>MATH 201</b><span>Calculus III</span><span>Notes and practice</span><em>Open MATH 201 &rarr;</em></button>
+      <button class="card" data-c="ENGL214"><b>ENGL 214</b><span>Academic &amp; Professional Communication</span><span>Final exam bank (454 Qs from 7 papers) &middot; practice &middot; mock exams &middot; print</span><em>Open ENGL 214 &rarr;</em></button>
       <button class="card" data-c="EE201"><b>EE 201</b><span>Electric Circuits</span><span>Notes and practice</span><em>Open EE 201 &rarr;</em></button>
     </div>
   </div>
@@ -85,7 +88,7 @@ body { display:block; }
 <main class="stage" id="stage"><div class="loading" id="loading">Loading&hellip;</div></main>
 <script>
 (function () {
-  var COURSES = ['COE202', 'ISE291', 'MATH201', 'EE201'], KEY = 'term261_course';
+  var COURSES = ['COE202', 'ISE291', 'MATH201', 'EE201', 'ENGL214'], KEY = 'term261_course';
   var stage = document.getElementById('stage'), loading = document.getElementById('loading');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.card')), frames = {}, activeCourse = null;
   var picker = document.getElementById('picker');

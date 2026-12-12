@@ -1,0 +1,130 @@
+T202-K1|D|R|Every workplace document starts with finding the right information. Interpretation and presentation come later.
+T202-K2|D|R|The writing process: research, plan, draft, revise (big changes), then edit (small corrections) last.
+T202-K3|C|R|Brainstorming, clustering and outlining are planning techniques. Drafting is the next stage, after planning.
+T202-K4|A|R|A descriptive abstract describes what the report covers, much like the table of contents does in sentence form.
+T202-K5|D|R|The scope statement tells readers what the report will and will not include.
+T202-K6|C|A|Documentation credits sources, shows you consulted experts and lets readers verify facts. It is not there to impress readers with how much work you did.
+T202-K7|B|A|Personal interviews are personal communications that readers cannot retrieve, so they are cited only in the text and left out of the reference list.
+T202-K8|D|A|Patchworking combines information from several sources, so each piece must be documented. Common knowledge (basic science, well-known geographic and historical facts) needs no citation.
+T202-K9|C|A|In APA the source list is titled "References". "Works Cited" is MLA, and "Bibliography" is Chicago or general usage.
+T202-K10|B|A|Narrative APA citation: Author (year) ... "quote" (p. 76). A has no year and no "p.", and C and D repeat the name.
+T202-K11|D|A|With no author, APA uses the first words of the title in quotation marks plus year and page: ("Working Smarter," 2010, p. 33). D is the only option with title, year and page. A has no year and no comma, B has no page, and C invents "Unsigned".
+T202-K12|D|L|The writer's handwritten signature authorizes the letter and makes it legally binding.
+T202-K13|C|L|Pre-printed company name, logo and contact details at the top of the paper form the letterhead.
+T202-K14|A|L|Semi-block is the same as modified block (date and close at the centre) but with the first line of each body paragraph indented.
+T202-K15|C|L|American date lines spell out the month and use Month Day, Year: March 18, 2013.
+T202-K16|D|L|Europe and much of Asia write the day first: 9 May 2011, with no comma.
+T202-K17|C|L|American business letters use "Dear" + title + surname + colon: "Dear Mr. Brown:". Job titles or full names in the salutation are wrong, and the comma is for personal letters.
+T202-K18|D|L|Continuation pages carry the recipient's name, the page number and the date. The writer's name is not needed there.
+T202-K19|D|L|Only the first word of a complimentary close is capitalized: "Sincerely yours," not "Sincerely Yours,".
+T202-K20|C|L|"Forever yours" is personal and intimate. "Best wishes", "Cordially" and "Regards" are acceptable for a business acquaintance.
+T202-K21|B|L|The singular "Enclosure" signals one enclosed item. "Enclosures (2)" signals several, and a copy notation (cc) shows someone else received a copy.
+T202-K22|C|L|The you attitude shows respect for the reader and looks at things from their side. It is not about avoiding "you" or promoting yourself.
+T202-K23|C|L|Inquiry and special-request letters are neutral (routine) messages. Complaint and adjustment letters can be negative or positive, and sales letters are persuasive.
+T202-K24|C|L|An inquiry letter asks for information about a product, service or procedure.
+T202-K25|A|L|A cover (transmittal) letter accompanies a document such as a report, proposal or portfolio.
+T202-K26|B|L|A special request asks for a favour with no payment, so the only reward for the reader is goodwill.
+T202-K27|B|L|Asking someone for special information or a favour (e.g., data for your report) is a special request. Job applications, sales offers and adjustments are other types.
+T202-K28|A|L|Good news goes first (direct approach): grant the adjustment at the start of the letter.
+T202-K29|B|L|Whatever the answer, the main aim of an adjustment letter is to keep the customer's goodwill and business.
+T202-K30|A|A|Blogs are retrievable, published sources, so they go in the reference list. Conversations, emails and interviews are personal communications cited only in the text.
+T202-K31|C|A|To mention an entire website, give its URL in the text with no reference entry. Specific pages, sections and articles need full references.
+T202-K32|C|R|The ENGL 214 introduction is background, problem, purpose, then scope, so purpose is the third part.
+T202-K33|B|R|A progress report covers work completed, work remaining and problems. Recommendations belong to the final report.
+T202-K34|B|R|An abstract can appear on the title page, the first page or the page after the title page, but never on the References page.
+T202-K35|A|R|Chunking breaks text into smaller, manageable paragraphs or blocks so it is easier to read.
+T202-K36|D|R|White space is the empty area on the page: margins, gaps between sections, space around visuals. Text and visuals are the content itself.
+T202-K37|C|R|Plan, draft, revise, then edit last.
+T202-K38|C|P|The textbook cites research that body language accounts for about 75 per cent of how audiences perceive a speaker.
+T202-K39|B|L|Top of a letter: heading/letterhead, date line, inside address, then salutation.
+T202-K40|A|L|End of a letter: complimentary close, signature, then the enclosure line, then the copy notation.
+T202-B1|C|R|Surveys collect original data (primary). Databases, internet searches and Summon find published (secondary) sources.
+T202-B2|B|R|Recursive means a process that loops back on itself, as writing does when you revise and return to earlier stages.
+T202-B3|D|R|In the KFUPM library the electronic databases, encyclopedias and current periodicals are on the plateau level.
+T202-B4|C|R|The KFUPM library, like most academic libraries, uses the Library of Congress system.
+T202-B5|A|R|The number that locates an item on the shelves is its call number.
+T202-B6|B|R|A KFUPM call number usually has three or four lines (subject letters/numbers, author cutter, date).
+T202-B7|C|R|The Library of Congress system has 21 main classes, each shown by one to three letters.
+T202-B8|D|R|The call number label is on the book's spine so it can be read on the shelf.
+T202-B9|A|R|Most circulating books are in the stacks on the fourth floor.
+T202-B10|A|R|In a call number, the first two lines give the subject, the third the detail (author or cutter), and the last the publication date.
+T202-B11|D|R|LC call numbers file letter by letter first (RB before RC), then numerically. So RB 5 comes before every RC number.
+T202-B12|D|R|"Provisional" means temporary, not yet final: the working title may still change.
+T202-B13|A|A|APA reference names are inverted with initials (Surname, A. B.). "John Smithson" (first name first, no initial) is wrong.
+T202-B14|C|R|Both kinds of abstract open with the report's main idea. A descriptive abstract then lists contents, and an informative one adds the key findings.
+T202-B15|D|R|An informative abstract condenses the main findings and conclusions, just as a summary does. A descriptive abstract only lists topics.
+T202-B16|D|R|"Current" means up to date (timeliness).
+T202-B17|C|R|An opinion can be valid, but it must be backed by credible evidence. A fact is verifiable, and bias is a slant.
+T202-B18|A|R|An unbiased source presents opposing arguments fairly. One-sided, joking or product-promoting sources are biased or unreliable.
+T202-B19|D|R|Relevance depends on whether the information meets your report's needs. Technicality, a famous author and balance are other criteria.
+T202-B20|A|A|"Claim" signals that the writer is reporting a position you may not accept, which suits a biased source. "Explain", "observe" and "state" are neutral.
+T202-B21|C|R|A notecard holds a topic heading, the source citation and your notes. Figures and tables are not normally copied onto notecards.
+T202-B22|D|A|A quotation of 40 or more words is a block quotation: it starts on a new line, is indented, has no quotation marks and keeps the double spacing.
+T202-B23|A|A|A short quotation stays in the sentence inside quotation marks (the option's "punctuation marks"). It is not indented, set in italics or necessarily introduced by a colon.
+T202-B24|C|A|An ellipsis (...) shows that words have been left out of a quotation.
+T202-B25|B|A|Square brackets show words you have changed or added in a quotation.
+T202-B26|C|A|An omission between sentences is shown with a period followed by the three ellipsis points (four dots in total).
+T202-B27|C|A|After italicizing words for emphasis, add [emphasis added] in square brackets right after them.
+T202-B28|C|A|"Sic" is Latin for "thus" or "so": the error was in the original.
+T202-B29|D|R|Parts that come before the introduction are the prefatory parts (front matter).
+T202-B30|D|R|The introduction gives four pieces of information: background, problem, purpose and scope. Options B and C are duplicated ("three") in the original paper.
+T202-B31|A|R|In the course materials the background is the largest part of the introduction: it sets up the context before the problem, purpose and scope.
+T202-B32|A|A|For a secondary citation, name the original work and add "as cited in" + the source you actually read.
+T202-B33|B|A|APA has only tables and figures, and graphs are figures.
+T202-B34|A|A|In APA 7 the figure number (bold) and title (italic) go ABOVE the figure. (Older materials based on APA 6 placed figure captions below, which is why the original key says "below".)
+T202-B35|D|R|Secondary sources are published materials found online or in the library. Interviews, emails and site visits are primary.
+T202-B36|A|A|DOI = digital object identifier, a permanent link to an online article.
+T202-B37|A|A|With the same first author, one-author works come before multi-author works, and same-author entries are in date order: Havaz (2005), Havaz (2006), Havaz &amp; Steltzer (2004).
+T202-B38|C|P|A lay audience is non-expert: educated people outside the field.
+T202-B39|C|P|Oral presentations are also called oral reports.
+T202-B40|B|P|An ENGL 214 presentation is extemporaneous: prepared and rehearsed from notes, but not memorized or read.
+T202-B41|C|P|Impromptu means without preparation, delivered on the spot.
+T202-B42|C|P|Impromptu talks suit short, informal situations, not detailed, formal or technical ones.
+T202-B43|B|P|Reading a written text word for word is acceptable when precision is critical, for example for an expert audience at a conference.
+T202-B44|B|P|Rapport means connection with the audience, which is lost when you read instead of looking at them.
+T202-B45|B|P|A memorized speech can be repeated the same way many times. Its weaknesses are sounding mechanical and being lost if you forget a word.
+T202-B46|B|P|An extemporaneous speech is prepared and practised but not memorized. It is flexible, not robotic or unprepared.
+T202-B47|C|P|An oral report has three main parts: introduction, body and conclusion.
+T202-B48|B|P|Realia are real objects shown to the audience.
+T202-B49|D|P|Transitions (first, next, finally) signal moves between sections so the audience can follow your structure.
+T202-B50|A|P|Audience attention peaks at the start and the end, so put key points there.
+T202-B51|A|P|Keep objects at the front where everyone can see them, and show them when relevant. Passing them round distracts the audience.
+T202-B52|B|P|A common guideline is about an hour of preparation for each minute of speaking.
+T202-B53|B|A|With no author, the citation starts with the title in quotation marks: ("Dirty electricity," n.d., para. 4).
+T202-B54|A|A|"as cited in" shows the original words were quoted in a secondary source (here, NFAM).
+T202-B55|A|A|Table number and title go above the table in APA.
+GR-A1|B|G|"Despite" + noun phrase shows that the result was unexpected: he failed despite deciding to withdraw. Hence, nevertheless and furthermore cannot be followed directly by a noun phrase.
+GR-A2|B|G|B joins two related independent clauses with a semicolon correctly. A is a comma splice, C has a fragment ("For example, Biró..."), and D is not a sentence about grammar but an instruction line. (The original sheet highlighted D, apparently in error.)
+GR-A3|C|G|"Because" introduces a clause with a subject and verb (he was tired). Despite and Due to need a noun, and Consequently cannot introduce a subordinate clause.
+GR-A4|A|G|A semicolon correctly joins two independent clauses. B uses the illogical "although", C is ungrammatical ("resulting in he"), and D wrongly puts a semicolon before "because".
+GR-A5|D|G|"Whose" shows possession (the quadrilateral's sides), and "four sides ... have" agrees with the plural subject.
+GR-A6|B|G|A reduced relative clause: "a device (that is) used to determine...". A and C add a second subject, and D needs "is".
+GR-A7|D|G|"And it took" joins two independent clauses with a coordinating conjunction. "Which it" is ungrammatical, "it took" alone makes a run-on, and "however" cannot join clauses with no punctuation.
+GR-A8|A|G|The gerund subject "Refrigerating meat" is singular and active: "retards" (slows) the spread.
+GR-A9|D|G|A subordinate clause ("Unless we agreed to the plan") cannot be followed by a semicolon. Use a comma.
+GR-A10|D|G|"Which had a cost-effective approach." is a fragment cut off from the previous sentence.
+GR-A11|B|G|"...last month, consequently we will..." is a comma splice. "Consequently" is a conjunctive adverb and needs a semicolon or a period before it.
+GR-A12|D|G|"Staff" can be treated as a group acting individually ("were"). A: verb agrees with nearer subject "manager" (is). B: "customer ... wants". C: compound subject takes "prefer".
+GR-A13|A|G|The subject "a pair" is singular, so "A pair of trousers was available".
+GR-A14|C|G|The dangling modifier makes the calculator answer the question. The person must be the subject.
+GR-A15|A|G|"Its" without an apostrophe is possessive. "It is untrue" needs "It's".
+GR-A16|B|G|"Its" is already possessive, so "its'" is never correct.
+GR-A17|B|G|"What's more" adds a further positive point. "Therefore" is result, "on the other hand" is contrast, and "to summarize" is conclusion.
+GR-A18|A|G|The gym and running track are examples of the excellent facilities: "For instance".
+GR-A19|D|G|Estimate first, then order, a sequence in time. "At the same time" contradicts the sequence, and "currently/formerly" are time-frame words.
+GR-B1|D|G|"If you go to a gym or a sports club." is only an if-clause with no main clause, so the end is missing (a fragment).
+GR-B2|C|G|Run-on: "as we grow older in this essay" fuses two sentences. It should be "...older. In this essay, I will...".
+GR-B3|C|G|"Although" and "but" cannot be used together. Delete "but".
+GR-B4|C|G|"However" signals contrast, but being overweight is a result of preferring games, so use "As a result" or "Consequently".
+GR-B5|C|G|The period after "warming" leaves "Even though ... warming" as a fragment. Use a comma: "warming, we continue".
+GR-B6|C|G|The subject is "People" (plural), so the verb must be "reduce".
+GR-B7|A|G|"Exercise" here is uncountable and singular, so use "this exercise" or just "exercise", not "these".
+GR-B8|B|G|The period after "plan" makes "Which had a cost-effective approach" a fragment. It should be "the plan, which had...".
+GR-B9|A|G|"Health benefits of exercise." is a fragment (no verb) placed before the sentence.
+GR-B10|C|G|"advice, the others are not..." is a comma splice. Use a semicolon or "advice; the others".
+GR-B11|D|G|"It" should refer to "their criticisms" (plural), so use "they were so well received".
+GR-B12|D|G|"Such as diabetes..." is a fragment. Join it: "many diseases, such as diabetes...".
+GR-B13|A|G|A noun is needed after "The": "The difference between...". "Different" is an adjective.
+GR-B14|D|G|"Them" seems to refer to the consequences, but the university decided against the ban (singular): "against it" or "against the ban".
+GR-B15|C|G|"Its" is possessive. The sentence needs "it's" (it is) near my family.
+GR-B16|C|G|A cause is introduced with "by": "caused by storms on the surface of the sun".
