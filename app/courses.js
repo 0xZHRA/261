@@ -1,0 +1,187 @@
+/* =====================================================================
+   Term 261 · courses.js
+   Course registry and data adapters. Every bank is loaded from its
+   existing data file and normalised into one question shape:
+   { id, n, src, srcKey, sec, secTitle, topicKey, topicTitle, tag, html,
+     ctx, ctxTitle, group, choices[], answer, format, keyText, solution,
+     explanation, intuition, ref, figure, points, tags[] }
+   ===================================================================== */
+(function () {
+    'use strict';
+    var A = window.A;
+
+    function fixSrc(html, dir) {
+        if (!html) return '';
+        return String(html).replace(/(<img[^>]+src=")(?!https?:|data:|\/)([^"]+)"/g, function (m, a, b) { return a + dir + b + '"'; });
+    }
+    function letter(v) { var s = String(v || '').trim().toUpperCase(); return /^[A-H]$/.test(s) ? s : ''; }
+    function stripQPrefix(html) { return String(html || '').replace(/^(\s*<p>)?\s*\d+\.\s+(?=<strong>\[)/, '$1'); }
+
+    /* ---------- ISE 291 and ENGL 214 share the same bank format ---------- */
+    function iseLike(bank, dir, opts) {
+        var secs = {}; (bank.sections || []).forEach(function (s) { secs[s.sec] = s; });
+        var topics = bank.topics || {};
+        var termLabels = bank.termLabels || {};
+        return bank.all_questions.map(function (q) {
+            var s = secs[q.section] || {};
+            var tId = String(q.topicId != null ? q.topicId : (s.ch || ''));
+            var tTitle = topics[tId] ? (opts.topicPrefix || 'Topic ') + tId + ' · ' + topics[tId] : (q.topicTitle || tId);
+            var choices = (q.choices || []).map(function (c) { return fixSrc(c, dir); });
+            return {
+                id: q.id, n: opts.num ? opts.num(q) : String(q.number || ''), src: termLabels[q.term] || q.source || q.term, srcKey: q.term,
+                sec: q.section, secTitle: s.title ? s.title.replace(/^\d+(\.\d+)*\s+/, '') : (q.sectionTitle || q.section),
+                topicKey: tId, topicTitle: tTitle, tag: q.topic && q.topic !== q.sectionTitle ? q.topic : '',
+                html: fixSrc(q.question, dir), ctx: q.context ? fixSrc(q.context, dir) : '', ctxTitle: q.qGroupTitle || '', group: q.qGroup || '',
+                choices: choices, answer: letter(q.correct_answer), format: choices.length ? 'mcq' : 'written',
+                keyText: choices.length ? '' : (q.answerText || ''), solution: fixSrc(q.solution, dir), explanation: fixSrc(q.explanation, dir),
+                order: q.examOrder || 0, tags: []
+            };
+        });
+    }
+
+    /* ---------- COE 202 ---------- */
+    function coe(bank, dir) {
+        var titleCount = {};
+        bank.forEach(function (q) { var k = q.section + '|' + q.topicTitle; titleCount[k] = (titleCount[k] || 0) + 1; });
+        var best = {};
+        Object.keys(titleCount).forEach(function (k) { var p = k.split('|'); if (!best[p[0]] || titleCount[k] > titleCount[p[0] + '|' + best[p[0]]]) best[p[0]] = p[1]; });
+        return bank.map(function (q) {
+            var choices = (q.choices || []).map(function (c) { return fixSrc(c, dir); });
+            var title = (best[q.section] || q.topicTitle || '').replace(/^Ch\d+\s*/, '');
+            var mcq = q.type === 'mcq' && choices.length;
+            return {
+                id: q.id, n: q.number, src: q.source || q.term, srcKey: q.term, sec: q.section, secTitle: title,
+                topicKey: q.section, topicTitle: 'Chapter ' + String(q.section).replace(/^Ch0?/, '') + ' · ' + title, tag: q.topic || '',
+                html: fixSrc(stripQPrefix(q.question), dir), ctx: '', ctxTitle: '', group: q.qGroupTitle || '',
+                choices: mcq ? choices : [], answer: mcq ? letter(q.correct_answer) : '', format: mcq ? 'mcq' : 'written',
+                keyText: mcq ? '' : (q.answerText || ''), solution: fixSrc(q.solution, dir), explanation: '', points: q.points,
+                boxH: q.answerBoxHeight, order: q.examOrder || 0, tags: []
+            };
+        });
+    }
+
+    /* ---------- MATH 201 ---------- */
+    var MATH_SECS = {
+        '11.7': 'Cylindrical and Spherical Coordinates', '13.7': 'Tangent Planes and Normal Lines', '13.8': 'Extrema of Functions of Two Variables',
+        '13.9': 'Applications of Extrema', '13.10': 'Lagrange Multipliers', '14.1': 'Iterated Integrals and Area in the Plane', '14.2': 'Double Integrals and Volume',
+        '14.3': 'Change of Variables: Polar Coordinates', '14.6': 'Triple Integrals and Applications', '14.7': 'Triple Integrals in Other Coordinates'
+    };
+    var MATH_CH = { '11': 'Chapter 11 · Vectors and the Geometry of Space', '13': 'Chapter 13 · Functions of Several Variables', '14': 'Chapter 14 · Multiple Integration' };
+    function math(bank) {
+        return bank.map(function (q) {
+            var ch = String(q.section).split('.')[0];
+            var choices = q.choices || [];
+            return {
+                id: q.id, n: 'Q' + q.number, src: 'Term ' + q.term + ' Final', srcKey: 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
+                topicKey: ch, topicTitle: MATH_CH[ch] || 'Chapter ' + ch, tag: q.topic && q.topic !== MATH_SECS[q.section] ? q.topic : '',
+                html: q.question, ctx: '', ctxTitle: '', group: '', choices: choices, answer: letter(q.correct_answer), format: choices.length ? 'mcq' : 'written',
+                keyText: '', solution: q.solution || '', explanation: '', order: +q.number || 0, tags: []
+            };
+        });
+    }
+
+    /* ---------- EE 201 ---------- */
+    var EE_CH = { '4': 'Chapter 4 · Circuit Analysis Techniques', '6': 'Chapter 6 · Inductance, Capacitance and Mutual Inductance', '7': 'Chapter 7 · First-Order RL and RC Circuits',
+        '8': 'Chapter 8 · Natural and Step Responses of RLC Circuits', '9': 'Chapter 9 · Sinusoidal Steady-State Analysis', '10': 'Chapter 10 · Sinusoidal Steady-State Power' };
+    function eeSrc(t) { return /Textbook|Nilsson/i.test(t) ? 'Textbook' : (/Homework|Quiz/i.test(t) ? 'Homework and quizzes' : 'Official exams'); }
+    function ee(bank, topics, dir) {
+        var views = {}; (topics || []).forEach(function (t) { views[t.view_id] = t; });
+        return bank.map(function (q) {
+            var v = views[q.view_id] || {};
+            var ch = String(q.section).split('.')[0];
+            var choices = q.choices || [];
+            var mcq = q.format !== 'written' && choices.length;
+            var tags = [];
+            if (q.is_core_hw) tags.push('Core 80%: HW3 and HW4');
+            if (q.hw_gap) tags.push('20% outside HW3/HW4');
+            var fig = q.figure ? dir + q.figure : '';
+            return {
+                id: q.id, n: (mcq ? 'Q' : '') + q.number, src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: eeSrc(q.source_type),
+                sec: q.view_id, secLabel: q.section, secTitle: (v.title || q.topic).replace(/\s*\(Written Slot \d\)\s*/, ''),
+                topicKey: ch, topicTitle: EE_CH[ch] || 'Chapter ' + ch, tag: q.topic || '',
+                html: q.question + (fig ? '<figure class="m2-fig"><img src="' + fig + '" alt="Circuit for ' + A.esc(q.id) + '" loading="lazy"></figure>' : ''),
+                ctx: '', ctxTitle: '', group: '', choices: mcq ? choices : [], answer: mcq ? letter(q.correct_answer) : '', format: mcq ? 'mcq' : 'written',
+                keyText: mcq ? '' : (q.correct_answer || ''), solution: q.solution || '', explanation: '', intuition: q.beginner_intuition || '', ref: q.book_reference || null,
+                order: q.order_index || 0, tags: tags
+            };
+        });
+    }
+
+    /* ---------- registry ---------- */
+    A.COURSES = [
+        { id: 'COE202', slug: 'coe202', key: 'coe', code: 'COE 202', short: 'COE', name: 'Digital Logic Design', desc: 'Notes · Exam bank · Major 2 review · Quiz prep',
+          bankLabel: 'Final exam bank', dir: 'COE202/', gate: false,
+          keys: { progress: 'coe202_portal_progress_', bookmarks: 'coe202_portal_bookmarks_', cloud: 'coe202_portal_user_', sim: 'coe202_portal_sim_library_' },
+          load: function () { return A.load('COE202/course_bank.js?v=coe202_finals_m2_v4').then(function () { return coe(window.COURSE_BANK, 'COE202/'); }); },
+          intro: 'Past final exams from T203 to T242, sorted by chapter, with official keys and full solutions.',
+          links: [['Notes, Major 2 review and quiz prep', 'COE202/index.html', 'notes'], ['Quiz crash course', 'COE202/quiz_crash_course.html', 'bolt'], ['Quiz 7–8 exam practice', 'COE202/quiz78_exam_practice.html', 'practice']] },
+        { id: 'ISE291', slug: 'ise291', key: 'ise', code: 'ISE 291', short: 'ISE', name: 'Introduction to Data Science', desc: 'Final practice booklet (120 Qs) · practice · mock exams · print',
+          bankLabel: 'Final practice booklet', dir: 'ISE291/', gate: false,
+          keys: { progress: 'ise291_progress_', bookmarks: 'ise291_bookmarks_', cloud: 'ise291_portal_user_', sim: 'ise291_sim_library_' },
+          load: function () { return A.loadGlobal('ISE291/bank.js?v=4', 'ISE_BANK').then(function (b) { return iseLike(b, 'ISE291/', { num: function (q) { return q.number; } }); }); },
+          intro: 'The official 120-question booklet: Exploratory Data Analysis, Linear Regression, Classification and Clustering.',
+          links: [['Original booklet (PDF)', 'ISE291/originals/ISE291_Final_Practice_Questions.pdf', 'file']] },
+        { id: 'MATH201', slug: 'math201', key: 'math', code: 'MATH 201', short: 'MATH', name: 'Calculus III', desc: 'Notes and practice',
+          bankLabel: 'Final exam bank', dir: 'MATH201/', gate: true,
+          keys: { progress: 'math201_final_progress_', bookmarks: 'math201_final_bookmarks_', cloud: 'math201_final_user_', sim: 'math201_final_sim_library_' },
+          load: function () { return A.load('MATH201/math201_final_bank.js?v=20261126_final_v1').then(function () { return math(window.MATH201_BANK); }); },
+          intro: 'Final exam questions from Term 232 to Term 253 after Major 2, each with a step-by-step solution.',
+          links: [['Notes and lecture videos', 'MATH201/index.html', 'notes']] },
+        { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: 'Notes and practice',
+          bankLabel: 'Major 2 and final bank', dir: 'EE201/', gate: true,
+          keys: { progress: 'ee201_progress_v1_', bookmarks: 'ee201_bookmarks_v1_', cloud: 'ee201_user_', sim: '' },
+          load: function () { return A.load('EE201/ee201_exam2_bank.js').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
+          intro: 'Official Major 2 and final exam questions, homework and textbook problems for Chapters 4 to 10, with guided solutions.',
+          links: [['Notes and videos', 'EE201/index.html', 'notes'], ['Printable exam builder', 'EE201/exams.html', 'printer']] },
+        { id: 'ENGL214', slug: 'engl214', key: 'engl', code: 'ENGL 214', short: 'ENGL', name: 'Academic & Professional Communication', desc: 'Final exam bank (454 Qs from 7 papers) · practice · mock exams · print',
+          bankLabel: 'Final exam bank', dir: 'ENGL214/', gate: false,
+          keys: { progress: 'engl214_progress_', bookmarks: 'engl214_bookmarks_', cloud: 'engl214_portal_user_', sim: 'engl214_sim_library_' },
+          load: function () { return A.loadGlobal('ENGL214/bank.js?v=4', 'ISE_BANK').then(function (b) { return iseLike(b, 'ENGL214/', { num: function (q) { return q.number; } }); }); },
+          intro: 'Every past final and practice paper, merged and de-duplicated: 454 questions, each solved with an explanation.',
+          links: [['Revision notes', 'ENGL214/notes/index.html', 'notes'], ['Original papers', 'ENGL214/originals/index.html', 'file']] }
+    ];
+    A.courseById = function (id) { return A.COURSES.filter(function (c) { return c.id === id || c.slug === id; })[0] || null; };
+
+    /* ISE and ENGL both publish window.ISE_BANK, so loads that share a global run one at a time */
+    var chain = Promise.resolve();
+    A.loadGlobal = function (src, name) {
+        var p = chain.then(function () {
+            try { delete window[name]; } catch (e) { window[name] = undefined; }
+            return A.load(src).then(function () { var v = window[name]; try { delete window[name]; } catch (e) { window[name] = undefined; } return v; });
+        });
+        chain = p.catch(function () {});
+        return p;
+    };
+
+    /* Load and index a course's questions once */
+    A.ensure = function (c) {
+        if (c.questions) return Promise.resolve(c);
+        if (!c._p) c._p = c.load().then(function (qs) {
+            c.questions = qs;
+            c.byId = {}; qs.forEach(function (q, i) { q.i = i; c.byId[q.id] = q; });
+            var topics = [], tmap = {}, secMap = {}, srcs = [], smap = {}, tags = {};
+            qs.forEach(function (q) {
+                if (!tmap[q.topicKey]) { tmap[q.topicKey] = { key: q.topicKey, title: q.topicTitle, secs: [], n: 0 }; topics.push(tmap[q.topicKey]); }
+                tmap[q.topicKey].n++;
+                if (!secMap[q.sec]) { secMap[q.sec] = { key: q.sec, label: q.secLabel || q.sec, title: q.secTitle, topic: q.topicKey, n: 0 }; tmap[q.topicKey].secs.push(secMap[q.sec]); }
+                secMap[q.sec].n++;
+                if (!smap[q.srcKey]) { smap[q.srcKey] = { key: q.srcKey, label: q.src, n: 0 }; srcs.push(smap[q.srcKey]); }
+                smap[q.srcKey].n++;
+                (q.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; });
+            });
+            var num = function (s) { return String(s).split(/[^\d]+/).filter(Boolean).map(Number); };
+            var cmp = function (a, b) { var x = num(a), y = num(b); for (var i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return String(a).localeCompare(String(b)); };
+            topics.sort(function (a, b) { return cmp(a.key, b.key); });
+            topics.forEach(function (t) { t.secs.sort(function (a, b) { return cmp(a.label, b.label); }); });
+            if (c.id === 'MATH201' || c.id === 'COE202') srcs.sort(function (a, b) { return cmp(b.key, a.key); });
+            c.topics = topics; c.secs = secMap; c.srcs = srcs;
+            c.tagList = Object.keys(tags).map(function (t) { return { key: t, n: tags[t] }; });
+            /* default order: by topic, then section, then exam order */
+            var tIdx = {}; topics.forEach(function (t, i) { tIdx[t.key] = i; t.secs.forEach(function (s, j) { s.ord = i * 1000 + j; }); });
+            c.questions.sort(function (a, b) { return (secMap[a.sec].ord - secMap[b.sec].ord) || (a.order - b.order); });
+            c.questions.forEach(function (q, i) { q.i = i; });
+            return c;
+        });
+        return c._p;
+    };
+})();
