@@ -226,10 +226,16 @@
         if (prof === 'full' && !Object.keys(S.progress).length && course.questions) {
             course.questions.forEach(function (q) { if (q.answer) S.progress[q.id] = { selected: q.answer, correct: true, timestamp: Date.now() }; });
         }
-        S.rec = function (qid) { return S.progress[qid] || null; };
+        /* re-check MCQ answers against the current key, so a corrected key also fixes old attempts */
+        S.rec = function (qid) {
+            var r = S.progress[qid]; if (!r) return null;
+            var q = course.byId && course.byId[qid], sel = r.selected || r.chosenOrigLetter;
+            if (q && q.format === 'mcq' && q.answer && sel) r.correct = sel === q.answer;
+            return r;
+        };
         S.picked = function (qid) { var r = S.progress[qid]; return r ? (r.selected || r.chosenOrigLetter || '') : ''; };
         S.stateOf = function (q) {
-            var r = S.progress[q.id]; if (!r) return '';
+            var r = S.rec(q.id); if (!r) return '';
             if (q.format === 'written') return 'dn';
             return r.correct ? 'ok' : 'bad';
         };

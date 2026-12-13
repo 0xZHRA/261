@@ -812,6 +812,7 @@ html[data-dark="1"] .sheet-preview { background: #26272c; }
 .rich .xp-key { margin: .8em 0; padding: 12px 14px; border-radius: var(--r-sm); border-left: 3px solid var(--bad); background: var(--bad-soft); }
 .rich .xp-key .lbl { display: block; margin-bottom: 4px; font: 700 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bad); }
 .rich .xp-take { margin-top: 1em; }
+.rich .xp-printed { margin: -.2em 0 .6em; padding: 0 14px; font-size: .9em; color: var(--ink-2); }
 .rich .xp-code { margin: .6em 0; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); overflow-x: auto; font: 13px/1.5 var(--f-mono); }
 .rich .xp-fig { margin: .8em 0; }
 .rich .xp-t td, .rich .xp-t th { text-align: center; }

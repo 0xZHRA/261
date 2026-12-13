@@ -179,6 +179,31 @@ def load_entries():
     return entries
 
 
+# Questions where the printed official key disagrees with a full trace of the
+# circuit. The bank grades the traced answer; the printed key is kept in
+# officialKey and shown under the corrected answer. Reasons are in the
+# explanation's "Note on the official key".
+CORRECTIONS = {
+    't242_q1_01': ('B', '(b) X = 1, Y = 1 and Z = 0', 'b. X = 1, Y = 1 and Z = 0', 'd'),
+    't242_q1_02': ('A', '(a) Q3Q2Q1Q0 = 0000', 'a. Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = 0000', 'c'),
+    't242_q1_08': ('E', '(e) None of the above (about 13.33 MHz)', 'e. None of the above (80 / 6 &asymp; 13.33 MHz)', 'c'),
+}
+
+
+def apply_corrections(q):
+    fix = CORRECTIONS.get(q['id'])
+    if not fix:
+        return
+    letter, text, html_ans, printed = fix
+    if 'officialKey' not in q:
+        q['officialKey'] = {'correct_answer': q['correct_answer'], 'answerText': q.get('answerText', ''), 'solution': q['solution']}
+    q['correct_answer'] = letter
+    q['answerText'] = text
+    q['solution'] = ('<p class="m2-key-ans"><strong>Corrected answer:</strong> ' + html_ans + '</p>'
+                     '<p class="xp-printed">The printed official key says (' + printed + '). Tracing the circuit gives ('
+                     + letter.lower() + '), so this bank grades (' + letter.lower() + '). The note in the explanation below shows why.</p>')
+
+
 def main():
     entries = load_entries()
     jpath = os.path.join(ROOT, 'course_bank.json')
@@ -188,6 +213,7 @@ def main():
     if missing:
         sys.exit('unknown ids: ' + ', '.join(missing))
     for q in data['all_questions']:
+        apply_corrections(q)
         if q['id'] in entries:
             q['explanation'] = entries[q['id']]
     with open(jpath, 'w', encoding='utf-8') as f:
