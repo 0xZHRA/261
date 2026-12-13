@@ -792,6 +792,29 @@ html[data-dark="1"] .sheet-preview { background: #26272c; }
 .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px 16px; font-size: 13.5px; font-family: var(--f-ui); }
 .ref-grid span { display: block; color: var(--ink-3); font: 600 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
 
+/* ---------- 14b. Full explanations (COE) ---------- */
+.rich .xp { margin-top: 4px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.rich .xp-tag { display: inline-block; margin-bottom: 6px; padding: 3px 9px; border-radius: 999px; background: var(--hue-soft); color: var(--hue); font: 700 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.rich .xp-h { margin: 1.3em 0 .45em; font: 680 1.02em var(--f-ui); color: var(--ink); letter-spacing: -.005em; }
+.rich .xp-h:first-of-type { margin-top: .6em; }
+.rich .xp p { margin: .5em 0; }
+.rich .xp .step-body > :first-child { margin-top: 0; }
+.rich .xp-math { margin: .5em 0; overflow-x: auto; }
+.rich .xp-list { margin: .4em 0 .7em; padding-left: 1.3em; }
+.rich .xp-list li { margin: .25em 0; }
+.rich .xp-opts { list-style: none; margin: .5em 0 .8em; padding: 0; display: grid; gap: 6px; }
+.rich .xp-opts li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
+.rich .xp-opts li.ok { background: var(--ok-soft); border-color: transparent; }
+.rich .xp-mk { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--f-ui); color: var(--bad); background: var(--bad-soft); }
+.rich .xp-opts li.ok .xp-mk { color: var(--ok); background: var(--surface); }
+.rich .xp-opts li > div { min-width: 0; }
+.rich .xp-key { margin: .8em 0; padding: 12px 14px; border-radius: var(--r-sm); border-left: 3px solid var(--bad); background: var(--bad-soft); }
+.rich .xp-key .lbl { display: block; margin-bottom: 4px; font: 700 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bad); }
+.rich .xp-take { margin-top: 1em; }
+.rich .xp-code { margin: .6em 0; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); overflow-x: auto; font: 13px/1.5 var(--f-mono); }
+.rich .xp-fig { margin: .8em 0; }
+.rich .xp-t td, .rich .xp-t th { text-align: center; }
+
 /* ---------- 15. Focus mode ---------- */
 html.focus .rail, html.focus .topbar, html.focus .tabbar, html.focus .ph, html.focus .subnav, html.focus .active-filters, html.focus .qmap-panel { display: none !important; }
 html.focus .main { margin-left: 0; }

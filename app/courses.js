@@ -54,7 +54,7 @@
                 topicKey: q.section, topicTitle: 'Chapter ' + String(q.section).replace(/^Ch0?/, '') + ' · ' + title, tag: q.topic || '',
                 html: fixSrc(stripQPrefix(q.question), dir), ctx: '', ctxTitle: '', group: q.qGroupTitle || '',
                 choices: mcq ? choices : [], answer: mcq ? letter(q.correct_answer) : '', format: mcq ? 'mcq' : 'written',
-                keyText: mcq ? '' : (q.answerText || ''), solution: fixSrc(q.solution, dir), explanation: '', points: q.points,
+                keyText: mcq ? '' : (q.answerText || ''), solution: fixSrc(q.solution, dir), explanation: fixSrc(q.explanation || '', dir), points: q.points,
                 boxH: q.answerBoxHeight, order: q.examOrder || 0, tags: []
             };
         });
@@ -112,7 +112,7 @@
         { id: 'COE202', slug: 'coe202', key: 'coe', code: 'COE 202', short: 'COE', name: 'Digital Logic Design', desc: 'Notes · Exam bank · Major 2 review · Quiz prep',
           bankLabel: 'Final exam bank', dir: 'COE202/', gate: false,
           keys: { progress: 'coe202_portal_progress_', bookmarks: 'coe202_portal_bookmarks_', cloud: 'coe202_portal_user_', sim: 'coe202_portal_sim_library_' },
-          load: function () { return A.load('COE202/course_bank.js?v=coe202_finals_m2_v4').then(function () { return coe(window.COURSE_BANK, 'COE202/'); }); },
+          load: function () { return A.load('COE202/course_bank.js?v=coe202_finals_m2_v4_xp1').then(function () { return coe(window.COURSE_BANK, 'COE202/'); }); },
           intro: 'Past final exams from T203 to T242, sorted by chapter, with official keys and full solutions.',
           notes: true, papers: [['Final exams', 'T203 final', 'COE202/originals/COE202_T203_Final_Unsolved.pdf', 'COE202/originals/COE202_T203_Final_Key.pdf'], ['Final exams', 'T211 final', 'COE202/originals/COE202_T211_Final_Unsolved.pdf', 'COE202/originals/COE202_T211_Final_Key.pdf'], ['Final exams', 'T213 final', 'COE202/originals/COE202_T213_Final_Unsolved.pdf', 'COE202/originals/COE202_T213_Final_Key.pdf'], ['Final exams', 'T221 final', 'COE202/originals/COE202_T221_Final_Unsolved.pdf', 'COE202/originals/COE202_T221_Final_Key.pdf'], ['Final exams', 'T222 final', 'COE202/originals/COE202_T222_Final_Unsolved.pdf', 'COE202/originals/COE202_T222_Final_Key.pdf'], ['Final exams', 'T231 final', 'COE202/originals/COE202_T231_Final_Unsolved.pdf', 'COE202/originals/COE202_T231_Final_Key.pdf'], ['Final exams', 'T232 final', 'COE202/originals/COE202_T232_Final_Unsolved.pdf', 'COE202/originals/COE202_T232_Final_Key.pdf'], ['Final exams', 'T241 final', 'COE202/originals/COE202_T241_Final_Unsolved.pdf', 'COE202/originals/COE202_T241_Final_Key.pdf'], ['Final exams', 'T242 final', 'COE202/originals/COE202_T242_Final_Unsolved.pdf', 'COE202/originals/COE202_T242_Final_Key.pdf']] },
         { id: 'ISE291', slug: 'ise291', key: 'ise', code: 'ISE 291', short: 'ISE', name: 'Introduction to Data Science', desc: 'Final practice booklet (120 Qs) · practice · mock exams · print',
