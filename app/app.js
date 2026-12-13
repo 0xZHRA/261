@@ -261,7 +261,14 @@
             }
             return true;
         });
-        return p.shuffle ? seeded(list, p.seed) : list;
+        if (p.shuffle) return seeded(list, p.seed);
+        /* one exam (picked in Filters, or all results from one exam): keep the paper's own order */
+        var one = list.length && list.every(function (x) { return x.srcKey === list[0].srcKey; });
+        if (p.srcs || one) {
+            var rank = {}; (c.srcs || []).forEach(function (s, i) { rank[s.key] = i; });
+            list = list.slice().sort(function (a, b) { return ((rank[a.srcKey] || 0) - (rank[b.srcKey] || 0)) || (a.order - b.order) || (a.i - b.i); });
+        }
+        return list;
     }
     var PER = 20;
 
@@ -288,7 +295,8 @@
             '<div class="tgroup"><span class="tlabel">View</span><div class="iset" role="group" aria-label="Layout">' +
             '<button type="button" data-layout="one" title="One at a time (L)" aria-label="One at a time" aria-pressed="' + (p.view === 'one') + '">' + I('single') + '</button>' +
             '<button type="button" data-layout="list" title="List (L)" aria-label="List" aria-pressed="' + (p.view === 'list') + '">' + I('list') + '</button></div>' +
-            '<span class="tdiv"></span><button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
+            '<span class="tdiv"></span><button type="button" class="tbtn" data-shuf title="Shuffle the order (X)" aria-pressed="' + !!p.shuffle + '">' + I('shuffle') + '<span>Shuffle</span></button>' +
+            '<button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
             '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button></div>' +
             '</div></section>' +
             '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button>' +
@@ -305,6 +313,7 @@
             idx = at >= 0 ? at : 0;
             if (p.view === 'list') p.page = Math.floor(idx / PER);
             h.querySelector('[data-count]').textContent = list.length === c.questions.length ? list.length + ' questions' : list.length + ' of ' + c.questions.length + ' questions';
+            var sb = h.querySelector('[data-shuf]'); if (sb) sb.setAttribute('aria-pressed', !!p.shuffle);
             drawFilters(); draw(); drawMap(); persist();
         }
         function fcount() { return (p.secs ? 1 : 0) + (p.srcs ? 1 : 0) + (p.tags ? 1 : 0); }
@@ -425,6 +434,7 @@
             if ((b = t.closest('[data-st]'))) { p.status = b.dataset.st; A.$$('[data-st]', h).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); rebuild(); return; }
             if (t.closest('[data-filters]')) return openFilters();
             if ((b = t.closest('[data-layout]'))) { if (b.dataset.layout !== p.view) toggleLayout(); return; }
+            if (t.closest('[data-shuf]')) return toggleShuffle();
             if (t.closest('[data-map]')) return toggleMap();
             if (t.closest('[data-focus]')) return A.setFocus(!root.classList.contains('focus'));
             if ((b = t.closest('[data-clear]'))) {
@@ -442,6 +452,12 @@
             A.$$('[data-layout]', h).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.layout === p.view); });
             if (p.view === 'list') p.page = Math.floor(idx / PER);
             draw(); persist(); if (p.view === 'list') goTo(idx); A.toast(p.view === 'list' ? 'List view' : 'One at a time', p.view === 'list' ? 'list' : 'single');
+        }
+        function toggleShuffle() {
+            p.shuffle = !p.shuffle; if (p.shuffle) p.seed = (Math.random() * 1e9) | 0;
+            h.querySelector('[data-shuf]').setAttribute('aria-pressed', p.shuffle);
+            p.pos = ''; idx = 0; rebuild(false);
+            A.toast(p.shuffle ? 'Shuffled' : 'Back to the exam order', 'shuffle');
         }
         function toggleMap() { p.map = !p.map; root.classList.toggle('map-open', p.map); h.querySelector('.qmap-panel').hidden = !p.map; h.querySelector('[data-map]').setAttribute('aria-pressed', p.map); drawMap(); persist(); }
         function syncFocus() { var f = h.querySelector('.tools [data-focus]'); if (f) f.setAttribute('aria-pressed', root.classList.contains('focus')); }
@@ -519,6 +535,7 @@
                 if (lk === 'r' && q) { S.clear(q.id); revealed[q.id] = false; refreshCard(q); A.toast('Question reset', 'reset'); return true; }
                 if (lk === 'f') { A.setFocus(!root.classList.contains('focus')); return true; }
                 if (lk === 'm') { toggleMap(); return true; }
+                if (lk === 'x') { toggleShuffle(); return true; }
                 if (lk === 'l') { toggleLayout(); return true; }
                 if (k === '/') { search.focus(); search.select(); return true; }
                 if (p.view === 'list' && (lk === 'n' || lk === 'p')) { var pg = p.page + (lk === 'n' ? 1 : -1); if (pg >= 0 && pg * PER < list.length) { p.page = pg; idx = pg * PER; draw(); persist(); window.scrollTo({ top: reader.offsetTop - 80 }); } return true; }

@@ -407,7 +407,7 @@
             [['\\'], 'Hide or show the sidebar'], [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Appearance'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
         ['Notes', [[['[', ']'], 'Previous or next chapter'], [['C'], 'Chapter list'], [['J', 'K'], 'Next or previous heading']]],
         ['Practice', [[['J', 'K'], 'Next or previous question (also arrows)'], [['A–E'], 'Choose an option (or 1–5)'], [['Space'], 'Show or hide the solution'], [['S'], 'Save the question'],
-            [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
+            [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['X'], 'Shuffle or exam order'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
         ['Mock exam', [[['J', 'K'], 'Next or previous'], [['A–E'], 'Answer'], [['X'], 'Flag for review'], [['P'], 'Pause or resume']]]
     ];
     A.openKeys = function () {
