@@ -72,7 +72,7 @@
             var ch = String(q.section).split('.')[0];
             var choices = q.choices || [];
             return {
-                id: q.id, n: 'Q' + q.number, src: 'Term ' + q.term + ' Final', srcKey: 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
+                id: q.id, n: String(q.number), src: 'Term ' + q.term + ' Final', srcKey: 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
                 topicKey: ch, topicTitle: MATH_CH[ch] || 'Chapter ' + ch, tag: q.topic && q.topic !== MATH_SECS[q.section] ? q.topic : '',
                 html: q.question, ctx: '', ctxTitle: '', group: '', choices: choices, answer: letter(q.correct_answer), format: choices.length ? 'mcq' : 'written',
                 keyText: '', solution: q.solution || '', explanation: '', order: +q.number || 0, tags: []
@@ -96,7 +96,7 @@
             if (q.hw_gap) tags.push('20% outside HW3/HW4');
             var fig = q.figure ? dir + q.figure : '';
             return {
-                id: q.id, n: (mcq ? 'Q' : '') + q.number, src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: eeSrc(q.source_type),
+                id: q.id, n: String(q.number || ''), src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: eeSrc(q.source_type),
                 sec: q.view_id, secLabel: q.section, secTitle: (v.title || q.topic).replace(/\s*\(Written Slot \d\)\s*/, ''),
                 topicKey: ch, topicTitle: EE_CH[ch] || 'Chapter ' + ch, tag: q.topic || '',
                 html: q.question + (fig ? '<figure class="m2-fig"><img src="' + fig + '" alt="Circuit for ' + A.esc(q.id) + '" loading="lazy"></figure>' : ''),

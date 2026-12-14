@@ -299,7 +299,8 @@
             '<button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
             '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button></div>' +
             '</div></section>' +
-            '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button>' +
+            '<div class="focus-bar"><button type="button" class="focus-pill" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + 'Map<span class="kbd">M</span></button>' +
+            '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button></div>' +
             '<div class="active-filters" data-af></div>' +
             '<div class="pwrap"><div class="reader" data-reader></div><aside class="qmap-panel"' + (p.map ? '' : ' hidden') + '><div class="card qmap"><div class="card-title">Question map<span class="sp"></span><span class="lbl" data-mapn></span></div><div class="qmap-grid" data-grid></div>' +
             '<div class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--warn)"></i>Saved</span></div></div></aside></div>';
@@ -375,10 +376,12 @@
             if (!p.map) return;
             h.querySelector('[data-mapn]').textContent = list.length;
             grid.innerHTML = list.slice(0, 600).map(function (q, i) {
-                return '<button type="button" data-go="' + i + '" class="' + S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (i === idx ? ' cur' : '') + '" title="' + esc(q.n + ' · ' + c.secs[q.sec].label) + '">' + (i + 1) + '</button>';
+                return '<button type="button" data-go="' + i + '" class="' + S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (i === idx ? ' cur' : '') + '" title="' + esc((q.n ? q.n + ' · ' : '') + q.src + ' · ' + c.secs[q.sec].label + ' · ' + (i + 1) + ' of ' + list.length) + '">' + esc(mapLabel(q, i)) + '</button>';
             }).join('');
             var cur = grid.querySelector('.cur'); if (cur) { var t = cur.offsetTop - grid.clientHeight / 2; grid.scrollTop = t; }
         }
+        /* the paper's own number (2C, 14, Q1.8, W1); ENGL labels carry the paper's term, which the tooltip already names */
+        function mapLabel(q, i) { var n = String(q.n || '').replace(/^T\d+\s+/, '').trim(); return n || String(i + 1); }
         function markCur() {
             A.$$('.q', reader).forEach(function (n) { n.classList.toggle('cur', list[idx] && n.dataset.q === list[idx].id); });
             A.$$('button', grid).forEach(function (b) { b.classList.toggle('cur', +b.dataset.go === idx); });
@@ -459,7 +462,7 @@
             p.pos = ''; idx = 0; rebuild(false);
             A.toast(p.shuffle ? 'Shuffled' : 'Back to the exam order', 'shuffle');
         }
-        function toggleMap() { p.map = !p.map; root.classList.toggle('map-open', p.map); h.querySelector('.qmap-panel').hidden = !p.map; h.querySelector('[data-map]').setAttribute('aria-pressed', p.map); drawMap(); persist(); }
+        function toggleMap() { p.map = !p.map; root.classList.toggle('map-open', p.map); h.querySelector('.qmap-panel').hidden = !p.map; A.$$('[data-map]', h).forEach(function (x) { x.setAttribute('aria-pressed', p.map); }); drawMap(); persist(); }
         function syncFocus() { var f = h.querySelector('.tools [data-focus]'); if (f) f.setAttribute('aria-pressed', root.classList.contains('focus')); }
         A.on('focus', syncFocus);
 

@@ -558,8 +558,8 @@ html[data-dark="1"] .opt.right .L, html[data-dark="1"] .opt.wrong .L { color: #0
 
 /* Question map */
 .qmap { position: sticky; top: 74px; max-height: calc(100vh - 90px); display: flex; flex-direction: column; padding: 18px; }
-.qmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; overflow-y: auto; padding: 2px; margin: 0 -2px; }
-.qmap-grid button { height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink-2); font: 600 11px var(--f-mono); padding: 0; transition: transform .25s var(--spring), border-color .2s; }
+.qmap-grid { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; overflow-y: auto; padding: 2px; margin: 0 -2px; }
+.qmap-grid button { flex: 0 0 auto; min-width: 38px; white-space: nowrap; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink-2); font: 600 11px var(--f-mono); padding: 0 7px; transition: transform .25s var(--spring), border-color .2s; }
 .qmap-grid button:hover { transform: scale(1.08); border-color: var(--hue-line); }
 .qmap-grid .ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
 .qmap-grid .bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
@@ -569,7 +569,11 @@ html[data-dark="1"] .opt.right .L, html[data-dark="1"] .opt.wrong .L { color: #0
 .qmap-grid .sv::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
 .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 11.5px; color: var(--ink-3); }
 .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-@media (max-width: 1100px) { .qmap-panel { display: none; } }
+@media (max-width: 1100px) {
+    .qmap-panel { display: none; }
+    html.focus.map-open .qmap-panel { display: block; position: fixed; z-index: 55; top: 60px; right: 12px; bottom: 12px; width: min(300px, calc(100vw - 24px)); }
+    html.focus.map-open .qmap-panel .qmap { position: static; max-height: 100%; height: 100%; }
+}
 
 /* ---------- 11. Layers: sheet, drawer, modal, palette, toast ---------- */
 .layer { position: fixed; inset: 0; z-index: 1000; display: none; }
@@ -818,13 +822,15 @@ html[data-dark="1"] .sheet-preview { background: #26272c; }
 .rich .xp-t td, .rich .xp-t th { text-align: center; }
 
 /* ---------- 15. Focus mode ---------- */
-html.focus .rail, html.focus .topbar, html.focus .tabbar, html.focus .ph, html.focus .subnav, html.focus .active-filters, html.focus .qmap-panel { display: none !important; }
+html.focus .rail, html.focus .topbar, html.focus .tabbar, html.focus .ph, html.focus .subnav, html.focus .active-filters { display: none !important; }
+html.focus:not(.map-open) .qmap-panel { display: none !important; }
 html.focus .main { margin-left: 0; }
 html.focus .pbar { justify-content: center; }
 html.focus .pbar > :not(.focus-keep) { display: none; }
-html.focus .pwrap { grid-template-columns: minmax(0, 1fr) !important; padding-top: 10px; }
-.focus-pill { display: none; }
-html.focus .focus-pill { display: inline-flex; }
+html.focus:not(.map-open) .pwrap { grid-template-columns: minmax(0, 1fr) !important; }
+html.focus .pwrap { padding-top: 10px; }
+.focus-bar { display: none; }
+html.focus .focus-bar { display: flex; }
 
 /* ---------- 16. Misc ---------- */
 .to-top { position: fixed; z-index: 45; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line);
@@ -966,7 +972,8 @@ html[data-style="glass"] .tools { -webkit-backdrop-filter: blur(14px) saturate(1
 
 /* focus mode */
 html.focus .tools, html.focus .cbar, html.focus .rail-peek { display: none !important; }
-.focus-pill { position: fixed; z-index: 60; top: 14px; left: 50%; transform: translateX(-50%); align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 14px;
+.focus-bar { position: fixed; z-index: 60; top: 14px; right: 16px; gap: 8px; }
+.focus-pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 14px;
     border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--ink-2); font: 600 13px var(--f-ui); box-shadow: var(--hl), var(--sh-2); opacity: .55; transition: opacity .25s; }
 .focus-pill:hover { opacity: 1; color: var(--ink); }
 .focus-pill svg { width: 15px; height: 15px; }
@@ -1325,4 +1332,5 @@ html[data-style="paper"] .notes h2, html[data-style="paper"] .notes h3 { font-we
 .notes .coe-widget-output.is-err { background: var(--bad-soft); color: var(--bad); }
 .notes .coe-widget-table { width: 100%; font-size: 12.5px; }
 .notes .coe-w-box { border-radius: 10px !important; }
-.focus-pill { left: auto; right: 16px; transform: none; background: var(--surface-solid); opacity: .92; }
+.focus-pill { background: var(--surface-solid); opacity: .92; }
+.focus-pill[aria-pressed="true"] { opacity: 1; color: var(--hue); border-color: var(--hue-line); background: var(--hue-soft); }
