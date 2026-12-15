@@ -55,17 +55,81 @@
     }
 
     /* ---------- video component ---------- */
+    function ytEnv() {
+        var ua = navigator.userAgent || '';
+        var mtp = navigator.maxTouchPoints || 0;
+        var mm = window.matchMedia;
+        var coarse = !!(mm && mm('(pointer: coarse)').matches);
+        var anyCoarse = !!(mm && mm('(any-pointer: coarse)').matches);
+        var noHover = !!(mm && mm('(hover: none)').matches);
+        if (/Android/i.test(ua)) return { touch: true, platform: 'android' };
+        if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && mtp > 1)) return { touch: true, platform: 'ios' };
+        if (/Linux/i.test(ua) && !/Windows|CrOS|Mac/i.test(ua) && mtp > 0 && (coarse || noHover || (mtp > 1 && anyCoarse))) {
+            return { touch: true, platform: 'android' };
+        }
+        if ((navigator.userAgentData && navigator.userAgentData.mobile) || /Mobile|Tablet|Silk|Kindle|HarmonyOS/i.test(ua) || (coarse && noHover && !/Windows|Macintosh/i.test(ua))) {
+            return { touch: true, platform: 'other' };
+        }
+        return { touch: false, platform: 'desktop' };
+    }
+    function ytStartSec(title) {
+        var m = String(title || '').match(/(?:from|starts\s*at)\s+(\d{1,2}):(\d{2})\b/i);
+        if (!m) return 0;
+        var sec = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+        return sec > 0 ? sec : 0;
+    }
+    function ytAppLink(id, title, env) {
+        if (!/^[\w-]{11}$/.test(id || '')) return null;
+        var sec = ytStartSec(title);
+        var webUrl = 'https://www.youtube.com/watch?v=' + id + (sec ? '&t=' + sec + 's' : '');
+        if (env && env.platform === 'android') {
+            return {
+                href: 'intent://www.youtube.com/watch?v=' + id + (sec ? '&t=' + sec + 's' : '') + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end',
+                blank: false
+            };
+        }
+        return { href: webUrl, blank: true };
+    }
+    function videoPoster(box, v) {
+        var st = box && box.querySelector('.nv-stage');
+        if (!st || !v) return;
+        st.innerHTML = '<button type="button" class="nv-poster" data-play="' + esc(v.id) + '" aria-label="Play ' + esc(v.title || 'lecture video') + '"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="nv-play">' + I('play') + 'Play here</span></button>';
+    }
     function videoHTML(vs) {
-        return '<div class="nv-head">' + I('video') + '<span>Lecture video' + (vs.length > 1 ? 's' : '') + '</span>' + (vs.length > 1 ? '<span class="nv-n">' + vs.length + '</span>' : '') + '</div>' +
+        var env = ytEnv();
+        return '<div class="nv-head">' + I('video') + '<span class="nv-title">Lecture video' + (vs.length > 1 ? 's' : '') + '</span><span class="nv-meta">' +
+            (vs.length > 1 ? '<span class="nv-n">' + vs.length + '</span>' : '') +
+            (env.touch ? '<a class="btn sm nv-yt" data-yt-open hidden><span>Open in YouTube</span>' + I('ext') + '</a>' : '') +
+            '</span></div>' +
             (vs.length > 1 ? '<div class="nv-tabs" role="tablist">' + vs.map(function (v, i) { return '<button type="button" role="tab" data-vi="' + i + '" aria-selected="' + (i === 0) + '">' + esc(v.title || 'Video ' + (i + 1)) + '</button>'; }).join('') + '</div>' : '') +
             '<div class="nv-stage"></div><p class="nv-sum"></p>';
     }
     function videoShow(box, vs, i) {
         var v = vs[i];
+        box._vi = i;
         A.$$('[data-vi]', box).forEach(function (b) { b.setAttribute('aria-selected', +b.dataset.vi === i); });
-        box.querySelector('.nv-stage').innerHTML = '<button type="button" class="nv-poster" data-play="' + esc(v.id) + '" aria-label="Play ' + esc(v.title) + '"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="nv-play">' + I('play') + 'Play here</span></button>';
+        videoPoster(box, v);
         var s = box.querySelector('.nv-sum'); s.textContent = v.sum || ''; s.hidden = !v.sum;
-        if (vs.length === 1 && v.title) box.querySelector('.nv-head span').textContent = v.title;
+        if (vs.length === 1 && v.title) box.querySelector('.nv-title').textContent = v.title;
+        var a = box.querySelector('[data-yt-open]');
+        if (a) {
+            var link = ytAppLink(v.id, v.title, ytEnv());
+            if (link) {
+                a.hidden = false;
+                a.href = link.href;
+                if (link.blank) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                } else {
+                    a.removeAttribute('target');
+                    a.removeAttribute('rel');
+                }
+                a.setAttribute('aria-label', 'Open ' + (v.title || 'lecture video') + ' in YouTube app');
+            } else {
+                a.hidden = true;
+                a.removeAttribute('href');
+            }
+        }
     }
 
     /* ---------- library ---------- */
@@ -225,6 +289,13 @@
             if (t.closest('[data-nside-show]')) return openChapters();
             if (t.closest('[data-mark]')) return mark(!A.notesRead(c)[ch.id]);
             if ((b = t.closest('[data-vi]'))) { var box = b.closest('.n-video'); videoShow(box, box._vs, +b.dataset.vi); return; }
+            if ((b = t.closest('[data-yt-open]'))) {
+                var vbox = b.closest('.n-video');
+                if (vbox && vbox.querySelector('.nv-stage iframe') && vbox._vs) {
+                    videoPoster(vbox, vbox._vs[vbox._vi || 0]);
+                }
+                return;
+            }
             if ((b = t.closest('[data-play]'))) {
                 var id = b.dataset.play;
                 b.parentNode.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&rel=0" title="Lecture video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
