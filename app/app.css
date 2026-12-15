@@ -1460,3 +1460,37 @@ html.in-exam .fcap { display: none !important; }
 /* C12 chained questions in the question map */
 .qmap-grid { position: relative; }
 .qchain { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 12px; border: 1px dashed var(--hue-line); background: color-mix(in srgb, var(--hue) 7%, transparent); max-width: 100%; position: relative; }
+
+/* =====================================================================
+   Sweep fixes and settings (course order, answer checking)
+   ===================================================================== */
+/* phones: the Show filter shrinks to fit beside the tool buttons instead of scrolling out of view */
+@media (max-width: 520px) {
+    .tools-sub .tgroup:first-child { flex: 1 1 auto; }
+    .tools-sub .tgroup:first-child .seg { flex: 1 1 auto; min-width: 0; }
+    .tools-sub .tgroup:first-child .seg > button { flex: 1 1 auto; padding: 0 8px; justify-content: center; }
+    .tools-sub .tgroup:last-child { gap: 2px; flex: 0 0 auto; }
+    .tools-sub .tbtn { width: 34px; }
+    .stars-card .card-title .lbl, .stars-card .card-title .sp { display: none; }
+}
+.sec-group > .lbl { gap: 12px; } .sec-group > .lbl > span:last-child { flex: 0 0 auto; }
+/* answers waiting for Check */
+.verdict.pend { background: var(--hue-soft); color: var(--hue); }
+.q-foot .btn.hue .kbd { margin-left: 4px; background: color-mix(in srgb, var(--hue-ink) 22%, transparent); color: inherit; border-color: transparent; }
+@media (hover: none) { .q-foot .btn.hue .kbd { display: none; } }
+/* home: course list heading with Reorder or hide */
+.courses-head { display: flex; align-items: center; gap: 12px; margin: 40px 0 -30px; }
+.courses-head .btn { margin-left: auto; }
+@media (max-width: 640px) { .courses-head { margin: 28px 0 -18px; } }
+/* settings: course order */
+.corder { display: flex; flex-direction: column; gap: 6px; }
+.corder-row { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface-solid); }
+.corder-row.off { opacity: .55; }
+.corder-n { font: 700 12px var(--f-mono); color: var(--ink-3); width: 18px; }
+.corder-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.corder-t b { font-size: 14px; } .corder-t small { color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.corder-row .btn:disabled { opacity: .3; }
+.momentum.empty-m .card-title { margin-bottom: 8px; }
+
+/* Segmented controls without the sliding pill (Settings panel) still mark the chosen option */
+.seg:not([data-seg]) > [aria-pressed="true"] { background: var(--inv); color: var(--inv-ink); border-radius: 999px; }

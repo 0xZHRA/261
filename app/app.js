@@ -37,6 +37,13 @@
         });
         doc.addEventListener('visibilitychange', function () { root.classList.toggle('paused', doc.hidden); });
         focusCapsule();
+        var courseSig = '';
+        A.on('prefs', function () {
+            A.sortCourses();
+            var sig = A.COURSES.map(function (c) { return c.id; }).join() + '|' + (A.prefs.hidden || []).join();
+            if (courseSig && sig !== courseSig && A.route) { drawChrome(); if (A.route.page === 'home') A.render(); }
+            courseSig = sig;
+        });
         A.on('prefs', function () { var d = A.$('[data-act="dark"]', topbar); if (d) d.innerHTML = I(A.THEMES[A.theme()].dark ? 'sun' : 'moon'); });
     }
     /* focus capsule: a 25-minute timer ring while focus mode is on, with a summary at the end */
@@ -49,7 +56,7 @@
         function used(f) { return f.used + (f.paused || f.done ? 0 : Date.now() - f.at); }
         function tally(f) {
             var n = 0, k = 0;
-            Object.keys(A.stores || {}).forEach(function (id) { var S = A.stores[id], pr = S.progress; Object.keys(pr).forEach(function (q) { var r = pr[q], t = r && (r.timestamp || r.ts); if (t >= f.start) { n++; if (r.correct) k++; } }); });
+            Object.keys(A.stores || {}).forEach(function (id) { var S = A.stores[id], pr = S.progress; Object.keys(pr).forEach(function (q) { var r = pr[q], t = r && (r.timestamp || r.ts); if (t >= f.start) { n++; if (r.shown !== false && r.correct) k++; } }); });
             return { n: n, k: k };
         }
         function summary(f, why) {
@@ -90,16 +97,16 @@
         var r = A.route, c = r.course;
         root.setAttribute('data-course', c ? c.key : '');
         rail.innerHTML = '<a class="mark" href="#/" aria-label="All courses (Alt 0)" title="All courses (Alt 0)">261</a><div class="rail-sep"></div>' +
-            A.COURSES.map(function (x, i) {
+            A.visibleCourses().map(function (x, i) {
                 return '<a class="rbtn" data-c="' + x.id + '" href="#/' + x.slug + '" title="' + esc(x.code + ' · ' + x.name) + ' (Alt ' + (i + 1) + ')"' + (c === x ? ' aria-current="page"' : '') + '><span class="mono">' + x.short + '</span>' + x.code.split(' ')[1] + '</a>';
             }).join('') +
             '<div class="rail-grow"></div><button class="rbtn" data-act="pal" title="Search (' + A.mod + ' K)">' + I('search') + 'Search</button>' +
-            '<button class="rbtn" data-act="appear" title="Appearance (Shift T)">' + I('palette') + 'Theme</button>' +
+            '<button class="rbtn" data-act="appear" title="Settings: theme, answers, course order (Shift T)">' + I('gear') + 'Settings</button>' +
             '<button class="rbtn" data-act="keys" title="Shortcuts (?)">' + I('keyboard') + 'Keys</button>' +
             '<button class="rbtn" data-act="profile" title="Profile">' + I('user') + (A.profile() ? A.profile().toUpperCase() : 'Profile') + '</button>' +
             '<div class="rail-sep"></div><button class="rbtn" data-act="rail" title="Hide sidebar (\\)" aria-label="Hide sidebar">' + I('sidebar') + 'Hide</button>';
         topbar.innerHTML = '<a class="mark" href="#/" aria-label="All courses">261</a><div class="topbar-title">' + (c ? esc(c.code) + '<small>' + esc(c.name) + '</small>' : 'Term 261<small>Study portal</small>') + '</div>' +
-            '<button class="btn icon ghost" data-act="pal" aria-label="Search">' + I('search') + '</button><button class="btn icon ghost" data-act="dark" aria-label="Light or dark">' + I(A.THEMES[A.theme()].dark ? 'sun' : 'moon') + '</button><button class="btn icon ghost" data-act="appear" aria-label="Appearance">' + I('palette') + '</button>';
+            '<button class="btn icon ghost" data-act="pal" aria-label="Search">' + I('search') + '</button><button class="btn icon ghost" data-act="dark" aria-label="Light or dark">' + I(A.THEMES[A.theme()].dark ? 'sun' : 'moon') + '</button><button class="btn icon ghost" data-act="appear" aria-label="Settings">' + I('gear') + '</button>';
         if (c) {
             var t = [['', 'overview', 'Overview'], ['/notes', 'book', c.notes ? 'Notes' : 'Papers'], ['/practice', 'practice', 'Practice'], ['/mock', 'clock', 'Mock'], ['/print', 'printer', 'Print']];
             tabbar.innerHTML = t.map(function (x) { var pg = x[0] ? x[0].slice(1) : 'overview'; return '<a href="#/' + c.slug + x[0] + '"' + (r.page === pg ? ' aria-current="page"' : '') + '>' + I(x[1]) + x[2] + '</a>'; }).join('');
@@ -185,21 +192,22 @@
         h.innerHTML = '<section class="home-hero"><div class="eyebrow">Term 261 · Study portal</div><h1>Pick a course.</h1>' +
             '<p>Practice past exam questions one at a time, sit timed mock exams, and print clean papers. Your progress is saved as you go.</p>' +
             (lc ? '<a class="resume" data-c="' + lc.id + '" href="#/' + lc.slug + '/practice"><span class="sw">' + lc.short + '</span><span class="tx"><small>Continue</small><b>' + esc(lc.code + ' · ' + lc.name) + '</b></span><span class="go">' + I('arrow') + '</span></a>' : '') +
-            '</section><section class="courses">' + A.COURSES.map(function (c, i) {
+            '</section><div class="courses-head"><span class="lbl">Your courses</span><button type="button" class="btn sm ghost" data-customize>' + I('gear') + 'Reorder or hide</button></div><section class="courses">' + A.visibleCourses().map(function (c, i) {
                 var S = c.questions ? A.store(c) : null, done = S ? Object.keys(S.progress).filter(function (k) { return c.byId[k]; }).length : 0;
                 return '<a class="course" data-c="' + c.id + '" href="#/' + c.slug + '"><div class="top"><span class="dot"></span><span class="code">' + c.code + '</span><span class="kbd k">Alt ' + (i + 1) + '</span></div>' +
                     '<h2>' + esc(c.name) + '</h2><div class="d">' + esc(c.desc) + '</div><div class="foot">' +
                     (S ? '<div class="meter"><i style="width:' + A.pct(done, c.questions.length) + '%"></i></div><span>' + done + '/' + c.questions.length + '</span>' : '<span>' + (c.gate && !A.hasAccess() ? 'Access code needed' : 'Open') + '</span><div style="flex:1"></div>') +
                     '<span class="arrow">' + I('arrow') + '</span></div></a>';
             }).join('') + '</section>' + momentumCard(A.COURSES, 'Your momentum', 'Questions answered each day, all courses') +
-            '<p class="hint-line">Press <span class="kbd">Alt</span><span class="kbd">1</span> to <span class="kbd">5</span> to open a course, <span class="kbd">' + A.mod + '</span><span class="kbd">K</span> to search everything and <span class="kbd">?</span> for every shortcut.</p>';
+            '<p class="hint-line">Press <span class="kbd">Alt</span><span class="kbd">1</span> to <span class="kbd">' + A.visibleCourses().length + '</span> to open a course, <span class="kbd">' + A.mod + '</span><span class="kbd">K</span> to search everything and <span class="kbd">?</span> for every shortcut.</p>';
+        h.querySelector('[data-customize]').addEventListener('click', function () { A.openAppearance({ section: 'set-courses' }); });
         /* elastic accordion: the card under the pointer (or focus) widens, the rest compress */
         var cs = h.querySelector('.courses'); cs.classList.add('accordion');
         function openCard(el) { A.$$('.course', cs).forEach(function (x) { x.classList.toggle('open', x === el); }); }
-        openCard(cs.querySelector('[data-c="' + (lc ? lc.id : A.COURSES[0].id) + '"]') || cs.querySelector('.course'));
+        openCard((lc && cs.querySelector('[data-c="' + lc.id + '"]')) || cs.querySelector('.course'));
         A.$$('.course', cs).forEach(function (x) { x.addEventListener('pointerenter', function () { openCard(x); }); x.addEventListener('focus', function () { openCard(x); }); });
         /* warm up course data in the background so tiles show progress */
-        A.COURSES.forEach(function (c) {
+        A.visibleCourses().forEach(function (c) {
             if (c.questions || (c.gate && !A.hasAccess())) return;
             h.querySelector('[data-c="' + c.id + '"]').addEventListener('pointerenter', function () { A.ensure(c); }, { once: true });
         });
@@ -217,6 +225,7 @@
         var max = Math.max.apply(null, days.concat([1])), total = days.reduce(function (a, b) { return a + b; }, 0), streak = 0;
         for (var j = 13; j >= 0; j--) { if (days[j]) streak++; else if (j < 13) break; }
         var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        if (!total) return '<section class="card pad momentum empty-m"><div class="card-title">' + I('bolt') + esc(title) + '</div><p class="muted" style="margin:0;font-size:13.5px">No answers in the last 14 days yet. Answer a question and today\'s bar starts to grow.</p></section>';
         return '<section class="card pad momentum"><div class="card-title">' + I('bolt') + esc(title) + '<span class="sp"></span><span class="lbl">' + total + ' in 14 days' + (streak > 1 ? ' · ' + streak + '-day streak' : '') + '</span></div>' +
             '<div class="mbars" role="img" aria-label="' + esc(sub + ': ' + days.join(', ')) + '">' + days.map(function (n, i) {
                 var dt = new Date(start + i * DAY);
@@ -227,7 +236,7 @@
     function secMastery(c, S) {
         var m = {};
         Object.keys(c.secs).forEach(function (k) { m[k] = { n: c.secs[k].n, d: 0, k: 0 }; });
-        c.questions.forEach(function (q) { var r = S.rec(q.id); if (!r) return; var x = m[q.sec]; x.d++; if (r.correct) x.k++; });
+        c.questions.forEach(function (q) { var r = S.rec(q.id); if (!r || r.shown === false) return; var x = m[q.sec]; x.d++; if (r.correct) x.k++; });
         Object.keys(m).forEach(function (k) { var x = m[k]; x.p = A.pct(x.k, x.n); x.acc = x.d ? A.pct(x.k, x.d) : -1; });
         return m;
     }
@@ -272,7 +281,7 @@
     }
 
     /* ---------------- shared question rendering ---------------- */
-    var LET = 'ABCDEFGH';
+    var LET = 'ABCDEFGHIJ';
     /* exam shortcuts (course.examSets): each selects the sections one exam covers */
     function examSets(c) {
         return (c.examSets || []).map(function (e) {
@@ -349,7 +358,7 @@
     /* ---------------- overview ---------------- */
     function stats(c, S) {
         var done = 0, ok = 0, mcqDone = 0;
-        c.questions.forEach(function (q) { var r = S.rec(q.id); if (!r) return; done++; if (q.format === 'mcq') { mcqDone++; if (r.correct) ok++; } });
+        c.questions.forEach(function (q) { var r = S.rec(q.id); if (!r) return; done++; if (q.format === 'mcq' && r.shown !== false) { mcqDone++; if (r.correct) ok++; } });
         return { done: done, ok: ok, mcqDone: mcqDone, acc: A.pct(ok, mcqDone), n: c.questions.length };
     }
     function overview(h, c, S) {
@@ -360,7 +369,7 @@
             var tDone = 0;
             var rows = t.secs.map(function (s) {
                 var qs = c.questions.filter(function (q) { return q.sec === s.key; });
-                var d = qs.filter(function (q) { return S.rec(q.id); }).length, k = qs.filter(function (q) { var r = S.rec(q.id); return r && r.correct; }).length; tDone += d;
+                var d = qs.filter(function (q) { return S.rec(q.id); }).length, k = qs.filter(function (q) { var r = S.rec(q.id); return r && r.shown !== false && r.correct; }).length; tDone += d;
                 return '<a class="sec" href="#/' + c.slug + '/practice?sec=' + encodeURIComponent(s.key) + '"><span class="id">' + esc(s.label) + '</span><span class="t">' + esc(s.title) + '<small>' + s.n + ' questions' + (d ? ' · ' + k + ' correct' : '') + '</small></span>' +
                     '<div class="meter"><i class="ok" style="width:' + A.pct(k, s.n) + '%"></i><i class="bad" style="width:' + A.pct(d - k, s.n) + '%"></i></div><span class="pc">' + A.pct(d, s.n) + '%</span></a>';
             }).join('');
@@ -420,8 +429,8 @@
             var r = S.rec(x.id);
             if (p.status === 'unattempted' && r) return false;
             if (p.status === 'saved' && !S.saved.has(x.id)) return false;
-            if (p.status === 'correct' && !(r && r.correct)) return false;
-            if (p.status === 'incorrect' && !(r && !r.correct)) return false;
+            if (p.status === 'correct' && !(r && r.shown !== false && r.correct)) return false;
+            if (p.status === 'incorrect' && !(r && r.shown !== false && !r.correct)) return false;
             if (terms.length) {
                 if (!x._t) x._t = (x.n + ' ' + x.src + ' ' + x.sec + ' ' + x.secTitle + ' ' + x.tag + ' ' + x.id + ' ' + A.strip(x.html + ' ' + x.ctx + ' ' + x.choices.join(' '))).toLowerCase();
                 if (!terms.every(function (t) { return x._t.indexOf(t) >= 0; })) return false;
@@ -473,7 +482,7 @@
             '<div class="pwrap"><div class="reader" data-reader></div>' +
             (c.notes ? '<aside class="split-pane" data-splitpane hidden aria-label="Notes"><div class="split-head"><label class="split-pick">' + I('book') + '<select data-splitsel aria-label="Chapter"></select></label><a class="btn sm ghost" data-splitopen href="#">Open</a><button class="btn icon ghost sm" data-split title="Close notes" aria-label="Close notes">' + I('close') + '</button></div><div class="notes split-body" data-splitbody></div></aside>' : '') +
             '<aside class="qmap-panel"' + (p.map ? '' : ' hidden') + '><div class="card qmap"><div class="card-title">Question map<span class="sp"></span><span class="lbl" data-mapn></span></div><div class="qmap-grid" data-grid></div>' +
-            '<div class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--warn)"></i>Saved</span></div></div></aside></div>';
+            '<div class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--hue-soft);border:1px solid var(--hue)"></i>Not checked</span><span><i style="background:var(--warn)"></i>Saved</span></div></div></aside></div>';
         var reader = h.querySelector('[data-reader]'), grid = h.querySelector('[data-grid]'), search = h.querySelector('[data-search]');
         /* split view: the notes chapter for the current question's section, beside the question */
         var pane = h.querySelector('[data-splitpane]'), splitCh = null, splitPinned = false;
@@ -539,14 +548,17 @@
         }
         function qCard(q, pos) {
             var picked = S.picked(q.id), r = S.rec(q.id), saved = S.saved.has(q.id);
-            var open = revealed[q.id] || (q.format === 'mcq' && !!picked);
+            var checked = q.format === 'mcq' && !!picked && S.shown(q.id), pending = q.format === 'mcq' && !!picked && !checked;
+            var open = revealed[q.id] || checked;
             var verdict = '';
-            if (q.format === 'mcq' && picked) verdict = picked === q.answer ? '<div class="verdict ok">' + I('check') + 'Correct. The answer is ' + q.answer + '.</div>' : '<div class="verdict bad">' + I('x') + 'Not quite. You chose ' + picked + ', the answer is ' + q.answer + '.</div>';
+            if (pending) verdict = '<div class="verdict pend">' + I('target') + 'You picked ' + picked + '. Change it or press Check.</div>';
+            if (checked) verdict = picked === q.answer ? '<div class="verdict ok">' + I('check') + 'Correct. The answer is ' + q.answer + '.</div>' : '<div class="verdict bad">' + I('x') + 'Not quite. You chose ' + picked + ', the answer is ' + q.answer + '.</div>';
             if (q.format === 'written' && r) verdict = '<div class="verdict done">' + I('check') + 'Marked as done.</div>';
-            return '<article class="q' + (picked && q.format === 'mcq' ? ' done' : '') + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
+            return '<article class="q' + (checked ? ' done' : '') + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
                 head(q, c, '<div class="q-acts" role="group" aria-label="Question actions"><button class="btn' + (saved ? ' saved' : '') + '" data-save title="' + (saved ? 'Saved (S)' : 'Save (S)') + '" aria-label="Save" aria-pressed="' + saved + '">' + I('star') + '</button><button class="btn" data-reset title="Reset (R)" aria-label="Reset">' + I('reset') + '</button><button class="btn" data-share title="Copy link" aria-label="Copy link">' + I('link') + '</button></div>') +
-                body(q) + optsHTML(q, picked, 'practice') + verdict +
-                '<div class="q-foot"><button class="btn sm" data-reveal>' + I('eye') + (open ? 'Hide solution' : (q.format === 'written' ? 'Show answer and solution' : 'Show solution')) + '</button>' +
+                body(q) + optsHTML(q, picked, pending ? 'exam' : 'practice') + verdict +
+                '<div class="q-foot">' + (pending ? '<button class="btn sm hue" data-check>' + I('check') + 'Check<span class="kbd">Enter</span></button>' : '') +
+                '<button class="btn sm" data-reveal>' + I('eye') + (open ? 'Hide solution' : (q.format === 'written' ? 'Show answer and solution' : (pending ? 'Check and show solution' : 'Show solution'))) + '</button>' +
                 (q.format === 'written' ? '<button class="btn sm' + (r ? ' on' : '') + '" data-done>' + I('check') + (r ? 'Done' : 'Mark as done') + '</button>' : '') +
                 '<span class="sp"></span>' + (pos && p.view === 'list' ? '<span class="q-pos">' + pos + '</span>' : '') + '</div>' +
                 (open ? '<div class="exp">' + solutionHTML(q) + '</div>' : '') + '</article>';
@@ -615,10 +627,18 @@
         }
         function curQ() { return list[idx]; }
         function choose(q, L) {
-            if (!q || q.format !== 'mcq' || S.picked(q.id)) return false;
+            if (!q || q.format !== 'mcq') return false;
+            var had = S.picked(q.id);
+            if (had && S.shown(q.id)) return false;        /* checked answers are final; Reset to try again */
             if (LET.indexOf(L) >= q.choices.length) return false;
-            S.answer(q, L, L === q.answer);
+            if (had === L) return false;
+            if (A.prefs.reveal === 'instant') S.answer(q, L, L === q.answer);
+            else S.answer(q, L, L === q.answer, { shown: false });
             refreshCard(q); return true;
+        }
+        function check(q) {
+            if (!q || q.format !== 'mcq' || !S.picked(q.id) || S.shown(q.id)) return false;
+            S.markShown(q.id); refreshCard(q); return true;
         }
         var lock = 0;
         function trackScroll() {
@@ -633,7 +653,8 @@
             var t = e.target, b;
             if ((b = t.closest('[data-strike]'))) { var qs0 = c.byId[b.closest('[data-q]').dataset.q]; toggleStrike(qs0.id, b.dataset.strike); refreshCard(qs0); return; }
             if ((b = t.closest('[data-opt]'))) { var art = b.closest('[data-q]'); var q = c.byId[art.dataset.q]; idx = list.indexOf(q); choose(q, b.dataset.opt); persist(); return; }
-            if ((b = t.closest('[data-reveal]'))) { var q2 = c.byId[b.closest('[data-q]').dataset.q]; revealed[q2.id] = !(revealed[q2.id] || (q2.format === 'mcq' && S.picked(q2.id))); if (!revealed[q2.id] && S.picked(q2.id)) revealed[q2.id] = false; refreshCardToggle(q2); return; }
+            if ((b = t.closest('[data-check]'))) { check(c.byId[b.closest('[data-q]').dataset.q]); return; }
+            if ((b = t.closest('[data-reveal]'))) { var q2 = c.byId[b.closest('[data-q]').dataset.q]; if (check(q2)) return; revealed[q2.id] = !(revealed[q2.id] || (q2.format === 'mcq' && S.picked(q2.id))); if (!revealed[q2.id] && S.picked(q2.id)) revealed[q2.id] = false; refreshCardToggle(q2); return; }
             if ((b = t.closest('[data-done]'))) { var q3 = c.byId[b.closest('[data-q]').dataset.q]; if (S.rec(q3.id)) S.clear(q3.id); else S.answer(q3, 'DONE', true); refreshCard(q3); return; }
             if ((b = t.closest('[data-save]'))) { var q4 = c.byId[b.closest('[data-q]').dataset.q]; A.toast(S.toggleSaved(q4.id) ? 'Saved' : 'Removed from saved', 'star'); refreshCard(q4); return; }
             if ((b = t.closest('[data-reset]'))) { var q5 = c.byId[b.closest('[data-q]').dataset.q]; S.clear(q5.id); revealed[q5.id] = false; refreshCard(q5); A.toast('Question reset', 'reset'); return; }
@@ -756,10 +777,11 @@
                 if (e.shiftKey && k !== '?') return false;
                 if (lk === 'j' || (p.view === 'one' && k === 'ArrowRight')) { goTo(idx + 1); return true; }
                 if (lk === 'k' || (p.view === 'one' && k === 'ArrowLeft')) { goTo(idx - 1); return true; }
-                var li = 'abcde'.indexOf(lk); if (li < 0 && /^[1-5]$/.test(lk)) li = +lk - 1;
-                if (li >= 0 && q) { if (choose(q, LET[li])) { A.toast('Chose ' + LET[li]); } return true; }
+                var li = 'abcde'.indexOf(lk); if (li < 0 && /^[1-9]$/.test(lk)) li = +lk - 1;
+                if (li >= 0 && q) { if (choose(q, LET[li])) { A.toast(S.shown(q.id) ? 'Chose ' + LET[li] : 'Picked ' + LET[li] + '. Press Enter to check.'); } return true; }
                 if ((k === ' ' || k === 'Enter') && q) {
                     var tg = e.target; if (tg && tg.closest && tg.closest('button, a') && !tg.closest('[data-opt]')) return false;
+                    if (check(q)) return true;
                     revealed[q.id] = !(revealed[q.id] || (q.format === 'mcq' && S.picked(q.id))); refreshCard(q); return true;
                 }
                 if (lk === 's' && q) { A.toast(S.toggleSaved(q.id) ? 'Saved' : 'Removed from saved', 'star'); refreshCard(q); return true; }
@@ -795,7 +817,7 @@
                 var r = S.rec(q.id);
                 if (cfg.pool === 'new' && r) return false;
                 if (cfg.pool === 'newwrong' && r && r.correct) return false;
-                if (cfg.pool === 'wrong' && !(r && !r.correct)) return false;
+                if (cfg.pool === 'wrong' && !(r && r.shown !== false && !r.correct)) return false;
                 if (cfg.pool === 'saved' && !S.saved.has(q.id)) return false;
                 return true;
             });
@@ -931,7 +953,7 @@
                 if (e.shiftKey) return false;
                 if (lk === 'j' || k === 'ArrowRight') { go(run.idx + 1); return true; }
                 if (lk === 'k' || k === 'ArrowLeft') { go(run.idx - 1); return true; }
-                var li = 'abcde'.indexOf(lk); if (li < 0 && /^[1-5]$/.test(lk)) li = +lk - 1;
+                var li = 'abcde'.indexOf(lk); if (li < 0 && /^[1-9]$/.test(lk)) li = +lk - 1;
                 if (li >= 0) { pick(LET[li]); return true; }
                 if (lk === 'x') { h.querySelector('[data-flag]').click(); return true; }
                 if (lk === 'p') { pause(); return true; }
@@ -989,7 +1011,7 @@
         function qsFor() {
             if (o.scope === 'all') return c.questions.slice();
             if (o.scope === 'saved') return c.questions.filter(function (q) { return S.saved.has(q.id); });
-            if (o.scope === 'wrong') return c.questions.filter(function (q) { var r = S.rec(q.id); return r && !r.correct; });
+            if (o.scope === 'wrong') return c.questions.filter(function (q) { var r = S.rec(q.id); return r && r.shown !== false && !r.correct; });
             return filterList(c, S, pstate(c));
         }
         function paper() {
@@ -1071,6 +1093,7 @@
 
     /* ---------------- boot ---------------- */
     function boot() {
+        A.sortCourses();
         A.applyPrefs();
         frame();
         /* links from the old single-page shell: #coe202, #ise291 ... */

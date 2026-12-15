@@ -87,7 +87,10 @@
         target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
         more: '<circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/>',
         layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
-        trend: '<path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/>'
+        trend: '<path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+        down: '<path d="M12 5v14M5.5 12.5L12 19l6.5-6.5"/>',
+        eyeoff: '<path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
     };
     A.icon = function (n, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; };
 
@@ -115,7 +118,7 @@
         plain: 'family=Geist:wght@400;450;500;550;600;650;700&family=Geist+Mono:wght@500;600;700'
     };
     var PREF_KEY = 't261_prefs';
-    var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true, motion: 'full', size: 'm', effects: 'on' };
+    var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true, motion: 'full', size: 'm', effects: 'on', reveal: 'check', order: [], hidden: [] };
     function readPrefs() {
         var p = A.lsGet(PREF_KEY, {}) || {}, o = JSON.parse(JSON.stringify(DEF));
         if (STYLES[p.style]) o.style = p.style;
@@ -125,6 +128,9 @@
         if (['s', 'm', 'l', 'xl'].indexOf(p.size) >= 0) o.size = p.size;
         var fx = p.effects || p.transparency; if (['on', 'off'].indexOf(fx) >= 0) o.effects = fx;
         o.rail = p.rail === 'hide' ? 'hide' : 'show';
+        if (['check', 'instant'].indexOf(p.reveal) >= 0) o.reveal = p.reveal;
+        var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.length < 20; }).slice(0, 30) : []; };
+        o.order = ids(p.order); o.hidden = ids(p.hidden);
         return o;
     }
     A.prefs = readPrefs();
@@ -173,6 +179,17 @@
         var s = id.split('-')[0]; if (!STYLES[s] || !THEMES[id]) return;
         A.prefs.style = s; A.prefs.themes[s] = id; A.prefs.auto = false; A.savePrefs();
         A.toast(STYLES[s].label + ' · ' + THEMES[id].label);
+    };
+    /* courses in the order the user chose; hidden ones stay reachable by link and search */
+    A.sortCourses = function () {
+        if (!A.COURSES) return;
+        if (!A._baseOrder) A._baseOrder = A.COURSES.map(function (c) { return c.id; });
+        var ord = A.prefs.order || [], rank = function (c) { var i = ord.indexOf(c.id); return i >= 0 ? i : 100 + A._baseOrder.indexOf(c.id); };
+        A.COURSES.sort(function (a, b) { return rank(a) - rank(b); });
+    };
+    A.visibleCourses = function () {
+        var hid = A.prefs.hidden || [], v = (A.COURSES || []).filter(function (c) { return hid.indexOf(c.id) < 0; });
+        return v.length ? v : (A.COURSES || []).slice();
     };
     A.toggleDark = function () {
         var st = STYLES[A.prefs.style], now = THEMES[A.theme()].dark;
@@ -248,15 +265,18 @@
             if (q && q.format === 'mcq' && q.answer && sel) r.correct = sel === q.answer;
             return r;
         };
+        S.shown = function (qid) { var r = S.progress[qid]; return !!r && r.shown !== false; };
+        S.markShown = function (qid) { var r = S.progress[qid]; if (!r || r.shown !== false) return; var now = Date.now(); r.shown = true; r.timestamp = r.ts = now; S.persist(); };
         S.picked = function (qid) { var r = S.progress[qid]; return r ? (r.selected || r.chosenOrigLetter || '') : ''; };
         S.stateOf = function (q) {
             var r = S.rec(q.id); if (!r) return '';
-            if (q.format === 'written') return 'dn';
+            if (q.format === 'written' || r.shown === false) return 'dn';
             return r.correct ? 'ok' : 'bad';
         };
-        S.answer = function (q, letter, correct) {
+        S.answer = function (q, letter, correct, extra) {
             var now = Date.now();
             var r = { selected: letter, correct: !!correct, timestamp: now, ts: now };
+            if (extra) Object.keys(extra).forEach(function (x) { r[x] = extra[x]; });
             if (course.id === 'EE201') r.chosenOrigLetter = letter;
             S.progress[q.id] = r; S.persist();
         };
@@ -438,8 +458,8 @@
     };
 
     /* ---------------- appearance panel ---------------- */
-    A.openAppearance = function () {
-        var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Appearance</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>', { label: 'Appearance' });
+    A.openAppearance = function (opts) {
+        var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Settings</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>', { label: 'Settings' });
         var body = L.querySelector('[data-body]');
         function draw() {
             var p = A.prefs, cur = A.theme();
@@ -457,15 +477,43 @@
                 '<div class="row-set" style="margin-top:8px"><span>Match my device<small>Switch between the light and dark theme of this style with your system setting.</small></span><button type="button" class="switch" role="switch" data-auto aria-checked="' + p.auto + '" aria-label="Match my device"></button></div></div>' +
                 '<div class="psec"><div class="lbl">Text size</div>' + seg('size', [['s', 'Small'], ['m', 'Default'], ['l', 'Large'], ['xl', 'Larger']]) + '</div>' +
                 '<div class="psec"><div class="lbl">Motion</div>' + seg('motion', [['full', 'Full'], ['reduced', 'Reduced'], ['off', 'Off']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Full keeps the slow background light and every transition. Off stops all animation.</p></div>' +
-                '<div class="psec"><div class="lbl">Background effects</div>' + seg('effects', [['on', 'On'], ['off', 'Off']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Off removes the floating light and the frosted glass. Use it on slower devices.</p></div>';
+                '<div class="psec"><div class="lbl">Background effects</div>' + seg('effects', [['on', 'On'], ['off', 'Off']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Off removes the floating light and the frosted glass. Use it on slower devices.</p></div>' +
+                '<div class="psec"><div class="lbl">Practice answers</div>' + seg('reveal', [['check', 'When I press Check'], ['instant', 'Right after I pick']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">With Check, you can change your pick until you check it, and the solution stays hidden until then.</p></div>' +
+                '<div class="psec" id="set-courses"><div class="lbl">Courses</div><div class="corder">' + A.COURSES.map(function (c, i) {
+                    var hid = (p.hidden || []).indexOf(c.id) >= 0;
+                    return '<div class="corder-row' + (hid ? ' off' : '') + '" data-c="' + c.id + '"><span class="corder-n">' + (i + 1) + '</span><span class="corder-t"><b>' + A.esc(c.code) + '</b><small>' + A.esc(c.name) + '</small></span>' +
+                        '<button type="button" class="btn icon ghost sm" data-mv="-1" aria-label="Move ' + A.esc(c.code) + ' up"' + (i ? '' : ' disabled') + '>' + A.icon('up') + '</button>' +
+                        '<button type="button" class="btn icon ghost sm" data-mv="1" aria-label="Move ' + A.esc(c.code) + ' down"' + (i < A.COURSES.length - 1 ? '' : ' disabled') + '>' + A.icon('down') + '</button>' +
+                        '<button type="button" class="btn icon ghost sm" data-hide aria-pressed="' + hid + '" aria-label="' + (hid ? 'Show ' : 'Hide ') + A.esc(c.code) + '" title="' + (hid ? 'Hidden from home and sidebar' : 'Hide from home and sidebar') + '">' + A.icon(hid ? 'eyeoff' : 'eye') + '</button></div>';
+                }).join('') + '</div><p class="muted" style="font-size:12.5px;margin:8px 0 0">The order sets the home page, the sidebar and Alt 1 to 5. Hidden courses stay reachable from search.</p>' +
+                ((p.order || []).length || (p.hidden || []).length ? '<button type="button" class="btn sm ghost" data-corder-reset style="margin-top:8px">' + A.icon('reset') + 'Default order</button>' : '') + '</div>';
         }
         draw();
+        if (opts && opts.section) setTimeout(function () { var t = body.querySelector('#' + opts.section); if (t) t.scrollIntoView({ block: 'start' }); }, 60);
         body.addEventListener('click', function (e) {
             var b = e.target.closest('button'); if (!b) return;
             if (b.dataset.style) { A.prefs.style = b.dataset.style; A.savePrefs(); }
             else if (b.dataset.theme) { A.setTheme(b.dataset.theme); }
             else if (b.hasAttribute('data-auto')) { A.prefs.auto = !A.prefs.auto; A.savePrefs(); }
             else if (b.dataset.set) { A.prefs[b.dataset.set] = b.dataset.v; A.savePrefs(); }
+            else if (b.dataset.mv || b.hasAttribute('data-hide')) {
+                var id = b.closest('[data-c]').dataset.c;
+                if (b.dataset.mv) {
+                    var ord = A.COURSES.map(function (c) { return c.id; }), i = ord.indexOf(id), j = i + (+b.dataset.mv);
+                    if (j < 0 || j >= ord.length) return;
+                    ord.splice(i, 1); ord.splice(j, 0, id); A.prefs.order = ord;
+                } else {
+                    var hid = (A.prefs.hidden || []).slice(), k = hid.indexOf(id);
+                    if (k >= 0) hid.splice(k, 1); else if (hid.length < A.COURSES.length - 1) hid.push(id); else { A.toast('Keep at least one course on the home page'); return; }
+                    A.prefs.hidden = hid;
+                }
+                A.savePrefs();
+                draw();
+                var row = body.querySelector('[data-c="' + id + '"] [data-' + (b.dataset.mv ? 'mv="' + b.dataset.mv + '"' : 'hide') + ']');
+                if (row && !row.disabled) row.focus(); else { var r2 = body.querySelector('[data-c="' + id + '"] button:not([disabled])'); if (r2) r2.focus(); }
+                return;
+            }
+            else if (b.hasAttribute('data-corder-reset')) { A.prefs.order = []; A.prefs.hidden = []; A.savePrefs(); }
             draw();
         });
     };
@@ -495,11 +543,17 @@
         A.openLayer('<div class="panel"><div class="panel-head"><h2>Profile</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body">' +
             (prof ? '<div class="card pad" style="display:flex;gap:14px;align-items:center"><div class="mark" style="background:var(--hue);color:var(--hue-ink)">' + A.esc(prof.slice(0, 2).toUpperCase()) + '</div><div><b style="font-size:16px">' + A.esc(prof.toUpperCase()) + '</b><div class="muted" style="font-size:13px">Signed in on this device' + (S ? ' · progress ' + A.esc(S.status) : '') + '</div></div></div>' +
                 '<p class="muted" style="font-size:13.5px;margin:16px 0">Your answers, saved questions and mock results are stored on this device and, on the live site, synced to your profile.</p>' +
-                '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (S ? '<button class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button>' : '') + '<button class="btn danger" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>'
+                '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (S ? '<button class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button>' : '') + '<button class="btn danger" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>' +
+                (S ? '<div class="psec" style="margin-top:26px"><div class="lbl">' + A.esc(A.route.course.code) + ' progress</div><p class="muted" style="font-size:13px;margin:0 0 10px">Clears your answers in this course on every device. Saved questions and mock results stay.</p><button class="btn" data-resetc>' + A.icon('reset') + 'Reset ' + A.esc(A.route.course.code) + ' answers</button></div>' : '')
                 : '<p class="muted">Not signed in. Enter your access code to keep your progress with your profile.</p>' + gateForm()) +
             '</div></div>', { label: 'Profile' });
         var L = A.$('.layer:last-child');
         var so = L.querySelector('[data-out]'); if (so) so.addEventListener('click', function () { A.signOut(); A.closeLayer(); A.toast('Signed out'); A.render(); });
+        var rc = L.querySelector('[data-resetc]'); if (rc) rc.addEventListener('click', function () {
+            A.confirm('Reset ' + A.route.course.code + ' answers?', 'Every answer in this course is cleared here and on your other devices. This cannot be undone.', 'Reset answers', true).then(function (ok) {
+                if (!ok) return; S.clearAll(); A.closeLayer(); A.toast(A.route.course.code + ' answers reset', 'reset'); A.render();
+            });
+        });
         var sy = L.querySelector('[data-sync]'); if (sy) sy.addEventListener('click', function () { S.pull().then(function () { S.push(); A.toast('Synced', 'cloud'); A.render(); }); });
         bindGate(L, function () { A.closeLayer(); A.render(); });
     };
@@ -581,7 +635,8 @@
         if (typing(e.target)) { if (k === 'Escape') e.target.blur(); return; }
         if (e.altKey && !mod && /^Digit[0-5]$/.test(e.code)) {
             e.preventDefault(); var n = +e.code.slice(5);
-            A.go(n === 0 ? '#/' : '#/' + A.COURSES[n - 1].slug); return;
+            var vc = A.visibleCourses(); if (n > vc.length) return;
+            A.go(n === 0 ? '#/' : '#/' + vc[n - 1].slug); return;
         }
         if (mod || e.altKey) return;
         if (A.view && A.view.keys && A.view.keys(e)) { e.preventDefault(); return; }
