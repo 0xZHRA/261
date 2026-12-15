@@ -29,7 +29,9 @@
     };
     A.shuffle = function (arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
     A.debounce = function (fn, ms) { var t; return function () { var a = arguments, s = this; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, ms); }; };
-    A.motionOK = function () { return A.prefs.motion === 'full' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+    var reduceMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    A.mlevel = function () { var m = A.prefs.motion; if (m === 'off') return 'off'; if (m === 'reduced' || (reduceMQ && reduceMQ.matches)) return 'reduced'; return 'full'; };
+    A.motionOK = function () { return A.mlevel() === 'full'; };
     A.load = function (src) {
         return new Promise(function (res, rej) {
             var s = doc.createElement('script'); s.src = src; s.async = true;
@@ -90,7 +92,19 @@
         trend: '<path d="M4 17l5.5-5.5 4 4L20 9"/><path d="M15 9h5v5"/>',
         gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
         down: '<path d="M12 5v14M5.5 12.5L12 19l6.5-6.5"/>',
-        eyeoff: '<path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
+        eyeoff: '<path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+        archive: '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5v10A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/>',
+        unarchive: '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5v10A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-10M12 17.5v-6M9.5 14L12 11.5l2.5 2.5"/>',
+        grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+        swap: '<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',
+        chev: '<path d="M6 9l6 6 6-6"/>',
+        sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+        motion: '<path d="M4 12h6M4 7h9M4 17h4"/><circle cx="16.5" cy="12" r="3.5"/>',
+        type: '<path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/>',
+        width: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+        sparkle: '<path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+        sun2: '<path d="M4 18h16M6.5 14a5.5 5.5 0 0 1 11 0"/><path d="M12 4v2.5M4.9 7.4l1.6 1.6M19.1 7.4l-1.6 1.6"/>',
+        moon2: '<path d="M18.5 14.5A7 7 0 0 1 9.5 5.5a7 7 0 1 0 9 9z"/><path d="M17 4v3M15.5 5.5h3"/>'
     };
     A.icon = function (n, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>'; };
 
@@ -117,22 +131,48 @@
         paper: 'family=Inter:wght@400;450;500;550;600;650;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@500;600;700',
         plain: 'family=Geist:wght@400;450;500;550;600;650;700&family=Geist+Mono:wght@500;600;700'
     };
+    /* type choices: the style's own fonts, or one font for everything */
+    var FONT_OPTS = {
+        auto: { label: 'Style default', sample: 'Aa' },
+        inter: { label: 'Inter', css: 'family=Inter:wght@400;450;500;550;600;650;700', ui: '"Inter"' },
+        geist: { label: 'Geist', css: 'family=Geist:wght@400;450;500;550;600;650;700', ui: '"Geist"' },
+        system: { label: 'System', ui: 'system-ui, -apple-system, "Segoe UI", Roboto' },
+        atkinson: { label: 'Atkinson Hyperlegible', css: 'family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400', ui: '"Atkinson Hyperlegible"' },
+        lexend: { label: 'Lexend', css: 'family=Lexend:wght@400;500;600;700', ui: '"Lexend"' },
+        serif: { label: 'Newsreader', css: 'family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400', ui: '"Newsreader", Georgia', serif: true }
+    };
+    var ACCENTS = [['course', 'Course colour', ''], ['indigo', 'Indigo', '#4f46e5'], ['violet', 'Violet', '#7c3aed'], ['blue', 'Blue', '#2563eb'], ['sky', 'Sky', '#0284c7'],
+        ['teal', 'Teal', '#0d9488'], ['green', 'Green', '#16a34a'], ['amber', 'Amber', '#d97706'], ['orange', 'Orange', '#ea580c'], ['red', 'Red', '#dc2626'], ['rose', 'Rose', '#e11d48'], ['pink', 'Pink', '#db2777'], ['slate', 'Graphite', '#475569']];
+    A.FONT_OPTS = FONT_OPTS; A.ACCENTS = ACCENTS;
     var PREF_KEY = 't261_prefs';
-    var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true, motion: 'full', size: 'm', effects: 'on', reveal: 'check', order: [], hidden: [] };
+    var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true,
+        motion: 'full', strength: 'bold', speed: 'normal', size: 'm', effects: 'on', reveal: 'check', order: [], hidden: [],
+        width: 100, density: 'comfortable', font: 'auto', radius: 'default', accent: 'course',
+        railPos: 'left', railStyle: 'labels', tabStyle: 'both', hints: 'on', goal: 20,
+        sideSettings: 'right', sideAccount: 'right', sideSearch: 'center', splitSide: 'right', splitW: 0.5, name: '' };
+    var ENUMS = { motion: ['full', 'reduced', 'off'], strength: ['gentle', 'standard', 'bold'], speed: ['slow', 'normal', 'fast'], size: ['s', 'm', 'l', 'xl'], effects: ['on', 'off'],
+        reveal: ['check', 'instant'], density: ['compact', 'comfortable', 'spacious'], font: Object.keys(FONT_OPTS), radius: ['square', 'soft', 'default', 'round'],
+        railPos: ['left', 'right', 'top', 'bottom'], railStyle: ['icons', 'labels', 'wide'], tabStyle: ['both', 'labels'], hints: ['on', 'off'],
+        sideSettings: ['right', 'left'], sideAccount: ['right', 'left'], sideSearch: ['center', 'left', 'right'], splitSide: ['right', 'left'] };
+    A.PREF_DEF = DEF;
     function readPrefs() {
         var p = A.lsGet(PREF_KEY, {}) || {}, o = JSON.parse(JSON.stringify(DEF));
         if (STYLES[p.style]) o.style = p.style;
         if (p.themes) Object.keys(STYLES).forEach(function (s) { if (STYLES[s].themes.indexOf(p.themes[s]) >= 0) o.themes[s] = p.themes[s]; });
         if (typeof p.auto === 'boolean') o.auto = p.auto;
-        if (['full', 'reduced', 'off'].indexOf(p.motion) >= 0) o.motion = p.motion;
-        if (['s', 'm', 'l', 'xl'].indexOf(p.size) >= 0) o.size = p.size;
-        var fx = p.effects || p.transparency; if (['on', 'off'].indexOf(fx) >= 0) o.effects = fx;
+        if (!p.effects && p.transparency) p.effects = p.transparency;
+        Object.keys(ENUMS).forEach(function (k) { if (ENUMS[k].indexOf(p[k]) >= 0) o[k] = p[k]; });
         o.rail = p.rail === 'hide' ? 'hide' : 'show';
-        if (['check', 'instant'].indexOf(p.reveal) >= 0) o.reveal = p.reveal;
         var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.length < 20; }).slice(0, 30) : []; };
         o.order = ids(p.order); o.hidden = ids(p.hidden);
+        if (typeof p.width === 'number' && isFinite(p.width)) o.width = Math.round(A.clamp(p.width, 0, 100));
+        if (typeof p.splitW === 'number' && isFinite(p.splitW)) o.splitW = A.clamp(p.splitW, .25, .75);
+        if ([0, 10, 20, 30, 50].indexOf(p.goal) >= 0) o.goal = p.goal;
+        if (typeof p.accent === 'string' && (/^#[0-9a-f]{6}$/i.test(p.accent) || ACCENTS.some(function (a) { return a[0] === p.accent; }))) o.accent = p.accent;
+        if (typeof p.name === 'string') o.name = p.name.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24);
         return o;
     }
+    A.accentHex = function (a) { a = a || A.prefs.accent; if (/^#/.test(a)) return a; var x = ACCENTS.filter(function (y) { return y[0] === a; })[0]; return x ? x[2] : ''; };
     A.prefs = readPrefs();
     var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
     A.theme = function () {
@@ -142,22 +182,39 @@
         return THEMES[chosen].dark === want ? chosen : (want ? st.dark : st.light);
     };
     var fontsDone = {};
+    function loadFont(q) {
+        if (!q || fontsDone[q]) return; fontsDone[q] = 1;
+        var l = doc.createElement('link'); l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?' + q + '&display=swap';
+        doc.head.appendChild(l);
+    }
+    A.loadFont = function (k) { var f = FONT_OPTS[k]; if (f) loadFont(f.css); };
+    var MK = { gentle: .45, standard: 1, bold: 1.5 }, MT = { slow: 1.45, normal: 1, fast: .62 };
+    var RK = { square: .3, soft: .65, default: 1, round: 1.35 }, PILL = { square: '6px', soft: '12px', default: '999px', round: '999px' };
     A.applyPrefs = function () {
-        var t = A.theme();
-        root.setAttribute('data-style', A.prefs.style);
+        var t = A.theme(), p = A.prefs, st = root.style;
+        root.setAttribute('data-style', p.style);
         root.setAttribute('data-theme', t);
         root.setAttribute('data-dark', THEMES[t].dark ? '1' : '0');
-        root.setAttribute('data-motion', A.prefs.motion);
-        root.setAttribute('data-size', A.prefs.size);
-        root.setAttribute('data-effects', A.prefs.effects);
-        root.setAttribute('data-rail', A.prefs.rail || 'show');
+        root.setAttribute('data-motion', A.mlevel());
+        root.setAttribute('data-size', p.size);
+        root.setAttribute('data-effects', p.effects);
+        root.setAttribute('data-rail', p.rail || 'show');
+        st.setProperty('--fq', (1 - p.splitW).toFixed(3) + 'fr'); st.setProperty('--fn', (+p.splitW).toFixed(3) + 'fr');
+        ['strength', 'speed', 'density', 'radius', 'railPos', 'railStyle', 'tabStyle', 'hints', 'font', 'splitSide'].forEach(function (k) { root.setAttribute('data-' + k.toLowerCase(), p[k]); });
+        st.setProperty('--mk', MK[p.strength]); st.setProperty('--mt', MT[p.speed]);
+        st.setProperty('--rk', RK[p.radius]); st.setProperty('--pill', PILL[p.radius]);
+        st.setProperty('--page-max', p.width >= 100 ? 'none' : Math.round(720 + p.width * 12) + 'px');
+        var ac = p.accent !== 'course' ? A.accentHex() : '';
+        if (ac) { root.setAttribute('data-accent', ''); st.setProperty('--accent', ac); } else { root.removeAttribute('data-accent'); st.removeProperty('--accent'); }
+        var f = FONT_OPTS[p.font];
+        if (p.font !== 'auto' && f) {
+            var stack = f.ui + (f.serif ? ', serif' : ', ui-sans-serif, system-ui, sans-serif');
+            st.setProperty('--f-ui', stack); st.setProperty('--f-read', stack); st.setProperty('--f-display', stack);
+            loadFont(f.css);
+        } else { st.removeProperty('--f-ui'); st.removeProperty('--f-read'); st.removeProperty('--f-display'); }
         var m = doc.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES[t].meta);
-        if (!fontsDone[A.prefs.style]) {
-            fontsDone[A.prefs.style] = 1;
-            var l = doc.createElement('link'); l.rel = 'stylesheet';
-            l.href = 'https://fonts.googleapis.com/css2?' + FONTS[A.prefs.style] + '&display=swap';
-            doc.head.appendChild(l);
-        }
+        loadFont(FONTS[p.style]);
         A.emit('prefs');
     };
     var PREF_TS_KEY = 't261_prefs_ts';
@@ -170,10 +227,14 @@
     A.syncedPrefs = function () { var o = JSON.parse(JSON.stringify(A.prefs)); delete o.rail; return o; };
     A.adoptPrefs = function (v, ts) {
         var rail = A.prefs.rail;
+        if (v && v.name === undefined && A.prefs.name) v = Object.assign({}, v, { name: A.prefs.name });
         A.lsSet(PREF_KEY, Object.assign({}, v, { rail: rail })); A.lsSet(PREF_TS_KEY, ts);
         A.prefs = readPrefs(); A.applyPrefs();
     };
     if (mq) { var onMq = function () { if (A.prefs.auto) A.applyPrefs(); }; mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq); }
+    if (reduceMQ) { var onRm = function () { A.applyPrefs(); }; reduceMQ.addEventListener ? reduceMQ.addEventListener('change', onRm) : reduceMQ.addListener(onRm); }
+    /* the name shown on the home page and in the sidebar: the display name, else the account's username */
+    A.displayName = function () { var a = A.account && A.account(); return A.prefs.name || (a ? a.username : ''); };
     window.addEventListener('storage', function (e) { if (e.key === PREF_KEY) { A.prefs = readPrefs(); A.applyPrefs(); } });
     A.setTheme = function (id) {
         var s = id.split('-')[0]; if (!STYLES[s] || !THEMES[id]) return;
@@ -236,6 +297,27 @@
         try { for (var i = 0; i < AUTH_KEYS.length; i++) { var v = (localStorage.getItem(AUTH_KEYS[i]) || '').trim().toLowerCase(); if (v === 'pass' || v === 'pine') return v; } } catch (e) {}
         return '';
     })();
+    A.oldCode = OLD;
+    if (OLD && !A.lsGet('t261_name_seed', 0)) {
+        A.lsSet('t261_name_seed', 1);
+        if (!A.prefs.name) { A.prefs.name = OLD.toUpperCase(); A.lsSet(PREF_KEY, A.prefs); }
+    }
+    /* how much of the old code's progress is in this browser's copy now */
+    A.legacyReport = function () {
+        if (!OLD) return null;
+        var out = { code: OLD.toUpperCase(), total: 0, here: 0, cleared: 0, courses: [] };
+        (A.COURSES || []).forEach(function (c) {
+            var old = A.lsGet(c.keys.progress + OLD, null); if (!old || typeof old !== 'object') return;
+            var S = A.store(c), ids = Object.keys(old), here = 0, cleared = 0;
+            ids.forEach(function (q) {
+                if (S.progress[q]) here++;
+                else { var t = tsOf(old[q]); if (t <= S.meta.resetAt || t <= (S.meta.del[q] || 0)) cleared++; }
+            });
+            out.total += ids.length; out.here += here; out.cleared += cleared;
+            if (ids.length) out.courses.push({ code: c.code, total: ids.length, here: here, cleared: cleared });
+        });
+        return out;
+    };
     var KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
     function seedLocal(course) {
         var k = course.keys;
@@ -647,7 +729,7 @@
         var t = A.el('<div class="toast">' + (ic ? A.icon(ic) : '') + '<span>' + A.esc(msg) + '</span></div>');
         toastBox.appendChild(t);
         while (toastBox.children.length > 3) toastBox.removeChild(toastBox.firstChild);
-        setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 260); }, 1900);
+        setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, Math.round(320 * (A.ui ? A.ui.t() : 1))); }, 2300);
     };
 
     /* ---------------- layers (panel, modal, palette) with focus trap ---------------- */
@@ -655,8 +737,11 @@
     A.layerOpen = function () { return stack.length > 0; };
     A.openLayer = function (inner, opts) {
         opts = opts || {};
-        var L = A.el('<div class="layer open" role="dialog" aria-modal="true"' + (opts.label ? ' aria-label="' + A.esc(opts.label) + '"' : '') + '><div class="scrim"></div>' + inner + '</div>');
+        if (A.ui) A.ui.closeMenu();
+        var origin = opts.origin !== undefined ? opts.origin : (A.ui ? A.ui.takeOrigin(800) : null);
+        var L = A.el('<div class="layer open' + (opts.cls ? ' ' + opts.cls : '') + '" role="dialog" aria-modal="true"' + (opts.label ? ' aria-label="' + A.esc(opts.label) + '"' : '') + '><div class="scrim"></div>' + inner + '</div>');
         doc.body.appendChild(L);
+        if (A.ui) A.ui.layerIn(L, origin);
         var rec = { el: L, prev: doc.activeElement, onClose: opts.onClose };
         stack.push(rec);
         root.classList.add('locked');
@@ -677,8 +762,8 @@
     };
     A.closeLayer = function () {
         var rec = stack.pop(); if (!rec) return;
-        rec.el.classList.add('closing');
-        setTimeout(function () { rec.el.remove(); }, 230);
+        rec.el.classList.add('closing'); rec.el.style.pointerEvents = 'none';
+        (A.ui ? A.ui.layerOut(rec.el) : new Promise(function (r) { setTimeout(r, 230); })).then(function () { rec.el.remove(); });
         if (!stack.length) root.classList.remove('locked');
         if (rec.onClose) rec.onClose();
         if (rec.prev && rec.prev.focus && rec.prev.isConnected) try { rec.prev.focus({ preventScroll: true }); } catch (e) {}
@@ -692,71 +777,247 @@
         });
     };
 
-    /* ---------------- appearance panel ---------------- */
-    A.openAppearance = function (opts) {
-        var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Settings</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>', { label: 'Settings' });
-        var body = L.querySelector('[data-body]');
-        function draw() {
-            var p = A.prefs, cur = A.theme();
-            var seg = function (key, opts) {
-                return '<div class="seg small" role="group">' + opts.map(function (o) { return '<button type="button" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(p[key]) === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
-            };
-            body.innerHTML =
-                '<div class="psec"><div class="lbl">Style</div><div class="styles">' + Object.keys(STYLES).map(function (s) {
-                    return '<button type="button" class="style-card" data-style="' + s + '" aria-pressed="' + (p.style === s) + '"><span class="pv pv-' + s + '">' + (s === 'paper' ? 'Aa' : '') + '</span>' + STYLES[s].label + '</button>';
-                }).join('') + '</div></div>' +
-                '<div class="psec"><div class="lbl">Theme</div><div class="themes">' + STYLES[p.style].themes.map(function (t) {
-                    return '<button type="button" class="theme-row" data-theme="' + t + '" aria-pressed="' + (cur === t) + '">' + A.icon('check', 'ck') + STYLES[p.style].label + ' ' + THEMES[t].label +
-                        '<span class="dots">' + THEMES[t].dots.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span></button>';
-                }).join('') + '</div>' +
-                '<div class="row-set" style="margin-top:8px"><span>Match my device<small>Switch between the light and dark theme of this style with your system setting.</small></span><button type="button" class="switch" role="switch" data-auto aria-checked="' + p.auto + '" aria-label="Match my device"></button></div></div>' +
-                '<div class="psec"><div class="lbl">Text size</div>' + seg('size', [['s', 'Small'], ['m', 'Default'], ['l', 'Large'], ['xl', 'Larger']]) + '</div>' +
-                '<div class="psec"><div class="lbl">Motion</div>' + seg('motion', [['full', 'Full'], ['reduced', 'Reduced'], ['off', 'Off']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Full keeps the slow background light and every transition. Off stops all animation.</p></div>' +
-                '<div class="psec"><div class="lbl">Background effects</div>' + seg('effects', [['on', 'On'], ['off', 'Off']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Off removes the floating light and the frosted glass. Use it on slower devices.</p></div>' +
-                '<div class="psec"><div class="lbl">Practice answers</div>' + seg('reveal', [['check', 'When I press Check'], ['instant', 'Right after I pick']]) + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">With Check, you can change your pick until you check it, and the solution stays hidden until then.</p></div>' +
-                '<div class="psec" id="set-courses"><div class="lbl">Courses</div><div class="corder">' + A.COURSES.map(function (c, i) {
-                    var hid = (p.hidden || []).indexOf(c.id) >= 0;
-                    return '<div class="corder-row' + (hid ? ' off' : '') + '" data-c="' + c.id + '"><span class="corder-n">' + (i + 1) + '</span><span class="corder-t"><b>' + A.esc(c.code) + '</b><small>' + A.esc(c.name) + '</small></span>' +
-                        '<button type="button" class="btn icon ghost sm" data-mv="-1" aria-label="Move ' + A.esc(c.code) + ' up"' + (i ? '' : ' disabled') + '>' + A.icon('up') + '</button>' +
-                        '<button type="button" class="btn icon ghost sm" data-mv="1" aria-label="Move ' + A.esc(c.code) + ' down"' + (i < A.COURSES.length - 1 ? '' : ' disabled') + '>' + A.icon('down') + '</button>' +
-                        '<button type="button" class="btn icon ghost sm" data-hide aria-pressed="' + hid + '" aria-label="' + (hid ? 'Show ' : 'Hide ') + A.esc(c.code) + '" title="' + (hid ? 'Hidden from home and sidebar' : 'Hide from home and sidebar') + '">' + A.icon(hid ? 'eyeoff' : 'eye') + '</button></div>';
-                }).join('') + '</div><p class="muted" style="font-size:12.5px;margin:8px 0 0">The order sets the home page, the sidebar and Alt 1 to 5. Hidden courses stay reachable from search.</p>' +
-                ((p.order || []).length || (p.hidden || []).length ? '<button type="button" class="btn sm ghost" data-corder-reset style="margin-top:8px">' + A.icon('reset') + 'Default order</button>' : '') + '</div>';
+    /* ---------------- settings panel ---------------- */
+    var SET_GROUPS = {
+        look: ['style', 'themes', 'auto', 'accent', 'font', 'size', 'radius', 'density', 'width', 'effects'],
+        layout: ['railPos', 'railStyle', 'tabStyle', 'sideSettings', 'sideAccount', 'sideSearch', 'hints'],
+        motion: ['motion', 'strength', 'speed'],
+        practice: ['reveal', 'goal', 'splitSide', 'splitW']
+    };
+    A.resetPrefs = function (keys) {
+        keys.forEach(function (k) { A.prefs[k] = JSON.parse(JSON.stringify(DEF[k])); });
+        A.savePrefs();
+    };
+    var SET_NAV = [['look', 'Look'], ['layout', 'Layout'], ['motion', 'Motion'], ['practice', 'Practice'], ['courses', 'Courses'], ['you', 'You']];
+    A.openAppearance = A.openSettings = function (opts) {
+        opts = opts || {};
+        var ic = A.icon, esc = A.esc;
+        var L = A.openLayer('<div class="panel set-panel' + (A.prefs.sideSettings === 'left' ? ' left' : '') + '">' +
+            '<div class="panel-head"><h2>Settings</h2><button type="button" class="btn icon ghost" data-peek title="Hold to look at the page behind" aria-label="Hold to look at the page behind">' + ic('eye') + '</button><button class="btn icon ghost" data-close aria-label="Close">' + ic('close') + '</button></div>' +
+            '<nav class="set-nav seg small" data-seg aria-label="Settings sections"><span class="seg-ind"></span>' + SET_NAV.map(function (n, i) { return '<button type="button" data-nav="' + n[0] + '" aria-pressed="' + (i === 0) + '">' + n[1] + '</button>'; }).join('') + '</nav>' +
+            '<div class="panel-body set-body" data-body></div>' +
+            '<div class="panel-foot"><button type="button" class="btn ghost" data-reset-all>' + ic('reset') + 'Reset to default</button><span class="sp"></span><button type="button" class="btn primary" data-close>Done</button></div></div>',
+            { label: 'Settings', cls: 'layer-light', onClose: function () { A.off('prefs', onPrefs); } });
+        var panel = L.querySelector('.set-panel'), body = L.querySelector('[data-body]'), nav = L.querySelector('.set-nav');
+        function seg(key, list, cls) {
+            return '<div class="seg small' + (cls ? ' ' + cls : '') + '" data-seg role="group"><span class="seg-ind"></span>' + list.map(function (o) {
+                return '<button type="button" data-set="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (String(A.prefs[key]) === String(o[0])) + '"' + (o[2] ? ' title="' + esc(o[2]) + '"' : '') + '>' + o[1] + '</button>';
+            }).join('') + '</div>';
         }
+        function row(title, sub, ctrl, cls) { return '<div class="set-row' + (cls ? ' ' + cls : '') + '"><div class="set-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' + ctrl + '</div>'; }
+        function head(id, title, icn, sub) {
+            return '<div class="set-h"><span class="set-hi">' + ic(icn) + '</span><div><h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (SET_GROUPS[id] ? '<button type="button" class="linkish set-rs" data-reset-sec="' + id + '">' + ic('reset') + 'Reset</button>' : '') + '</div>';
+        }
+        function widthLabel() { var w = A.prefs.width; return w >= 100 ? 'Full width' : Math.round(720 + w * 12) + ' px'; }
+        function themesHTML() {
+            var p = A.prefs, cur = A.theme();
+            return STYLES[p.style].themes.map(function (t) {
+                return '<button type="button" class="theme-row" data-theme="' + t + '" aria-pressed="' + (cur === t) + '">' + ic('check', 'ck') + STYLES[p.style].label + ' ' + THEMES[t].label +
+                    '<span class="dots">' + THEMES[t].dots.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span></button>';
+            }).join('');
+        }
+        function coursesHTML() {
+            var hid = A.prefs.hidden || [], on = A.COURSES.filter(function (c) { return hid.indexOf(c.id) < 0; }), off = A.COURSES.filter(function (c) { return hid.indexOf(c.id) >= 0; });
+            return '<div class="corder" data-corder>' + on.map(function (c, i) {
+                return '<div class="corder-row" data-c="' + c.id + '"><span class="corder-grip" title="Drag to reorder">' + ic('grip') + '</span><span class="corder-n">' + (i + 1) + '</span><span class="mono-chip" data-c="' + c.id + '">' + c.short + '</span><span class="corder-t"><b>' + esc(c.code) + '</b><small>' + esc(c.name) + '</small></span>' +
+                    '<button type="button" class="btn icon ghost sm" data-mv="-1" data-nodrag aria-label="Move ' + esc(c.code) + ' up"' + (i ? '' : ' disabled') + '>' + ic('up') + '</button>' +
+                    '<button type="button" class="btn icon ghost sm" data-mv="1" data-nodrag aria-label="Move ' + esc(c.code) + ' down"' + (i < on.length - 1 ? '' : ' disabled') + '>' + ic('down') + '</button>' +
+                    '<button type="button" class="btn icon ghost sm" data-arch="' + c.id + '" data-nodrag title="Archive ' + esc(c.code) + '" aria-label="Archive ' + esc(c.code) + '">' + ic('archive') + '</button></div>';
+            }).join('') + '</div>' +
+                (off.length ? '<div class="lbl" style="margin:16px 0 8px">Archived</div><div class="corder">' + off.map(function (c) {
+                    return '<div class="corder-row off" data-c="' + c.id + '"><span class="mono-chip" data-c="' + c.id + '">' + c.short + '</span><span class="corder-t"><b>' + esc(c.code) + '</b><small>' + esc(c.name) + '</small></span><button type="button" class="btn sm" data-restore="' + c.id + '">' + ic('unarchive') + 'Restore</button></div>';
+                }).join('') + '</div>' : '') +
+                '<p class="set-note">Drag to reorder, here or right in the sidebar. The order sets the home page, the sidebar and Alt 1 to ' + on.length + '. Archived courses leave the home page and sidebar; search still finds them.</p>' +
+                ((A.prefs.order || []).length || hid.length ? '<button type="button" class="btn sm ghost" data-corder-reset>' + ic('reset') + 'Default order, nothing archived</button>' : '');
+        }
+        function legacyHTML() {
+            var lg = A.legacyReport && A.legacyReport();
+            if (!lg || !lg.total) return '';
+            var all = lg.here + lg.cleared >= lg.total;
+            return '<div class="legacy"><span class="ic">' + ic(all ? 'check' : 'clock') + '</span><div><b>' + (all ? 'Your ' + esc(lg.code) + ' progress is all here' : lg.here + ' of ' + lg.total + ' ' + esc(lg.code) + ' answers are here') + '</b><small>' +
+                lg.here + ' answers saved under the old code ' + esc(lg.code) + ' are in this browser' + (lg.cleared ? ', and ' + lg.cleared + ' were cleared later by a reset' : '') + ': ' + lg.courses.map(function (x) { return esc(x.code) + ' ' + x.here; }).join(' · ') + '.</small></div></div>';
+        }
+        function draw() {
+            var p = A.prefs, acct = A.account && A.account();
+            var reduce = reduceMQ && reduceMQ.matches;
+            body.innerHTML =
+                '<div class="set-preview' + (A.lsGet('t261_pvmin', false) ? ' min' : '') + '" aria-label="Live preview"><div class="pv-top"><span class="lbl">Live preview</span><span class="sp"></span><button type="button" class="linkish" data-pvmin>' + (A.lsGet('t261_pvmin', false) ? 'Show' : 'Hide') + '</button></div>' +
+                '<div class="pv-frame"><div class="pv-bar"><span class="pv-mono">' + ((A.route && A.route.course) ? A.route.course.short : '261') + '</span><div class="seg small pv-tabs" data-seg role="group" aria-label="Preview tabs"><span class="seg-ind"></span><button type="button" data-pvtab="0" aria-pressed="true">' + ic('overview') + '<span>Overview</span></button><button type="button" data-pvtab="1" aria-pressed="false">' + ic('book') + '<span>Notes</span></button><button type="button" data-pvtab="2" aria-pressed="false">' + ic('practice') + '<span>Practice</span></button></div></div>' +
+                '<div class="pv-stage" data-pvstage><div class="pv-page on"><div class="card pad pv-card"><div class="card-title">' + ic('target') + 'Mastery<span class="sp"></span><span class="chip hue">62%</span></div><div class="meter"><i style="width:62%"></i></div><div class="pv-row"><button type="button" class="btn sm primary" tabindex="-1">Continue' + ic('arrow') + '</button><button type="button" class="btn sm" tabindex="-1">Mock exam</button><span class="switch" role="presentation" aria-checked="true"></span></div></div></div>' +
+                '<div class="pv-page"><div class="card pad pv-card"><div class="pv-toc"><span>1</span><b>Number systems</b><i></i><em>Read</em></div><div class="pv-toc"><span>2</span><b>Boolean algebra</b><i></i><em>45%</em></div><div class="meter"><i style="width:45%"></i></div></div></div>' +
+                '<div class="pv-page"><div class="card pad pv-card"><div class="opt picked"><span class="L">B</span><span class="rich">The choice you picked</span><span class="mk"></span></div><div class="opt right"><span class="L">C</span><span class="rich">The right answer</span><span class="mk">' + ic('check') + '</span></div></div></div></div>' +
+                '<p class="pv-cap">Every change shows here and on the page behind. Click a tab to see the motion.</p></div></div>' +
+
+                '<section class="set-sec" id="set-look">' + head('look', 'Look', 'palette', 'Style, colour, type and spacing.') +
+                '<div class="lbl">Style</div><div class="styles">' + Object.keys(STYLES).map(function (s) {
+                    return '<button type="button" class="style-card" data-style="' + s + '" aria-pressed="' + (p.style === s) + '"><span class="pv pv-' + s + '">' + (s === 'paper' ? 'Aa' : '') + '</span>' + STYLES[s].label + '</button>';
+                }).join('') + '</div>' +
+                '<div class="lbl">Theme</div><div class="themes" data-themes>' + themesHTML() + '</div>' +
+                row('Match my device', 'Switch between this style\'s light and dark theme with your system.', '<button type="button" class="switch" role="switch" data-auto aria-checked="' + p.auto + '" aria-label="Match my device"></button>') +
+                '<div class="lbl">Accent colour</div><div class="swatches">' + ACCENTS.map(function (a) {
+                    return '<button type="button" class="swatch' + (a[0] === 'course' ? ' course-sw' : '') + '" data-accent="' + a[0] + '" aria-pressed="' + (p.accent === a[0]) + '" title="' + esc(a[1]) + '" aria-label="' + esc(a[1]) + '"' + (a[2] ? ' style="--sw:' + a[2] + '"' : '') + '>' + ic('check') + '</button>';
+                }).join('') + '<label class="swatch custom" title="Pick any colour" aria-pressed="' + /^#/.test(p.accent) + '"' + (/^#/.test(p.accent) ? ' style="--sw:' + p.accent + '"' : '') + '><input type="color" data-accent-custom value="' + (/^#/.test(p.accent) ? p.accent : '#4f46e5') + '" aria-label="Custom accent colour">' + ic('palette') + '</label></div>' +
+                '<p class="set-note">Course colour gives every course its own colour. Any other choice uses one colour everywhere.</p>' +
+                '<div class="lbl">Font</div><div class="fonts">' + Object.keys(FONT_OPTS).map(function (k) {
+                    var f = FONT_OPTS[k];
+                    return '<button type="button" class="font-card" data-set="font" data-v="' + k + '" aria-pressed="' + (p.font === k) + '"' + (f.ui ? ' style="font-family:' + esc(f.ui) + (f.serif ? ', serif' : ', sans-serif') + '"' : '') + '><span class="fc-aa">Aa</span><span class="fc-t">' + esc(f.label) + '</span></button>';
+                }).join('') + '</div>' +
+                '<div class="lbl">Text size</div>' + seg('size', [['s', 'Small'], ['m', 'Default'], ['l', 'Large'], ['xl', 'Larger']]) +
+                '<div class="lbl">Corners</div>' + seg('radius', [['square', 'Square'], ['soft', 'Soft'], ['default', 'Default'], ['round', 'Round']]) +
+                '<div class="lbl">Density</div>' + seg('density', [['compact', 'Compact'], ['comfortable', 'Comfortable'], ['spacious', 'Spacious']]) +
+                '<div class="lbl"><span>Content width</span><b class="set-val" data-wval>' + widthLabel() + '</b></div>' +
+                '<div class="range-w"><span>' + ic('notes') + '</span><input type="range" min="0" max="100" step="1" value="' + p.width + '" data-range="width" aria-label="Content width"><span>' + ic('width') + '</span></div>' +
+                '<div class="wbar" aria-hidden="true"><i style="width:' + (p.width >= 100 ? 100 : Math.round(30 + p.width * .62)) + '%"></i></div>' +
+                '<div class="lbl">Background effects</div>' + seg('effects', [['on', 'On'], ['off', 'Off']]) +
+                '<p class="set-note">Off removes the floating light and the frosted glass. Use it on slower devices.</p></section>' +
+
+                '<section class="set-sec" id="set-layout">' + head('layout', 'Layout', 'sidebar', 'Where things sit and open.') +
+                '<div class="lbl">Sidebar position</div><div class="pos-cards">' + [['left', 'Left'], ['right', 'Right'], ['top', 'Top'], ['bottom', 'Bottom']].map(function (o) {
+                    return '<button type="button" class="pos-card" data-set="railPos" data-v="' + o[0] + '" aria-pressed="' + (p.railPos === o[0]) + '"><span class="pos-pv pos-' + o[0] + '"><i></i><b></b></span>' + o[1] + '</button>';
+                }).join('') + '</div><p class="set-note">On phones the course tabs sit at the top and courses open from the title.</p>' +
+                '<div class="lbl">Sidebar style</div>' + seg('railStyle', [['icons', 'Icons only'], ['labels', 'Icons and labels'], ['wide', 'Wide']]) +
+                '<div class="lbl">Course tabs</div>' + seg('tabStyle', [['both', 'Icons and labels'], ['labels', 'Labels only']]) +
+                '<div class="lbl">Panels slide in from</div>' +
+                row('Settings', '', seg('sideSettings', [['left', 'Left'], ['right', 'Right']], 'tight')) +
+                row('Account', '', seg('sideAccount', [['left', 'Left'], ['right', 'Right']], 'tight')) +
+                row('Search', '', seg('sideSearch', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']], 'tight')) +
+                '<div class="lbl">Keyboard hints</div>' + seg('hints', [['on', 'Show'], ['off', 'Hide']]) + '</section>' +
+
+                '<section class="set-sec" id="set-motion">' + head('motion', 'Motion', 'motion', 'Page changes grow out of what you click.') +
+                '<div class="lbl">Motion</div>' + seg('motion', [['full', 'Full'], ['reduced', 'Reduced'], ['off', 'Off']]) +
+                (reduce && p.motion === 'full' ? '<p class="set-note warn">Your device asks apps to reduce motion, so pages fade instead of moving. Turn that off in your system settings to see the full motion.</p>' : '<p class="set-note">Reduced keeps quick fades only. Off stops every animation.</p>') +
+                '<div class="lbl">Strength</div>' + seg('strength', [['gentle', 'Gentle'], ['standard', 'Standard'], ['bold', 'Bold']]) +
+                '<div class="lbl">Speed</div>' + seg('speed', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']]) +
+                '<button type="button" class="btn" data-demo style="margin-top:14px">' + ic('play') + 'Play a page change</button></section>' +
+
+                '<section class="set-sec" id="set-practice">' + head('practice', 'Practice', 'practice', 'Answers, goals and the notes pane.') +
+                '<div class="lbl">Show the answer</div>' + seg('reveal', [['check', 'When I press Check'], ['instant', 'Right after I pick']]) +
+                '<p class="set-note">With Check, you can change your pick until you check it, and the solution stays hidden until then.</p>' +
+                '<div class="lbl">Daily goal</div>' + seg('goal', [[0, 'Off'], [10, '10'], [20, '20'], [30, '30'], [50, '50']]) +
+                '<p class="set-note">Questions a day. The home page fills a ring as you go.</p>' +
+                '<div class="lbl">Notes beside the question</div>' + row('Side', '', seg('splitSide', [['left', 'Left'], ['right', 'Right']], 'tight')) +
+                '<div class="lbl"><span>Notes pane width</span><b class="set-val" data-sval>' + Math.round(p.splitW * 100) + '%</b></div>' +
+                '<div class="range-w"><span>' + ic('practice') + '</span><input type="range" min="25" max="75" step="1" value="' + Math.round(p.splitW * 100) + '" data-range="splitW" aria-label="Notes pane width"><span>' + ic('book') + '</span></div>' +
+                '<p class="set-note">You can also drag the divider in Practice. Your size is remembered.</p></section>' +
+
+                '<section class="set-sec" id="set-courses">' + head('courses', 'Courses', 'grid', 'Order, archive and restore.') + '<div data-courses>' + coursesHTML() + '</div></section>' +
+
+                '<section class="set-sec" id="set-you">' + head('you', 'You', 'user', 'Your name and your account.') +
+                '<label class="fld"><span>Display name</span><input class="input" data-name maxlength="24" autocomplete="nickname" placeholder="' + (acct ? esc(acct.username) : 'For example Sara') + '" value="' + esc(p.name) + '"></label>' +
+                '<p class="set-note">Shown on the home page and in the sidebar' + (acct ? ', and synced with your account' : '') + '.</p>' + legacyHTML() +
+                '<button type="button" class="btn" data-open-acct style="margin-top:12px">' + ic('user') + (acct ? 'Account: ' + esc(acct.username) : 'Account and sync') + '</button></section>';
+            var cs = body.querySelector('[data-corder]');
+            if (cs && A.ui) A.ui.sortable(cs, '.corder-row', { axis: 'y', onDrop: function (ids) { reorder(ids); } });
+            refresh(true);
+        }
+        function reorder(visibleIds) {
+            var hid = A.prefs.hidden || [], all = visibleIds.concat(A.COURSES.map(function (c) { return c.id; }).filter(function (id) { return hid.indexOf(id) >= 0; }));
+            A.prefs.order = all; A.savePrefs(); redrawCourses();
+        }
+        function redrawCourses() { var box = body.querySelector('[data-courses]'); if (!box) return; box.innerHTML = coursesHTML(); var cs = box.querySelector('[data-corder]'); if (cs && A.ui) A.ui.sortable(cs, '.corder-row', { axis: 'y', onDrop: function (ids) { reorder(ids); } }); }
+        function refresh(still) {
+            var p = A.prefs;
+            A.$$('[data-set]', body).forEach(function (b) { b.setAttribute('aria-pressed', String(p[b.dataset.set]) === b.dataset.v); });
+            A.$$('[data-style]', body).forEach(function (b) { b.setAttribute('aria-pressed', p.style === b.dataset.style); });
+            A.$$('[data-accent]', body).forEach(function (b) { b.setAttribute('aria-pressed', p.accent === b.dataset.accent); });
+            var cu = body.querySelector('.swatch.custom'); if (cu) { cu.setAttribute('aria-pressed', /^#/.test(p.accent)); if (/^#/.test(p.accent)) cu.style.setProperty('--sw', p.accent); }
+            var au = body.querySelector('[data-auto]'); if (au) au.setAttribute('aria-checked', p.auto);
+            var wv = body.querySelector('[data-wval]'); if (wv) wv.textContent = widthLabel();
+            var wb = body.querySelector('.wbar i'); if (wb) wb.style.width = (p.width >= 100 ? 100 : Math.round(30 + p.width * .62)) + '%';
+            var sv = body.querySelector('[data-sval]'); if (sv) sv.textContent = Math.round(p.splitW * 100) + '%';
+            var th = body.querySelector('[data-themes]'); if (th) th.innerHTML = themesHTML();
+            panel.classList.toggle('left', p.sideSettings === 'left');
+            if (A.segInd) A.segInd(L, !!still);
+        }
+        function onPrefs() { if (!busy) refresh(false); }
+        var busy = false;
+        A.on('prefs', onPrefs);
+        function set(k, v) { busy = true; A.prefs[k] = v; A.savePrefs(); busy = false; refresh(false); }
         draw();
-        if (opts && opts.section) setTimeout(function () { var t = body.querySelector('#' + opts.section); if (t) t.scrollIntoView({ block: 'start' }); }, 60);
-        body.addEventListener('click', function (e) {
-            var b = e.target.closest('button'); if (!b) return;
-            if (b.dataset.style) { A.prefs.style = b.dataset.style; A.savePrefs(); }
-            else if (b.dataset.theme) { A.setTheme(b.dataset.theme); }
-            else if (b.hasAttribute('data-auto')) { A.prefs.auto = !A.prefs.auto; A.savePrefs(); }
-            else if (b.dataset.set) { A.prefs[b.dataset.set] = b.dataset.v; A.savePrefs(); }
-            else if (b.dataset.mv || b.hasAttribute('data-hide')) {
-                var id = b.closest('[data-c]').dataset.c;
-                if (b.dataset.mv) {
-                    var ord = A.COURSES.map(function (c) { return c.id; }), i = ord.indexOf(id), j = i + (+b.dataset.mv);
-                    if (j < 0 || j >= ord.length) return;
-                    ord.splice(i, 1); ord.splice(j, 0, id); A.prefs.order = ord;
-                } else {
-                    var hid = (A.prefs.hidden || []).slice(), k = hid.indexOf(id);
-                    if (k >= 0) hid.splice(k, 1); else if (hid.length < A.COURSES.length - 1) hid.push(id); else { A.toast('Keep at least one course on the home page'); return; }
-                    A.prefs.hidden = hid;
-                }
-                A.savePrefs();
-                draw();
-                var row = body.querySelector('[data-c="' + id + '"] [data-' + (b.dataset.mv ? 'mv="' + b.dataset.mv + '"' : 'hide') + ']');
-                if (row && !row.disabled) row.focus(); else { var r2 = body.querySelector('[data-c="' + id + '"] button:not([disabled])'); if (r2) r2.focus(); }
-                return;
-            }
-            else if (b.hasAttribute('data-corder-reset')) { A.prefs.order = []; A.prefs.hidden = []; A.savePrefs(); }
-            draw();
+        if (A.ui) A.ui.stagger(body.querySelectorAll('.set-preview, .set-sec'));
+        if (opts.section) setTimeout(function () { var t = body.querySelector('#set-' + opts.section); if (t) body.scrollTo({ top: t.offsetTop - 8, behavior: A.motionOK() ? 'smooth' : 'auto' }); }, 80);
+        /* the section in view lights up in the nav */
+        body.addEventListener('scroll', function () {
+            var cur = 'look';
+            A.$$('.set-sec', body).forEach(function (s) { if (s.offsetTop - body.scrollTop <= 90) cur = s.id.slice(4); });
+            var b = nav.querySelector('[data-nav="' + cur + '"]');
+            if (b && b.getAttribute('aria-pressed') !== 'true') { A.$$('[data-nav]', nav).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (A.segInd) A.segInd(nav); }
+        }, { passive: true });
+        nav.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-nav]'); if (!b) return;
+            var t = body.querySelector('#set-' + b.dataset.nav); if (t) body.scrollTo({ top: t.offsetTop - 8, behavior: A.motionOK() ? 'smooth' : 'auto' });
         });
+        /* hold to look at the page behind */
+        var peek = L.querySelector('[data-peek]');
+        function peekOn(on) { L.classList.toggle('peek', on); }
+        peek.addEventListener('pointerdown', function () { peekOn(true); });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { peek.addEventListener(ev, function () { peekOn(false); }); });
+        peek.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); peekOn(true); } });
+        peek.addEventListener('keyup', function () { peekOn(false); });
+        L.querySelector('[data-reset-all]').addEventListener('click', function () {
+            A.confirm('Reset all settings?', 'Look, layout, motion and practice go back to their defaults. Your course order, archived courses and name stay.', 'Reset settings').then(function (ok) {
+                if (!ok) return;
+                busy = true; A.resetPrefs([].concat(SET_GROUPS.look, SET_GROUPS.layout, SET_GROUPS.motion, SET_GROUPS.practice)); busy = false;
+                draw(); A.toast('Settings reset to default', 'reset');
+            });
+        });
+        body.addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b || b.disabled) return;
+            var d = b.dataset;
+            if (d.set) { var v = d.set === 'goal' ? +d.v : d.v; if (d.set === 'font') A.loadFont(v); set(d.set, v); if (d.set === 'motion' || d.set === 'railPos') draw(); }
+            else if (d.style) { set('style', d.style); }
+            else if (d.theme) { A.setTheme(d.theme); refresh(false); }
+            else if (b.hasAttribute('data-auto')) set('auto', !A.prefs.auto);
+            else if (d.accent) set('accent', d.accent);
+            else if (d.resetSec) { busy = true; A.resetPrefs(SET_GROUPS[d.resetSec]); busy = false; draw(); A.toast(b.closest('.set-sec').querySelector('h3').textContent + ' reset', 'reset'); }
+            else if (d.mv) {
+                var id = b.closest('[data-c]').dataset.c, ids = A.visibleCourses().map(function (c) { return c.id; }), i = ids.indexOf(id), j = i + (+d.mv);
+                if (j < 0 || j >= ids.length) return;
+                ids.splice(i, 1); ids.splice(j, 0, id); reorder(ids);
+                var nb = body.querySelector('[data-courses] [data-c="' + id + '"] [data-mv="' + d.mv + '"]'); if (nb && !nb.disabled) nb.focus(); else { nb = body.querySelector('[data-courses] [data-c="' + id + '"] button:not([disabled])'); if (nb) nb.focus(); }
+            }
+            else if (d.arch) { if (!A.archive(d.arch, true)) return; redrawCourses(); }
+            else if (d.restore) { A.archive(d.restore, false); redrawCourses(); }
+            else if (b.hasAttribute('data-corder-reset')) { A.prefs.order = []; A.prefs.hidden = []; A.savePrefs(); redrawCourses(); }
+            else if (b.hasAttribute('data-open-acct')) { A.closeLayer(); setTimeout(function () { A.openAccount(); }, 60); }
+            else if (b.hasAttribute('data-pvmin')) { var pv = body.querySelector('.set-preview'), mn = !pv.classList.contains('min'); pv.classList.toggle('min', mn); A.lsSet('t261_pvmin', mn); b.textContent = mn ? 'Show' : 'Hide'; }
+            else if (d.pvtab != null || b.hasAttribute('data-demo')) {
+                var tabs = A.$$('[data-pvtab]', body), cur = tabs.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; })[0], nx = d.pvtab != null ? b : tabs[(tabs.indexOf(cur) + 1) % tabs.length];
+                if (nx === cur) return;
+                var pvb = body.querySelector('.set-preview'); if (pvb.classList.contains('min')) { pvb.classList.remove('min'); A.lsSet('t261_pvmin', false); }
+                if (b.hasAttribute('data-demo')) body.scrollTo({ top: 0, behavior: A.motionOK() ? 'smooth' : 'auto' });
+                tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === nx); });
+                if (A.segInd) A.segInd(body.querySelector('.pv-tabs'));
+                var stage = body.querySelector('[data-pvstage]'), pages = A.$$('.pv-page', stage);
+                if (A.ui) A.ui.demoSwap(stage, nx, tabs.indexOf(nx) > tabs.indexOf(cur) ? 1 : -1, pages[tabs.indexOf(nx)]);
+            }
+        });
+        var nameT = 0;
+        body.addEventListener('input', function (e) {
+            var t = e.target;
+            if (t.dataset.range === 'width') { busy = true; A.prefs.width = +t.value; A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
+            else if (t.dataset.range === 'splitW') { busy = true; A.prefs.splitW = +t.value / 100; A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
+            else if (t.hasAttribute('data-accent-custom')) { busy = true; A.prefs.accent = t.value.toLowerCase(); A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
+            else if (t.hasAttribute('data-name')) { clearTimeout(nameT); nameT = setTimeout(function () { busy = true; A.prefs.name = t.value.replace(/[<>]/g, '').trim().slice(0, 24); A.savePrefs(); busy = false; }, 300); }
+        });
+    };
+    /* archive or restore a course: it leaves the home page and the sidebar, search still finds it */
+    A.archive = function (id, on) {
+        var hid = (A.prefs.hidden || []).slice(), k = hid.indexOf(id), c = A.courseById(id);
+        if (on) {
+            if (k >= 0) return true;
+            if (hid.length >= A.COURSES.length - 1) { A.toast('Keep at least one course out of the archive'); return false; }
+            hid.push(id);
+        } else { if (k < 0) return true; hid.splice(k, 1); }
+        A.prefs.hidden = hid; A.savePrefs();
+        if (c) A.toast(on ? c.code + ' archived. Restore it from the sidebar or Settings.' : c.code + ' restored', on ? 'archive' : 'unarchive');
+        return true;
     };
 
     /* ---------------- shortcut sheet ---------------- */
     A.SHORTCUTS = [
         ['Everywhere', [[[A.mod, 'K'], 'Search and commands (also /)'], [['?'], 'This list'], [['Esc'], 'Close or go back'], [['Alt', '1–5'], 'Open a course'], [['Alt', '0'], 'All courses'],
-            [['\\'], 'Hide or show the sidebar'], [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Appearance'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
+            [['\\'], 'Hide or show the sidebar'], [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Settings'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
         ['Notes', [[['[', ']'], 'Previous or next chapter'], [['C'], 'Chapter list'], [['J', 'K'], 'Next or previous heading']]],
         ['Practice', [[['J', 'K'], 'Next or previous question (also arrows)'], [['A–E'], 'Choose an option (or 1–5)'], [['Space'], 'Show or hide the solution'], [['S'], 'Save the question'],
             [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['X'], 'Shuffle or exam order'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
@@ -788,7 +1049,7 @@
     A.openProfile = A.openAccount = function (opts) {
         opts = opts || {};
         var mode = opts.mode || 'new', weeks = 2, extW = 1, busy = false;
-        var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Account</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>',
+        var L = A.openLayer('<div class="panel' + (A.prefs.sideAccount === 'left' ? ' left' : '') + '"><div class="panel-head"><h2>Account</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>',
             { label: 'Account', onClose: function () { A.off('syncstate', live); A.off('account', live); } });
         var body = L.querySelector('[data-body]');
         function wk(n) { return n + (n > 1 ? ' weeks' : ' week'); }
@@ -809,6 +1070,8 @@
                     '</div></div>' +
                     '<div class="acct-acts"><button type="button" class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button><button type="button" class="btn" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>';
             } else {
+                var nm = A.prefs.name;
+                if (nm) h += '<div class="acct-card me"><div class="mark acct-av">' + A.esc(nm.slice(0, 2).toUpperCase()) + '</div><div class="acct-id"><b>' + A.esc(nm) + '</b><span class="acct-st"><i></i>Progress saved in this browser</span></div><button type="button" class="btn sm ghost" data-rename>Change</button></div>';
                 if (A.acctNote() === 'expired') h += '<div class="acct-note">' + A.icon('clock') + '<span>Your sync account expired and was deleted. Your progress is still on this device. Create a new account to sync again.</span></div>';
                 h += '<div class="acct-intro">' + A.icon('cloud') + '<div><b>Sync across your devices</b><p>Everything works without an account, and your progress is saved in this browser. A free account keeps it in step, live, on your phone, laptop and any other device.</p></div></div>' +
                     '<div class="seg small acct-tabs" role="group"><button type="button" data-mode="new" aria-pressed="' + (mode === 'new') + '">Create account</button><button type="button" data-mode="in" aria-pressed="' + (mode === 'in') + '">Sign in</button></div>' +
@@ -820,6 +1083,14 @@
                     '<p class="form-err" role="alert" hidden></p>' +
                     '<button class="btn primary acct-go" type="submit">' + (mode === 'new' ? 'Create account' : 'Sign in') + '</button>' +
                     '<p class="muted acct-fine">No email needed. There is no password reset, so keep your password somewhere safe.</p></form>';
+            }
+            var lg = A.legacyReport && A.legacyReport();
+            if (lg && lg.total) {
+                var all = lg.here + lg.cleared >= lg.total;
+                h += '<div class="legacy"><span class="ic">' + A.icon(all ? 'check' : 'clock') + '</span><div><b>' + (all ? 'Your ' + A.esc(lg.code) + ' progress is all here' : lg.here + ' of ' + lg.total + ' ' + A.esc(lg.code) + ' answers are here') + '</b><small>' +
+                    lg.here + ' answers from the old code ' + A.esc(lg.code) + ' are in this browser' + (lg.cleared ? ' (' + lg.cleared + ' more were cleared later by a reset)' : '') + ': ' + lg.courses.map(function (x) { return A.esc(x.code) + ' ' + x.here; }).join(' · ') + '.' +
+                    (a ? '' : ' Create an account to keep it on every device.') + '</small>' +
+                    (!a && OLD ? '<button type="button" class="btn sm primary" data-usecode>' + A.icon('user') + 'Use the name ' + A.esc(OLD) + '</button>' : '') + '</div></div>';
             }
             if (c) h += '<div class="psec"><div class="lbl">' + A.esc(c.code) + ' progress</div><p class="muted acct-p">Clears your answers in this course' + (a ? ' on every device' : '') + '. Saved questions and mock results stay.</p><button type="button" class="btn" data-resetc>' + A.icon('reset') + 'Reset ' + A.esc(c.code) + ' answers</button></div>';
             h += '<div class="psec"><div class="lbl">Backup</div><p class="muted acct-p">A file with every answer, saved question and mock result in all courses. Restoring adds it to what is already here.</p>' +
@@ -857,6 +1128,14 @@
             var b = e.target.closest('button'); if (!b || b.disabled) return;
             var c = A.route && A.route.course;
             if (b.dataset.mode) { mode = b.dataset.mode; draw(); var u = body.querySelector('input[name="u"]'); if (u) u.focus(); }
+            else if (b.hasAttribute('data-usecode')) {
+                mode = 'new'; draw();
+                var fu = body.querySelector('input[name="u"]'), fp = body.querySelector('input[name="p"]');
+                if (fu) { fu.value = OLD; fu.closest('.fld').classList.add('flash'); }
+                if (fp) fp.focus();
+                var fm = body.querySelector('.acct-form'); if (fm) fm.scrollIntoView({ block: 'nearest', behavior: A.motionOK() ? 'smooth' : 'auto' });
+            }
+            else if (b.hasAttribute('data-rename')) { A.closeLayer(); setTimeout(function () { A.openSettings({ section: 'you' }); }, 60); }
             else if (b.dataset.weeks) { weeks = +b.dataset.weeks; A.$$('[data-weeks]', body).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
             else if (b.dataset.extw) { extW = +b.dataset.extw; draw(); }
             else if (b.hasAttribute('data-pwshow')) { var pi = b.parentNode.querySelector('input'), show = pi.type === 'password'; pi.type = show ? 'text' : 'password'; b.innerHTML = A.icon(show ? 'eyeoff' : 'eye'); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }
@@ -902,7 +1181,8 @@
     }
     A.openPalette = function (seed) {
         var cmds = A.commands(), sel = 0, items = [];
-        var L = A.openLayer('<div class="pal-wrap"><div class="pal" role="combobox" aria-expanded="true"><div class="pal-in">' + A.icon('search') + '<input type="text" placeholder="Jump to a course, page, section, question or setting" aria-label="Search" autocomplete="off" spellcheck="false"><span class="kbd">Esc</span></div><div class="pal-list" role="listbox"></div>' +
+        var ps = A.prefs.sideSearch;
+        var L = A.openLayer('<div class="pal-wrap' + (ps !== 'center' ? ' side ' + ps : '') + '"><div class="pal" role="combobox" aria-expanded="true"><div class="pal-in">' + A.icon('search') + '<input type="text" placeholder="Jump to a course, page, section, question or setting" aria-label="Search" autocomplete="off" spellcheck="false"><span class="kbd">Esc</span></div><div class="pal-list" role="listbox"></div>' +
             '<div class="pal-foot"><span><span class="kbd">↑</span><span class="kbd">↓</span>move</span><span><span class="kbd">Enter</span>open</span><span><span class="kbd">?</span>all shortcuts</span></div></div></div>', { label: 'Search and commands', focus: 'input' });
         var inp = L.querySelector('input'), list = L.querySelector('.pal-list');
         if (seed) inp.value = seed;
@@ -945,6 +1225,7 @@
     var gAt = 0;
     window.addEventListener('keydown', function (e) {
         var k = e.key, mod = e.ctrlKey || e.metaKey;
+        if (k === 'Escape' && A.ui && A.ui.menuOpen()) { e.preventDefault(); A.ui.closeMenu(); return; }
         if (mod && !e.altKey && (k === 'k' || k === 'K')) { e.preventDefault(); if (!A.layerOpen()) A.openPalette(); else if (A.$('.pal')) A.closeLayer(); return; }
         if (A.layerOpen()) { if (k === 'Escape') { e.preventDefault(); A.closeLayer(); } return; }
         if (typing(e.target)) { if (k === 'Escape') e.target.blur(); return; }

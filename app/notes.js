@@ -48,6 +48,10 @@
     function readKey(c) { return 't261_read_' + c.id; }
     A.notesRead = function (c) { return A.lsGet(readKey(c), {}) || {}; };
     function setRead(c, id, on) { var r = A.notesRead(c); if (on) r[id] = Date.now(); else delete r[id]; A.lsSet(readKey(c), r); }
+    function progKey(c) { return 't261_nprog_' + c.id; }
+    A.notesProg = function (c) { return A.lsGet(progKey(c), {}) || {}; };
+    function setProg(c, id, f) { var m = A.notesProg(c); if ((m[id] || 0) >= f - .004) return; m[id] = Math.round(f * 1000) / 1000; A.lsSet(progKey(c), m); }
+    function chProg(c, id, read, prog) { return read[id] ? 1 : Math.min(.99, prog[id] || 0); }
     function lastKey(c) { return 't261_lastnote_' + c.id; }
     A.lastNote = function (c) { return A.lsGet(lastKey(c), null); };
     function secQs(c, ch) { return ch.sec && c.secs && c.secs[ch.sec] ? c.secs[ch.sec].n : 0; }
@@ -128,34 +132,68 @@
         }
     }
 
-    /* ---------- library ---------- */
+    /* ---------- library: a book cover, then a table of contents ---------- */
     function library(h, c, S, list) {
-        var read = A.notesRead(c), last = A.lastNote(c), lastCh = last && list.filter(function (x) { return x.id === last.id; })[0];
+        var read = A.notesRead(c), prog = A.notesProg(c), last = A.lastNote(c), lastCh = last && list.filter(function (x) { return x.id === last.id; })[0];
         var groups = [];
         list.forEach(function (ch) { var g = groups.filter(function (x) { return x.name === ch.group; })[0]; if (!g) groups.push(g = { name: ch.group, items: [] }); g.items.push(ch); });
         var nRead = list.filter(function (x) { return read[x.id]; }).length;
         var papers = c.papers || [], pg = [];
         papers.forEach(function (p) { var g = pg.filter(function (x) { return x.name === p[0]; })[0]; if (!g) pg.push(g = { name: p[0], items: [] }); g.items.push(p); });
-        h.innerHTML = A.subnav(c, 'notes') +
-            '<header class="ph"><div class="ph-kicker"><i></i>' + esc(c.code) + ' · ' + (c.notes ? 'Notes' : 'Papers') + '</div><h1>' + (c.notes ? 'Read, then practise.' : 'Original papers.') + '</h1>' +
-            '<p>' + (c.notes ? list.length + ' chapters and guides, with every worked example, exam trap and figure. ' + (nRead ? 'You have finished ' + nRead + ' of them.' : 'Chapters you finish are ticked off here.') : 'The original question booklet as a PDF.') + '</p>' +
-            (lastCh ? '<div class="cta"><a class="btn primary lg" href="#/' + c.slug + '/notes/' + lastCh.id + '">' + I('book') + 'Continue: ' + esc((lastCh.label ? lastCh.label + ' · ' : '') + lastCh.short) + '</a></div>' : (list[0] ? '<div class="cta"><a class="btn primary lg" href="#/' + c.slug + '/notes/' + list[0].id + '">' + I('book') + 'Start reading</a></div>' : '')) +
-            '</header>' +
+        var total = list.reduce(function (a, x) { return a + chProg(c, x.id, read, prog); }, 0), pc = list.length ? Math.round(total / list.length * 100) : 0;
+        var nextCh = lastCh && !read[lastCh.id] ? lastCh : list.filter(function (x) { return !read[x.id] && x.group !== 'Exam and quiz guides'; })[0] || lastCh || list[0];
+        var secs = list.reduce(function (a, x) { return a + (x.heads ? x.heads.length : 0); }, 0);
+        var paperHTML = pg.length ? '<section class="nlib-group"><div class="nlib-h"><h2>' + (c.notes ? 'Original papers' : 'Booklet') + '</h2><span class="lbl">' + papers.length + '</span></div>' + pg.map(function (g) {
+            return '<div class="card papers">' + (pg.length > 1 || g.name !== 'Booklet' ? '<div class="card-title">' + esc(g.name) + '</div>' : '') + g.items.map(function (p) {
+                return '<div class="paper-row"><span class="pr-ic">' + I('file') + '</span><span class="pr-t"><b>' + esc(p[1]) + '</b>' + (p[4] ? '<small>' + esc(p[4]) + '</small>' : '') + '</span>' +
+                    '<span class="pr-acts"><a class="btn sm" href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + (/\.md$/.test(p[2]) ? 'Text' : 'Paper') + I('ext', 'ext') + '</a>' + (p[3] ? '<a class="btn sm ghost" href="' + esc(p[3]) + '" target="_blank" rel="noopener">Key' + I('ext', 'ext') + '</a>' : '') + '</span></div>';
+            }).join('') + '</div>';
+        }).join('') + '</section>' : '';
+        if (!c.notes) {
+            h.innerHTML = '<header class="ph"><div class="ph-kicker"><i></i>' + esc(c.code) + ' · Papers</div><h1>Original papers.</h1><p>The original question booklet as a PDF.</p></header>' + paperHTML;
+            A.view = { name: 'notes-lib' };
+            return;
+        }
+        var cont = nextCh ? '#/' + c.slug + '/notes/' + nextCh.id : '#/' + c.slug + '/notes';
+        var started = lastCh || nRead;
+        var n = 0;
+        h.innerHTML = '<section class="book">' +
+            '<a class="book-cover" href="' + cont + '" data-ch="' + (nextCh ? esc(nextCh.id) : '') + '"><span class="bk-spine" aria-hidden="true"></span><span class="bk-shine" aria-hidden="true"></span>' +
+            '<span class="bk-top"><span class="bk-mono">' + c.short + '</span><span class="bk-kick">' + esc(c.code) + ' · Course notes</span></span>' +
+            '<span class="bk-title">' + esc(c.name) + '</span>' +
+            '<span class="bk-sub">' + list.length + ' chapters and guides · ' + secs + ' sections · worked examples, exam traps and figures</span>' +
+            '<span class="bk-prog"><span class="meter"><i style="width:' + pc + '%"></i></span><small>' + (nRead ? nRead + ' of ' + list.length + ' finished · ' : '') + pc + '% read</small></span>' +
+            '<span class="bk-cta"><span class="btn primary lg">' + I('book') + (started && nextCh ? (lastCh === nextCh ? 'Continue reading' : 'Read next') : 'Start reading') + I('arrow') + '</span>' +
+            (nextCh ? '<span class="bk-next"><small>' + (lastCh === nextCh ? 'You stopped at' : 'Up next') + '</small><b>' + esc((nextCh.label ? nextCh.label + ' · ' : '') + nextCh.short) + '</b></span>' : '') + '</span></a>' +
+            '</section>' +
+            '<section class="toc" aria-label="Contents"><div class="toc-h"><h2>Contents</h2><span class="sp"></span><div class="seg small" data-seg data-tocf><span class="seg-ind"></span><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="unread" aria-pressed="false">Unread</button><button type="button" data-f="started" aria-pressed="false">In progress</button></div></div>' +
             groups.map(function (g) {
-                return '<section class="nlib-group"><div class="nlib-h"><h2>' + esc(g.name) + '</h2><span class="lbl">' + g.items.length + '</span></div><div class="nlib">' + g.items.map(function (ch) {
-                    var n = secQs(c, ch), done = !!read[ch.id];
-                    return '<a class="ncard' + (done ? ' read' : '') + '" href="#/' + c.slug + '/notes/' + ch.id + '"><div class="ncard-top">' + (ch.label ? '<span class="ncard-lab">' + esc(ch.label) + '</span>' : '<span class="ncard-lab">' + I(ch.guide ? 'bolt' : 'book') + '</span>') +
-                        (done ? '<span class="ncard-done">' + I('check') + 'Read</span>' : '') + '</div><h3>' + esc(ch.short) + '</h3>' + (ch.desc ? '<p>' + esc(ch.desc) + '</p>' : '') +
-                        '<div class="ncard-foot"><span>' + (ch.heads ? ch.heads.length : 0) + ' sections</span>' + (n ? '<span>' + n + (n === 1 ? ' question' : ' questions') + '</span>' : '') + (ch.script ? '<span>' + I('lab') + 'Interactive</span>' : '') + '<span class="arrow">' + I('arrow') + '</span></div></a>';
-                }).join('') + '</div></section>';
-            }).join('') +
-            (pg.length ? '<section class="nlib-group"><div class="nlib-h"><h2>' + (c.notes ? 'Original papers' : 'Booklet') + '</h2><span class="lbl">' + papers.length + '</span></div>' + pg.map(function (g) {
-                return '<div class="card papers">' + (pg.length > 1 || g.name !== 'Booklet' ? '<div class="card-title">' + esc(g.name) + '</div>' : '') + g.items.map(function (p) {
-                    return '<div class="paper-row"><span class="pr-ic">' + I('file') + '</span><span class="pr-t"><b>' + esc(p[1]) + '</b>' + (p[4] ? '<small>' + esc(p[4]) + '</small>' : '') + '</span>' +
-                        '<span class="pr-acts"><a class="btn sm" href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + (/\.md$/.test(p[2]) ? 'Text' : 'Paper') + I('ext', 'ext') + '</a>' + (p[3] ? '<a class="btn sm ghost" href="' + esc(p[3]) + '" target="_blank" rel="noopener">Key' + I('ext', 'ext') + '</a>' : '') + '</span></div>';
+                return '<div class="toc-group">' + (groups.length > 1 ? '<div class="toc-gh"><span>' + esc(g.name) + '</span><i></i><small>' + g.items.length + '</small></div>' : '') + g.items.map(function (ch) {
+                    n++;
+                    var q = secQs(c, ch), f = chProg(c, ch.id, read, prog), done = f >= 1, cur = lastCh === ch, p100 = Math.round(f * 100);
+                    var stTxt = done ? I('check') + 'Read' : cur ? 'Continue' : f > .02 ? p100 + '%' : 'New';
+                    var state = done ? 'read' : f > .02 ? 'started' : 'unread';
+                    return '<a class="toc-row ' + state + (cur ? ' cur' : '') + '" data-state="' + state + '" href="#/' + c.slug + '/notes/' + ch.id + '">' +
+                        '<span class="toc-num">' + (ch.label ? esc(ch.label.replace(/^Ch\s*/, '').replace(/^Part\s*/, 'P')) : (ch.guide ? I('bolt') : I('book'))) + '</span>' +
+                        '<span class="toc-main"><span class="toc-line"><b>' + esc(ch.short) + '</b><i class="toc-dots" aria-hidden="true"></i><span class="toc-meta">' + (ch.heads ? ch.heads.length + (ch.heads.length === 1 ? ' section' : ' sections') : '') + (q ? ' · ' + q + (q === 1 ? ' question' : ' questions') : '') + (ch.script ? ' · interactive' : '') + '</span></span>' +
+                        (ch.desc ? '<small class="toc-desc">' + esc(ch.desc) + '</small>' : '') +
+                        '<span class="toc-bar" title="' + p100 + '% read"><i style="width:' + p100 + '%"></i></span></span>' +
+                        '<span class="toc-st">' + stTxt + '</span></a>';
                 }).join('') + '</div>';
-            }).join('') + '</section>' : '');
+            }).join('') + '<p class="toc-empty" hidden>Nothing here. Every chapter in this list is ' + 'finished or not started yet.</p></section>' + paperHTML;
         A.typeset(h);
+        var tf = h.querySelector('[data-tocf]');
+        tf.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-f]'); if (!b) return;
+            A.$$('[data-f]', tf).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+            A.segInd(tf.parentNode, false);
+            var f = b.dataset.f, shown = [];
+            A.$$('.toc-row', h).forEach(function (r) { var ok = f === 'all' || (f === 'unread' ? r.dataset.state === 'unread' : r.dataset.state === 'started'); r.hidden = !ok; if (ok) shown.push(r); });
+            A.$$('.toc-group', h).forEach(function (g) { g.hidden = !g.querySelector('.toc-row:not([hidden])'); });
+            h.querySelector('.toc-empty').hidden = !!shown.length;
+            A.ui.stagger(shown.slice(0, 18));
+        });
+        A.ui.stagger(h.querySelectorAll('.book-cover, .toc-h, .toc-gh, .toc-row'));
         A.view = { name: 'notes-lib' };
     }
 
@@ -166,6 +204,7 @@
         var sideOpen = A.lsGet('t261_nside', true) !== false;
         root.classList.toggle('nside-off', !sideOpen);
         A.lsSet(lastKey(c), { id: ch.id, ts: Date.now() });
+        A.lsSet('t261_last', { c: c.id, page: 'notes', sub: ch.id, q: '', label: '', ts: Date.now() });
         var n = secQs(c, ch);
         function chapterList(curId) {
             var groups = [];
@@ -177,11 +216,18 @@
                 }).join('') + '</div>';
             }).join('');
         }
-        h.innerHTML = A.subnav(c, 'notes') +
+        var nm = function (x) { return esc((x.label ? x.label + ' · ' : '') + x.short); };
+        h.innerHTML =
             '<div class="nwrap">' +
             '<aside class="nside" aria-label="Chapters"><div class="nside-head"><span>' + esc(c.code) + ' notes</span><button class="btn icon ghost sm" data-nside title="Hide chapter list (C)" aria-label="Hide chapter list">' + I('prev') + '</button></div><div class="nside-list">' + chapterList(ch.id) + '</div></aside>' +
             '<article class="nread">' +
-            '<header class="nhead"><div class="nhead-tools"><button class="btn sm" data-nside-show title="Show chapter list (C)">' + I('list') + 'Chapters</button><a class="btn sm ghost" href="#/' + c.slug + '/notes">' + I('grid') + 'All notes</a></div>' +
+            '<div class="nbar" role="toolbar" aria-label="Chapter navigation"><a class="btn sm ghost nb-all" href="#/' + c.slug + '/notes" title="All notes">' + I('grid') + '<span>All notes</span></a>' +
+            '<button type="button" class="btn sm nb-ch" data-nside-show title="Chapter list (C)">' + I('list') + '<span>Chapters</span></button>' +
+            '<span class="nbar-t" title="' + nm(ch) + '"><small>' + (at + 1) + ' of ' + list.length + '</small><b>' + nm(ch) + '</b></span>' +
+            (prev ? '<a class="btn sm icon ghost" data-nb="prev" href="#/' + c.slug + '/notes/' + prev.id + '" title="Previous: ' + nm(prev) + ' ([)" aria-label="Previous chapter">' + I('prev') + '</a>' : '<span class="btn sm icon ghost" aria-disabled="true">' + I('prev') + '</span>') +
+            (next ? '<a class="btn sm nb-next" data-nb="next" href="#/' + c.slug + '/notes/' + next.id + '" title="Next: ' + nm(next) + ' (])" aria-label="Next chapter"><span>Next</span>' + I('next') + '</a>' : '<span class="btn sm icon ghost" aria-disabled="true">' + I('next') + '</span>') +
+            '<i class="nbar-prog" aria-hidden="true"><i data-prog2></i></i></div>' +
+            '<header class="nhead">' +
             '<div class="ph-kicker"><i></i>' + esc(c.code) + (ch.label ? ' · ' + esc(ch.label) : '') + (ch.group !== 'Chapters' ? ' · ' + esc(ch.group) : '') + '</div>' +
             '<h1>' + esc(ch.short) + '</h1>' + (ch.desc ? '<p class="nhead-desc">' + esc(ch.desc) + '</p>' : '') + (ch.ref ? '<p class="nhead-ref">' + I('book') + esc(ch.ref.replace(/^Textbook Reference:\s*/i, '')) + '</p>' : '') +
             '<div class="nhead-acts">' + (n ? '<a class="btn hue" href="#/' + c.slug + '/practice?sec=' + encodeURIComponent(ch.sec) + '">' + I('practice') + 'Practise this chapter<span class="n">' + n + '</span></a>' : '') +
@@ -199,7 +245,7 @@
 
         function plain(t) { return t.replace(/\$+([^$]*)\$+/g, function (m, x) { return x.replace(/\\(text|mathrm|mathbf)\{([^}]*)\}/g, '$2').replace(/\\[a-zA-Z]+\s?/g, '').replace(/[{}^_]/g, ''); }).replace(/\s+/g, ' ').trim(); }
         function slug(t) { return t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
-        chapterHTML(c, ch.id).then(function (html) {
+        var ready = chapterHTML(c, ch.id).then(function (html) {
             if (!alive) return;
             body.innerHTML = html;
             if (ch.guide) body.classList.add('guide');
@@ -241,15 +287,17 @@
             console.error(e);
             body.innerHTML = '<div class="card empty"><b>Could not load this chapter</b>Check your connection and try again.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
         });
+        A.ui.stagger(h.querySelectorAll('.nbar, .nhead, .nside, .ntoc'));
 
         function scrollToEl(el, smooth) {
-            var y = el.getBoundingClientRect().top + window.scrollY - (innerWidth <= 760 ? 70 : 84);
-            window.scrollTo({ top: y, behavior: smooth && A.motionOK() ? 'smooth' : 'auto' });
+            /* the page's scroll padding follows the pinned header and the heading's own margin clears the chapter bar */
+            if (A.holdHeader && el.getBoundingClientRect().top + window.scrollY > innerHeight / 2) A.holdHeader(smooth ? 1800 : 400);
+            el.scrollIntoView({ block: 'start', behavior: smooth && A.motionOK() ? 'smooth' : 'auto' });
         }
         var curH = -1;
         function spy() {
             if (!heads.length) return;
-            var line = 120, k = 0;
+            var nb = h.querySelector('.nbar'), line = (nb ? nb.getBoundingClientRect().bottom : 60) + 100, k = 0;
             for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top - line <= 0) k = i; else break; }
             if (k !== curH) {
                 curH = k;
@@ -262,11 +310,13 @@
             spy();
             var docH = doc.documentElement.scrollHeight - innerHeight, p = docH > 0 ? Math.min(1, window.scrollY / docH) : 1;
             var bar = h.querySelector('[data-prog]'); if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
-            clearTimeout(saveT); saveT = setTimeout(function () { var pos = A.lsGet('t261_npos', {}) || {}; pos[c.id + '/' + ch.id] = Math.round(window.scrollY); A.lsSet('t261_npos', pos); }, 250);
+            var bar2 = h.querySelector('[data-prog2]'); if (bar2) bar2.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+            h.querySelector('.nbar').classList.toggle('stuck', window.scrollY > 40);
+            clearTimeout(saveT); saveT = setTimeout(function () { var pos = A.lsGet('t261_npos', {}) || {}; pos[c.id + '/' + ch.id] = Math.round(window.scrollY); A.lsSet('t261_npos', pos); if (body.textContent.length > 400) setProg(c, ch.id, p); }, 250);
             if (p > .92 && !markedAuto && !A.notesRead(c)[ch.id] && body.textContent.length > 400) { markedAuto = true; mark(true, true); }
         }
         function mark(on, auto) {
-            setRead(c, ch.id, on);
+            setRead(c, ch.id, on); if (on) setProg(c, ch.id, 1);
             var b = h.querySelector('[data-mark]'); b.classList.toggle('on', on); b.innerHTML = I('check') + (on ? 'Finished' : 'Mark as finished');
             h.querySelector('.nside-list').innerHTML = chapterList(ch.id);
             if (on) A.toast(auto ? 'Chapter finished. Nice work.' : 'Marked as finished', 'check');
@@ -321,21 +371,23 @@
                 return false;
             }
         };
+        return ready;
     }
 
     A.notesView = function (h, c, S, params) {
         if (!c.notes) { library(h, c, S, []); return; }
-        h.innerHTML = A.subnav(c, 'notes') + '<div class="loading"><div class="spin"></div></div>';
+        h.innerHTML = '<div class="loading"><div class="spin"></div></div>';
         var r = A.route;
-        A.notesIndex(c).then(function (list) {
+        return A.notesIndex(c).then(function (list) {
             if (A.route !== r) return;
             var sub = r.sub, ch = sub && list.filter(function (x) { return x.id === sub; })[0];
             if (sub && !ch) { A.go('#/' + c.slug + '/notes', true); return; }
-            if (ch) reader(h, c, S, list, ch, params); else library(h, c, S, list);
+            var res = ch ? reader(h, c, S, list, ch, params) : library(h, c, S, list);
             A.segInd(h, true);
+            return res;
         }).catch(function (e) {
             console.error(e);
-            h.innerHTML = A.subnav(c, 'notes') + '<div class="card empty" style="margin-top:30px"><b>Could not load the notes</b>Check your connection and try again.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
+            h.innerHTML = '<div class="card empty" style="margin-top:30px"><b>Could not load the notes</b>Check your connection and try again.<br><br><button class="btn" onclick="location.reload()">Reload</button></div>';
         });
     };
 })();
