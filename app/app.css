@@ -1345,3 +1345,118 @@ html[data-style="paper"] .notes h2, html[data-style="paper"] .notes h3 { font-we
 .notes .coe-w-box { border-radius: 10px !important; }
 .focus-pill { background: var(--surface-solid); opacity: .92; }
 .focus-pill[aria-pressed="true"] { opacity: 1; color: var(--hue); border-color: var(--hue-line); background: var(--hue-soft); }
+
+/* =====================================================================
+   UI lab picks: T01 T04 T06 T10 T12 · C03 C04 C09 C11 C12
+   ===================================================================== */
+/* T01 liquid pill: stretch over both tabs, then spring onto the new one with a small overshoot */
+.seg-ind { transition: transform .62s cubic-bezier(.34, 1.56, .64, 1), width .62s cubic-bezier(.34, 1.56, .64, 1); }
+.seg-ind.stretch { transition: transform .17s cubic-bezier(.4, 0, .2, 1), width .17s cubic-bezier(.4, 0, .2, 1); }
+.seg > a, .seg > button { transition: color .35s var(--ease) .06s; }
+.seg > [aria-current="page"]:hover, .seg > [aria-pressed="true"]:hover { color: var(--inv-ink); }
+
+/* T04 elastic accordion course cards (desktop) */
+@media (min-width: 900px) {
+    .courses.accordion { display: flex; gap: 12px; height: 290px; }
+    .courses.accordion .course { flex: 1 1 0; min-width: 0; min-height: 0; grid-column: auto; transition: flex-grow .7s cubic-bezier(.2, .9, .2, 1), transform .5s var(--spring), box-shadow .35s var(--ease), border-color .3s; }
+    .courses.accordion .course.open { flex-grow: 2.7; border-color: color-mix(in srgb, var(--c) 42%, transparent); box-shadow: var(--hl), var(--sh-3); }
+    .courses.accordion .course h2 { font-size: 20px; overflow-wrap: break-word; hyphens: auto; }
+    .courses.accordion .course.open h2 { font-size: 25px; }
+    .courses.accordion .course .d { opacity: 0; max-height: 0; overflow: hidden; transition: opacity .3s, max-height .5s; }
+    .courses.accordion .course.open .d { opacity: 1; max-height: 120px; transition: opacity .45s .2s, max-height .5s; }
+    .courses.accordion .course:not(.open) .kbd.k, .courses.accordion .course:not(.open) .foot > span:not(.arrow) { display: none; }
+    .courses.accordion .course:hover { transform: translateY(-3px); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .courses.accordion .course { transition: none; } }
+
+/* T06 mastery rings on section chips */
+.mring { flex: 0 0 auto; margin: -2px 2px -2px -4px; }
+.mring circle { fill: none; stroke: var(--line-strong); stroke-width: 3; }
+.mring circle.v { stroke: var(--hue); stroke-linecap: round; transition: stroke-dasharray .8s var(--spring); }
+.mring.weak circle.v { stroke: var(--warn); }
+.ring-tog { gap: 7px; }
+
+/* T10 holographic edge: a slowly turning spectral rim on the active theme and the mock start button */
+@property --holo-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes holo-turn { to { --holo-a: 360deg; } }
+.btn.holo, .theme-row[aria-pressed="true"], .style-card[aria-pressed="true"] {
+    border: 1.5px solid transparent !important;
+    background: linear-gradient(var(--holo-bg, var(--surface-solid)), var(--holo-bg, var(--surface-solid))) padding-box,
+                conic-gradient(from var(--holo-a), #5ee6ff, #a78bfa, #ff9bd2, #ffd37a, #5ee6ff) border-box !important;
+    animation: holo-turn 4s linear infinite;
+}
+.btn.holo { --holo-bg: var(--hue); box-shadow: 0 0 22px -6px color-mix(in srgb, #a78bfa 70%, transparent); }
+.btn.holo:disabled { animation: none; background: var(--surface-2) !important; }
+html[data-motion="off"] .holo, html[data-motion="off"] .theme-row, html[data-motion="off"] .style-card { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .holo, .theme-row, .style-card { animation: none !important; } }
+
+/* T12 split view: notes beside the question */
+.split-pane { position: sticky; top: 74px; max-height: calc(100vh - 90px); display: flex; flex-direction: column; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface-solid); box-shadow: var(--hl), var(--sh-1); overflow: hidden; animation: pop .4s var(--spring); }
+.split-pane[hidden] { display: none; }
+.split-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.split-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--hue); }
+.split-pick svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.split-pick select { flex: 1; min-width: 0; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 13px var(--f-ui); padding: 0 8px; }
+.split-body { flex: 1; overflow-y: auto; padding: 18px 20px 28px; font-size: .94em; }
+html.split-open .pwrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+html.split-open .qmap-panel { display: none !important; }
+@media (max-width: 1000px) {
+    html.split-open .pwrap { grid-template-columns: minmax(0, 1fr) !important; }
+    .split-pane { position: fixed; z-index: 70; left: 8px; right: 8px; bottom: 8px; top: auto; height: 62vh; max-height: none; box-shadow: var(--sh-3); }
+}
+
+/* C03 strike-out choices */
+.optw { position: relative; min-width: 0; }
+.opt-x { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--ink-3); opacity: 0; transition: opacity .2s, background .2s, color .2s; z-index: 2; }
+.opt-x svg { width: 14px; height: 14px; }
+.optw:hover .opt-x, .opt-x:focus-visible, .optw.struck .opt-x { opacity: 1; }
+.opt-x:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+@media (hover: none) { .opt-x { opacity: .7; } }
+.optw .opt { padding-right: 46px; }
+.optw.struck .opt { opacity: .42; border-style: dashed; }
+.optw.struck .opt .rich { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.optw.struck .opt:hover { transform: none; }
+
+/* C04 mastery map and C11 momentum, side by side on the overview */
+.ov-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .ov-row { grid-template-columns: 1fr; } }
+.stars { display: flex; flex-direction: column; gap: 14px; }
+.star-group > .lbl { margin-bottom: 8px; }
+.star-row { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.star { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 58px; height: 62px; box-sizing: border-box; padding: 8px 2px 6px; border-radius: 12px; text-decoration: none; color: var(--ink-3); transition: background .2s, transform .3s var(--spring); }
+.star:hover { background: var(--hue-soft); transform: translateY(-2px); color: var(--ink); }
+.star span { font: 600 11px var(--f-mono); }
+.star i { margin: auto 0; }
+.star i { display: block; border-radius: 50%; width: calc(8px + var(--p) * .14px); height: calc(8px + var(--p) * .14px); background: var(--line-strong); transition: all .6s var(--spring); }
+.star.lv1 i { background: color-mix(in srgb, var(--hue) 45%, var(--line-strong)); }
+.star.lv2 i { background: color-mix(in srgb, var(--hue) 75%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--hue) 45%, transparent); }
+.star.lv3 i { background: var(--hue); box-shadow: 0 0 0 3px var(--hue-soft), 0 0 16px var(--hue); }
+.star.lv3 span { color: var(--hue); }
+.star.weak i { background: var(--warn); box-shadow: 0 0 10px color-mix(in srgb, var(--warn) 60%, transparent); }
+.stars-card .legend { margin-top: 14px; }
+.legend .sl { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.legend .sl.lv1 { background: color-mix(in srgb, var(--hue) 45%, var(--line-strong)); } .legend .sl.lv2 { background: color-mix(in srgb, var(--hue) 75%, transparent); }
+.legend .sl.lv3 { background: var(--hue); box-shadow: 0 0 6px var(--hue); } .legend .sl.weak { background: var(--warn); }
+.momentum .mbars { display: flex; align-items: flex-end; gap: 5px; height: 120px; }
+.mbar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.mbar i { display: block; width: 100%; border-radius: 5px; background: color-mix(in srgb, var(--hue) 30%, var(--line)); transition: height .9s var(--spring); }
+.mbar.today i { background: var(--hue); box-shadow: 0 0 14px -2px var(--hue); }
+.mbar small { font: 600 10px var(--f-mono); color: var(--ink-3); }
+.home-hero + .courses + .momentum { margin-top: 16px; }
+
+/* C09 focus capsule */
+.fcap { position: fixed; z-index: 60; top: 12px; left: 14px; display: none; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink); box-shadow: var(--hl), var(--sh-2); font: inherit; cursor: pointer; animation: pop .4s var(--spring); }
+html.focus .fcap.on { display: inline-flex; }
+html.in-exam .fcap { display: none !important; }
+.fcap svg { width: 34px; height: 34px; }
+.fcap circle { fill: none; stroke: var(--line-strong); stroke-width: 3.5; }
+.fcap circle.v { stroke: var(--hue); stroke-linecap: round; transition: stroke-dasharray 1s linear; }
+.fcap.paused circle.v { stroke: var(--ink-3); }
+.fcap.done circle.v { stroke: var(--ok); }
+.fcap-t { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.fcap-t b { font: 700 15px var(--f-mono); letter-spacing: .02em; }
+.fcap-t small { font-size: 11px; color: var(--ink-3); }
+
+/* C12 chained questions in the question map */
+.qmap-grid { position: relative; }
+.qchain { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 12px; border: 1px dashed var(--hue-line); background: color-mix(in srgb, var(--hue) 7%, transparent); max-width: 100%; position: relative; }

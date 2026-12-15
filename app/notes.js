@@ -37,6 +37,14 @@
         if (!htmlCache[k]) htmlCache[k] = fetch('app/notes/' + k + '.html?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).catch(function (e) { delete htmlCache[k]; throw e; });
         return htmlCache[k];
     }
+    /* the chapter for a question's section, for Practice's split view */
+    A.noteHTML = chapterHTML;
+    A.noteForSec = function (c, sec) {
+        return A.notesIndex(c).then(function (list) {
+            var hit = list.filter(function (x) { return x.sec && x.sec === sec; })[0] || list.filter(function (x) { return x.label && x.label === sec; })[0] || null;
+            return { list: list, ch: hit };
+        });
+    };
     function readKey(c) { return 't261_read_' + c.id; }
     A.notesRead = function (c) { return A.lsGet(readKey(c), {}) || {}; };
     function setRead(c, id, on) { var r = A.notesRead(c); if (on) r[id] = Date.now(); else delete r[id]; A.lsSet(readKey(c), r); }

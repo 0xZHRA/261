@@ -36,7 +36,55 @@
             else if (a === 'dark') A.toggleDark(); else if (a === 'profile') A.openProfile(); else if (a === 'rail') A.toggleRail();
         });
         doc.addEventListener('visibilitychange', function () { root.classList.toggle('paused', doc.hidden); });
+        focusCapsule();
         A.on('prefs', function () { var d = A.$('[data-act="dark"]', topbar); if (d) d.innerHTML = I(A.THEMES[A.theme()].dark ? 'sun' : 'moon'); });
+    }
+    /* focus capsule: a 25-minute timer ring while focus mode is on, with a summary at the end */
+    function focusCapsule() {
+        var KEY = 't261_fcap', DUR = 25 * 60e3;
+        var el = A.el('<button type="button" class="fcap" aria-label="Focus timer. Click to pause or resume"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" pathLength="100"></circle><circle class="v" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"></circle></svg><span class="fcap-t"><b>25:00</b><small>Focus</small></span></button>');
+        doc.body.appendChild(el);
+        function get() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+        function put(v) { try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) {} }
+        function used(f) { return f.used + (f.paused || f.done ? 0 : Date.now() - f.at); }
+        function tally(f) {
+            var n = 0, k = 0;
+            Object.keys(A.stores || {}).forEach(function (id) { var S = A.stores[id], pr = S.progress; Object.keys(pr).forEach(function (q) { var r = pr[q], t = r && (r.timestamp || r.ts); if (t >= f.start) { n++; if (r.correct) k++; } }); });
+            return { n: n, k: k };
+        }
+        function summary(f, why) {
+            var t = tally(f), mins = Math.max(1, Math.round(used(f) / 60e3));
+            A.toast(why + ': ' + mins + ' min · ' + t.n + ' answered' + (t.n ? ' · ' + t.k + ' correct' : ''), 'focus');
+        }
+        function start() { var f = { start: Date.now(), at: Date.now(), used: 0, paused: false, done: false }; put(f); return f; }
+        function draw() {
+            var f = get(), on = root.classList.contains('focus');
+            el.classList.toggle('on', on);
+            if (!on) return;
+            if (!f) f = start();
+            var u = Math.min(DUR, used(f)), left = Math.max(0, DUR - u);
+            if (!f.done && left <= 0) { f.used = DUR; f.done = true; put(f); summary(f, 'Focus session complete'); }
+            var m = Math.floor(left / 60e3), sec = Math.floor(left / 1e3) % 60;
+            el.querySelector('b').textContent = f.done ? 'Done' : m + ':' + (sec < 10 ? '0' : '') + sec;
+            el.querySelector('small').textContent = f.done ? 'Click for another 25' : (f.paused ? 'Paused' : 'Focus');
+            el.querySelector('.v').setAttribute('stroke-dasharray', (100 - u / DUR * 100).toFixed(2) + ' 100');
+            el.classList.toggle('paused', !!f.paused); el.classList.toggle('done', !!f.done);
+        }
+        el.addEventListener('click', function () {
+            var f = get(); if (!f) return;
+            if (f.done) start();
+            else if (f.paused) { f.paused = false; f.at = Date.now(); put(f); }
+            else { f.used = used(f); f.paused = true; put(f); }
+            draw();
+        });
+        A.on('focus', function (on) {
+            var f = get();
+            if (on) { if (!f || f.done) start(); }
+            else if (f) { if (!f.done && used(f) >= 60e3) summary(f, 'Focus session'); put(null); }
+            draw();
+        });
+        setInterval(function () { if (root.classList.contains('focus') && !doc.hidden) draw(); }, 1000);
+        setTimeout(draw, 300);
     }
     function drawChrome() {
         var r = A.route, c = r.course;
@@ -71,8 +119,19 @@
             var ind = s.querySelector('.seg-ind'), cur = s.querySelector('[aria-current="page"], [aria-pressed="true"]');
             if (!ind) return;
             if (!cur) { ind.style.width = '0'; return; }
+            var x = cur.offsetLeft, w = cur.offsetWidth, ox = +ind.dataset.x, ow = +ind.dataset.w;
+            ind.dataset.x = x; ind.dataset.w = w;
+            clearTimeout(ind._t); ind.classList.remove('stretch');
+            /* liquid move: the pill first stretches over both tabs, then springs onto the new one */
+            if (!still && A.motionOK() && ow && (ox !== x || ow !== w)) {
+                var l = Math.min(ox, x), r = Math.max(ox + ow, x + w);
+                ind.classList.remove('still'); ind.classList.add('stretch');
+                ind.style.width = (r - l) + 'px'; ind.style.transform = 'translateX(' + l + 'px)';
+                ind._t = setTimeout(function () { ind.classList.remove('stretch'); ind.style.width = w + 'px'; ind.style.transform = 'translateX(' + x + 'px)'; }, 170);
+                return;
+            }
             ind.classList.toggle('still', !!still);
-            ind.style.width = cur.offsetWidth + 'px'; ind.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
+            ind.style.width = w + 'px'; ind.style.transform = 'translateX(' + x + 'px)';
         });
     }
     A.segInd = segInd; A.subnav = subnav;
@@ -86,7 +145,7 @@
         var prevView = A.view;
         A.route = r; A.view = null;
         if (prevView && prevView.destroy) prevView.destroy();
-        root.classList.remove('in-exam', 'map-open');
+        root.classList.remove('in-exam', 'map-open', 'split-open');
         if (!r.course || (r.page !== 'practice' && r.page !== 'notes')) root.classList.remove('focus');
         if (!r.course || r.page !== 'practice') root.classList.remove('view-list');
         drawChrome();
@@ -132,13 +191,84 @@
                     '<h2>' + esc(c.name) + '</h2><div class="d">' + esc(c.desc) + '</div><div class="foot">' +
                     (S ? '<div class="meter"><i style="width:' + A.pct(done, c.questions.length) + '%"></i></div><span>' + done + '/' + c.questions.length + '</span>' : '<span>' + (c.gate && !A.hasAccess() ? 'Access code needed' : 'Open') + '</span><div style="flex:1"></div>') +
                     '<span class="arrow">' + I('arrow') + '</span></div></a>';
-            }).join('') + '</section>' +
+            }).join('') + '</section>' + momentumCard(A.COURSES, 'Your momentum', 'Questions answered each day, all courses') +
             '<p class="hint-line">Press <span class="kbd">Alt</span><span class="kbd">1</span> to <span class="kbd">5</span> to open a course, <span class="kbd">' + A.mod + '</span><span class="kbd">K</span> to search everything and <span class="kbd">?</span> for every shortcut.</p>';
+        /* elastic accordion: the card under the pointer (or focus) widens, the rest compress */
+        var cs = h.querySelector('.courses'); cs.classList.add('accordion');
+        function openCard(el) { A.$$('.course', cs).forEach(function (x) { x.classList.toggle('open', x === el); }); }
+        openCard(cs.querySelector('[data-c="' + (lc ? lc.id : A.COURSES[0].id) + '"]') || cs.querySelector('.course'));
+        A.$$('.course', cs).forEach(function (x) { x.addEventListener('pointerenter', function () { openCard(x); }); x.addEventListener('focus', function () { openCard(x); }); });
         /* warm up course data in the background so tiles show progress */
         A.COURSES.forEach(function (c) {
             if (c.questions || (c.gate && !A.hasAccess())) return;
             h.querySelector('[data-c="' + c.id + '"]').addEventListener('pointerenter', function () { A.ensure(c); }, { once: true });
         });
+    }
+
+    /* ---------------- momentum, mastery and chains ---------------- */
+    /* questions answered on each of the last 14 days, from the timestamps saved with every answer */
+    function momentumCard(courses, title, sub) {
+        var DAY = 864e5, d0 = new Date(); d0.setHours(0, 0, 0, 0); var start = d0.getTime() - 13 * DAY, days = [];
+        for (var i = 0; i < 14; i++) days.push(0);
+        courses.forEach(function (c) {
+            var S = A.store(c);
+            Object.keys(S.progress).forEach(function (k) { var r = S.progress[k], t = r && (r.timestamp || r.ts); if (!t || t < start) return; var j = Math.floor((t - start) / DAY); if (j >= 0 && j < 14) days[j]++; });
+        });
+        var max = Math.max.apply(null, days.concat([1])), total = days.reduce(function (a, b) { return a + b; }, 0), streak = 0;
+        for (var j = 13; j >= 0; j--) { if (days[j]) streak++; else if (j < 13) break; }
+        var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        return '<section class="card pad momentum"><div class="card-title">' + I('bolt') + esc(title) + '<span class="sp"></span><span class="lbl">' + total + ' in 14 days' + (streak > 1 ? ' · ' + streak + '-day streak' : '') + '</span></div>' +
+            '<div class="mbars" role="img" aria-label="' + esc(sub + ': ' + days.join(', ')) + '">' + days.map(function (n, i) {
+                var dt = new Date(start + i * DAY);
+                return '<span class="mbar' + (i === 13 ? ' today' : '') + '" title="' + names[dt.getDay()] + ' ' + dt.getDate() + '/' + (dt.getMonth() + 1) + ': ' + n + ' answered"><i style="height:' + Math.max(n ? 8 : 3, Math.round(n / max * 100)) + '%"></i><small>' + (i === 13 ? 'Today' : names[dt.getDay()].charAt(0)) + '</small></span>';
+            }).join('') + '</div><p class="muted" style="margin:10px 0 0;font-size:12.5px">' + esc(sub) + '. Today\'s bar grows as you answer.</p></section>';
+    }
+    /* per-section mastery: answered, correct, and the share of the section answered correctly */
+    function secMastery(c, S) {
+        var m = {};
+        Object.keys(c.secs).forEach(function (k) { m[k] = { n: c.secs[k].n, d: 0, k: 0 }; });
+        c.questions.forEach(function (q) { var r = S.rec(q.id); if (!r) return; var x = m[q.sec]; x.d++; if (r.correct) x.k++; });
+        Object.keys(m).forEach(function (k) { var x = m[k]; x.p = A.pct(x.k, x.n); x.acc = x.d ? A.pct(x.k, x.d) : -1; });
+        return m;
+    }
+    function ringSVG(p, weak, size) {
+        size = size || 18;
+        return '<svg class="mring' + (weak ? ' weak' : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" pathLength="100"></circle><circle class="v" cx="10" cy="10" r="7.5" pathLength="100" stroke-dasharray="' + Math.max(0, Math.min(100, p)) + ' 100" transform="rotate(-90 10 10)"></circle></svg>';
+    }
+    function constellation(c, S) {
+        var m = secMastery(c, S);
+        return '<section class="card pad stars-card"><div class="card-title">' + I('target') + 'Mastery map<span class="sp"></span><span class="lbl">Brighter star, stronger section</span></div><div class="stars">' +
+            c.topics.map(function (t) {
+                return '<div class="star-group"><div class="lbl">' + esc(t.title) + '</div><div class="star-row">' + t.secs.map(function (sc) {
+                    var x = m[sc.key], lv = x.p >= 70 ? 3 : x.p >= 40 ? 2 : x.d ? 1 : 0;
+                    return '<a class="star lv' + lv + (x.acc >= 0 && x.acc < 50 ? ' weak' : '') + '" style="--p:' + x.p + '" href="#/' + c.slug + '/practice?sec=' + encodeURIComponent(sc.key) + '" title="' + esc(sc.label + ' ' + sc.title + ': ' + x.k + ' of ' + x.n + ' correct' + (x.d ? ', ' + x.d + ' answered' : ', not started')) + '"><i></i><span>' + esc(sc.label) + '</span></a>';
+                }).join('') + '</div></div>';
+            }).join('') + '</div><div class="legend"><span><i class="sl lv0"></i>Not started</span><span><i class="sl lv1"></i>Started</span><span><i class="sl lv2"></i>40%+</span><span><i class="sl lv3"></i>70%+ mastered</span><span><i class="sl weak"></i>Under 50% right</span></div></section>';
+    }
+    /* chained questions share one data table or stem (ISE DF_C, COE multi-part); keep them together */
+    function chainKey(q) { return q.chain ? 'r:' + q.chain : q.ctx ? 'c:' + (q.ctxTitle || '') + ':' + q.ctx.length + ':' + q.ctx.slice(0, 80) : (q.group ? 'g:' + q.src + ':' + q.group : ''); }
+    A.chainKey = chainKey;
+    /* map buttons, with each run of chained questions drawn as one linked block */
+    function chainWrap(list, btn) {
+        var out = '', i = 0;
+        while (i < list.length) {
+            var k = chainKey(list[i]), j = i + 1;
+            if (k) while (j < list.length && chainKey(list[j]) === k) j++;
+            if (j - i > 1) {
+                var q = list[i], name = q.ctxTitle || A.strip(q.group || '') || 'Shared information';
+                out += '<span class="qchain" title="' + esc('Linked: ' + (j - i) + ' questions share ' + name) + '">';
+                for (var x = i; x < j; x++) out += btn(list[x], x);
+                out += '</span>';
+            } else out += btn(list[i], i);
+            i = j;
+        }
+        return out;
+    }
+    function shuffleChains(list, rnd) {
+        var blocks = [], at = {};
+        list.forEach(function (q) { var k = chainKey(q); if (k && at[k] != null) blocks[at[k]].push(q); else { if (k) at[k] = blocks.length; blocks.push([q]); } });
+        blocks.forEach(function (b) { b.sort(function (x, y) { return (x.order - y.order) || (x.i - y.i); }); });
+        return rnd(blocks).reduce(function (a, b) { return a.concat(b); }, []);
     }
 
     /* ---------------- shared question rendering ---------------- */
@@ -178,18 +308,30 @@
             '<div class="q-body rich">' + q.html + '</div>';
     }
     function longOpts(q) { return q.choices.some(function (c) { return A.strip(c).length > 46 || /<img|<table|<pre/.test(c); }); }
+    /* crossed-out choices, kept per question for this browser session */
+    var STRUCK = A.lsGet('t261_struck', null) || {};
+    function struckOf(qid) { return STRUCK[qid] || {}; }
+    function toggleStrike(qid, L) {
+        var m = Object.assign({}, struckOf(qid)); if (m[L]) delete m[L]; else m[L] = 1;
+        if (Object.keys(m).length) STRUCK[qid] = m; else delete STRUCK[qid];
+        A.lsSet('t261_struck', STRUCK);
+    }
     function optsHTML(q, picked, mode) {
         /* mode: 'practice' (feedback), 'exam' (no feedback), 'review' */
         if (!q.choices.length) return '';
         var show = mode === 'review' || (mode === 'practice' && picked);
+        var canStrike = !show && mode !== 'review', st = canStrike ? struckOf(q.id) : {};
         return '<div class="opts' + (longOpts(q) ? '' : ' cols2') + '" role="group" aria-label="Options">' + q.choices.map(function (ch, i) {
             var L = LET[i], cls = '';
             if (show) { if (L === q.answer) cls = 'right'; else if (L === picked) cls = 'wrong'; }
             else if (L === picked) cls = 'picked';
             var mk = cls === 'right' ? I('check') : (cls === 'wrong' ? I('x') : '');
-            return '<button type="button" class="opt ' + cls + '" data-opt="' + L + '"><span class="L">' + L + '</span><span class="rich">' + ch + '</span><span class="mk">' + mk + '</span></button>';
+            var off = !!st[L] && L !== picked;
+            return '<div class="optw' + (off ? ' struck' : '') + '"><button type="button" class="opt ' + cls + '" data-opt="' + L + '"' + (off ? ' aria-describedby="strk-note"' : '') + '><span class="L">' + L + '</span><span class="rich">' + ch + '</span><span class="mk">' + mk + '</span></button>' +
+                (canStrike ? '<button type="button" class="opt-x" data-strike="' + L + '" title="' + (off ? 'Bring back ' : 'Cross out ') + L + ' (right-click works too)" aria-label="' + (off ? 'Bring back choice ' : 'Cross out choice ') + L + '" aria-pressed="' + off + '">' + I(off ? 'reset' : 'x') + '</button>' : '') + '</div>';
         }).join('') + '</div>';
     }
+    A.toggleStrike = toggleStrike;
     function solutionHTML(q) {
         var out = '';
         if (q.format === 'written' && q.keyText) out += '<div class="exp-sec"><div class="written-ans rich"><span class="lbl">Answer</span>' + q.keyText + '</div></div>';
@@ -233,6 +375,7 @@
             '<div class="card stat"><div class="lbl">Accuracy</div><b>' + st.acc + '%</b><small>' + st.ok + ' of ' + st.mcqDone + ' answered correctly</small></div>' +
             '<div class="card stat"><div class="lbl">Saved</div><b>' + S.saved.size + '</b><small><a href="#/' + c.slug + '/practice?status=saved">Practise saved questions</a></small></div>' +
             '<div class="card stat"><div class="lbl">Mock exams</div><b>' + S.mocks.length + '</b><small>' + (S.mocks.length ? 'Best score ' + best + '%' : 'None taken yet') + '</small></div></div>' +
+            '<div class="ov-row">' + constellation(c, S) + momentumCard([c], 'Momentum', 'Questions answered each day in ' + c.code) + '</div>' +
             '<div class="ov"><div class="card pad"><div class="card-title">Sections<span class="sp"></span><span class="lbl">' + Object.keys(c.secs).length + ' sections</span></div><div class="secs">' + secRows + '</div></div>' +
             '<div class="grid">' +
             (st.done - st.ok > 0 ? '<div class="card pad"><div class="card-title">' + I('target') + 'Review your mistakes</div><p class="muted" style="margin:0 0 14px;font-size:14px">' + (st.mcqDone - st.ok) + ' questions answered wrongly. Try them again until they stick.</p><a class="btn" href="#/' + c.slug + '/practice?status=incorrect">Practise mistakes</a></div>' : '') +
@@ -260,7 +403,7 @@
     function pkey(c) { return 't261_practice_' + c.id; }
     function pstate(c) {
         var s = A.lsGet(pkey(c), null) || {};
-        return { secs: s.secs || null, srcs: s.srcs || null, tags: s.tags || null, status: s.status || 'all', q: s.q || '', shuffle: !!s.shuffle, seed: s.seed || 1, view: s.view || 'one', pos: s.pos || '', page: s.page || 0, map: s.map !== false };
+        return { secs: s.secs || null, srcs: s.srcs || null, tags: s.tags || null, status: s.status || 'all', q: s.q || '', shuffle: !!s.shuffle, seed: s.seed || 1, view: s.view || 'one', pos: s.pos || '', page: s.page || 0, map: s.map !== false, split: !!s.split };
     }
     function savePstate(c, p) { A.lsSet(pkey(c), p); }
     function seeded(arr, seed) {
@@ -285,7 +428,7 @@
             }
             return true;
         });
-        if (p.shuffle) return seeded(list, p.seed);
+        if (p.shuffle) return shuffleChains(list, function (b) { return seeded(b, p.seed); });
         /* one exam (picked in Filters, or all results from one exam): keep the paper's own order */
         var one = list.length && list.every(function (x) { return x.srcKey === list[0].srcKey; });
         if (p.srcs || one) {
@@ -321,16 +464,56 @@
             '<button type="button" data-layout="list" title="List (L)" aria-label="List" aria-pressed="' + (p.view === 'list') + '">' + I('list') + '</button></div>' +
             '<span class="tdiv"></span><button type="button" class="tbtn" data-shuf title="Shuffle the order (X)" aria-pressed="' + !!p.shuffle + '">' + I('shuffle') + '<span>Shuffle</span></button>' +
             '<button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
-            '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button></div>' +
+            '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button>' +
+            (c.notes ? '<button type="button" class="tbtn" data-split title="Notes beside the question" aria-pressed="' + !!p.split + '">' + I('book') + '<span>Notes beside</span></button>' : '') + '</div>' +
             '</div></section>' +
             '<div class="focus-bar"><button type="button" class="focus-pill" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + 'Map<span class="kbd">M</span></button>' +
             '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button></div>' +
             '<div class="active-filters" data-af></div>' +
-            '<div class="pwrap"><div class="reader" data-reader></div><aside class="qmap-panel"' + (p.map ? '' : ' hidden') + '><div class="card qmap"><div class="card-title">Question map<span class="sp"></span><span class="lbl" data-mapn></span></div><div class="qmap-grid" data-grid></div>' +
+            '<div class="pwrap"><div class="reader" data-reader></div>' +
+            (c.notes ? '<aside class="split-pane" data-splitpane hidden aria-label="Notes"><div class="split-head"><label class="split-pick">' + I('book') + '<select data-splitsel aria-label="Chapter"></select></label><a class="btn sm ghost" data-splitopen href="#">Open</a><button class="btn icon ghost sm" data-split title="Close notes" aria-label="Close notes">' + I('close') + '</button></div><div class="notes split-body" data-splitbody></div></aside>' : '') +
+            '<aside class="qmap-panel"' + (p.map ? '' : ' hidden') + '><div class="card qmap"><div class="card-title">Question map<span class="sp"></span><span class="lbl" data-mapn></span></div><div class="qmap-grid" data-grid></div>' +
             '<div class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border:1px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--warn)"></i>Saved</span></div></div></aside></div>';
         var reader = h.querySelector('[data-reader]'), grid = h.querySelector('[data-grid]'), search = h.querySelector('[data-search]');
+        /* split view: the notes chapter for the current question's section, beside the question */
+        var pane = h.querySelector('[data-splitpane]'), splitCh = null, splitPinned = false;
+        function splitShow(on) {
+            if (!pane) return;
+            p.split = on; root.classList.toggle('split-open', on); pane.hidden = !on;
+            A.$$('.tools [data-split]', h).forEach(function (x) { x.setAttribute('aria-pressed', on); });
+            if (on) splitSync(true);
+            savePstate(c, p);
+        }
+        function splitLoad(ch) {
+            var bodyEl = pane.querySelector('[data-splitbody]');
+            if (!ch) { bodyEl.innerHTML = '<div class="empty"><b>No notes for this section</b>Pick a chapter above.</div>'; return; }
+            if (splitCh === ch.id) return; splitCh = ch.id;
+            pane.querySelector('[data-splitsel]').value = ch.id;
+            pane.querySelector('[data-splitopen]').setAttribute('href', '#/' + c.slug + '/notes/' + ch.id);
+            bodyEl.innerHTML = '<div class="loading"><div class="spin"></div></div>';
+            A.noteHTML(c, ch.id).then(function (html) {
+                if (splitCh !== ch.id) return;
+                bodyEl.innerHTML = html; bodyEl.scrollTop = 0;
+                A.$$('table', bodyEl).forEach(function (t) { if (!t.closest('.n-tbl, .scroll, .m2-table-wrap, .qwrap')) { var w = doc.createElement('div'); w.className = 'n-tbl'; t.parentNode.insertBefore(w, t); w.appendChild(t); } });
+                A.typeset(bodyEl);
+            }).catch(function () { bodyEl.innerHTML = '<div class="empty"><b>Could not load this chapter</b>Check your connection.</div>'; });
+        }
+        function splitSync(force) {
+            if (!pane || !p.split || !list[idx]) return;
+            if (splitPinned && !force) return;
+            A.noteForSec(c, list[idx].sec).then(function (r) {
+                var sel = pane.querySelector('[data-splitsel]');
+                if (!sel.options.length) sel.innerHTML = r.list.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc((x.label ? x.label + ' · ' : '') + x.short) + '</option>'; }).join('');
+                if (r.ch) { splitPinned = false; splitLoad(r.ch); }
+                else if (!splitCh) splitLoad(r.list.filter(function (x) { return x.group === 'Chapters'; })[0] || r.list[0]);
+            }).catch(function () {});
+        }
+        if (pane) pane.querySelector('[data-splitsel]').addEventListener('change', function (e) {
+            splitPinned = true;
+            A.notesIndex(c).then(function (l) { splitLoad(l.filter(function (x) { return x.id === e.target.value; })[0]); });
+        });
 
-        function persist() { p.pos = list[idx] ? list[idx].id : ''; savePstate(c, p); }
+        function persist() { p.pos = list[idx] ? list[idx].id : ''; savePstate(c, p); if (p.split) splitSync(false); }
         function rebuild(keepPos) {
             var cur = keepPos !== false && list[idx] ? list[idx].id : p.pos;
             list = filterList(c, S, p);
@@ -399,9 +582,9 @@
         function drawMap() {
             if (!p.map) return;
             h.querySelector('[data-mapn]').textContent = list.length;
-            grid.innerHTML = list.slice(0, 600).map(function (q, i) {
+            grid.innerHTML = chainWrap(list.slice(0, 600), function (q, i) {
                 return '<button type="button" data-go="' + i + '" class="' + S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (i === idx ? ' cur' : '') + '" title="' + esc((q.n ? q.n + ' · ' : '') + q.src + ' · ' + c.secs[q.sec].label + ' · ' + (i + 1) + ' of ' + list.length) + '">' + esc(mapLabel(q, i)) + '</button>';
-            }).join('');
+            });
             var cur = grid.querySelector('.cur'); if (cur) { var t = cur.offsetTop - grid.clientHeight / 2; grid.scrollTop = t; }
         }
         /* the paper's own number (2C, 14, Q1.8, W1); ENGL labels carry the paper's term, which the tooltip already names */
@@ -448,6 +631,7 @@
         /* events */
         h.addEventListener('click', function (e) {
             var t = e.target, b;
+            if ((b = t.closest('[data-strike]'))) { var qs0 = c.byId[b.closest('[data-q]').dataset.q]; toggleStrike(qs0.id, b.dataset.strike); refreshCard(qs0); return; }
             if ((b = t.closest('[data-opt]'))) { var art = b.closest('[data-q]'); var q = c.byId[art.dataset.q]; idx = list.indexOf(q); choose(q, b.dataset.opt); persist(); return; }
             if ((b = t.closest('[data-reveal]'))) { var q2 = c.byId[b.closest('[data-q]').dataset.q]; revealed[q2.id] = !(revealed[q2.id] || (q2.format === 'mcq' && S.picked(q2.id))); if (!revealed[q2.id] && S.picked(q2.id)) revealed[q2.id] = false; refreshCardToggle(q2); return; }
             if ((b = t.closest('[data-done]'))) { var q3 = c.byId[b.closest('[data-q]').dataset.q]; if (S.rec(q3.id)) S.clear(q3.id); else S.answer(q3, 'DONE', true); refreshCard(q3); return; }
@@ -464,6 +648,7 @@
             if (t.closest('[data-shuf]')) return toggleShuffle();
             if (t.closest('[data-map]')) return toggleMap();
             if (t.closest('[data-focus]')) return A.setFocus(!root.classList.contains('focus'));
+            if (t.closest('[data-split]')) return splitShow(!p.split);
             if ((b = t.closest('[data-clear]'))) {
                 var k = b.dataset.clear;
                 if (k === 'all') { p.secs = p.srcs = p.tags = null; p.q = ''; p.status = 'all'; p.shuffle = false; search.value = ''; A.$$('[data-st]', h).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.st === 'all'); }); }
@@ -472,6 +657,11 @@
             }
         });
         function refreshCardToggle(q) { refreshCard(q); }
+        h.addEventListener('contextmenu', function (e) {
+            var b = e.target.closest('.optw [data-opt]'), art = b && b.closest('[data-q]'); if (!art) return;
+            var q = c.byId[art.dataset.q]; if (!q || S.picked(q.id) || !b.parentNode.querySelector('[data-strike]')) return;
+            e.preventDefault(); toggleStrike(q.id, b.dataset.opt); refreshCard(q);
+        });
         search.addEventListener('input', A.debounce(function () { p.q = search.value; rebuild(false); }, 180));
         search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search.blur(); } });
         function toggleLayout() {
@@ -500,6 +690,7 @@
                 return filterList(c, S, { secs: tmp.secs, srcs: tmp.srcs, tags: tmp.tags, status: p.status, q: p.q }).length;
             }
             function srcBtn(s) { return '<button type="button" class="tog" data-src="' + esc(s.key) + '" aria-pressed="' + has(tmp.srcs, s.key) + '">' + esc(s.label) + '<span class="n">' + s.n + '</span></button>'; }
+            var mast = secMastery(c, S);
             function drawF() {
                 var allSec = Object.keys(c.secs);
                 fb.innerHTML = '<div class="psec"><div class="lbl"><span>Order</span></div><div class="wrap-tog"><button type="button" class="tog" data-order="0" aria-pressed="' + !tmp.shuffle + '">Original order</button><button type="button" class="tog" data-order="1" aria-pressed="' + !!tmp.shuffle + '">' + I('shuffle') + 'Shuffled</button></div></div>' +
@@ -508,7 +699,7 @@
                     c.topics.map(function (t) {
                         var on = t.secs.filter(function (s) { return has(tmp.secs, s.key); }).length;
                         return '<div class="topic-row"><button type="button" class="topic" data-topic="' + esc(t.key) + '" aria-pressed="' + (on === t.secs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(t.title) + ' <span class="n">' + t.n + '</span></button><div class="wrap-tog">' +
-                            t.secs.map(function (s) { return '<button type="button" class="tog" data-sec="' + esc(s.key) + '" aria-pressed="' + has(tmp.secs, s.key) + '"><b style="font-family:var(--f-mono);font-size:11.5px">' + esc(s.label) + '</b>' + esc(s.title) + '<span class="n">' + s.n + '</span></button>'; }).join('') + '</div></div>';
+                            t.secs.map(function (s) { var x = mast[s.key]; return '<button type="button" class="tog ring-tog" data-sec="' + esc(s.key) + '" aria-pressed="' + has(tmp.secs, s.key) + '" title="' + esc(x.k + ' of ' + x.n + ' correct' + (x.d ? ' · ' + x.d + ' answered' : ' · not started')) + '">' + ringSVG(x.p, x.acc >= 0 && x.acc < 50) + '<b style="font-family:var(--f-mono);font-size:11.5px">' + esc(s.label) + '</b>' + esc(s.title) + '<span class="n">' + s.n + '</span></button>'; }).join('') + '</div></div>';
                     }).join('') + '</div>' +
                     (c.srcs.length > 1 ? '<div class="psec"><div class="lbl"><span>Sources</span><button type="button" data-all="srcs">' + (tmp.srcs ? 'Select all' : 'Clear') + '</button></div>' +
                         (c.srcGroups ? c.srcGroups.map(function (g) {
@@ -583,6 +774,7 @@
             }
         };
         rebuild(false);
+        if (p.split && pane) splitShow(true);
         if (p.view === 'list' && idx) setTimeout(function () { goTo(idx); }, 60);
     }
 
@@ -626,7 +818,7 @@
                 c.topics.map(function (t) { var on = !cfg.secs || t.secs.every(function (s) { return cfg.secs.indexOf(s.key) >= 0; }); return '<button type="button" class="tog" data-mt="' + esc(t.key) + '" aria-pressed="' + (on && !!cfg.secs) + '">' + esc(t.title) + '</button>'; }).join('') + '</div></div></div>' +
                 '<div class="card pad" style="position:sticky;top:74px"><div class="card-title">Summary</div><div class="summary-list"><div><span>Questions</span><b>' + n + '</b></div><div><span>Time</span><b>' + (mins ? mins + ' min' : 'Untimed') + '</b></div><div><span>Pool</span><b>' + P.length + ' available</b></div>' +
                 (mcq.length < c.questions.length ? '<div><span>Note</span><b style="font-weight:500;font-size:13px">Written questions stay in Practice</b></div>' : '') + '</div>' +
-                '<button class="btn hue lg" data-start style="width:100%;margin-top:20px"' + (n ? '' : ' disabled') + '>' + I('play') + 'Start mock exam</button>' +
+                '<button class="btn hue lg holo" data-start style="width:100%;margin-top:20px"' + (n ? '' : ' disabled') + '>' + I('play') + 'Start mock exam</button>' +
                 (S.mocks.length ? '<div class="lbl" style="margin:22px 0 10px">Past results</div><div class="hist">' + S.mocks.slice(0, 4).map(function (m) { var p = A.pct(m.correct, m.n); return '<a href="#/' + c.slug + '/mock?r=' + m.id + '"><span class="ring" style="--p:' + p + '">' + p + '</span><span><b>' + m.correct + ' / ' + m.n + '</b><small>' + A.ago(m.ts) + '</small></span></a>'; }).join('') + '</div>' : '') + '</div></div>';
             segInd(h, true);
         }
@@ -644,7 +836,7 @@
                 cfg.secs = cur.length && cur.length < Object.keys(c.secs).length ? cur : null;
             } else if (b.hasAttribute('data-start')) {
                 var P = pool(), n = cfg.n === 'all' ? P.length : Math.min(cfg.n, P.length);
-                var qids = A.shuffle(P).slice(0, n).map(function (q) { return q.id; });
+                var qids = shuffleChains(P, A.shuffle).slice(0, n).map(function (q) { return q.id; });
                 startRun(c, S, qids, cfg.mpq);
                 return;
             } else return;
@@ -681,7 +873,7 @@
             h.querySelector('[data-prog]').textContent = n + ' of ' + qs.length + ' answered';
             h.querySelector('[data-ansn]').textContent = n + '/' + qs.length;
             h.querySelector('[data-bar]').style.width = A.pct(n, qs.length) + '%';
-            grid.innerHTML = qs.map(function (x, i) { return '<button type="button" data-go="' + i + '" class="' + (run.ans[x.id] ? 'ans' : '') + (run.flags.indexOf(x.id) >= 0 ? ' flag' : '') + (i === run.idx ? ' cur' : '') + '">' + (i + 1) + '</button>'; }).join('');
+            grid.innerHTML = chainWrap(qs, function (x, i) { return '<button type="button" data-go="' + i + '" class="' + (run.ans[x.id] ? 'ans' : '') + (run.flags.indexOf(x.id) >= 0 ? ' flag' : '') + (i === run.idx ? ' cur' : '') + '">' + (i + 1) + '</button>'; });
         }
         function timeLeft() { return run.limit ? run.limit - run.used : 0; }
         function drawTimer() {
@@ -716,7 +908,8 @@
         }
         h.addEventListener('click', function (e) {
             var b = e.target.closest('button'); if (!b) return;
-            if (b.dataset.opt) pick(b.dataset.opt);
+            if (b.dataset.strike) { toggleStrike(qs[run.idx].id, b.dataset.strike); draw(); }
+            else if (b.dataset.opt) pick(b.dataset.opt);
             else if (b.hasAttribute('data-next')) go(run.idx + 1);
             else if (b.hasAttribute('data-prev')) go(run.idx - 1);
             else if (b.dataset.go) go(+b.dataset.go);
@@ -724,6 +917,10 @@
             else if (b.hasAttribute('data-pause')) pause();
             else if (b.hasAttribute('data-submit')) submit(false);
             else if (b.hasAttribute('data-quit')) A.confirm('Leave the exam?', 'Your answers and remaining time are kept. You can carry on from the Mock exam page.', 'Leave').then(function (ok) { if (ok) { save(); A.go('#/' + c.slug); } });
+        });
+        h.addEventListener('contextmenu', function (e) {
+            var b = e.target.closest('.optw [data-opt]'); if (!b) return;
+            e.preventDefault(); toggleStrike(qs[run.idx].id, b.dataset.opt); draw();
         });
         draw(); drawTimer();
         A.view = {

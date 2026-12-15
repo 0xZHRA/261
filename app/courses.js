@@ -216,6 +216,14 @@
             var tIdx = {}; topics.forEach(function (t, i) { tIdx[t.key] = i; t.secs.forEach(function (s, j) { s.ord = i * 1000 + j; }); });
             c.questions.sort(function (a, b) { return (secMap[a.sec].ord - secMap[b.sec].ord) || (a.order - b.order); });
             c.questions.forEach(function (q, i) { q.i = i; });
+            /* chained questions: a shared block titled "Questions 76–77" that sits inside "Questions 66–77" belongs to the wider chain */
+            var rng = function (q) { var m = /(\d+)\s*[–-]\s*(\d+)/.exec(q.ctxTitle || ''); return q.ctx && m ? [+m[1], +m[2]] : null; }, spans = [];
+            c.questions.forEach(function (q) { var r = rng(q); if (r) spans.push([q.src, r[0], r[1]]); });
+            c.questions.forEach(function (q) {
+                var r = rng(q); if (!r) return;
+                var w = spans.filter(function (x) { return x[0] === q.src && x[1] <= r[0] && x[2] >= r[1]; }).sort(function (a, b) { return (b[2] - b[1]) - (a[2] - a[1]); })[0];
+                q.chain = q.src + ':' + w[1] + '-' + w[2];
+            });
             return c;
         });
         return c._p;
