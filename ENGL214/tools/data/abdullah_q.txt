@@ -1,0 +1,1271 @@
+## SECTION: Report Writing
+
+Q: Which of these would make the best title for a report?
+A. Improving Air Conditioning Units for Better Health
+B. An Exploration into Reducing Respiratory Problems in Air Conditioning Units
+C. Reducing Respiratory Problems in Low-Income Apartment Air Conditioning Systems Without Replacing Units
+D. An Analysis of Infectious Respiratory Diseases Caused by Evaporative Air-Conditioning Systems: A Case Study of Female Office Workers in New York
+
+Q: Which of the following is the most appropriate title for a Finance student's ENGL 214 report?
+A. A Comparison of Two Investment Strategies in the Dubai Property Market
+B. What Are the Best Investment Opportunities in Dubai?
+C. Buying Property in Dubai
+D. Megatall Structures
+
+Q: Making your report on "water usage in desert environments" relevant to Saudi Arabia is a way of...
+A. widening the focus of your report.
+B. narrowing your topic.
+C. generalizing your topic area.
+D. identifying your audience.
+
+Q: Which of the following verbs would you NOT expect to see in the purpose statement of a problem-solution report?
+A. analyze
+B. assess
+C. describe
+D. evaluate
+
+Q: Which of the following elements will you NOT find on the cover page of an ENGL 214 report?
+A. the general theme of the semester
+B. the date of submission
+C. an abstract
+D. a letterhead
+
+Q: To prepare a descriptive abstract, think of your report's __________ as a concise and accurate outline of your report. (pp. 324-325K)
+A. table of contents
+B. list of illustrations
+C. introduction
+D. references
+
+Q: Both the descriptive and informative abstract begin with __________.
+A. a summary of the article's main ideas
+B. a description of the parts of the report
+C. the main overall idea of the report
+D. the bibliographical details of the source
+
+Q: A summary is comparable to
+A. a descriptive abstract
+B. a process description
+C. a progress report
+D. an informative abstract
+
+Q: A report's table of contents does NOT serve as ____ the material which follows.
+A. a plan of
+B. an abstract of
+C. a reference page for
+D. a navigation to the
+
+Q: Which of the following belongs to the "front matter" of a report?
+A. introduction
+B. list of illustrations
+C. in-text citations
+D. reference list
+
+Q: Which of the following is an example of primary research?
+A. sending an email
+B. Using the KFUPM library
+C. Searching on the Internet
+
+Q: Which of the following is NOT a primary source?
+A. an Arab News article you have read
+B. an interview you have arranged
+C. a survey you have devised
+D. a site visit you have conducted
+
+Q: Personal communications are cited in:
+A. the reference list.
+B. footnotes.
+C. the text of your report.
+D. the text and the reference list.
+
+Q: Which of the following is the least reliable source?
+A. international organizations
+B. press releases and marketing materials
+C. magazines and newspapers
+D. journal articles that have not been peer reviewed
+
+Q: A source is relevant to your report if __________.
+A. it contains a lot of technical information
+B. the author is a well-known expert in the field
+C. the source is unbiased explaining both sides
+D. it contains information needed for your report
+
+Q: Which of the following is the LEAST important when evaluating a source?
+A. the author's nationality
+B. the date of publication
+C. the quality of evidence
+D. the style and tone of language
+
+Q: During the early part of the writing process, which step should come first?
+A. outlining
+B. brainstorming
+C. finding sources
+D. taking notes
+
+Q: In the report writing process, you should follow four initial steps: 1. Make a rough plan. 2. Analyse your audience. 3. Find sources. 4. Establish your purpose. Place these in the correct order:
+A. 4, 2, 1, 3
+B. 3, 2, 1, 4
+C. 2, 4, 1, 3
+D. 1, 4, 2, 3
+
+Q: Your research should include all of the following except...
+A. researching relevant databases.
+B. identifying useful websites.
+C. designing your document.
+D. reading current periodicals.
+
+Q: Which is the best order for the steps of the writing process? (p. 32-41K)
+A. drafting, revising, planning, researching, editing
+B. editing, revising, researching, planning, drafting
+C. planning, researching, drafting, editing, revising
+D. researching, planning, drafting, revising, editing
+
+Q: In the planning stage of writing, you can NOT use __________ to get ideas. (pp. 33-36K)
+A. brainstorming
+B. clustering
+C. drafting
+D. outlining
+
+Q: An article has hyperlinks that are no longer active. Which area of TRAAP does this most concern?
+A. Timeliness
+B. Purpose
+C. Relevance
+D. Accuracy
+
+Q: An article about the issue of intermittency in the case of renewable sources is published in a magazine funded by a petroleum company. What type of potential bias is there?
+A. article
+B. personal
+C. financial
+D. professional
+
+Q: Which of the following sources is likely to be unbiased?
+A. A peer-reviewed article in a reputable journal
+B. A single-issue activist website
+C. A blog about the disadvantages of wind power
+D. An advertisement from a fizzy drinks company
+
+Q: An unbiased article __________.
+A. explains arguments of opponents fairly
+B. is written from one particular point of view
+C. is written with a joking, informal tone.
+D. is found on a website that promotes a product
+
+Q: Which of the sentences below does NOT contain sexist language?
+A. An employee should be given a bonus when they put in extra effort.
+B. A company spokesman helps to create positive public relations.
+C. A philosopher uses his reason to guide him.
+D. Man first travelled to space in 1961.
+
+Q: Which of the following headings is correctly capitalized?
+A. 1.1. Emergency shutdowns
+B. 1.1. Causes Of Accidents In Petrol Chemical Plants
+C. 1.1. Language Problems Among Contract Workers
+D. 1.1. TURNAROUND MAINTENANCE
+
+Q: Which best follows the rules of subordination for the heading '1. Forms of Test Anxiety'?
+A. 1.1. Situational Test Anxiety
+B. 1.1. Causes of Test Anxiety
+C. 1.1. Anxiety at Highschool
+D. 1.1. Reducing Test Anxiety
+
+Q: Which follows the rules of coordination for the heading '1. Forms of Test Anxiety'?
+A. 2. Reducing Test Anxiety
+B. 3.1. Examples of Test Anxiety in Children
+C. 2.1.1. The Influence of Peers
+D. Recommendations
+
+Q: Which of the following verbs is LEAST appropriate to use in the purpose statement of an analytical report?
+A. evaluates
+B. analyzes
+C. describes
+D. assesses
+
+Q: Look at the outline below. The outline has a problem with...
+[Outline]
+1. The Problem of Cement Production in the KSA
+   1.1. Reliance on Concrete in the KSA
+   1.2. Limitations of Decarbonization Methods
+      1.2.1. Positive-Net Carbon Emissions
+2. Biochar-based Carbon-negative Concrete
+   2.1. Chemical Composition and Production
+   2.2. Carbon Negativity
+   2.3. Financial Viability
+3. Potential Concerns
+Conclusion
+Recommendations
+References
+A. Parallelism
+B. Coordination
+C. Subordination
+D. Division
+
+Q: An "educated lay reader" is someone who ...
+A. has graduated from university and still reads a lot in their free time.
+B. is conducting secondary research about a subject for a university course.
+C. is studying the subject at university but has not graduated yet.
+D. is well educated but does not have specialist knowledge in a particular subject.
+
+Q: Which key elements must be included in the introduction of a final report?
+A. Background information, the problem statement, the purpose statement, and the scope.
+B. Hook sentence, background, the problem statement, and a thesis statement.
+C. Background, the problem statement, a topic sentence, and a statement of purpose.
+D. Hook sentence, a topic sentence, the project scope, and a statement of purpose.
+
+Q: In the __________ section of the introduction you inform readers about what you will include in the report and what you won't. (pp. 325-326K)
+A. background
+B. problem
+C. purpose statement
+D. scope
+
+Q: The third paragraph of the introduction in a report is __________. (p. 344K)
+A. Background
+B. Problem
+C. Purpose
+D. Scope
+
+Q: Which of the following is not part of a 214 Term Report Introduction?
+A. Your recommendations
+B. A statement of the subject
+C. A scope statement
+D. Your purpose statement
+
+Q: The scope in the introduction includes:
+A. Specific problem and focused solution
+B. Parameter and specific problem
+C. Parameter and audience
+D. Audience and focused solution
+
+Q: What primary distinction sets a Parameter Statement apart from a Purpose Statement in a formal report?
+A. A parameter statement defines the boundaries by stating what the report will and will not cover, whereas a purpose statement explicitly defines the main objective.
+B. A parameter statement provides numerical statistics, whereas a purpose statement outlines the project budget.
+C. A parameter statement identifies the target audience, whereas a purpose statement lists the references used.
+D. A parameter statement summarizes the report's conclusion, whereas a purpose statement defines the title.
+
+Q: Which of the following do writers use when deleting words from a quotation?
+A. ( )
+B. [ ]
+C. ...
+D. the word "sic."
+
+Q: Which of the following must be cited?
+A. common-knowledge formulas
+B. well-known proverbs and sayings
+C. a quote from a well-known professor
+D. readily available geographical data
+
+Q: To insert words into a quotation, writers use __________.
+A. square brackets
+B. ellipses
+C. parentheses
+D. the word 'sic'
+
+Q: To indicate a mistake in a quotation you can use [sic] which in Latin means __________.
+A. careless
+B. mistake
+C. thus
+D. true
+
+Q: In order to replace unnecessary words from a quotation, writers use ...
+A. square brackets.
+B. ellipses.
+C. parentheses.
+D. the word 'sic'.
+
+## SECTION: Style, Visuals, Recommendations
+
+Q: Which of the following phrases does NOT contain redundancy?
+A. surrounded on all sides
+B. rectangular in shape
+C. round and smooth
+D. empty vacuum
+
+Q: Which of the following revisions best eliminates wordiness from the original sentence below?
+"Due to the fact that there was a lack of time, the team was unable to finish the report."
+A. Because time ran out, the team could not finish the report.
+B. Owing to the fact that time was insufficient, the team was unable to complete the report.
+C. It was due to a lack of time that the team was not able to finish the report.
+D. Due to time being short, it resulted in the team not finishing the report.
+
+Q: What is the best paraphrase for the sentence below?
+The concept of global warming is unknown to over 25% of the world's people.
+A. Almost one third of the world knows little about global warming.
+B. Climate change is an idea that three-quarters of the world know a lot about.
+C. More than a quarter of the global population is ignorant of global warming.
+D. The greenhouse effect is a new idea for a quarter of the world.
+
+Q: The number and heading (i.e. title) of a figure is placed __________ it.
+A. above
+B. below
+C. beside
+D. nearby
+
+Q: What component is missing in the following recommendation?
+"Safety protocols need to be enforced immediately across all laboratories to lower the incidence of chemical exposure."
+A. A specific agent
+B. A specific action
+C. A specific purpose
+D. Nothing; all three components are present
+
+## SECTION: APA Citation and Referencing
+
+Q: You have a source with 35 authors. According to APA 7th edition rules, how many authors should be included in the in-text citation?
+A. 1 with the phrase "et al."
+B. 3 with the phrase "et al."
+C. 5 with the phrase "et al."
+D. 2 with the phrase "et al."
+
+Q: You have a source with 35 authors. According to APA 7th rules, how many authors should you include in the REFERENCE?
+A. 10
+B. 20
+C. 35
+
+Q: In narrative in-text citation, what do you include in case of missing date?
+A. (n.d.)
+B. (N.D.)
+C. (Unknown)
+D. (Article title)
+
+Q: Given the reference list entry below, what is the correct parenthetical in-text citation for a direct quote from page 42?
+Kahneman, D. (2011). Thinking, fast and slow. Farrar, Straus and Giroux.
+A. (Kahneman, 2011, page 42)
+B. (Thinking, Fast and Slow, 2011, p. 42)
+C. (Kahneman, 2011, p. 42)
+D. (Kahneman, D., 2011, p. 42)
+
+Q: Given the reference list entry below, what is the correct parenthetical in-text citation for page 115?
+Smith, J. A., & Brown, L. M. (2019). Technical writing standards. Academic Press.
+A. (Smith and Brown, 2019, p. 115)
+B. (Smith & Brown, 2019, pp. 115)
+C. (Smith & Brown, 2019, p. 115)
+D. (Smith, J. A., & Brown, L. M., 2019, p. 115)
+
+Q: You conducted an interview with Dr Yasser Tawfiq in the Department of Mechanical Engineering on February 20th earlier this year. How will you write your in-text APA citation?
+A. (Y. Tawfiq, personal communication, February 20, 2020)
+B. (Yasser Tawfiq, personal communication, Feb 20, 2020)
+C. (Tawfiq, personal interview, February 20, 2020)
+D. (Y. Tawfiq, interview, February 20, 2020)
+
+Q: How does the APA 7th edition classify a graph?
+A. as a tool
+B. as a figure
+C. as an image
+D. as a visual
+
+Q: When a source has both a URL and a DOI, which should be included in the reference?
+A. the URL
+B. the DOI
+C. both
+D. neither
+
+Q: In a reference the abbreviation doi means __________.
+A. digital object identifier
+B. digital ordinal identification
+C. document original item
+D. direct order isolate
+
+Q: Which of the following formats correctly represents a DOI in an APA style reference list?
+A. https://doi.org/10.xxxx/xxxx
+B. https://doi.com/10.xxxx/xxxx
+C. DOI: 10.xxxx/xxxx
+D. DOI: 10.xxxx/xxxx
+
+Q: In an APA reference (7th edition), a journal's volume and issue number would be written as....
+A. 23.3
+B. *23*(3)
+C. *vol. 27*, no. 3
+D. v. 27, iss. 3
+
+Q: What is the error in the following APA academic journal reference?
+Jeffery, C., & Creegan, A. (2020, May 14). Adaptive drilling application uses AI to enhance on-bottom drilling performance. *Journal of Petroleum Technology*, *72*(8), 45-47. https://doi.org/10.2118/0820-0045-JPT
+A. The DOI URL is formatted incorrectly.
+B. The journal volume number should not be italicized.
+C. The publication date includes the month and day instead of just the year.
+
+Q: The APA reference below is for which kind of source?
+Smith, A. (2022, October 12). Tech giants invest heavily in renewable energy solutions. *The New York Times*. https://www.nytimes.com/tech-giants-renewable-energy
+A. a journal article
+B. a newspaper article
+C. a website
+D. a YouTube video
+
+Q: The APA reference below is for what kind of source?
+Saudi Ministry of Health. (n.d.). *Preventive measures for seasonal influenza*. MOH. https://www.moh.gov.sa/healthinfo/influenza
+A. printed journal
+B. online newspaper
+C. website
+D. book chapter
+
+Q: The APA reference below is for which kind of source?
+Miller, D. (2019). *National infrastructure safety protocols: Final strategy*. US Department of Energy. https://www.energy.gov/reports/2019/08/safety.pdf
+A. Book
+B. Journal article
+C. Magazine article
+D. Report
+
+Q: [Question stem not shown in the source; the options suggest: which part of this reference is formatted incorrectly?]
+Smith, J., & Taylor, R. (2021). Renewable energy systems in modern cities. *journal of environmental research*, 15, 102-118.
+A. the authors
+B. the journal title
+C. the article title
+D. the page numbers
+
+Q: Which of the following is an accurate APA 7 reference for an online newspaper article from a publication with an associated print newspaper?
+A. Al-Mansoor, K. (2022, November 14). Renewable energy innovations in arid regions. *Arab News*. https://www.arabnews.com/node/123456
+B. Al-Mansoor, K. (2022, November 14). *Renewable energy innovations in arid regions*. Arab News. https://www.arabnews.com/node/123456
+C. Al-Mansoor, K. (2022). Renewable energy innovations in arid regions. *Arab News*. https://www.arabnews.com/node/123456
+D. Al-Mansoor, K. (2022, November 14). Renewable Energy Innovations in Arid Regions. *Arab News*. Retrieved from https://www.arabnews.com/node/123456
+
+Q: Which part of the following APA reference of a printed magazine article is NOT accurate?
+H. Al-Awami. (2018, August). The never-ending building boom in China. *China Today, 23*, 44-48.
+A. the date
+B. the author
+C. the publication
+D. the article title
+
+Q: Any visual in your report should primarily be...
+A. entertaining
+B. decorative
+C. informative
+D. up-to-date
+
+Q: You used the Summon Search engine in your research and found the following:
+China goes up in 'megatall' league. (2012, October 1). *Irish Times*. Retrieved from http://search.proquest.com/docview/1081350304?accountid=27795
+It is clear from the reference that the work is...
+A. written by a corporate author.
+B. a printed source.
+C. an online book.
+D. written by an unknown author.
+
+Q: In a list of APA references, which of the following book titles is correct?
+A. *Technical Communication Today*
+B. "Technical Communication Today"
+C. *Technical communication today*
+D. Technical communication today
+
+Q: The three authors of a 2019 article are Adams, R., Baker, S., and Clark, T. How should these names be written the first time they are cited parenthetically?
+A. (Adams, Baker, & Clark, 2019)
+B. (Adams R., Baker S., and Clark T., 2019)
+C. (Adams, R. et al., 2019)
+D. (Adams et al., 2019)
+
+Q: Which of the following is correct according to APA format when you mention an author's name in a sentence? (p. 330)
+A. Moscovi claims that "tourism increased 21 per cent" (76).
+B. Moscovi (2011) claims that "tourism increased 21 per cent" (p. 76).
+C. Moscovi (2011) claims that "tourism increased 21 per cent" (Moscovi, p. 76).
+D. Moscovi (2011) claims that tourism increased 21 per cent" (Moscovi, 76).
+
+Q: You should NOT include __________ in APA reference lists. (pp. 328-329, 336)
+A. direct quotations
+B. personal interviews
+C. statistical data
+D. visuals
+
+Q: According to APA format the list of sources at the end of the report should be titled __________. (p. 330)
+A. Bibliography
+B. Index
+C. References
+D. Works Cited
+
+Q: For unsigned articles (with no author's name given), which of the following is an appropriate APA documentation? (p. 330K)
+A. ("Working Smarter" 33)
+B. ("Working Smarter", 2010)
+C. (Unsigned, "Working Smarter", 2010, p. 33)
+D. ("Working Smarter", 2010, p.33)
+
+Q: If you wish to use a quotation that appears in one of your secondary sources, mention the original writer and his work and then use the words __________ followed by the details of the secondary source where the original words are quoted.
+A. as cited in
+B. et al
+C. retrieved from
+D. sic
+
+Q: If a source is found on the Internet, the citation should include the words "__________" before the URL. (1d, 25 or p.10 of model report)
+A. Received from
+B. Retrieved from
+C. Returned from
+D. Reviewed from
+
+Q: Which of the following in-text citations refers to a source that has no author's name given?
+A. (as cited in NFAM, n.d., p.2)
+B. ("Dirty electricity," n.d., para.4)
+C. (Havas, 2006, p. 259)
+D. (p. 260)
+
+Q: Which of the following in-text citations refers to the quotation of an original work in a secondary source?
+A. (as cited in NFAM, n.d., p.2)
+B. ("Dirty electricity," n.d., para.4)
+C. (Havas, 2006, p. 259)
+D. (p. 260)
+
+Q: On a References page, which list of references is in the correct order?
+A. Havaz, M. (2005) / Havaz, M. (2006) / Havaz, M. & Steltzer, D. (2004)
+B. Havaz, M. (2006) / Havaz, M. Steltzer, D. (2004) / Havaz, M. (2005)
+C. Havaz, M. & Steltzer, D. (2004) / Havaz, M. (2005) / Havaz, M. (2006)
+D. Havaz, M. (2006) / Havaz, M. (2005) / Havaz, M. & Steltzer, D. (2004)
+
+## SECTION: Job Skills: Email
+
+Q: A student needs to email their professor regarding an upcoming absence for Major Exam 2. According to professional email communication principles, which subject line is MOST appropriate?
+A. Major Exam 2
+B. Absence Inquiry - ENGL 214 Sec. 05 - Yasser Abotammam
+C. Urgent: Cannot attend exam on Tuesday!!
+D. Professor, please read this regarding my test
+
+Q: Which of the following is good advice for writing emails?
+A. Use exclamation marks to get the reader's attention.
+B. Avoid using one-word subject lines, such as "Hi."
+C. Do not write full sentences; bullet points are better.
+D. Avoid using a greeting; get to the point quickly.
+
+Q: Which of the following does NOT break the rules of email 'netiquette' in professional communication?
+A. responding to an email as soon as it is received
+B. using emoticons, such as smiley faces
+C. including text-message abbreviations
+D. sending the same email multiple times to the same recipient
+
+Q: Which of the following does NOT break the rules of email netiquette in professional communication?
+A. considering the needs of an international audience
+B. using emoticons (such as smiley faces)
+C. including text-message abbreviations
+D. sending the same email many times to the same recipient
+
+Q: Forwarding a co-worker's email without their permission is a breach of ______ behavior.
+A. organized
+B. comprehensive
+C. ethical
+D. friendly
+
+Q: The use of strong, angry, and critical language in an email is known as...
+A. phishing
+B. flaming
+C. spamming
+D. trolling
+
+Q: Which of the following is TRUE of writing professional emails?
+A. The subject line is of little importance.
+B. The body should not be written in all capitals.
+C. One long paragraph is easier to read.
+D. Different fonts and colored text can aid the reader.
+
+Q: Including emojis in formal professional correspondence shows ______.
+A. poor digital etiquette (netiquette)
+B. appropriate workplace etiquette
+C. a strong, customer-focused approach
+D. excessive wordiness
+
+## SECTION: Job Skills: Letters
+
+Q: What is the primary goal of writing a letter of application?
+A. to demonstrate how well you know English
+B. to persuade the reader to offer you a job interview
+C. to provide an employer with your personal information
+D. to restate the details that you have included in your résumé
+
+Q: Which of the following forms of business communication is considered the most formal?
+A. email
+B. instant message
+C. letter
+D. blog post
+
+Q: Which of the following is the most suitable salutation in a formal business letter addressed to the company manager, Jack Bond?
+A. Dear Sir,
+B. Dear Jack:
+C. Dear company manager,
+D. Dear Mr. Bond:
+
+Q: In a formal business letter, the second address is usually known as the...
+A. header's address.
+B. inside address.
+C. letterhead address.
+D. customer's address.
+
+Q: The word "letterhead" refers to:
+A. a company address that is pre-printed on its paper
+B. the university logo
+C. the information part of an email
+D. an item enclosed with the main letter
+
+Q: A company's name and logo, business and Web addresses, fax and telephone numbers, and sometimes the names of the executives, which are printed at the top of stationery (i.e., writing paper) is called a/an __________.
+A. heading
+B. inside address
+C. letterhead
+D. salutation
+
+Q: Which sequence correctly lists the structural elements of a full business letter following the heading and date?
+A. inside address -> salutation -> body -> complimentary close -> signature block
+B. sender's email -> subject line -> body -> signature -> enclosure line
+C. salutation -> inside address -> body -> complimentary close -> signature
+D. inside address -> informal greeting -> body -> subject line -> signature
+
+Q: At the top of the first page of a letter the correct order for its parts is (pp. 99-101K)
+A. dateline, inside address, heading (letterhead), salutation
+B. heading (letterhead), date line, inside address, salutation
+C. inside address, salutation, date line, inside address
+D. salutation, heading (letterhead), date line, inside address
+
+Q: What is the correct form of the standard complimentary close for most business correspondence?
+A. Yours sincerely,
+B. sincerely yours,
+C. yours sincerely,
+D. Sincerely yours.
+
+Q: For business correspondence, which of these is NOT an acceptable close? (p. 101)
+A. Sincerely
+B. Sincerely yours,
+C. Yours sincerely,
+D. Sincerely Yours,
+
+Q: If you know your reader well through a business relationship only, you should NOT close a letter with __________ (p. 101)
+A. Best wishes,
+B. Cordially,
+C. Forever yours,
+D. Regards,
+
+Q: What is wrong with the inside address below?
+Dear Dr. Waleed Al-Qahtani
+Director of Information Technology
+King Fahd University of Petroleum & Minerals
+Box 23, KFUPM
+Dhahran 31261
+A. It is too long.
+B. The recipient's title (Dr.) should be omitted.
+C. It needs a country code.
+D. The word "Dear" should be omitted.
+
+Q: What is wrong with the postal address below?
+Mr. Ahmed Al-Subale,
+PO Box 2543,
+KFUPM,
+Dhahran 31261.
+A. End-line punctuation should not be used.
+B. The town and post code should be on line 3.
+C. Titles (Mr., Dr., etc.) are used only in the salutation.
+D. The dateline is missing.
+
+Q: Which of the following is the correct international date format for a formal business letter written on June 3, 2022?
+A. June 3rd, 2022
+B. 03/06/2022
+C. 3 June 2022
+D. 3rd June, 2022
+
+Q: The __________ at the end of a business letter makes it a legal document. (p. 95)
+A. complimentary close
+B. enclosure notation
+C. salutation
+D. signature
+
+Q: According to the ENGL 214 textbook, the salutation for a business letter...
+A. is of little importance.
+B. should use *To Whom It May Concern*.
+C. is best avoided; begin a letter with a friendly greeting like "Hello".
+D. should begin with Dear, followed by a title and the recipient's last name.
+
+Q: In a letter of application, you should include ...
+A. a request for an interview and your availability for it.
+B. an inspirational quote.
+C. the names of people in your current company.
+D. your salary expectations.
+
+Q: When drafting the body paragraphs of a letter of application, an applicant should
+A. repeat every single detail listed on their resume.
+B. highlight specific qualifications and show how they meet the job requirements.
+C. discuss personal finances to justify why they need the job salary.
+D. use exaggerated claims to impress the hiring manager.
+
+Q: What information does the inside address in a business letter contain?
+A. The name and address of the person writing the letter
+B. The name (if known) and address of the person you are writing to
+C. Your address and the date
+D. Your address and your email or phone number
+
+Q: At the end of a letter, *Enclosure* informs the reader that __________ inside the envelope with the letter. (p. 101)
+A. a copy has been sent to someone
+B. one item is enclosed
+C. some items are enclosed
+D. the letter is enclosed
+
+Q: Which of the following should NOT appear in your application letter's first paragraph?
+A. the reason why you are writing
+B. your most important job qualification
+C. how you learnt about the job vacancy
+D. your availability for an interview
+
+Q: In the OPENING paragraph of an application letter, which strategy should you AVOID?
+A. Posing a question to the hiring manager
+B. Explaining where you found the job posting
+C. Mentioning the precise position you are seeking
+D. Indicating the purpose of your letter
+
+Q: Which of the following actions should NOT be taken in the CLOSING paragraph of a cover letter?
+A. Requesting an interview or follow-up conversation
+B. Stating your availability for an interview
+C. Mentioning that competing employers are trying to recruit you
+D. Expressing appreciation to the reader
+
+Q: When constructing the body paragraphs of a job application letter, which practice is UNPROFESSIONAL?
+A. Maintaining concise, easy-to-read paragraphs
+B. Viewing your qualifications from the employer's perspective
+C. Emphasizing your skills with concrete examples of past achievements
+D. Starting the majority of your sentences with the pronoun "I"
+
+Q: A/An __________ letter accompanies a document (e.g., a proposal, a report, a catalogue, a portfolio) that you send to readers. (p. 110K)
+A. cover
+B. inquiry
+C. sales
+D. special request
+
+Q: According to the ENGL 214 textbook, which of the following is NOT a frequently used business letter format?
+A. Semi-Block
+B. Full-Block
+C. Modified-Block
+D. Reverse-Block
+
+Q: Semi-block format for letters has __________ (pp. 97-98, 111)
+A. modified block format plus indents to paragraphs in the body of the letter.
+B. block format plus indents to paragraphs in the body of the letter.
+C. modified block format with double spacing between paragraphs.
+D. block format with double spacing between paragraphs.
+
+Q: If a letter continues beyond one page, the __________ should NOT be written at the top of the subsequent (i.e., continuing) pages. (pp. 98-99K)
+A. date of the letter
+B. page number
+C. receiver's name
+D. writer's name
+
+Q: Which of the following should you include when writing a summary?
+A. your opinion
+B. new information
+C. the author's biographical details
+D. essential main ideas of the original
+
+Q: Which of the following statements about social networking sites is WRONG?
+A. Employers can use these sites to screen job applicants.
+B. Unsuitable content on these sites can spoil a job seeker's application.
+C. These sites can help job seekers enhance their professional image.
+D. Employers do not want applicants to engage in social networking.
+
+Q: Which of the following activities best illustrates professional networking during a job search?
+A. Taking public transportation to travel to job interviews
+B. Browsing general job search boards on the internet
+C. Connecting with industry professionals on platform sites like LinkedIn
+D. Submitting unsolicited résumés to multiple prospective employers
+
+Q: How can a job applicant leverage networking directly within an application letter?
+A. By citing a faculty member or contact who recommended applying for the position
+B. By listing technical proficiencies such as web development
+C. By attaching a hyperlink to an online digital résumé
+D. By noting active membership on professional networking sites like LinkedIn
+
+## SECTION: Résumé
+
+Q: When requesting a letter of recommendation for a job or academic application, who among the following is the LEAST appropriate choice?
+A. A close relative or family member who can speak highly of your character
+B. A previous internship supervisor who praised your technical work performance
+C. A university professor who supervised your laboratory research and field projects
+D. A community official with whom you organized local civic initiatives
+
+Q: A résumé is also commonly referred to as a ....
+A. career goal.
+B. personal history.
+C. work history.
+D. curriculum vitae.
+
+Q: Which of the following statements correctly describes an effective CV (Curriculum Vitae)?
+A. It must strictly omit any experience that falls outside the targeted job role.
+B. It should be tailored specifically to the requirements of the job opening.
+C. It must always be condensed to fit onto a single page.
+D. It requires a formal salutation addressed to an individual hiring manager.
+
+Q: Which of the following email addresses is the most suitable one to include in the contact information section of your résumé?
+A. 2021porsche@gmail.com
+B. fifa_star@hotmail.com
+C. saudi_coolness@netfield.com
+D. s200841620@klupm.edu.sa
+
+Q: In your résumé, you should mention ...
+A. the time and date of an interview.
+B. your work location preferences.
+C. any relevant skills.
+D. your salary expectations.
+
+Q: Which of the following details should be OMITTED from a professional résumé?
+A. A professional summary or objective statement
+B. Technical skills and foreign language proficiencies
+C. Relevant university coursework related to the target position
+D. Explanations of why you departed from prior employment
+
+Q: Which of the following items is LEAST appropriate to include on a professional résumé?
+A. Elective coursework unrelated to your degree program
+B. Your desired starting salary expectations
+C. Technical proficiencies and language skills
+D. Short-term unpaid volunteer work
+
+Q: Which of the following should be OMITTED when preparing a résumé?
+A. Courses outside your primary field of study
+B. Requested dates for future vacation time
+C. Software abilities and language qualifications
+D. Volunteer involvement lasting less than a year
+
+Q: The list below includes items often considered for a résumé. Which item is UNNECESSARY or discouraged in standard professional formatting?
+A. A recent headshot photo of yourself
+B. Academic credentials post-high school
+C. Applicable technical skills and accomplishments
+D. References or links to work portfolios
+
+Q: Which step represents the initial stage of an effective job search process?
+A. Self-assessing your skills and building a tailored résumé
+B. Submitting cover letters and job applications
+C. Attending formal job interviews
+D. Evaluating and responding to job offers
+
+Q: Which of the following SHOULD be included in a professional résumé?
+A. Expected salary requirements
+B. Personal hobbies unrelated to the targeted job
+C. Names of personal friends who work for the organization
+D. A clear career objective statement
+
+Q: An applicant's career portfolio does NOT include...
+A. extra copies of the résumé.
+B. links to the social network sites they belong to.
+C. contact information of their referees.
+D. a copy of a long report they wrote for a university course.
+
+Q: Which of the following skills listed on a résumé is considered LEAST reliable or hardest to verify?
+A. Language proficiencies (e.g., Chinese)
+B. Soft skills like leadership and time management
+C. Database systems (e.g., Oracle, SQL)
+D. Software tools (e.g., Microsoft Office, Excel)
+
+Q: In the "Experience" section of a résumé, a job applicant should ...
+A. state their personal motives for accepting each past position.
+B. list the names and contact info of previous supervisors.
+C. outline concise descriptions of job responsibilities and duties.
+D. order jobs starting from the oldest experience to the newest.
+
+Q: Which of the following represents the WEAKEST addition to the "skills" section of a modern technical résumé?
+A. Adobe InDesign, Illustrator, and Premiere
+B. Databases: Oracle, Microsoft SQL Server
+C. Basic office software like Microsoft Office, Excel, and PowerPoint
+D. Programming languages: Python, JavaScript, and Go
+
+Q: How can including "extensive travel" benefit your résumé or CV?
+A. It proves that you have fluency in multiple foreign languages.
+B. It demonstrates that you come from a wealthy background.
+C. It shows that you are capable of living independently from your family.
+D. It demonstrates cross-cultural awareness and exposure to diverse perspectives.
+
+Q: Who would be the MOST suitable person to use as a reference in a résumé?
+A. a community leader
+B. a friend
+C. a LinkedIn contact
+D. a previous employer
+
+Q: Regarding the reference section on a professional résumé, which guidelines should you follow?
+A. Omit full reference contact details, but state "References available upon request."
+B. Omit any mention of references entirely and leave the section blank.
+C. List as many contact names and details as possible directly on the page.
+D. Provide at least one personal reference from a close relative.
+
+Q: Which of the following should a student not include in a chronological CV?
+A. Details of his/her secondary school education
+B. Details about part-time jobs
+C. The names of referees
+D. Information about his/her university course
+
+Q: When writing the experience and education sections of your résumé, which of the following should you NOT do?
+A. Outline specific duties and achievements from your jobs or studies
+B. Organize entries in reverse chronological order (most recent first)
+C. State the institution/company name, location, dates, and title or degree achieved
+D. Devote these sections to listing abstract skills learned during work or study
+
+Q: In what order should work experiences be listed on a standard résumé?
+JOB 1: 2023 - Present, Senior Engineer
+JOB 2: 2018 - 2020, Intern
+JOB 3: 2020 - 2023, Assistant Engineer
+A. Job 2, Job 3, Job 1
+B. Job 1, Job 3, Job 2
+C. Job 3, Job 2, Job 1
+D. Job 1, Job 2, Job 3
+
+Q: In a résumé, a job applicant's experience is arranged...
+A. starting with their first job.
+B. in alphabetical order.
+C. starting with their most important job.
+D. starting with their latest job.
+
+## SECTION: Interviews
+
+Q: Which of the following questions is inappropriate or UNLIKELY to be asked during a professional job interview?
+A. "What are your primary strengths and areas for growth?"
+B. "Where do you see yourself professionally in three to five years?"
+C. "How do you navigate disagreements with colleagues or supervisors?"
+D. "Can you describe your personal family background?"
+
+Q: When asked "What is your greatest weakness?" in an interview, which response is MOST appropriate?
+A. "I take feedback poorly and get frustrated when corrected."
+B. "I dislike collaborating with others and prefer working in isolation."
+C. "I don't have any weaknesses; I am the ideal candidate."
+D. "I tend to hyper-focus on tasks and need to remind myself to step back and take breaks."
+
+## SECTION: Presentation
+
+Q: When designing visual slides in PowerPoint, which of the following practices should be AVOIDED?
+A. Selecting high-contrast background and text colors
+B. Keeping bullet points concise and limited per slide
+C. Maintaining uniform typography across all slides
+D. Writing content in complete sentences
+
+Q: When delivering an academic or professional presentation, which of the following practices should a speaker follow?
+A. Treat the inclusion of a references slide as an optional feature
+B. Maximize the amount of detailed text placed on every slide
+C. Give the audience a clear overview
+D. Read word-for-word directly from written note cards
+
+Q: Which of the following delivery techniques should a presenter AVOID during a speech?
+A. Projecting an approachable and self-assured vocal tone
+B. Engaging the audience through immediate eye contact
+C. Reading your presentation from the visual slides
+
+Q: What key principle applies to both a term report and an oral presentation?
+A. They must utilize identical slide layouts, graphic elements, and word-for-word content
+B. They should adopt a highly casual tone
+C. They must avoid specialized terminology
+D. They should both be tailored specifically to the target audience
+
+Q: When creating presentation slides in PowerPoint, a presenter should aim to ...
+A. Keep written slide content brief and concise
+B. Exclusively use white slide backgrounds
+C. Limit each slide strictly to one image or graphic
+D. Feature a cited quote or paraphrased source on every slide
+
+Q: Which of the following is POOR advice when delivering an oral presentation?
+A. Avoid reading directly from your notes or slides
+B. Wing or improvise the entire speech without prior preparation
+C. Refrain from facing away from or turning your back to the listeners
+D. Control and vary your vocal pitch and volume appropriately
+
+Q: When utilizing presentation software such as PowerPoint, which of the following is NOT recommended?
+A. Keeping slide text brief and direct
+B. Selecting high-contrast combinations for text and backgrounds
+C. Restricting the number of key points per slide
+D. Varying the typeface and text size repeatedly across slides
+
+Q: Unlike the readers of your report, the audience for your oral presentation...
+A. has a longer attention span.
+B. has more time to digest what you say.
+C. can always go back to review what you said.
+D. is more easily distracted, for example, by interruptions or chairs being moved.
+
+Q: Which of the following is good advice on giving an oral presentation?
+A. Let PowerPoint do the talking.
+B. Read it from notecards.
+C. Just get through it using YouTube clips.
+D. Plan it and prepare notes.
+
+Q: An oral presentation based on a formal report should ...
+A. summarize the main ideas of your written report
+B. address completely unrelated subjects from your written document
+C. function strictly as a progress report
+D. focus in detailed depth on a single isolated subtopic
+
+Q: According to standard course guidelines, which section is considered the MOST critical part of an oral presentation?
+A. The introduction
+B. The body
+C. The conclusion
+D. The Q&A (question and answer) session
+
+Q: Which of the following statements regarding the use of visual graphics in presentation slides is FALSE?
+A. Animated graphics are universally superior to still photographs.
+B. Visuals must not obstruct or overlap reading text.
+C. Visual elements should directly support the content on the slide.
+D. A single slide should not be overloaded with multiple graphics.
+
+Q: In the concluding section of a formal presentation, a speaker should NEVER ...
+A. highlight a crucial piece of data or key takeaway metric.
+B. provide a brief recap of the core main ideas.
+C. present new concepts.
+D. deliver a call to action asking the audience to take specific steps.
+
+Q: What primary function do outlines and structural transitions serve during a presentation?
+A. To pinpoint minor statistical details for the audience
+B. To serve as the primary tool for grabbing initial audience attention
+C. To signal to listeners that the presentation is formal rather than informal
+D. To direct and lead the audience smoothly through the flow of the content
+
+Q: Which of the following expressions does NOT serve as a transitional phrase during a presentation?
+A. "First of all..."
+B. "As a result..."
+C. "Good morning..."
+D. "To wrap up..."
+
+Q: When delivering a presentation, "gesture" refers to the way a person...
+A. dresses.
+B. moves around the room to interact with the audience.
+C. moves their body to express an idea or feeling.
+D. speaks.
+
+Q: During a public speech, the physical stance or position in which a speaker holds their body is referred to as ...
+A. nonverbal body language
+B. audience interaction
+C. posture
+D. rapport
+
+Q: When speaking to a diverse, international audience in a formal presentation, which of the following is appropriate to include?
+A. Visual aids with clear, universally recognizable concepts
+B. Jokes or humor targeting specific nationalities
+C. Comments on political topics
+D. Personal stories unrelated to the presentation topic
+
+Q: Which of the following is NOT a special consideration when preparing a talk to be given to an INTERNATIONAL audience?
+A. rehearsing your presentation
+B. researching your audience's culture
+C. being careful with humour
+D. using visuals with universally understood icons
+
+Q: When starting a formal presentation, which of the following is NOT typically used as "hook"?
+A. An insightful relevant quote
+B. A surprising fact or metric
+C. A summary of your main points
+D. A brief personal narrative or story
+
+Q: Which of the following is NOT a good hook for an oral presentation?
+A. a question
+B. a short quotation
+C. an interesting statistic
+D. a plan of your talk
+
+Q: Which of the following techniques is NOT an effective hook at the start of a speech?
+A. Posing a thought-provoking rhetorical question
+B. Presenting a compelling data point or metric
+C. Listing out the main subtopics you plan to discuss
+D. Opening with a memorable quote
+
+Q: To help the audience to follow the organization of your oral presentation, you should use __________.
+A. definitions
+B. examples
+C. illustrations
+D. transitions
+
+## SECTION: Letter Analysis
+
+Q: Read the application letter below, then answer the question. What is the labeled part: "Riyadh, KSA | +966 555 123 456 | ahmed@email.com"?
+[Letter]
+[1] Ahmed Al-Salem / Riyadh, KSA | +966 555 123 456 | ahmed@email.com
+Date: April 5, 2024
+[2] Mr. John Carter / HR Manager / ABC Company / Riyadh, Saudi Arabia
+Dear Mr. Carter,
+I am writing to apply for the marketing internship advertised on LinkedIn. My friend recommended me for this position.
+I am a hardworking and responsible student. I have excellent communication skills and I am a fast learner. I always do my best in any task given to me.
+Thank you for your time and consideration. I look forward to hearing from you.
+Yours sincerely,
+Ahmed Al-Salem
+A. Heading
+B. Inside address
+C. Salutation
+D. Body
+
+Q: (Same letter) What is the labeled part: "Mr. John Carter ... Riyadh, Saudi Arabia"?
+A. Heading
+B. Inside address
+C. Salutation
+D. Body
+
+Q: (Same letter) What is the most significant problem with the opening paragraph?
+A. It includes reference information
+B. It does not mention the job
+C. It is too long
+D. It lacks a greeting
+
+Q: (Same letter) What is the most significant problem with the body paragraph?
+A. The language is too formal
+B. Some statements are not supported with evidence
+C. It includes too many examples
+D. It is too technical
+
+## SECTION: Grammar
+
+Q: Which of the following is an example of a "sentence fragment"?
+A. Although the budget was approved last week.
+B. The project deadline was postponed unexpectedly.
+C. She later understood the reason for the delay.
+D. Sales figures had been rising prior to the merger.
+
+Q: Al-Mansoor (2024) ________ that adopting renewable energy in industrial sectors significantly reduces long-term operational costs.
+A. argues
+B. contrasts
+C. differentiates
+D. contradicts
+
+Q: Choose the correct words to fill the gap: Autonomous vehicles ________ decisions based on real-time sensor data, though system errors can still occur under extreme weather conditions.
+A. usually make
+B. always making
+C. which make
+D. while making
+
+Q: Identify the preposition error in the following sentence: Engineers controlled the chemical reaction by adjusting the temperature with precision, relying at real-time sensors to monitor pressure changes.
+A. by
+B. with
+C. at
+D. to
+
+Q: Which of the following sentences is grammatically correct?
+A. On the news, they announced that the conference was canceled.
+B. The news announced that they were canceled the conference.
+C. They said that the news was canceled on the conference.
+D. On the conference, they just said the news was canceled.
+
+Q: Which of the following sentences is INCORRECT?
+A. Having analyzed the laboratory data, the researchers published their findings.
+B. Having analyzed the laboratory data, the report was submitted to the director.
+C. After analyzing the laboratory data, the researchers submitted the report.
+D. Because they analyzed the laboratory data, the researchers wrote the report.
+
+Q: Which of the following sentences is grammatically correct?
+A. The sudden drop in temperature caused severe pipeline damage, leading to a shutdown.
+B. The sudden drop in temperature caused severe pipeline damage, that led to a shutdown.
+C. The sudden drop in temperature caused severe pipeline damage, to lead to a shutdown.
+D. The sudden drop in temperature caused severe pipeline damage, which lead to a shutdown.
+
+Q: Read the passage, then answer the question. What is the main structural flaw in the passage above?
+[Passage]
+Water desalination is critical for supplying fresh water to arid regions. Thermal desalination heats seawater to separate pure vapor from salt. Modern reverse osmosis facilities require significant energy to force water through semi-permeable membranes. (1) Unless energy efficiency is optimized, operational costs remain prohibitively high. (2) In addition, renewable solar power is increasingly being integrated into modern plants. (3) As a result, carbon emissions from water production can be reduced. (4) Therefore, local ecosystems near coastal release sites are affected by high-salinity brine disposal.
+A. The tone is excessively informal.
+B. There is a lack of paragraph unity due to shifting off-topic at the end.
+C. The author displays personal bias toward solar energy.
+D. Key information is repeated verbatim throughout.
+
+Q: Which word correctly replaces an illogically used transition like "Unless" in a conditional cause-and-effect sentence?
+A. If
+B. Unless
+C. Although
+D. Whereas
+
+Q: Identify the error in the following sentence: The modern facility will depend heavily on recycled water processing by local treatment plants.
+A. facility
+B. depend
+C. heavily
+D. processing
+
+Q: Which of the following sentences is grammatically correct?
+A. Because of its high thermal conductivity and low resistance, Copper is ideal for electrical wiring.
+B. Copper is ideal for electrical wiring, it has high thermal conductivity and low resistance.
+C. Copper, because of its high thermal conductivity and low resistance, is ideal for electrical wiring.
+D. Copper is ideal for electrical wiring, because of its high thermal conductivity and low resistance.
+
+Q: Which of the following sentences correctly follows colon rules?
+A. There are three primary reasons for the failure: Low pressure, inadequate cooling, and power loss.
+B. There are three primary reasons for the failure: low pressure, inadequate cooling, and power loss.
+C. The primary reasons for the failure are: low pressure, inadequate cooling, and power loss.
+D. Low pressure, inadequate cooling, and power loss; there are three primary reasons for failure.
+
+Q: Choose the correct demonstrative pronoun to complete the gap: Feasibility reports are essential before starting any construction project. ________ documents outline potential risks and estimated total costs.
+A. They
+B. These
+C. Those
+D. This
+
+Q: Which of the following is NOT grammatically correct?
+A. The researchers were optimistic before the test. They were shocked when the component failed.
+B. The researchers were optimistic before the test. Whereas they were shocked when the component failed.
+C. The researchers were optimistic before the test; however, they were shocked when the component failed.
+D. Although the researchers were optimistic before the test, they were shocked when the component failed.
+
+Q: Which of the following is grammatically correct?
+A. Engineer Khalid had worked at SABIC for 8 years. He is going to resign next month.
+B. Engineer Khalid worked at SABIC for 8 years. He really enjoys his position there.
+C. Engineer Khalid has worked at SABIC for 8 years. He started in 2018.
+D. Engineer Khalid works at SABIC. He had worked there for 8 years.
+
+Q: Which sentence is NOT punctuated correctly?
+A. Synthetic materials are not completely durable, because they degrade under ultraviolet light.
+B. Synthetic materials are not completely durable, and they degrade under ultraviolet light.
+C. Due to synthetic materials degrading under UV light, they are not completely durable.
+D. Synthetic materials are not completely durable; however, they can be treated with protective coatings.
+
+Q: Choose the correct verb form to fill in the gap: The new policy neither reduces operating expenses nor ________ product quality.
+A. is improving
+B. improves
+C. has improved
+D. improve
+
+Q: Which of the following sentences is grammatically correct?
+A. Although raw materials are becoming scarce, but manufacturers continue to increase production.
+B. Raw material prices have risen, so manufacturers using less material.
+C. Increasing raw material prices and the reduction in factory output.
+D. Rising raw material prices are leading to a reduction in factory output.
+
+Q: Choose the best word to fill in the gap: Automated data collection reduces human error during testing procedures. ________, it drastically cuts the time required to analyze final results.
+A. Basically
+B. Moreover
+C. Actually
+D. Finally
+
+Q: Which of the following is a sentence fragment (incomplete sentence)?
+A. Traveling to Riyadh and Dammam for the annual medical conference.
+B. They are very well maintained.
+C. After the power restoration, operations resumed immediately.
+D. Because of the weather delay, the flight was rescheduled.
+
+Q: Which of the following sentences is written correctly?
+A. The firm is looking for an engineer to design bridges with five years of experience.
+B. The firm is looking for an engineer with five years of experience to design bridges.
+C. Looking for an engineer, the firm with five years of experience is to design bridges.
+D. The firm with five years of experience is looking for an engineer to design bridges.
+
+Q: Which of the following is an example of a run-on sentence (fused sentence / comma splice)?
+A. Dr. Mansoor, along with his research team, presented the paper at the symposium.
+B. It is critical to complete the safety check, proper documentation is also required.
+C. The technicians arrived late and left early; they only completed a routine check.
+D. The legal team presented its argument so effectively that the court ruled in their favor.
+
+Q: Choose the best word to fill in the gap: Several municipal water lines burst during the freezing storm. ________, residents were advised to boil water before consumption.
+A. Furthermore
+B. Consequently
+C. However
+D. Although
+
+Q: Which sentence below is NOT correct?
+A. That scientific discovery mean everything to the team.
+B. He stated that the lab would not withdraw from the partnership.
+C. The university's new library facility was closed on Sunday.
+D. The government demands increased safety measures for workers.
+
+Q: When revising your final draft, you come across an error in one of your sentences. Identify the error: The new automated system will operating mainly on renewable electrical energy.
+A. operating
+B. mainly
+C. on
+D. renewable
+
+Q: Which sentence is correct?
+A. The departments manager's were eager to evaluate the two engineers' progress.
+B. The department's managers were eager to evaluate the two engineer's progress.
+C. The department's managers were eager to evaluate the two engineers' progress.
+D. The departments' managers were eager to evaluate the progress of the two engineers'.
+
+Q: Which of the following sentences is NOT correct?
+A. She had no alternative.
+B. The candidate was disqualified, he failed to present the required credentials.
+C. Mastering a technical skill demands concentration and practice.
+D. The machinery looked worn; its belt was broken.
+
+Q: Which of the following is an example of a run-on sentence (i.e., contains a grammar error)?
+A. He was very thorough, so everyone trusted his findings completely.
+B. It is crucial to test the prototype, however, safety guidelines must also be followed.
+C. Mansoor completed his analysis and departed.
+D. Dr. Faisal, along with the research assistants, attended the symposium.
+
+Q: Read the sentence and select the correct word to fill the gap: The facility was missing one of ________ main emergency exit doors.
+A. its
+B. it is
+C. its'
+D. it's
+
+Q: Which of the following sentences is grammatically correct and unambiguous?
+A. The chef served the steak to the customers on porcelain dishes.
+B. The chef served the steak on porcelain dishes to the customers.
+C. Serving the steak, the chef on porcelain dishes came to the table.
+D. The chef on porcelain dishes served the steak to the customers.
+
+Q: Choose the best word to fill the gap: ________ he submitted the final draft, he sent a confirmation email to his supervisor.
+A. During
+B. Before
+C. Later
+D. Finally

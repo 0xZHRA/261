@@ -1,0 +1,42 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: DC Steady State ($C \to$ Open Gap for $t &lt; 0$), $R_{Th}$ looking into capacitor port ($t &gt; 0$), $\tau = R_{Th} C$, and VDR for output voltages.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Dual of Section 7.1! A capacitor starts pre-charged to $V_0$ and at $t = 0$ the source disconnects, leaving $C$ connected to a resistive network $R_{Th}$. Voltage $v_C$ CANNOT jump ($v_C(0^+) = V_0$), so $v_C(t)$ drains exponentially toward $0\text{ V}$ with time constant $\tau = R_{Th} C$. Meanwhile, resistor voltages and $i_C$ CAN jump instantaneously at $t = 0^+$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$v_C(t) = V_0\,e^{-t/\tau}\quad (t \ge 0),\qquad \tau = R_{Th} C$$</div><div class="n-box n-formula">$$i_C(t) = C\frac{dv_C}{dt} = -\frac{V_0}{R_{Th}}\,e^{-t/\tau}\quad (t \ge 0^+)$$</div><div class="n-box n-formula">$$w_C(t) = \frac{1}{2}C V_0^2\,e^{-2t/\tau},\qquad w_{\text{diss}}(t) = w_0(1 - e^{-2t/\tau})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW4 Problem 2 — With Dependent CCVS $15{,}000\,i_\Delta$!):</strong><br>
+See `t261_hw4_p2.png`: $90\text{ V}$ + $2\text{ k}\Omega$ feeds node $a$ through $S_1$; $0.5\,\mu\text{F}$ ($+v-$) sits in the middle; to the right sits a series branch ($5\text{ k}\Omega$ carrying $i_\Delta\downarrow$ + dependent source $+15{,}000\,i_\Delta-$), plus $S_2$ to a $20\text{ k}\Omega$ resistor. Both switches open at $t=0$!<br>
+<strong>Step 1 (Spot the dependent branch equivalent resistance FIRST!):</strong><br>
+Since $5\text{ k}\Omega$ and $+15{,}000\,i_\Delta-$ are in series carrying $i_\Delta$: $v_{\text{branch}} = 5000\,i_\Delta + 15000\,i_\Delta = 20{,}000\,i_\Delta \implies R_{\text{branch}} = \mathbf{20\text{ k}\Omega}$!<br>
+<strong>Step 2 ($t &lt; 0$ before $S_1, S_2$ open — $C$ is OPEN!):</strong><br>
+Node $a$ sees $20\text{ k}\Omega \parallel 20\text{ k}\Omega = 10\text{ k}\Omega$. By VDR: $v(0^-) = 90 \cdot \frac{10}{2+10} = \mathbf{75\text{ V}}$, and initial stored energy $w(0) = \frac{1}{2}(0.5\times 10^{-6})(75)^2 = \mathbf{1.406\text{ mJ}}$.<br>
+<strong>Step 3 ($t &gt; 0$ after $S_1, S_2$ open):</strong><br>
+$C$ sits ONLY across the dependent branch ($R_{\text{eq}} = 20\text{ k}\Omega$), so $\tau = (20\text{ k}\Omega)(0.5\,\mu\text{F}) = \mathbf{10\text{ ms}}$ ($1/\tau = 100\text{ s}^{-1}$). Thus $\mathbf{v(t) = 75e^{-100t}\text{ V}}$ and $i_\Delta(t) = \frac{v}{20\text{ k}} = \mathbf{3.75e^{-100t}\text{ mA}}$.<br>
+<strong>Step 4 (Energy split $1:3$ &amp; $75\%$ discharge time):</strong><br>
+Series drops split in ratio $5000 : 15000 = 1 : 3$: $w_{5\text{k}} = \frac{1}{4}(1.406) = 0.352\text{ mJ}$ and $w_{\text{dep}} = \frac{3}{4}(1.406) = 1.055\text{ mJ}$! $75\%$ leaves $\iff 25\%$ stays $\implies e^{-200t} = 0.25 \implies \mathbf{t = \frac{\ln 4}{200} = 6.93\text{ ms}}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/t261_hw4_p2.png" alt="Section 7.2 diagram" loading="lazy">
+                            <figcaption>Term 261 HW4 Problem 2: Series $5\text{ k}\Omega + 15{,}000\,i_\Delta$ reduces immediately to $R_{\text{branch}} = 20\text{ k}\Omega$ ($\tau = 10\text{ ms}$) with $1:3$ energy sharing!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Pre-switching $v_C(0^-)$:</strong> Replace every $C$ with an open gap and read the voltage across its plates (use VDR or Nodal!). Copy $v_C(0^+) = v_C(0^-)$.</li><li><strong>Step 2 — Combine $C_{\text{eq}}$ if multiple capacitors sit together:</strong> Remember Sec 6.3 ($C_{\text{parallel}} = C_1 + C_2$, $C_{\text{series}} = \frac{C_1 C_2}{C_1+C_2}$) before computing $\tau = R_{Th} C_{\text{eq}}$!</li><li><strong>Step 3 — Dependent Source Test Voltage $V_T = 1\text{ V}$ at $t &gt; 0$:</strong> If the post-switch circuit contains a diamond dependent source, detach $C$, apply $V_T = 1\text{ V}$ across the capacitor's terminals, solve KCL/KVL for test current $I_T$, and plug $R_{Th} = 1 / I_T$ into $\tau = R_{Th} C$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Converting $\text{k}\Omega \times \mu\text{F}$ Fast Trick:</strong> $\text{k}\Omega \times \mu\text{F} = (10^3)(10^{-6}) = 10^{-3}\text{ s} = \mathbf{\text{ms}}$! Checking units in your head prevents $1000\times$ exponent mistakes!</div><div class="n-box n-trap"><strong>Inverse Extraction from Waveforms (M2 173 P10 — HW Gap!):</strong> Given $v(t) = V_0 e^{-\alpha t}$ and $i(t) = I_0 e^{-\alpha t}$, immediately read $R = V_0 / I_0$ and $\alpha = \frac{1}{RC} \implies C = \frac{1}{R \alpha}$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P2 ($0.5\,\mu\text{F}$ + dependent $15{,}000\,i_\Delta$ branch $= 20\text{ k}\Omega$, dependent energy split $1:3$, $75\%$ energy decay time)! Remaining 20% Gap: Inverse R-C waveform extraction.
+                        </div>
+                    </div>
+                </div>
+            

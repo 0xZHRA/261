@@ -1,0 +1,130 @@
+# ID|ANSWER|TOPIC|explanation   (topics: R report/research, A APA, L letters/email, J resume/jobs, P presentations, G grammar/style)
+T261-1|B|R|Tying a broad topic (water use in deserts) to one country makes it smaller and more specific: that is narrowing. Widening/generalizing go the other way, and the audience is a separate decision.
+T261-2|D|R|An ENGL 214 problem-solution title names a specific solution, a specific problem and a specific place: biodegradable packaging / plastic waste / Red Sea resorts. A is a comparison with no problem, B covers a whole country with two vague solutions, C has no location.
+T261-3|A|R|A parameter statement sets the boundaries: what the report covers and what it leaves out. B is a purpose statement, C is background, D is an audience statement.
+T261-4|B|R|The educated lay reader is university-educated but not an expert in your subject, so you explain technical terms without oversimplifying. A, C and D describe specialists or impossible readers.
+T261-5|D|R|A complete recommendation has an agent (the Ministry), a specific action (require restaurants to donate unsold food) and a purpose (to reduce food waste). A has no agent, B has no purpose, C has no specific action.
+T261-6|A|R|Primary research means collecting data yourself (interviews, surveys, site visits). Reports, databases and published statistics are other people's findings, so they are secondary.
+T261-7|B|R|The source is recent (timeliness OK), written by an expert in a journal (authority OK) and informative (purpose OK), but it is about farm irrigation in California, not Saudi households, so relevance is the problem.
+T261-8|C|A|In a narrative citation the names are in the sentence, so APA uses "and" (the ampersand is only used inside parentheses) and surnames only. A uses &amp;, B is parenthetical, D adds initials.
+T261-9|A|A|Parenthetical APA citation: (Surname, year, p. page). B adds an initial, C drops the space and period in "p. 214", D uses the title even though the author is known.
+T261-10|B|A|Square brackets show words you have added or changed inside a quotation. Ellipses show omitted words, parentheses are not used for insertions, and [sic] flags an error in the original.
+T261-11|D|A|Authors, year, article title in sentence case, then an italic journal name with volume (issue), an article number and a DOI: that is the pattern of an academic journal article.
+T261-12|C|A|Personal communications (interviews, emails) are cited in text only, as (F. Surname, personal communication, Month Day, Year). A uses the full first name and abbreviates the month, B and D use the wrong label.
+T261-13|A|A|APA labels a table in bold as "Table 1", never the abbreviation "Tab. 1". The italic title, the italic "Note." and the source line are correctly formatted.
+T261-14|C|G|A topic sentence should state the paragraph's controlling idea in general terms. The paragraph explains why households have no reason to separate recyclables (no bins, flat fees), which C captures. A and B shift the focus, and D lists supporting details rather than the main idea.
+T261-15|B|G|Sentence 4 (landfill fires releasing toxic smoke) is about health effects of landfills, not about why households do not recycle, so it breaks the paragraph's unity.
+T261-16|C|G|In Sentence 5, "this" could refer to low recycling, waste going to landfills, or landfill fires (Sentence 4), so its reference is unclear. The other pronouns point to one clear noun.
+T261-17|D|A|31 of 38 countries is "most" (about 82%), and the source says only "a few" did not, including Lebanon. A says every other country, B changes bins into compulsory recycling, and C invents a wrong percentage (over 90%).
+T261-18|B|G|"Standardized" and "uniform" mean the same thing here, so using both is redundant. The other phrases each add meaning.
+T261-19|C|G|"Bother" is conversational. A formal alternative is "little incentive for households to separate their waste".
+T261-20|D|G|The subject is the gerund phrase "Mixing recyclable materials with regular trash", which is singular, so the verb must be "makes", not "make".
+T261-21|A|L|An application letter closes by requesting an interview and stating when you are available. Quotes, referee contact details (these go on the résumé or are given on request) and salary expectations do not belong.
+T261-22|D|J|A résumé email should be neutral and based on your name. D is a name with a number; A is a random string, and B and C are jokey or fan nicknames that look unprofessional.
+T261-23|C|J|Skills should be concrete and checkable (named databases, a programming language with level, a language with level). "Team player" is a vague soft-skill claim that every applicant makes and nobody can verify from a list.
+T261-24|A|J|Strong résumé bullets start with an action verb that matches the job posting ("Supervised"), show the duty and end with a measurable result. B uses "I", C changes the verb so it no longer matches "supervised", and D uses the weak phrase "Responsible for" with no result.
+T261-25|D|P|Slides should use short phrases, not full sentences, so the audience listens to you instead of reading. Contrast, few bullets and consistent fonts are all recommended.
+T192-1|C|L|The textbook treats a cover (application) letter as a persuasive letter whose goal is to get the reader to invite you for an interview. It is not just a wrapper for an email, a special request or a list of references.
+T192-2|A|J|Networking is building professional contacts, such as joining a professional organization or LinkedIn. Researching a company and making e-versions of your résumé are preparation, and asking for a reference is a request, not networking.
+T192-3|D|P|Listeners cannot reread or slow you down, and they are easily distracted by noise and movement in the room. Readers, unlike listeners, have more time and can go back.
+T192-4|C|L|Memos, emails and IMs are everyday workplace messages: informal in tone, but still professional in style. They are not necessarily long, formal or always about important matters.
+T192-5|C|G|"Round and smooth" gives two different pieces of information. "Rectangular in shape", "surrounded on all sides" and "empty vacuum" each repeat an idea the first word already contains.
+T192-6|B|L|Modern business addresses use open punctuation: no commas or periods at the ends of lines. Titles are fine in addresses, a date line is not part of an address, and the city and postcode lines are correct.
+T192-7|B|L|Writing in all capitals reads as shouting. A clear subject line matters, short paragraphs are easier to read, and decorative fonts and colors distract.
+T192-8|C|R|The textbook lists logical organization, clarity, visual appeal, accessibility and functionality as the characteristics of effective page layout (page design). Typography is only one element of layout.
+T192-9|B|L|Replying promptly is good practice. Text abbreviations, emoticons and sending the same email repeatedly are all netiquette mistakes.
+T192-10|D|L|A business letter salutation is "Dear" + title + last name (Dear Mr. Bond:). "To Whom It May Concern" and "Hello" are discouraged, and the salutation does matter.
+T192-11|A|R|A clearly names a focused, analytical topic with a place and a scope. B is a question, C is a vague phrase, and D is just a broad subject.
+T192-12|D|L|The first paragraph states why you are writing, how you learned of the job and your main qualification. Availability for an interview belongs in the closing paragraph.
+T192-13|A|J|A career portfolio collects evidence of your work and qualifications: a résumé, samples of work such as reports, referees' contact details and, today, links to professional profiles. Extra copies of the résumé are what you carry to the interview, not part of the portfolio.
+T192-14|D|L|Use a title and surname with a colon in a formal letter when you know the name: "Dear Mr. Bond:". "Dear Sir" ignores the known name, a first name is too familiar, and "Dear company manager" is impersonal.
+T192-15|B|R|An ENGL 214 cover page must identify the writer and the submission date (with the title). Page numbers are not shown on the cover, and the abstract, theme and logo are not compulsory there.
+T192-16|C|A|"Over 25%" means more than a quarter, and "unknown to" means people are unaware of (ignorant of) it. A changes the number to a third, B reverses the meaning, and D changes "global warming" to "greenhouse effect" and "unknown" to "new".
+T192-17|A|R|First decide your purpose (4), then analyse your audience (2), then make a rough plan (1), and then find sources (3) that fit that plan.
+T192-18|D|L|The textbook's American business date line is Month Day, Year written in full: November 6, 2008. All-number dates are ambiguous, and abbreviations or a year-first order are not used.
+T192-19|D|J|Employers do screen social media and expect candidates to have a professional online presence, so it is wrong to say they do not want applicants on social networks.
+T192-20|B|R|Restricting a broad topic to one country makes it smaller and more manageable: narrowing. Widening/generalizing go the other way, and the audience is a separate decision.
+T192-21|B|L|Flaming means sending hostile, angry, insulting messages. Phishing steals data, spamming sends unwanted bulk mail, and trolling provokes people online.
+T192-22|B|R|A table of contents is a plan, a reference page and a navigation tool, but it does not summarize content as an abstract does.
+T192-23|C|J|A résumé presents relevant skills, education and experience. Interview times, salary expectations and location preferences are discussed later, not on the résumé.
+T192-24|A|R|A newspaper article is someone else's published work, so it is secondary. Interviews, surveys and site visits produce data you collect yourself (primary).
+T192-25|A|P|You should rehearse for every audience, so rehearsing is not a special consideration for international audiences. Researching their culture, being careful with humour and using universal icons are.
+T192-26|B|A|APA starts with the author's surname followed by initials: Al-Awami, H. (2018, August). The date, magazine name and title are in the right form.
+T192-27|C|A|Any quotation must be cited, however famous the speaker. Common knowledge (standard formulas, well-known proverbs, widely available geographic facts) does not need a citation.
+T192-28|C|R|Researching databases, websites and periodicals is research. Designing the document is a later production step.
+T192-29|D|J|"supermanali" is a joke nickname and looks unprofessional. The others are based on names or a university ID.
+T192-30|A|A|Paraphrases may include a page number, and APA's preferred form is (Surname, year, p. 309). B adds an initial, C drops the page the question gives, and D uses the title.
+T192-31|D|J|Experience is listed in reverse chronological order, most recent job first.
+T192-32|D|P|Planning and preparing notes is good advice. Letting the slides or videos carry the talk, or reading from cards, weakens the presentation.
+T192-33|D|A|The entry begins with the title, which APA does when there is no author. It is a newspaper article retrieved from a database, not a print source, book or corporate author.
+T192-34|B|R|Front matter comes before the body: cover page, abstract, table of contents and list of illustrations. The introduction is part of the body, and references are back matter.
+T192-35|C|R|A visual must convey information that supports the text. Decoration or entertainment is not its purpose, and being up to date is not its main job.
+T192-36|B|L|The inside address is the recipient's name and address. It comes after the sender's heading (letterhead) and the date line.
+T192-37|D|P|A hook grabs attention (question, quotation, surprising statistic, story). A plan of the talk is the overview that comes after the hook.
+T192-38|A|A|If a DOI is available, give only the DOI (as https://doi.org/...) and no URL.
+T192-39|B|L|The "you attitude" means seeing the situation from the reader's point of view and stressing their needs and benefits. Just adding many "you" words or focusing on your own wishes is not the same thing.
+T192-40|A|A|Personal communications are cited in text only: (Y. Tawfiq, personal communication, February 20, 2020). Use initials, the label "personal communication" and the full date.
+T192-41|D|L|The common formats are full-block, modified-block and semi-block. "Reverse-block" is not a standard format.
+T192-43|C|J|A former employer can speak directly to your work performance. A friend is biased, and a community leader can usually speak only to your character. A professor is acceptable, but the employer is the strongest.
+T192-44|B|L|Letters are the most formal kind of business communication. They are permanent and can be legal records. Emails, IMs and blog posts are progressively more informal.
+T192-45|D|R|Sources are judged on currency, the author's competence and objectivity or bias. The author's nationality is irrelevant.
+T192-46|C|G|"The test results were bad, they couldn't be published" joins two independent clauses with only a comma: a comma splice. Use "so" or a semicolon.
+T192-47|B|G|"The boy's toys" correctly shows possession (one boy). A drops the apostrophe, and C and D wrongly add apostrophes to plurals. Note: all four options use "laying", which should strictly be "lying" (no object), so B is the best of the given choices.
+T192-48|B|G|"It is important to eat well, however, exercise..." joins two clauses with a comma before "however". It needs a semicolon: "...eat well; however, exercise...". A uses comma + so correctly.
+T192-49|D|G|Losing jobs causes less food on the table: a result, so "Consequently". "However/Nevertheless" signal contrast, and "Although" cannot start a second sentence like this.
+T192-50|D|G|"Going to Jeddah for the weekend." has no subject and no finite verb, so it is a fragment. The other options are complete sentences.
+T192-51|B|G|The modifier "with experience" must sit next to "someone". The other options create misplaced or dangling modifiers (a store with experience, clothes with experience).
+T192-52|A|G|"This" is singular, so the verb must be "means": "This means the most to him."
+T192-53|B|G|"Before" shows the time order: he gave the documents to his assistant before going home. "During" needs a noun, and "Later/Finally" cannot introduce a clause like this.
+T192-54|B|G|With neither...nor, the two verbs are parallel and both agree with "The legislation": "neither resolves ... nor helps".
+T192-55|A|G|The possessive form of "it" is "its", with no apostrophe. "It's" means "it is", and "its'" does not exist.
+T251-1|D|R|Surveying students gives you original data you collect yourself: primary research. ChatGPT, podcasts and newspapers give you other people's information (secondary).
+T251-2|A|R|Narrowing moves from a broad field to a specific part of it: chemistry to food packaging. B, C and D go from a specific topic to a broader field (widening).
+T251-3|B|R|B names a specific solution (nanomaterials), a specific problem (heating costs in residential buildings) and a place (Moscow). A is an argument, C is vague ("advance the environment"), and D's "AI solutions" is too general.
+T251-4|A|R|Problem-solution report titles name a problem and a solution. "Advantage" belongs to persuasive or advantages/disadvantages essays, while impact, limitation and maintenance can all name a problem area.
+T251-5|B|R|The introduction gives background, problem, purpose, scope and audience. Recommendations come at the end of the report.
+T251-6|D|R|Purpose statements use formal academic verbs: address, examine, present, analyse. "Talk" is informal speech and does not fit a written report.
+T251-7|C|R|The purpose statement says what the report will do, and the parameter statement sets the limits (what is included and excluded). Both are required, and neither gives statistics.
+T251-8|A|R|In the ENGL 214 introduction the scope paragraph contains the parameter statement and the audience statement. The problem and purpose statements come earlier.
+T251-9|C|R|An ENGL 214 report is written for the educated lay reader. A short student report does not have the depth or authority that policymakers need, so naming them as the audience is unrealistic. (The vague phrase "environmental issues in innovative ways" is also weak, but the official key points to the audience.)
+T251-10|D|R|An educated lay reader is well educated in general but not an expert in your particular subject.
+T251-11|A|R|TRAAP = Timeliness, Relevance, Authority, Accuracy, Purpose. "Authenticity" is not one of the five.
+T251-12|B|R|A source's length says nothing about its quality. Date, quality of evidence and the style/tone (which can reveal bias) all matter when you evaluate it.
+T251-13|C|A|Leaving out a page number is a citation formatting error, not plagiarism. A presents a machine-reworded copy as your own work, B misrepresents quoted words as yours, and D uses someone's idea without credit.
+T251-14|D|A|[sic] is placed after an error to show it was in the original. Ellipses mark omissions, brackets mark insertions, and parentheses are not used here.
+T251-15|D|A|"42% more likely" = "over 40% more likely", and "anxiety" = "feel worried". A overgeneralizes, B changes the meaning (42% of people), and C invents depression and "half".
+T251-16|B|R|The recommendation has an agent (the Ministry) and an action (issue fines) but no purpose. Add "in order to reduce river pollution".
+T251-17|A|A|Audiovisual sources take a timestamp in hours:minutes:seconds form, e.g. (BBC News, 2021, 3:16). Do not use page numbers or "3m 16s", and do not omit the year.
+T251-18|B|A|Web pages have no pages, so APA uses "para." for one paragraph: (Arbenz, 2021, para. 5). "paras." is for a range, and author initials are not used.
+T251-19|D|A|Authors, year, article title, then an italic journal name with volume, article number and DOI: a journal article.
+T251-20|C|A|Keep the authors in the order they appear in the source, which shows who contributed most. Do not alphabetize them, and two-author sources never take "et al.".
+T251-21|C|A|APA 7 lists up to 20 authors in a reference. With 21 or more, give the first 19, an ellipsis, then the last author, so 20 names in total for 32 authors.
+T251-22|A|A|APA has two kinds of visual: tables and figures. Graphs, charts, diagrams, maps, photos and drawings are all figures.
+T251-23|D|A|The volume number is italicized and the issue number follows in non-italic parentheses: <i>11</i>(3). Option C looks the same but has no italics. Hyphens or commas are wrong.
+T251-24|A|A|No date is shown as (n.d.), lowercase with periods.
+T251-25|B|R|According to the course template, third-level headings in a table of contents are written in italics (like APA level 3). The TOC numbering itself is fine. Option A is false (levels are not the number of sections), and title case is correct for headings.
+T251-26|D|P|Headings and bullets should be short phrases, not full sentences. Contrast, few bullets and consistent fonts are recommended.
+T251-27|A|P|Data visuals on slides need a title and a citation, just as in the report. A references slide is expected, slides should be light, and questions usually come at the end.
+T251-28|D|P|Reading from cards or the screen kills eye contact and rapport. Finishing with references, using visuals and giving an overview are all expected.
+T251-29|D|P|Posture is how you stand and hold your body. Dress is appearance, looking at people is eye contact, and speaking is voice.
+T251-30|A|P|Animated GIFs are distracting and not "always preferable". The other statements are correct guidelines.
+T251-31|D|L|A subject line should state the specific purpose ("Reference Request"). "Help Please!", "Important" and "Question" are vague or pushy.
+T251-32|C|L|The first unlabelled block (Mr. Fahad Al-Qahtani, Recruitment Manager, SABIC, address) is the recipient's name and address: the inside address.
+T251-33|A|L|"Yours sincerely," is the complimentary close, just before the signature. The letter has no enclosure line, and the introduction is the opening paragraph.
+T251-34|B|L|"Hi" is too informal for an application letter. Use "Dear Mr. Al-Qahtani:" (title + surname). The capitalization is fine, and first names are not used.
+T251-35|A|L|The body only claims qualities ("strong foundation", "extensive team leadership") without examples, projects or results to prove them.
+T251-36|D|L|The opening states the job title, how you learned of it and why you are writing. Salary is not raised in an application letter.
+T251-37|C|L|The body matches your experience and achievements to the job from the reader's point of view. Hobbies and interests do not belong.
+T251-38|C|L|Demanding a quick reply sounds pushy. Asking for an interview, stating your availability and thanking the reader are standard closing moves.
+T251-39|C|J|Skills should be concrete and specific. "Leadership and time-management" are generic soft-skill claims with no evidence, whereas named databases, languages with a level and programming languages are specific.
+T251-40|C|J|The objective could fit any graduate and any company ("dynamic organization", "values innovation"). It should name the target position and specific skills.
+T251-41|D|A|Proctor gives a reasoned opinion about what happens to platforms, so "suggests" fits. Compares needs two things, defines needs a term, and "dissuades" means persuading someone not to do something.
+T251-42|B|A|Liu puts forward a claim about unequal societies: "argues". Advises gives advice, and compares/contrasts need two items explicitly set side by side.
+T251-43|B|G|The sentence needs a main verb: "Generative AI applications often produce content...". "Always producing" and "while producing" have no finite verb, and "which produce" leaves the sentence without a main verb.
+T251-44|A|G|"Meaning that" is a participle phrase that explains the previous clause: generic answers, meaning that they show no research. "Meant", "provided" and "providing" do not express that "which means" relationship.
+T251-45|B|G|"Because of the pressure from stakeholders." has no subject or main verb, so it is a fragment. The others are complete sentences.
+T251-46|C|G|"Last in four to seven days" is wrong. The idiom is "last for four to seven days" (or just "last four to seven days").
+T251-47|A|G|A non-restrictive clause about a thing uses "which" with commas. "That" is not used after a comma, "who" is for people, and "completing" makes the report do the action.
+T251-48|D|G|D is concise. A repeats ("in advance beforehand"), B repeats ("postponed until later"), and C repeats ("past history").
+T251-49|B|G|The paragraph keeps restating the same claim (more cameras and fines means safer driving / Scotland proves it) instead of developing new points. The statistics are cited, the tone is formal, and the first sentence acts as the topic sentence.
+T251-50|D|G|Sentence (4) gives the conclusion that follows from the comparison, so it needs a result transition such as "Therefore". "However" wrongly signals a contrast. (1) For example, (2) In contrast and (3) Therefore are logical.

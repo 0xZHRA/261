@@ -1,0 +1,41 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sec 4.10–4.11 Thévenin Equivalent ($V_{Th}, R_{Th}$), Voltage Divider $v_L = V_{Th}\frac{R_L}{R_{Th}+R_L}$, and Power $P = I^2 R = V^2 / R$.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Imagine connecting a speaker or heater load resistor $R_L$ to a circuit whose Thévenin equivalent is $(V_{Th}, R_{Th})$. If you pick $R_L = 0$ (short), huge current flows but $v_L = 0$, so $P_L = v_L i_L = \mathbf{0\text{ W}}$. If you pick $R_L = \infty$ (open), full voltage appears across $R_L$ but $i_L = 0$, so $P_L = \mathbf{0\text{ W}}$! Calculus ($dP_L/dR_L = 0$) proves the exact sweet spot sits right in the middle: <strong>match the load to the source's Thévenin resistance: $R_L = R_{Th}$</strong>!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$R_L = R_{Th} \quad\text{(Condition for Maximum Power into variable }R_L\text{)}$$</div><div class="n-box n-formula">$$P_{\max} = \frac{V_{Th}^2}{4 R_{Th}} = \frac{I_N^2 R_{Th}}{4}$$</div><div class="n-box n-formula">$$\eta = \frac{P_L}{P_{\text{delivered by actual source(s)}}} \times 100\% \quad\text{(Always compute in the ORIGINAL circuit!)}$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Derivation &amp; Efficiency Trap Check:</strong><br>
+In the Thévenin circuit ($V_{Th}$ in series with $R_{Th}$ and $R_L$):<br>
+1. Total resistance $= R_{Th} + R_L \implies$ load current $i_L = \frac{V_{Th}}{R_{Th} + R_L}$.<br>
+2. Plug into $P_L = i_L^2 R_L = \frac{V_{Th}^2 R_L}{(R_{Th} + R_L)^2}$.<br>
+3. When $R_L = R_{Th}$: denominator becomes $(2 R_{Th})^2 = 4 R_{Th}^2$, so:
+$$P_{\max} = \frac{V_{Th}^2 R_{Th}}{4 R_{Th}^2} = \mathbf{\frac{V_{Th}^2}{4 R_{Th}}}.$$
+<strong>Now check the Efficiency Trap (like M2 201 Q9!):</strong> Suppose the ORIGINAL circuit before Thévenin was $360\text{ V}$ in series with $50\,\Omega$, feeding a $50\,\Omega$ shunt resistor in parallel with variable load $R$!<br>
+• Removing $R$: $V_{Th} = 360\cdot\frac{50}{50+50} = 180\text{ V}$, and $R_{Th} = 50\parallel 50 = 25\,\Omega \implies$ pick $R = \mathbf{25\,\Omega}$, giving $P_{\max} = \frac{180^2}{4(25)} = 324\text{ W}$.<br>
+• <em>Wait—is efficiency $50\%$?!</em> <strong>NO!!</strong> Go back to the ORIGINAL $360\text{ V}$ battery with $R = 25\,\Omega$ attached! Total load seen by $360\text{ V}$ is $50 + (50\parallel 25) = 50 + \frac{50}{3} = \frac{200}{3}\,\Omega$. Total current leaving $360\text{ V}$ is $I_{\text{src}} = \frac{360}{200/3} = 5.4\text{ A}$, so $P_{\text{src}} = 360 \times 5.4 = 1944\text{ W}$!! Therefore true efficiency is $\eta = \frac{324}{1944} = \mathbf{16.7\%}$ (NOT $50\%$)!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex4_12.png" alt="Section 4.12 diagram" loading="lazy">
+                            <figcaption>Textbook Example 4.12: Remove $R_o$, solve $V_{Th}$ &amp; $R_{Th}$ of everything to the left, set $R_o = R_{Th}$, then evaluate $V_{Th}^2 / (4 R_{Th})$.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Disconnect $R_L$:</strong> Erase the variable load $R_L$ cleanly, marking terminals $a$ and $b$ where it used to sit.</li><li><strong>Step 2 — Find $V_{Th}$ and $R_{Th}$ (Written Slot 2 Bread &amp; Butter!):</strong> Solve open-circuit voltage $V_{Th}$ (by Nodal, Mesh, or Superposition) and find $R_{Th}$ (series/parallel if no dependent sources; test source $1\text{ V}$/$1\text{ A}$ if dependent sources exist).</li><li><strong>Step 3 — Match &amp; Plug:</strong> State $R_L = R_{Th}$ explicitly, then plug into $P_{\max} = \frac{V_{Th}^2}{4 R_{Th}}$. Check units ($\text{k}\Omega$ makes $\text{V}^2/\text{k}\Omega = \text{mW}$!).</li><li><strong>Step 4 — Bounded $R_L$ or Efficiency Question Check:</strong> If $R_L$ is restricted (e.g. $5 \le R_L \le 10\,\Omega$) and $R_{Th} = 2\,\Omega$, pick the closest allowed value ($5\,\Omega$) and compute $P_L = R_L\left(\frac{V_{Th}}{R_{Th}+R_L}\right)^2$.</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Thévenin Preserves $P_L$, NOT $P_{\text{source}}$:</strong> Never assume $\eta = 50\%$ unless there are NO internal parallel/bleed resistors in the original circuit!</div><div class="n-box n-trap"><strong>Negative $R_{Th}$ Check:</strong> You cannot match a physical positive resistor $R_L &gt; 0$ to a negative $R_{Th} &lt; 0$; make sure no sign error flipped your test-source ratio.</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P1 (V_Th=24 V, R_Th=20/3 Ohm, v_X/p_X table, R_X=R_Th, P_max=21.6 W)! Remaining 20% Gap: Source efficiency eta at P_max trap (M2 201 Q9) &amp; bounded R_L.
+                        </div>
+                    </div>
+                </div>
+            

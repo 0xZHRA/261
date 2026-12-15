@@ -1,0 +1,47 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sec 6.4–6.5 Mutual Inductance &amp; Dot Convention ($\pm j\omega M$) + Sec 9.5–9.9 Phasor Mesh Analysis &amp; Conjugate $Z_{22}^*$.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Two magnetically coupled coils operated in AC steady state form a <strong>Transformer</strong>!<br>
+• <strong>Linear Transformer (Sec 9.10):</strong> Same finite $L_1, L_2, M = k\sqrt{L_1 L_2}$ from Sec 6.4, analyzed in phasors! From the primary side, the entire secondary loop disappears and simply adds a <strong>Reflected Impedance $Z_r = \frac{\omega^2 M^2}{Z_{22}} = \left(\frac{\omega M}{|Z_{22}|}\right)^2 Z_{22}^*$</strong> into the primary loop—notice it reflects the <em>CONJUGATE</em> of the secondary reactance (an inductive secondary reflects a <em>capacitive</em> $-j$ back to the primary!).<br>
+• <strong>Ideal Transformer (Sec 9.11, $k=1, L_1,L_2\to\infty$):</strong> Iron-core tight coupling forces exact ratios $\frac{V_1}{N_1} = \pm \frac{V_2}{N_2}$ and $N_1 I_1 = \pm N_2 I_2$, reflecting load impedance cleanly as <strong>$Z_{\text{IN}} = \left(\frac{N_1}{N_2}\right)^2 Z_L = \frac{1}{a^2} Z_L$</strong>!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$Z_r = \frac{\omega^2 M^2}{Z_{22}} = \left(\frac{\omega M}{|Z_{22}|}\right)^2 Z_{22}^*, \qquad Z_{ab} = R_1 + j\omega L_1 + Z_r \quad (\text{Linear Transformer})$$</div><div class="n-box n-formula">$$\frac{V_1}{N_1} = \pm \frac{V_2}{N_2}, \qquad N_1 I_1 = \pm N_2 I_2 \quad \text{(Check dots: same polarity vs. one-in one-out!)}$$</div><div class="n-box n-formula">$$a = \frac{N_2}{N_1} \implies Z_{\text{IN}} = \left(\frac{N_1}{N_2}\right)^2 Z_L = \frac{1}{a^2}Z_L \quad (\text{Ideal Reflected Impedance})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Dual Walkthrough (Linear Reflected $Z_r$ &amp; Ideal Dot Sign Rules!):</strong><br>
+<strong>Part A — Linear Transformer (Textbook Ex 9.13):</strong> $R_1=200\,\Omega, L_1=9\text{ H}, R_2=100\,\Omega, L_2=4\text{ H}, k=0.5$, $\omega=400\text{ rad/s}$, load $= 800\,\Omega$ in series with $1\,\mu\text{F}$.<br>
+1. $M = 0.5\sqrt{9\times 4} = 3\text{ H} \implies \omega M = 400(3) = 1200\,\Omega$.<br>
+2. Reactances: $j\omega L_1 = j3600\,\Omega,\ j\omega L_2 = j1600\,\Omega,\ Z_C = \frac{-j}{400(10^{-6})} = -j2500\,\Omega$.<br>
+3. Secondary self-impedance: $Z_{22} = 100 + j1600 + 800 - j2500 = \mathbf{900 - j900\,\Omega}$.<br>
+4. Reflected into primary: $Z_r = \left(\frac{1200}{|900-j900|}\right)^2 (900 + j900) = \frac{1.44\times 10^6}{1.62\times 10^6}(900+j900) = \frac{8}{9}(900+j900) = \mathbf{800 + j800\,\Omega}$!<br>
+5. Input impedance at primary terminals $ab$: $Z_{ab} = R_1 + j\omega L_1 + Z_r = 200 + j3600 + 800 + j800 = \mathbf{1000 + j4400\,\Omega}$!<br><br>
+<strong>Part B — Ideal Transformer Sign Rule (Two Golden Sentences — Zero Mistakes!):</strong><br>
+• <strong>Voltages:</strong> $\frac{V_1}{N_1} = \mathbf{+}\frac{V_2}{N_2}$ if BOTH $+V_1$ and $+V_2$ sit at dotted (or both undotted) terminals; otherwise MINUS!<br>
+• <strong>Currents:</strong> $N_1 I_1 + N_2 I_2 = 0$ if BOTH $I_1, I_2$ enter (or both leave) dots ($\implies I_1 = \mathbf{-}\frac{N_2}{N_1}I_2$); if ONE enters its dot and the other LEAVES its dot, $N_1 I_1 = \mathbf{+}N_2 I_2$ (standard $I_1$ in, $I_2$ out of dot)!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex9_13.png" alt="Section 9.10–9.11 diagram" loading="lazy">
+                            <figcaption>Textbook Example 9.13: In a linear transformer, the secondary self-impedance $Z_{22}$ reflects into the primary as its conjugate scaled by $(\omega M / |Z_{22}|)^2$!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Identify Linear vs Ideal:</strong> Finite $L_1, L_2, M$ or $k &lt; 1$ = <strong>Linear Transformer</strong> (use $Z_r$ or 2 coupled mesh KVL equations with $\pm j\omega M I$). Coils labeled <code>Ideal</code> with $N_1 : N_2$ = <strong>Ideal Transformer</strong>!</li><li><strong>Step 2 — Watch Ideal Dot Locations Closely (AP 9.15 &amp; P9.82!):</strong> If the secondary dot is moved to the BOTTOM while $+V_2$ stays on TOP, immediately write $\frac{V_1}{N_1} = -\frac{V_2}{N_2}$!</li><li><strong>Step 3 — Autotransformer / Direct Connection (P9.80–9.81):</strong> When primary &amp; secondary share a wire directly, NEVER use $Z_L/a^2$ blindly—write KVL $V_{ab} = V_1 + V_2$ and KCL $I_{\text{load}} = I_1 + I_2$ using the ideal constraint equations!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Turns Ratio Convention $N_1 : N_2$ vs $a$:</strong> The circuit label shows $N_1 : N_2$ (left : right), while Nilsson defines $a = N_2 / N_1$. So a label <code>25 : 1</code> means $N_1 = 25 N_2$ ($\mathbf{V_1 = 25 V_2}$), so $Z_{\text{IN}} = 25^2 Z_L = 625 Z_L$ (step-DOWN voltage steps UP impedance!).</div><div class="n-box n-trap"><strong>Reflected Impedance Doesn't Depend on Dots (Unless Direct Wire Connects Coils!):</strong> In an isolated two-winding linear/ideal transformer, reversing one dot flips $V_2$ and $I_2$ by $180^\circ$—so $Z_{ab} = V_1/I_1$ stays UNCHANGED! Only coupled/shared-terminal autotransformers (P9.80) change $Z_{ab}$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Week 13 (Term 261 Syllabus Topic!): Linear Transformer reflected impedance $Z_r$ (Sec 9.10) &amp; Ideal Transformer dot-polarity signs + $Z_{\text{IN}} = Z_L/a^2$ matching (Sec 9.11).
+                        </div>
+                    </div>
+                </div>
+            

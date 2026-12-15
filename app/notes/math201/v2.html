@@ -1,0 +1,928 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;h82bvumoY5c&quot;,&quot;title&quot;:&quot;13.8 Local Extrema &amp; Second Partials Test&quot;,&quot;sum&quot;:&quot;13.8 Local Extrema &amp; Second Partials Test (09:10) — Covers finding critical points ($f_x=0, f_y=0$) and classifying local maxima, minima, and saddle points with $d = f_{xx}f_{yy}-[f_{xy}]^2$.Watch on YouTube ↗Full topic lecture by Eng. Anas Abu Zahra (video has no chapter/caption index for timestamps).&quot;},{&quot;id&quot;:&quot;VaKqMw7_6nw&quot;,&quot;title&quot;:&quot;13.8-13.9 Absolute Extrema &amp; Optimization&quot;,&quot;sum&quot;:&quot;13.8-13.9 Absolute Extrema &amp; Optimization (23:50) — Covers absolute max/min on closed bounded regions (interior critical points + boundary curves &amp; corners).Watch on YouTube ↗Full topic lecture by Eng. Anas Abu Zahra (video has no chapter/caption index for timestamps).&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I, a function $y = f(x)$ can have a relative extremum only at a critical number where $f'(c) = 0$ or $f'(c)$ does not exist, and the Second Derivative Test uses the sign of $f''(c)$ to tell peaks from valleys. On a closed interval $[a, b]$, the Extreme Value Theorem guarantees an absolute maximum and minimum found by comparing critical values with endpoints.</p>
+            <p>In Section 13.7, you saw that a smooth surface $z = f(x, y)$ has a horizontal tangent plane precisely when $f_x(x_0, y_0) = 0$ and $f_y(x_0, y_0) = 0$. Section 13.8 turns those ideas into a complete toolkit for optimizing surfaces in 3D.</p>
+        </div>
+        <!-- SECTION 1: RELATIVE EXTREMA & CRITICAL POINTS -->
+        <section id="v2-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Relative Extrema &amp; Critical Points ($f_x = f_y = 0$ or DNE)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Think of standing on a hilly terrain $z = f(x, y)$. A <strong>relative maximum</strong> is a hilltop higher than every point in a small circular disk around your feet, while a <strong>relative minimum</strong> is the bottom of a bowl lower than all nearby points.</p>
+                <p>At any hilltop or bowl bottom, either the ground flattens completely (a horizontal tangent plane, $f_x = 0$ and $f_y = 0$) or the surface comes to a sharp tip or ridge where at least one slope fails to exist.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy’s notes write $= 0$ or $\text{DNE}$ right next to the partial derivatives so you never forget undefined points, and highlight a sharp warning (<strong>?!!</strong>) on cusp problems: having <em>only one</em> partial equal to zero (like $f_x = 0$ along the $y$-axis) does <strong>not</strong> create a critical point unless the other partial is also zero or one of them does not exist. Always distinguish the <strong>critical point</strong> $(x_0, y_0)$ from the <strong>extreme value</strong> $f(x_0, y_0)$.
+                    <span class="n-src">Textbook p. 942 &amp; Instructor Notes</span>
+                </div>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 235" role="img" aria-label="Two types of critical points: smooth valley where fx=fy=0 and sharp cusp peak where fx and fy do not exist">
+                        <defs>
+                            <marker id="v2-arrAxis-1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="15" x2="320" y2="218" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: Smooth Minimum (fx = fy = 0) -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">(a) Smooth Extremum: f<tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> = 0</tspan></text>
+                        <line x1="45" y1="192" x2="275" y2="192" stroke="#64748b" stroke-width="1.4" marker-end="url(#v2-arrAxis-1)"></line>
+                        <line x1="160" y1="205" x2="160" y2="38" stroke="#64748b" stroke-width="1.4" marker-end="url(#v2-arrAxis-1)"></line>
+                        <path d="M 70 65 Q 160 285 250 65" fill="none" stroke="#0284c7" stroke-width="3"></path>
+                        <line x1="92" y1="175" x2="228" y2="175" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 3"></line>
+                        <circle cx="160" cy="175" r="5" fill="#dc2626"></circle>
+                        <text x="278" y="196" fill="#64748b" font-size="11.5" font-weight="600">x</text>
+                        <text x="167" y="47" fill="#64748b" font-size="11.5" font-weight="600">z</text>
+                        <text x="172" y="167" fill="#dc2626" font-size="12" font-weight="700">(-2, 3, 3) Rel. Min</text>
+                        <text x="160" y="216" text-anchor="middle" fill="#d97706" font-size="11.5" font-weight="700">Horizontal tangent plane</text>
+                        <!-- Right Panel: Sharp Cusp Peak (fx, fy DNE) -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">(b) Sharp Cusp: f<tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> or f</tspan><tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> DNE</tspan></text>
+                        <line x1="365" y1="192" x2="595" y2="192" stroke="#64748b" stroke-width="1.4" marker-end="url(#v2-arrAxis-1)"></line>
+                        <line x1="480" y1="205" x2="480" y2="38" stroke="#64748b" stroke-width="1.4" marker-end="url(#v2-arrAxis-1)"></line>
+                        <polyline points="382.5,164.1 385.8,162.1 389.0,160.1 392.2,158.1 395.5,156.0 398.8,153.9 402.0,151.8 405.2,149.6 408.5,147.5 411.8,145.2 415.0,143.0 418.2,140.7 421.5,138.4 424.8,136.0 428.0,133.6 431.2,131.1 434.5,128.6 437.8,126.0 441.0,123.4 444.2,120.6 447.5,117.8 450.8,114.9 454.0,111.9 457.2,108.8 460.5,105.5 463.8,102.0 467.0,98.3 470.2,94.2 473.5,89.7 476.8,84.2 480.0,75.0 483.2,84.2 486.5,89.7 489.8,94.2 493.0,98.3 496.2,102.0 499.5,105.5 502.8,108.8 506.0,111.9 509.2,114.9 512.5,117.8 515.8,120.6 519.0,123.4 522.2,126.0 525.5,128.6 528.8,131.1 532.0,133.6 535.2,136.0 538.5,138.4 541.8,140.7 545.0,143.0 548.2,145.2 551.5,147.5 554.8,149.6 558.0,151.8 561.2,153.9 564.5,156.0 567.8,158.1 571.0,160.1 574.2,162.1 577.5,164.1" fill="none" stroke="#7c3aed" stroke-width="3"></polyline>
+                        <line x1="480" y1="50" x2="480" y2="115" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"></line>
+                        <circle cx="480" cy="75" r="5" fill="#dc2626"></circle>
+                        <text x="598" y="196" fill="#64748b" font-size="11.5" font-weight="600">x</text>
+                        <text x="488" y="47" fill="#64748b" font-size="11.5" font-weight="600">z</text>
+                        <text x="492" y="72" fill="#dc2626" font-size="12" font-weight="700">(0, 0, 1) Rel. Max</text>
+                        <text x="480" y="216" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="700">z = 1 - (x² + y²)<tspan dy="-4" font-size="9">1/3</tspan><tspan dy="4"> (vertical cusp)</tspan></text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Smooth slice $y=3$ of paraboloid</span>
+                        <span class="n-lgi">Cusp slice $y=0$ of radial cusp</span>
+                        <span class="n-lgi">Horizontal tangent vs. vertical cusp</span>
+                        <span class="n-lgi">Critical point $(x_0, y_0, z_0)$</span>
+                    </figcaption>
+                    <p>Cross-sections comparing two critical point types: a smooth valley with a horizontal tangent plane where both first partial derivatives are zero, and a sharp radial cusp where the partial derivatives fail to exist.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Relative Extrema</div>
+                    <p>Let $f$ be a function defined on a region $R$ containing $(x_0, y_0)$.</p>
+                    <p>1. The function $f$ has a <strong>relative minimum</strong> at $(x_0, y_0)$ if for all $(x, y)$ in an open disk containing $(x_0, y_0)$:</p>
+                    $$f(x, y) \ge f(x_0, y_0)$$
+                    <p>2. The function $f$ has a <strong>relative maximum</strong> at $(x_0, y_0)$ if for all $(x, y)$ in an open disk containing $(x_0, y_0)$:</p>
+                    $$f(x, y) \le f(x_0, y_0)$$
+                    <span class="n-src">Textbook p. 940, Definition of Relative Extrema</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Critical Point</div>
+                    <p>Let $f$ be defined on an open region $R$ containing $(x_0, y_0)$. The point $(x_0, y_0)$ is a <strong>critical point</strong> of $f$ if one of the following is true:</p>
+                    <p>Condition 1 (both first partials vanish):</p>
+                    $$\begin{aligned}
+                    f_x(x_0, y_0) &amp;= 0 \\
+                    f_y(x_0, y_0) &amp;= 0
+                    \end{aligned}$$
+                    <p>Condition 2 (at least one first partial fails to exist):</p>
+                    <p>$f_x(x_0, y_0)$ does not exist, or $f_y(x_0, y_0)$ does not exist.</p>
+                    <span class="n-src">Textbook p. 941, Definition of Critical Point</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.16: Relative Extrema Occur Only at Critical Points</div>
+                    <p>If $f$ has a relative extremum at $(x_0, y_0)$ on an open region $R$, then $(x_0, y_0)$ is a critical point of $f$.</p>
+                    <span class="n-src">Textbook p. 941, Theorem 13.16</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Relative Extremum at an Undefined-Partial Cusp</div>
+                    <div class="n-problem">
+                        Find the relative extrema of
+                        $$f(x, y) = 1 - (x^2 + y^2)^{1/3}.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Compute both first partial derivatives.</strong>
+                        Differentiate with respect to $x$ and $y$ using the Chain Rule:
+                        $$\begin{aligned}
+                        f_x(x, y) &amp;= -\frac{2x}{3(x^2 + y^2)^{2/3}} \\
+                        f_y(x, y) &amp;= -\frac{2y}{3(x^2 + y^2)^{2/3}}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Locate all critical points.</strong>
+                        Both partial derivatives exist everywhere except at $(0, 0)$, where the denominator is $0$ (DNE), so $(0, 0)$ is a critical point. Note that along the $y$-axis ($x = 0, y \neq 0$), $f_x = 0$ but $f_y \neq 0$, so those points are <em>not</em> critical points; thus $(0, 0)$ is the only critical point.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result by direct inequality comparison.</strong>
+                        Since $x^2 + y^2 &gt; 0$ for every $(x, y) \neq (0, 0)$, the cube root satisfies $(x^2 + y^2)^{1/3} &gt; 0$, giving:
+                        $$f(x, y) = 1 - (x^2 + y^2)^{1/3} &lt; 1 = f(0, 0)$$
+                        This confirms $f$ achieves a relative (and absolute) maximum at $(0, 0)$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\text{Relative maximum at } (0, 0) \text{ with value } f(0, 0) = 1.$$
+                    </div>
+                    <span class="n-src">Textbook p. 942, Example 2 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Slicing Along Coordinate Lines Forces Critical Points</div>
+                    <p>Suppose $f$ has a relative extremum at $(x_0, y_0)$ on an open disk. Fixing $y = y_0$ gives a 1-variable function $g(x) = f(x, y_0)$ with a relative extremum at $x_0$, so by Calculus I either $g'(x_0) = f_x(x_0, y_0) = 0$ or $f_x(x_0, y_0)$ does not exist.</p>
+                    <p>Repeating the same slice along $x = x_0$ requires $f_y(x_0, y_0) = 0$ or DNE, which makes $(x_0, y_0)$ a critical point:</p>
+                    $$\begin{aligned}
+                    f_x(x_0, y_0) &amp;= 0 \text{ (or DNE)} \\
+                    f_y(x_0, y_0) &amp;= 0 \text{ (or DNE)}
+                    \end{aligned}$$
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Consider the function defined by:</p>
+                    $$f(x, y) = \sqrt[3]{x^2 + y^2} + 2$$
+                    <p>Which statement describes the extrema of $f$?</p>
+                    <div class="n-opts">
+                        <div>(A) a saddle point at $(0, 0)$</div>
+                        <div>(B) no critical points and no extrema</div>
+                        <div>(C) a relative maximum at $(0, 0)$</div>
+                        <div>(D) a relative minimum at $(0, 0)$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (D).</strong> Both first partial derivatives fail to exist at $(0, 0)$:</p>
+                            $$\begin{aligned}
+                            f_x(x, y) &amp;= \frac{2x}{3(x^2 + y^2)^{2/3}} \\
+                            f_y(x, y) &amp;= \frac{2y}{3(x^2 + y^2)^{2/3}}
+                            \end{aligned}$$
+                            <p>Thus $(0, 0)$ is a critical point. Since $x^2 + y^2 \ge 0$ everywhere, we have:</p>
+                            $$f(x, y) = \sqrt[3]{x^2 + y^2} + 2 \ge 2 = f(0, 0)$$
+                            <p>Therefore, $f$ has a relative minimum at $(0, 0)$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 241, Q9 &amp; Textbook p. 946, Exercise 20</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: SECOND PARTIALS TEST & SADDLE POINTS -->
+        <section id="v2-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Saddle Points &amp; The Second Partials Test</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Finding $\nabla f = \mathbf{0}$ only hands you <em>suspects</em> — not every flat point is a peak or valley. On the hyperbolic paraboloid $f(x, y) = y^2 - x^2$, moving along the $y$-axis goes uphill ($f_{yy} = 2 &gt; 0$), while moving along the $x$-axis goes downhill ($f_{xx} = -2 &lt; 0$), creating a <strong>saddle point</strong> at $(0, 0, 0)$.</p>
+                <p>Even more subtly, if $f_{xx}$ and $f_{yy}$ have the same sign, a strong mixed cross-twist $f_{xy}$ can still bend a diagonal slice the opposite way. The discriminant $D = f_{xx}f_{yy} - [f_{xy}]^2$ compares pure curvature ($f_{xx}f_{yy}$) against squared diagonal twist ($[f_{xy}]^2$).</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Larson writes lowercase $d$ for the Second Partials Test discriminant, whereas Dr. Alhumaidy’s notes consistently write uppercase $D$ and organize every problem in a structured table: <strong>Critical Point | $f_{xx}$ | $f_{yy}$ | $f_{xy}$ | $D$</strong>. Dr. Alhumaidy also classifies quadratic polynomials such as $2x^2+y^2+8x-6y+20$ directly with this $D$-table rather than completing the square.
+                    <span class="n-src">Textbook p. 943 &amp; Instructor Notes</span>
+                </div>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Level curves around a critical point for relative minimum, relative maximum, and saddle point">
+                        <defs>
+                            <marker id="v2-arrG-2" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#16a34a"></polygon></marker>
+                            <marker id="v2-arrB-2" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#2563eb"></polygon></marker>
+                        </defs>
+                        <line x1="213" y1="15" x2="213" y2="205" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <line x1="426" y1="15" x2="426" y2="205" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Panel (a): Rel Min -->
+                        <text x="106" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) D &gt; 0, f<tspan dy="3" font-size="9">xx</tspan><tspan dy="-3"> &gt; 0: Rel. Min</tspan></text>
+                        <ellipse cx="106" cy="115" rx="64" ry="44" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="1.8"></ellipse>
+                        <ellipse cx="106" cy="115" rx="43" ry="30" fill="#16a34a" fill-opacity="0.10" stroke="#16a34a" stroke-width="1.8"></ellipse>
+                        <ellipse cx="106" cy="115" rx="22" ry="15" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="1.8"></ellipse>
+                        <line x1="126" y1="115" x2="176" y2="115" stroke="#16a34a" stroke-width="2" marker-end="url(#v2-arrG-2)"></line>
+                        <line x1="86" y1="115" x2="36" y2="115" stroke="#16a34a" stroke-width="2" marker-end="url(#v2-arrG-2)"></line>
+                        <circle cx="106" cy="115" r="4.5" fill="#dc2626"></circle>
+                        <text x="106" y="186" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="700">Bowl: f rises outward</text>
+                        <!-- Panel (b): Rel Max -->
+                        <text x="320" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) D &gt; 0, f<tspan dy="3" font-size="9">xx</tspan><tspan dy="-3"> &lt; 0: Rel. Max</tspan></text>
+                        <ellipse cx="320" cy="115" rx="64" ry="44" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.8"></ellipse>
+                        <ellipse cx="320" cy="115" rx="43" ry="30" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.8"></ellipse>
+                        <ellipse cx="320" cy="115" rx="22" ry="15" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.8"></ellipse>
+                        <line x1="388" y1="115" x2="338" y2="115" stroke="#2563eb" stroke-width="2" marker-end="url(#v2-arrB-2)"></line>
+                        <line x1="252" y1="115" x2="302" y2="115" stroke="#2563eb" stroke-width="2" marker-end="url(#v2-arrB-2)"></line>
+                        <circle cx="320" cy="115" r="4.5" fill="#dc2626"></circle>
+                        <text x="320" y="186" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">Dome: f rises inward</text>
+                        <!-- Panel (c): Saddle (y^2 - x^2 = +/- 1) -->
+                        <text x="533" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(c) D &lt; 0: Saddle Point</text>
+                        <line x1="485" y1="163" x2="581" y2="67" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <line x1="485" y1="67" x2="581" y2="163" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <polyline points="493.4,71.5 495.2,73.1 497.0,74.8 498.8,76.4 500.6,77.9 502.4,79.5 504.2,81.0 506.0,82.6 507.8,84.0 509.6,85.5 511.4,86.9 513.2,88.2 515.0,89.5 516.8,90.8 518.6,91.9 520.4,93.0 522.2,94.0 524.0,94.9 525.8,95.6 527.6,96.2 529.4,96.6 531.2,96.9 533.0,97.0 534.8,96.9 536.6,96.6 538.4,96.2 540.2,95.6 542.0,94.9 543.8,94.0 545.6,93.0 547.4,91.9 549.2,90.8 551.0,89.5 552.8,88.2 554.6,86.9 556.4,85.5 558.2,84.0 560.0,82.6 561.8,81.0 563.6,79.5 565.4,77.9 567.2,76.4 569.0,74.8 570.8,73.1 572.6,71.5" fill="none" stroke="#16a34a" stroke-width="2.2"></polyline>
+                        <polyline points="493.4,158.5 495.2,156.9 497.0,155.2 498.8,153.6 500.6,152.1 502.4,150.5 504.2,149.0 506.0,147.4 507.8,146.0 509.6,144.5 511.4,143.1 513.2,141.8 515.0,140.5 516.8,139.2 518.6,138.1 520.4,137.0 522.2,136.0 524.0,135.1 525.8,134.4 527.6,133.8 529.4,133.4 531.2,133.1 533.0,133.0 534.8,133.1 536.6,133.4 538.4,133.8 540.2,134.4 542.0,135.1 543.8,136.0 545.6,137.0 547.4,138.1 549.2,139.2 551.0,140.5 552.8,141.8 554.6,143.1 556.4,144.5 558.2,146.0 560.0,147.4 561.8,149.0 563.6,150.5 565.4,152.1 567.2,153.6 569.0,155.2 570.8,156.9 572.6,158.5" fill="none" stroke="#16a34a" stroke-width="2.2"></polyline>
+                        <polyline points="576.5,154.6 574.9,152.8 573.2,151.0 571.6,149.2 570.1,147.4 568.5,145.6 567.0,143.8 565.4,142.0 564.0,140.2 562.5,138.4 561.1,136.6 559.8,134.8 558.5,133.0 557.2,131.2 556.1,129.4 555.0,127.6 554.0,125.8 553.1,124.0 552.4,122.2 551.8,120.4 551.4,118.6 551.1,116.8 551.0,115.0 551.1,113.2 551.4,111.4 551.8,109.6 552.4,107.8 553.1,106.0 554.0,104.2 555.0,102.4 556.1,100.6 557.2,98.8 558.5,97.0 559.8,95.2 561.1,93.4 562.5,91.6 564.0,89.8 565.4,88.0 567.0,86.2 568.5,84.4 570.1,82.6 571.6,80.8 573.2,79.0 574.9,77.2 576.5,75.4" fill="none" stroke="#d97706" stroke-width="2.2"></polyline>
+                        <polyline points="489.5,154.6 491.1,152.8 492.8,151.0 494.4,149.2 495.9,147.4 497.5,145.6 499.0,143.8 500.6,142.0 502.0,140.2 503.5,138.4 504.9,136.6 506.2,134.8 507.5,133.0 508.8,131.2 509.9,129.4 511.0,127.6 512.0,125.8 512.9,124.0 513.6,122.2 514.2,120.4 514.6,118.6 514.9,116.8 515.0,115.0 514.9,113.2 514.6,111.4 514.2,109.6 513.6,107.8 512.9,106.0 512.0,104.2 511.0,102.4 509.9,100.6 508.8,98.8 507.5,97.0 506.2,95.2 504.9,93.4 503.5,91.6 502.0,89.8 500.6,88.0 499.0,86.2 497.5,84.4 495.9,82.6 494.4,80.8 492.8,79.0 491.1,77.2 489.5,75.4" fill="none" stroke="#d97706" stroke-width="2.2"></polyline>
+                        <circle cx="533" cy="115" r="4.5" fill="#dc2626"></circle>
+                        <text x="533" y="83" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">+</text>
+                        <text x="533" y="155" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">+</text>
+                        <text x="565" y="119" text-anchor="middle" fill="#d97706" font-size="13" font-weight="700">−</text>
+                        <text x="501" y="119" text-anchor="middle" fill="#d97706" font-size="13" font-weight="700">−</text>
+                        <text x="533" y="186" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">y² − x²: rises &amp; falls</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Increasing / $+$ level contours</span>
+                        <span class="n-lgi">Decreasing outward contours</span>
+                        <span class="n-lgi">Negative saddle branches ($-$)</span>
+                        <span class="n-lgi">Critical point $(a, b)$</span>
+                    </figcaption>
+                    <p>Contour behavior around a smooth critical point: a positive discriminant forces closed elliptical contours around a bowl or dome, whereas a negative discriminant forces hyperbolic cross-contours of opposite signs.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.17: Second Partials Test</div>
+                    <p>Let $f$ have continuous second partial derivatives on an open region containing a point $(a, b)$ for which $f_x(a, b) = 0$ and $f_y(a, b) = 0$. Define the discriminant:</p>
+                    $$D = f_{xx}(a, b)\,f_{yy}(a, b) - \big[f_{xy}(a, b)\big]^2 = \begin{vmatrix} f_{xx}(a, b) &amp; f_{xy}(a, b) \\ f_{yx}(a, b) &amp; f_{yy}(a, b) \end{vmatrix}$$
+                    <ul>
+                        <li><strong>Case 1:</strong> If $D &gt; 0$ and $f_{xx}(a, b) &gt; 0$, then $f$ has a <strong>relative minimum</strong> at $(a, b)$.</li>
+                        <li><strong>Case 2:</strong> If $D &gt; 0$ and $f_{xx}(a, b) &lt; 0$, then $f$ has a <strong>relative maximum</strong> at $(a, b)$.</li>
+                        <li><strong>Case 3:</strong> If $D &lt; 0$, then $\big(a, b, f(a, b)\big)$ is a <strong>saddle point</strong>.</li>
+                        <li><strong>Case 4:</strong> If $D = 0$, the test is <strong>inconclusive</strong>.</li>
+                    </ul>
+                    <p><em>Remark:</em> Whenever $D &gt; 0$, the second partials must satisfy:</p>
+                    $$f_{xx}(a, b)\,f_{yy}(a, b) &gt; \big[f_{xy}(a, b)\big]^2 \ge 0$$
+                    <p>Hence $f_{xx}(a, b)$ and $f_{yy}(a, b)$ have the <strong>same sign</strong>, so either one can be checked in Cases 1 and 2.</p>
+                    <span class="n-src">Textbook p. 943, Theorem 13.17</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Classifying a Saddle Point Where Pure Second Partials Vanish</div>
+                    <div class="n-problem">
+                        Classify all critical points of
+                        $$z = f(x, y) = e^{xy}.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set both first partial derivatives equal to zero.</strong>
+                        Compute the first partials:
+                        $$\begin{aligned}
+                        f_x(x, y) &amp;= y e^{xy} = 0 \\
+                        f_y(x, y) &amp;= x e^{xy} = 0
+                        \end{aligned}$$
+                        Since $e^{xy} &gt; 0$ for all $(x, y)$, the unique critical point is $(0, 0)$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute second partials and evaluate $D(0, 0)$.</strong>
+                        Differentiate again to find the three second partial derivatives:
+                        $$\begin{aligned}
+                        f_{xx}(x, y) &amp;= y^2 e^{xy} \\
+                        f_{yy}(x, y) &amp;= x^2 e^{xy} \\
+                        f_{xy}(x, y) &amp;= (1 + xy)e^{xy}
+                        \end{aligned}$$
+                        At $(0, 0)$, we have $f_{xx}(0, 0) = 0$, $f_{yy}(0, 0) = 0$, and $f_{xy}(0, 0) = 1$, giving:
+                        $$D(0, 0) = (0)(0) - 1^2 = -1 &lt; 0$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result along two diagonal slices.</strong>
+                        Along $y = x$, $f(x, x) = e^{x^2} &gt; 1$ for $x \neq 0$; along $y = -x$, $f(x, -x) = e^{-x^2} &lt; 1$ for $x \neq 0$, confirming that $f$ both rises above and falls below $f(0, 0) = 1$ near $(0, 0)$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\text{Saddle point at } (0, 0, 1) \text{ (no relative extrema).}$$
+                    </div>
+                    <span class="n-src">Textbook p. 946, Exercise 28 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Completing the Square in the Quadratic Taylor Form</div>
+                    <p>Near $(a, b)$ where $f_x = f_y = 0$, the second-degree Taylor change for small steps $(h, k)$ is:</p>
+                    $$\Delta f \approx \frac{1}{2}\big(f_{xx}h^2 + 2f_{xy}hk + f_{yy}k^2\big)$$
+                    <p>Completing the square in $h$ (assuming $f_{xx} \neq 0$) rewrites this change in terms of $D = f_{xx}f_{yy} - [f_{xy}]^2$:</p>
+                    $$\Delta f \approx \frac{1}{2f_{xx}}\Big[\big(f_{xx}h + f_{xy}k\big)^2 + D\,k^2\Big]$$
+                    <p>When $D &gt; 0$, the bracket is strictly positive for all $(h, k) \neq (0, 0)$, so $\Delta f$ always keeps the sign of $f_{xx}$. When $D &lt; 0$, moving along $k = 0$ gives the sign of $f_{xx}$ while moving along $f_{xx}h + f_{xy}k = 0$ gives the opposite sign, producing a saddle.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>Suppose $f$ has continuous second partials near critical point $(3, 7)$, where $f_{xx}(3, 7) = 2$ and $f_{yy}(3, 7) = 8$. If $f$ has a relative minimum at $(3, 7)$ with $D &gt; 0$, what is the interval of possible values for $f_{xy}(3, 7)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $(-4, 4)$</div>
+                        <div>(B) $(-\infty, -4) \cup (4, \infty)$</div>
+                        <div>(C) $(-16, 16)$</div>
+                        <div>(D) $(0, 4)$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> For $D &gt; 0$ at $(3, 7)$, we require:</p>
+                            $$\begin{aligned}
+                            D &amp;= f_{xx}(3, 7)\,f_{yy}(3, 7) - \big[f_{xy}(3, 7)\big]^2 &gt; 0 \\
+                            2(8) - \big[f_{xy}(3, 7)\big]^2 &amp;&gt; 0 \\
+                            \big[f_{xy}(3, 7)\big]^2 &amp;&lt; 16 \\
+                            -4 &amp;&lt; f_{xy}(3, 7) &lt; 4
+                            \end{aligned}$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 947, Exercise 49</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: WHEN THE SECOND PARTIALS TEST FAILS -->
+        <section id="v2-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. When the Second Partials Test Fails ($D = 0$ or Partials DNE)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> The Second Partials Test fails in two exact situations: (1) either first partial derivative does not exist at $(a, b)$, or (2) $D(a, b) = 0$. When $D = 0$, the surface could still be a bowl, a dome, or a saddle — you must return to the definition of relative extrema and test the sign of $f(x, y) - f(a, b)$ directly around $(a, b)$.</p>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 225" role="img" aria-label="Sign charts for two D=0 cases: f(x,y)=x^2y^2 is non-negative everywhere (minimum along axes) while g(x,y)=x^3+y^3 changes sign across y=-x (no extremum)">
+                        <defs>
+                            <marker id="v2-arrAx-3" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="15" x2="320" y2="210" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: f(x, y) = x^2 y^2 -->
+                        <text x="160" y="25" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) f(x, y) = x²y² (D = 0 on axes)</text>
+                        <rect x="75" y="43" width="170" height="150" fill="#16a34a" fill-opacity="0.09" rx="6"></rect>
+                        <line x1="65" y1="118" x2="258" y2="118" stroke="#16a34a" stroke-width="3.2"></line>
+                        <line x1="160" y1="202" x2="160" y2="38" stroke="#16a34a" stroke-width="3.2"></line>
+                        <polyline points="168.8,48.0 172.1,67.3 175.4,78.2 178.7,85.3 182.1,90.2 185.4,93.9 188.7,96.7 192.0,98.9 195.3,100.7 198.7,102.2 202.0,103.4 205.3,104.5 208.7,105.4 212.0,106.2 215.3,106.9 218.6,107.6 221.9,108.1 225.3,108.6 228.6,109.1 231.9,109.5 235.2,109.9" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"></polyline>
+                        <polyline points="151.2,48.0 147.9,67.3 144.6,78.2 141.3,85.3 137.9,90.2 134.6,93.9 131.3,96.7 128.0,98.9 124.7,100.7 121.3,102.2 118.0,103.4 114.7,104.5 111.3,105.4 108.0,106.2 104.7,106.9 101.4,107.6 98.0,108.1 94.7,108.6 91.4,109.1 88.1,109.5 84.8,109.9" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"></polyline>
+                        <polyline points="151.2,188.0 147.9,168.7 144.6,157.8 141.3,150.7 137.9,145.8 134.6,142.1 131.3,139.3 128.0,137.1 124.7,135.3 121.3,133.8 118.0,132.6 114.7,131.5 111.3,130.6 108.0,129.8 104.7,129.1 101.4,128.4 98.0,127.9 94.7,127.4 91.4,126.9 88.1,126.5 84.8,126.1" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"></polyline>
+                        <polyline points="168.8,188.0 172.1,168.7 175.4,157.8 178.7,150.7 182.1,145.8 185.4,142.1 188.7,139.3 192.0,137.1 195.3,135.3 198.7,133.8 202.0,132.6 205.3,131.5 208.7,130.6 212.0,129.8 215.3,129.1 218.6,128.4 221.9,127.9 225.3,127.4 228.6,126.9 231.9,126.5 235.2,126.1" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"></polyline>
+                        <text x="206" y="74" fill="#16a34a" font-size="12" font-weight="700">f &gt; 0</text>
+                        <text x="102" y="74" fill="#16a34a" font-size="12" font-weight="700">f &gt; 0</text>
+                        <text x="102" y="168" fill="#16a34a" font-size="12" font-weight="700">f &gt; 0</text>
+                        <text x="206" y="168" fill="#16a34a" font-size="12" font-weight="700">f &gt; 0</text>
+                        <text x="160" y="214" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="700">f = 0 on axes → Abs. Min everywhere on axes</text>
+                        <!-- Right Panel: g(x, y) = x^3 + y^3 -->
+                        <text x="480" y="25" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) g(x, y) = x³ + y³ (D(0, 0) = 0)</text>
+                        <polygon points="405,43 555,43 555,193" fill="#16a34a" fill-opacity="0.12"></polygon>
+                        <polygon points="405,43 405,193 555,193" fill="#dc2626" fill-opacity="0.12"></polygon>
+                        <line x1="395" y1="118" x2="570" y2="118" stroke="#64748b" stroke-width="1.3" marker-end="url(#v2-arrAx-3)"></line>
+                        <line x1="480" y1="202" x2="480" y2="38" stroke="#64748b" stroke-width="1.3" marker-end="url(#v2-arrAx-3)"></line>
+                        <line x1="405" y1="43" x2="555" y2="193" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3"></line>
+                        <circle cx="480" cy="118" r="4.5" fill="#dc2626"></circle>
+                        <text x="515" y="75" fill="#16a34a" font-size="12.5" font-weight="700">g &gt; 0</text>
+                        <text x="422" y="164" fill="#dc2626" font-size="12.5" font-weight="700">g &lt; 0</text>
+                        <text x="546" y="176" fill="#d97706" font-size="11" font-weight="700">y = -x</text>
+                        <text x="480" y="214" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Changes sign around (0, 0) → No extremum</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Region where $f(x,y) - f(a,b) &gt; 0$</span>
+                        <span class="n-lgi">Region where $f(x,y) - f(a,b) &lt; 0$</span>
+                        <span class="n-lgi">Zero-level boundary $y = -x$</span>
+                    </figcaption>
+                    <p>Sign charts for two critical cases where the discriminant equals zero: a product of squares stays nonnegative around the coordinate axes to form an absolute minimum, while a sum of cubes changes sign across a diagonal line and has no extremum.</p>
+                </figure>
+                <p><strong>Direct Analysis Rules When $D = 0$ or Partials DNE:</strong></p>
+                <ul>
+                    <li><strong>Prove an extremum:</strong> Rewrite $f(x, y) - f(a, b)$ as a sum of squares, even powers, or clearly nonnegative terms (such as $x^2 y^2 \ge 0$, $(x^2+y^2)^{1/3} \ge 0$, or $x^{2/3}+y^{2/3} \ge 0$) to prove $f(x, y) \ge f(a, b)$ or $f(x, y) \le f(a, b)$ on an open disk.</li>
+                    <li><strong>Disprove an extremum:</strong> Find two paths through $(a, b)$ (such as $y = x$ and $y = -x$, or positive vs. negative values of a parameter) on which $f(x, y) - f(a, b)$ takes opposite signs arbitrarily close to $(a, b)$.</li>
+                </ul>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Resolving an Inconclusive Discriminant $D = 0$</div>
+                    <div class="n-problem">
+                        Find the relative extrema of
+                        $$f(x, y) = x^2 y^2.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find all critical points.</strong>
+                        Set both first partial derivatives equal to zero:
+                        $$\begin{aligned}
+                        f_x(x, y) &amp;= 2xy^2 = 0 \\
+                        f_y(x, y) &amp;= 2x^2y = 0
+                        \end{aligned}$$
+                        Both equations hold whenever $x = 0$ or $y = 0$, so every point on the $x$-axis or $y$-axis is a critical point.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Apply the Second Partials Test.</strong>
+                        Compute the second partials ($f_{xx} = 2y^2$, $f_{yy} = 2x^2$, $f_{xy} = 4xy$) and evaluate the discriminant:
+                        $$D(x, y) = (2y^2)(2x^2) - (4xy)^2 = -12x^2y^2$$
+                        Whenever $x = 0$ or $y = 0$, we get $D(x, y) = 0$, so the Second Partials Test fails at every critical point.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result by direct sign comparison.</strong>
+                        At any point $(x_0, y_0)$ on either axis, $f(x_0, y_0) = 0$. Off the axes, squares are strictly positive so $f(x, y) = x^2y^2 &gt; 0$, confirming $f(x, y) \ge 0$ everywhere.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\text{Every point on the } x\text{- and } y\text{-axes yields a relative (and absolute) minimum of } 0.$$
+                    </div>
+                    <span class="n-src">Textbook p. 944, Example 4</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Higher-Order Terms Govern $D = 0$ Behavior</div>
+                    <p>The Second Partials Test only examines quadratic (degree-2) curvature around $(a, b)$. When $D = 0$, quadratic curvature vanishes along at least one direction, so higher-order terms control the surface shape:</p>
+                    $$\Delta f = f(x, y) - f(a, b)$$
+                    <p>Direct inequality comparison checks the exact definition of relative extrema using those higher-degree terms without relying on second derivatives.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>For $f(x, y) = x^3 + y^3$, the only critical point is $(0, 0)$, where $D(0, 0) = 0$. What is true at $(0, 0)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $f$ has a relative minimum at $(0, 0)$</div>
+                        <div>(B) $f$ has a relative maximum at $(0, 0)$</div>
+                        <div>(C) $f$ has neither a relative maximum nor a relative minimum at $(0, 0)$</div>
+                        <div>(D) $(0, 0)$ is not a critical point because $D = 0$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C).</strong> Along the line $y = x$, we get:</p>
+                            $$f(x, x) = 2x^3$$
+                            <p>This is positive for $x &gt; 0$ and negative for $x &lt; 0$, so every open disk centered at $(0, 0)$ contains points above and below $f(0, 0) = 0$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 947, Exercise 35</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: ABSOLUTE EXTREMA ON CLOSED BOUNDED REGIONS -->
+        <section id="v2-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Absolute Extrema on Closed Bounded Regions</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Suppose you fence off a finite closed patch $R$ of the $xy$-plane (such as a rectangle, triangle, or parabolic lens containing all its border curves). By the Extreme Value Theorem, any continuous function $f(x, y)$ must reach an absolute maximum $M$ and an absolute minimum $m$ somewhere on $R$.</p>
+                <p>Just like Calculus I on $[a, b]$, those extreme values can happen at an <em>interior</em> critical point, along a <em>boundary curve</em> (found by 1D calculus after plugging in the curve’s equation), or at a <em>corner vertex</em> where two boundary curves meet.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> In handwritten solutions for rectangular, triangular, and parabolic regions, Dr. Alhumaidy enforces a strict 3-step exam routine: (1) always <strong>sketch $R$</strong> and mark its corners; (2) cross out (<strong>outside $\times$</strong>) any critical point of $f$ or of a boundary edge that falls outside $R$; and (3) collect all surviving interior, boundary, and corner points in a single <strong>candidate table</strong> $(x_0, y_0) \mid f(x_0, y_0)$ to read off $M$ and $m$ without using $D$.
+                    <span class="n-src">Instructor Notes</span>
+                </div>
+                <!-- DIAGRAM 4: Exact plot of parabolic region between y = x^2 and y = 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 275" role="img" aria-label="Closed bounded region R between y = x^2 and y = 4 showing interior critical point (0,1), boundary critical points, and corners">
+                        <defs>
+                            <marker id="v2-arrAx-4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <!-- Axes: origin at (320, 230), sx=70, sy=42 -->
+                        <line x1="115" y1="230" x2="535" y2="230" stroke="#64748b" stroke-width="1.5" marker-end="url(#v2-arrAx-4)"></line>
+                        <line x1="320" y1="258" x2="320" y2="20" stroke="#64748b" stroke-width="1.5" marker-end="url(#v2-arrAx-4)"></line>
+                        <!-- Shaded Region R -->
+                        <polygon points="180.0,62.0 187.0,78.4 194.0,93.9 201.0,108.6 208.0,122.5 215.0,135.5 222.0,147.7 229.0,159.0 236.0,169.5 243.0,179.2 250.0,188.0 257.0,196.0 264.0,203.1 271.0,209.4 278.0,214.9 285.0,219.5 292.0,223.3 299.0,226.2 306.0,228.3 313.0,229.6 320.0,230.0 327.0,229.6 334.0,228.3 341.0,226.2 348.0,223.3 355.0,219.5 362.0,214.9 369.0,209.4 376.0,203.1 383.0,196.0 390.0,188.0 397.0,179.2 404.0,169.5 411.0,159.0 418.0,147.7 425.0,135.5 432.0,122.5 439.0,108.6 446.0,93.9 453.0,78.4 460.0,62.0 460.0,62.0 180.0,62.0" fill="#0ea5e9" fill-opacity="0.16" stroke="none"></polygon>
+                        <!-- Boundary y = 4 -->
+                        <line x1="180" y1="62" x2="460" y2="62" stroke="#d97706" stroke-width="2.8"></line>
+                        <!-- Boundary y = x^2 -->
+                        <polyline points="180.0,62.0 187.0,78.4 194.0,93.9 201.0,108.6 208.0,122.5 215.0,135.5 222.0,147.7 229.0,159.0 236.0,169.5 243.0,179.2 250.0,188.0 257.0,196.0 264.0,203.1 271.0,209.4 278.0,214.9 285.0,219.5 292.0,223.3 299.0,226.2 306.0,228.3 313.0,229.6 320.0,230.0 327.0,229.6 334.0,228.3 341.0,226.2 348.0,223.3 355.0,219.5 362.0,214.9 369.0,209.4 376.0,203.1 383.0,196.0 390.0,188.0 397.0,179.2 404.0,169.5 411.0,159.0 418.0,147.7 425.0,135.5 432.0,122.5 439.0,108.6 446.0,93.9 453.0,78.4 460.0,62.0" fill="none" stroke="#0284c7" stroke-width="2.8"></polyline>
+                        <!-- Candidate Points -->
+                        <circle cx="320" cy="188" r="5.5" fill="#16a34a"></circle>
+                        <circle cx="320" cy="62" r="5" fill="#d97706"></circle>
+                        <circle cx="285" cy="219.5" r="4.5" fill="#0284c7"></circle>
+                        <circle cx="355" cy="219.5" r="4.5" fill="#0284c7"></circle>
+                        <circle cx="320" cy="230" r="4.5" fill="#7c3aed"></circle>
+                        <circle cx="180" cy="62" r="5.5" fill="#dc2626"></circle>
+                        <circle cx="460" cy="62" r="5.5" fill="#dc2626"></circle>
+                        <!-- Labels -->
+                        <text x="538" y="234" fill="#64748b" font-size="12" font-weight="700">x</text>
+                        <text x="328" y="30" fill="#64748b" font-size="12" font-weight="700">y</text>
+                        <text x="172" y="50" text-anchor="end" fill="#dc2626" font-size="12" font-weight="700">(-2, 4) → 28 (Max)</text>
+                        <text x="468" y="50" text-anchor="start" fill="#dc2626" font-size="12" font-weight="700">(2, 4) → 28 (Max)</text>
+                        <text x="328" y="52" fill="#d97706" font-size="11.5" font-weight="700">(0, 4) → 16</text>
+                        <text x="330" y="185" fill="#16a34a" font-size="12" font-weight="700">(0, 1) → -2 (Min)</text>
+                        <text x="276" y="213" text-anchor="end" fill="#0284c7" font-size="11" font-weight="700">(-1/2, 1/4)</text>
+                        <text x="364" y="213" text-anchor="start" fill="#0284c7" font-size="11" font-weight="700">(1/2, 1/4)</text>
+                        <text x="328" y="246" fill="#7c3aed" font-size="11" font-weight="700">(0, 0) → 0</text>
+                        <text x="445" y="135" fill="#0284c7" font-size="12" font-weight="700">y = x²</text>
+                        <text x="235" y="79" fill="#d97706" font-size="12" font-weight="700">y = 4</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Interior critical point $(0, 1)$</span>
+                        <span class="n-lgi">Top edge $y=4$ &amp; critical point $(0, 4)$</span>
+                        <span class="n-lgi">Parabolic edge $y=x^2$ &amp; $(\pm\tfrac{1}{2}, \tfrac{1}{4})$</span>
+                        <span class="n-lgi">Corners $(\pm 2, 4)$ attaining $M = 28$</span>
+                    </figcaption>
+                    <p>Closed bounded region between the upward parabola and the horizontal top line: testing the interior critical point, both boundary curves, and the corner vertices guarantees that no absolute extremum is missed.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.15: Extreme Value Theorem</div>
+                    <p>Let $f$ be a continuous function of two variables $x$ and $y$ defined on a <strong>closed bounded region</strong> $R$ in the $xy$-plane (meaning $R$ contains all its boundary points and is a subregion of a closed disk).</p>
+                    <p>1. There is at least one point $(a, b) \in R$ at which $f$ takes on a minimum value.</p>
+                    <p>2. There is at least one point $(c, d) \in R$ at which $f$ takes on a maximum value.</p>
+                    $$f(a, b) \le f(x, y) \le f(c, d) \quad \text{for all } (x, y) \in R$$
+                    <span class="n-src">Textbook p. 940, Theorem 13.15</span>
+                </div>
+                <p><strong>3-Step Candidate Procedure:</strong> For a continuous function $f(x, y)$ on a closed bounded region $R$:</p>
+                <ol>
+                    <li><strong>Interior Critical Points:</strong> Solve $f_x = 0, f_y = 0$ (and check where partials DNE). Keep <em>only</em> points strictly inside $R$; discard any point outside $R$.</li>
+                    <li><strong>Boundary Curve Critical Points:</strong> For each piece of the boundary (horizontal/vertical lines, slanted segments, or curves like $y = x^2$), substitute the boundary equation into $f(x, y)$ to obtain a 1-variable function $g(t)$ on a closed interval, then solve $g'(t) = 0$ (or DNE) inside that interval.</li>
+                    <li><strong>Corners &amp; Candidate Table:</strong> Collect all boundary intersection corners/endpoints together with the surviving points from Steps 1–2, evaluate $f(x, y)$ at every candidate, and read off the largest value (<strong>absolute maximum</strong>) and smallest value (<strong>absolute minimum</strong>).</li>
+                </ol>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Absolute Extrema on a Closed Rectangle</div>
+                    <div class="n-problem">
+                        Find the absolute extrema of
+                        $$f(x, y) = \sin(xy)$$
+                        on the closed rectangular region
+                        $$R = \{(x, y) : 0 \le x \le \pi,\; 0 \le y \le 1\}.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find interior critical points of $f$.</strong>
+                        Set both first partial derivatives equal to zero:
+                        $$\begin{aligned}
+                        f_x(x, y) &amp;= y\cos(xy) = 0 \\
+                        f_y(x, y) &amp;= x\cos(xy) = 0
+                        \end{aligned}$$
+                        This yields the corner point $(0, 0)$ and every point along the hyperbola $xy = \tfrac{\pi}{2}$ inside $R$, where:
+                        $$f(x, y) = \sin\frac{\pi}{2} = 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Check all four boundary edges and corners.</strong>
+                        <ul>
+                            <li>Along $x = 0$ or $y = 0$, $f(x, y) = \sin(0) = 0$.</li>
+                            <li>Along $y = 1$ ($0 \le x \le \pi$), $g_1(x) = \sin x$ has $g_1'(x) = \cos x = 0$ at $x = \tfrac{\pi}{2}$, giving $f(\tfrac{\pi}{2}, 1) = 1$, and endpoints $(0, 1)$ and $(\pi, 1)$ give $0$.</li>
+                            <li>Along $x = \pi$ ($0 \le y \le 1$), $g_2(y) = \sin(\pi y)$ has $g_2'(y) = \pi\cos(\pi y) = 0$ at $y = \tfrac{1}{2}$, giving $f(\pi, \tfrac{1}{2}) = 1$, and endpoints $(\pi, 0)$ and $(\pi, 1)$ give $0$.</li>
+                        </ul>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result using global range bounds on $R$.</strong>
+                        Because $0 \le x \le \pi$ and $0 \le y \le 1$, their product satisfies $0 \le xy \le \pi$, which guarantees $0 \le \sin(xy) \le 1$ throughout $R$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        <p>The absolute maximum is $M = 1$ along the curve:</p>
+                        $$xy = \frac{\pi}{2} \quad (0 \le x \le \pi,\; 0 \le y \le 1)$$
+                        <p>The absolute minimum is $m = 0$ along the $x$- and $y$-axes and at the corner $(\pi, 1)$.</p>
+                    </div>
+                    <span class="n-src">Textbook p. 945, Example 5</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Interior Critical Points Plus 1D Boundary Calculus Cover Every Possibility</div>
+                    <p>A closed bounded region $R$ contains its boundary and fits inside a closed disk, so Theorem 13.15 guarantees $f$ attains both $M$ and $m$ on $R$. Any extremum in the open interior must satisfy Theorem 13.16 ($f_x = f_y = 0$ or DNE).</p>
+                    <p>Any extremum on a boundary arc is a 1D extremum on a closed interval, which occurs either at an endpoint (corner) or where the 1D derivative along that curve vanishes.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>When finding the absolute extrema of $f(x, y) = x^2 - 4xy + 5$ on the closed rectangle:</p>
+                    $$R = \{(x, y) : 1 \le x \le 4,\; 0 \le y \le 2\}$$
+                    <p>What should you do with the critical point $(0, 0)$ obtained from $f_x = 0$ and $f_y = 0$?</p>
+                    <div class="n-opts">
+                        <div>(A) Test $(0, 0)$ with the Second Partials Test $D$</div>
+                        <div>(B) Discard $(0, 0)$ because $(0, 0) \notin R$</div>
+                        <div>(C) Include $(0, 0)$ in the candidate table because $f(0, 0) = 5$</div>
+                        <div>(D) Replace $(0, 0)$ with $(1, 0)$ automatically</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Since $R$ requires $1 \le x \le 4$, the point $(0, 0)$ lies outside the region $R$ and cannot be an extremum of $f$ on $R$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 947, Exercise 39; Instructor Notes &amp; KFUPM Final Term 232, Q14</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v2-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 13.8 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Master Reference: Critical Points, Classification &amp; Shortcuts</div>
+                    <ul>
+                        <li><strong>Critical Points on an Open Region $R$:</strong> $(x_0, y_0) \in R$ is critical if $f_x(x_0, y_0) = 0$ and $f_y(x_0, y_0) = 0$, or if $f_x(x_0, y_0)$ or $f_y(x_0, y_0)$ does not exist.</li>
+                        <li><strong>Second Partials Test Discriminant (at smooth critical point $(a, b)$):</strong>
+                            $$D = f_{xx}(a, b)\,f_{yy}(a, b) - \big[f_{xy}(a, b)\big]^2$$
+                            <ul>
+                                <li>$D &gt; 0$ and $f_{xx}(a, b) &gt; 0$ (equivalently $f_{yy} &gt; 0$) $\implies$ <strong>Relative Minimum</strong> at $(a, b)$.</li>
+                                <li>$D &gt; 0$ and $f_{xx}(a, b) &lt; 0$ (equivalently $f_{yy} &lt; 0$) $\implies$ <strong>Relative Maximum</strong> at $(a, b)$.</li>
+                                <li>$D &lt; 0$ $\implies$ <strong>Saddle Point</strong> at $\big(a, b, f(a, b)\big)$.</li>
+                                <li>$D = 0$ $\implies$ <strong>Inconclusive</strong> (use direct inequality, completing the square, or 2-path test).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Absolute Extrema on Closed &amp; Bounded $R$:</strong> Evaluate $f$ at all interior critical points inside $R$, all 1D boundary curve critical points inside each edge interval, and all corners/vertices.</li>
+                        <li><strong>Functions of $n$ Variables:</strong> When all first partials of $w = f(x_1, \dots, x_n)$ exist, critical points satisfy:
+                            $$f_{x_1} = f_{x_2} = \dots = f_{x_n} = 0$$
+                        </li>
+                        <li><strong>Quick Saddle Shortcut:</strong> If $f_{xx}(a, b)$ and $f_{yy}(a, b)$ have <em>opposite signs</em> at a critical point (or $f_{xx} = f_{yy} = 0$ with $f_{xy} \neq 0$), then $D &lt; 0$ automatically — guaranteed saddle point!</li>
+                    </ul>
+                    <span class="n-src">Textbook pp. 940–947</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v2-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Calling a point critical when only ONE partial is zero:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Setting $f_x = 0$ alone and listing all points on the $y$-axis for $1 - (x^2+y^2)^{1/3}$ as critical points.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Require <strong>both</strong> $f_x = 0$ AND $f_y = 0$ simultaneously (or at least one partial DNE).</div>
+                </div>
+                <p><strong>Trap 2 — Ignoring points where $f_x$ or $f_y$ does not exist (or plugging them into $D$):</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Saying $f(x, y) = (x^2 + y^2)^{1/3} + 2$ has no extrema because $f_x = 0, f_y = 0$ has no solution.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Check where denominators vanish: $(0, 0)$ is critical (partials DNE), and $(x^2+y^2)^{1/3} \ge 0$ gives a rel. min directly.</div>
+                </div>
+                <p><strong>Trap 3 — Confusing $D &gt; 0$ signs or ignoring $-[f_{xy}]^2$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Concluding $f_{xx} &gt; 0, f_{yy} &gt; 0 \implies$ relative minimum without computing $D$, or thinking $f_{xx} &gt; 0$ means maximum.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Always compute $D = f_{xx}f_{yy} - [f_{xy}]^2$: $D &gt; 0, f_{xx} &gt; 0 \implies$ <strong>min</strong> (cup up); $D &gt; 0, f_{xx} &lt; 0 \implies$ <strong>max</strong> (cup down); $D &lt; 0 \implies$ saddle.</div>
+                </div>
+                <p><strong>Trap 4 — Including interior critical points that lie outside $R$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Evaluating $f(0, 0) = 5$ in the absolute extrema table for $1 \le x \le 4$ and $0 \le y \le 2$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Verify every critical point against ALL inequalities defining $R$ (here $x = 0 &lt; 1$, so $(0, 0) \notin R$ and must be rejected).</div>
+                </div>
+                <p><strong>Trap 5 — Only checking corners of $R$ and skipping boundary interior critical points:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Plugging only the 4 rectangle corners into $f(x, y) = x^2 + xy$ on $|x| \le 2, |y| \le 1$ (missing $m = -\tfrac{1}{4}$!).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Substitute each edge equation into $f$ (e.g., $y=1 \implies x^2+x$), solve $g'(t) = 0$, and add those edge points to the candidate table.</div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v2-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v2-ex-1">
+                    <div class="n-bt">Example: Finding Relative Extrema and Saddle Points via the $D$-Table</div>
+                    <div class="n-problem">
+                        Find all relative extrema and saddle points of
+                        $$f(x, y) = -x^3 + 4xy - 2y^2 + 1.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Solve $f_x = 0$ and $f_y = 0$ for critical points.</strong>
+                        Because $f$ is a polynomial, $f_x$ and $f_y$ exist everywhere:
+                        $$\begin{cases} f_x(x, y) = -3x^2 + 4y = 0 &amp; (1) \\ f_y(x, y) = 4x - 4y = 0 &amp; (2) \end{cases}$$
+                        From $(2)$, $4(x - y) = 0 \implies y = x$. Substitute $y = x$ into $(1)$:
+                        $$\begin{aligned}
+                        -3x^2 + 4x &amp;= 0 \\
+                        x(4 - 3x) &amp;= 0
+                        \end{aligned}$$
+                        This gives $x = 0$ or $x = \tfrac{4}{3}$. Since $y = x$, the two critical points are $(0, 0)$ and $(\tfrac{4}{3}, \tfrac{4}{3})$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute second partials and evaluate the discriminant $D$.</strong>
+                        Differentiate $f_x$ and $f_y$ to form $D(x, y) = f_{xx}f_{yy} - (f_{xy})^2$:
+                        $$\begin{aligned}
+                        f_{xx}(x, y) &amp;= -6x \\
+                        f_{yy}(x, y) &amp;= -4 \\
+                        f_{xy}(x, y) &amp;= 4 \\
+                        D(x, y) &amp;= (-6x)(-4) - 4^2 = 24x - 16
+                        \end{aligned}$$
+                        <ul>
+                            <li><strong>At $(0, 0)$:</strong> $f_{xx} = 0$, $f_{yy} = -4$, $f_{xy} = 4$, so $D = 0(-4) - 16 = -16 &lt; 0$, giving a <strong>saddle point</strong> at $(0, 0, 1)$.</li>
+                            <li><strong>At $(\tfrac{4}{3}, \tfrac{4}{3})$:</strong> $f_{xx} = -8$, $f_{yy} = -4$, $f_{xy} = 4$, so $D = (-8)(-4) - 16 = 16 &gt; 0$. Since $D &gt; 0$ and $f_{xx} = -8 &lt; 0$, this is a <strong>relative maximum</strong>.</li>
+                        </ul>
+                        Evaluate the maximum value:
+                        $$f\!\left(\frac{4}{3}, \frac{4}{3}\right) = -\left(\frac{4}{3}\right)^3 + 4\left(\frac{4}{3}\right)^2 - 2\left(\frac{4}{3}\right)^2 + 1 = -\frac{64}{27} + \frac{32}{9} + 1 = \frac{59}{27}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result along the diagonal slice $y = x$.</strong>
+                        Let $g(x) = f(x, x) = -x^3 + 2x^2 + 1$, so $g'(x) = -3x^2 + 4x$ and $g''(x) = -6x + 4$. At $x = \tfrac{4}{3}$, $g''(\tfrac{4}{3}) = -4 &lt; 0$ (concave down at the maximum), whereas at $x = 0$, $g''(0) = 4 &gt; 0$ (concave up along $y = x$, opposite to $f_{yy} = -4 &lt; 0$ along $x = 0$, confirming the saddle at $(0, 0)$).
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        <p>Saddle point at $(0, 0, 1)$, and relative maximum at:</p>
+                        $$f\!\left(\frac{4}{3}, \frac{4}{3}\right) = \frac{59}{27}$$
+                    </div>
+                    <span class="n-src">Textbook p. 944, Example 3 &amp; Instructor Notes</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v2-ex-2">
+                    <div class="n-bt">Example: Eliminating Cross Terms to Find Two Saddle Points</div>
+                    <div class="n-problem">
+                        Determine the number and type of relative extrema and saddle points of the function
+                        $$f(x, y) = 4 + x - y - x^2 y + x y^2.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set first partial derivatives to zero and add equations.</strong>
+                        Because $f$ is a polynomial, critical points occur where both first partials vanish:
+                        $$\begin{cases} f_x(x, y) = 1 - 2xy + y^2 = 0 &amp; (1) \\ f_y(x, y) = -1 - x^2 + 2xy = 0 &amp; (2) \end{cases}$$
+                        Adding $(1)$ and $(2)$ cancels both the constants and $\pm 2xy$:
+                        $$\begin{aligned}
+                        (1 - 2xy + y^2) + (-1 - x^2 + 2xy) &amp;= 0 \\
+                        y^2 - x^2 &amp;= 0 \\
+                        (y - x)(y + x) &amp;= 0
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Solve both branches $y = x$ and $y = -x$.</strong>
+                        <ul>
+                            <li><strong>Case 1 ($y = x$):</strong> Substitute into $(1)$ to get $1 - 2x^2 + x^2 = 1 - x^2 = 0$, so $x = \pm 1$. This gives $(1, 1)$ and $(-1, -1)$ (both satisfy $(2)$).</li>
+                            <li><strong>Case 2 ($y = -x$):</strong> Substitute into $(1)$ to get $1 - 2x(-x) + (-x)^2 = 1 + 3x^2 = 0$, which has no real solution since $1 + 3x^2 \ge 1 &gt; 0$.</li>
+                        </ul>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Apply the Second Partials Test.</strong>
+                        Compute the second partial derivatives and discriminant:
+                        $$\begin{aligned}
+                        f_{xx}(x, y) &amp;= -2y \\
+                        f_{yy}(x, y) &amp;= 2x \\
+                        f_{xy}(x, y) &amp;= -2x + 2y \\
+                        D(x, y) &amp;= (-2y)(2x) - (-2x + 2y)^2 = -4xy - 4(y - x)^2
+                        \end{aligned}$$
+                        At $(1, 1)$: $D(1, 1) = -4(1)(1) - 0 = -4 &lt; 0$ (saddle point). At $(-1, -1)$: $D(-1, -1) = -4(-1)(-1) - 0 = -4 &lt; 0$ (saddle point).
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result using opposite signs of pure curvature.</strong>
+                        At $(1, 1)$, $f_{xx} = -2 &lt; 0$ and $f_{yy} = 2 &gt; 0$; at $(-1, -1)$, $f_{xx} = 2 &gt; 0$ and $f_{yy} = -2 &lt; 0$. Because $f_{xx}$ and $f_{yy}$ have opposite signs at both critical points, $D = f_{xx}f_{yy} - [f_{xy}]^2$ is guaranteed negative.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        <p>Two saddle points at $(1, 1)$ and $(-1, -1)$, and no relative extrema:</p>
+                        $$D(1, 1) = D(-1, -1) = -4 &lt; 0$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q12</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v2-ex-3">
+                    <div class="n-bt">Example: Factored Partial Derivatives Yielding Mixed Critical Points</div>
+                    <div class="n-problem">
+                        Classify all critical points of
+                        $$f(x, y) = \frac{1}{3}x^3 - x^2 + (x - 1)y^2.$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Factor $f_y = 0$ carefully to avoid missing branches.</strong>
+                        Compute the first partial derivatives and set both to zero:
+                        $$\begin{aligned}
+                        f_x(x, y) &amp;= x^2 - 2x + y^2 = 0 \\
+                        f_y(x, y) &amp;= 2(x - 1)y = 0
+                        \end{aligned}$$
+                        From $2(x - 1)y = 0$, either $y = 0$ or $x = 1$:
+                        <ul>
+                            <li><strong>If $y = 0$:</strong>
+                                $$f_x = x^2 - 2x = x(x - 2) = 0$$
+                                This gives $x = 0$ or $x = 2$, yielding $(0, 0)$ and $(2, 0)$.
+                            </li>
+                            <li><strong>If $x = 1$:</strong>
+                                $$f_x = 1 - 2 + y^2 = 0 \implies y^2 = 1$$
+                                This gives $y = \pm 1$, yielding $(1, 1)$ and $(1, -1)$.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Classify all four critical points via $D$.</strong>
+                        Compute the second partials and discriminant:
+                        $$\begin{aligned}
+                        f_{xx}(x, y) &amp;= 2(x - 1) \\
+                        f_{yy}(x, y) &amp;= 2(x - 1) \\
+                        f_{xy}(x, y) &amp;= 2y \\
+                        D(x, y) &amp;= 4(x - 1)^2 - 4y^2
+                        \end{aligned}$$
+                        <ul>
+                            <li><strong>At $(0, 0)$:</strong> $D = 4(-1)^2 - 0 = 4 &gt; 0$ and $f_{xx}(0, 0) = -2 &lt; 0 \implies$ <strong>Relative maximum</strong>.</li>
+                            <li><strong>At $(2, 0)$:</strong> $D = 4(1)^2 - 0 = 4 &gt; 0$ and $f_{xx}(2, 0) = 2 &gt; 0 \implies$ <strong>Relative minimum</strong>.</li>
+                            <li><strong>At $(1, 1)$:</strong> $D = 0 - 4(1)^2 = -4 &lt; 0 \implies$ <strong>Saddle point</strong>.</li>
+                            <li><strong>At $(1, -1)$:</strong> $D = 0 - 4(-1)^2 = -4 &lt; 0 \implies$ <strong>Saddle point</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result along $y = 0$ and at $(1, \pm 1)$.</strong>
+                        Along $y = 0$, $f(x, 0) = \tfrac{1}{3}x^3 - x^2$ indeed has a local maximum at $x = 0$ and local minimum at $x = 2$. At $(1, \pm 1)$, $f_{xx} = f_{yy} = 0$ while $f_{xy} = \pm 2 \neq 0$, ensuring $D = -[f_{xy}]^2 = -4 &lt; 0$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        <ul>
+                            <li>Two saddle points at $(1, 1)$ and $(1, -1)$</li>
+                            <li>One relative maximum at $(0, 0)$</li>
+                            <li>One relative minimum at $(2, 0)$</li>
+                        </ul>
+                        $$\text{Total: } 2 \text{ saddles, } 1 \text{ relative max, } 1 \text{ relative min.}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 252, Q10</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v2-ex-4">
+                    <div class="n-bt">Example: Absolute Extrema on the Parabolic Region $y = x^2$ to $y = 4$</div>
+                    <div class="n-problem">
+                        Find the absolute maximum and absolute minimum values of
+                        $$f(x, y) = 3x^2 + 2y^2 - 4y$$
+                        over the closed region $R$ in the $xy$-plane bounded by the graphs of $y = x^2$ and $y = 4$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Describe region $R$ and check interior critical points.</strong>
+                        Setting $x^2 = 4$ gives corners $(-2, 4)$ and $(2, 4)$, so the closed region is:
+                        $$R = \{(x, y) : -2 \le x \le 2,\; x^2 \le y \le 4\}$$
+                        Solve $\nabla f = \mathbf{0}$ inside $R$:
+                        $$\begin{aligned}
+                        f_x &amp;= 6x = 0 \implies x = 0 \\
+                        f_y &amp;= 4y - 4 = 0 \implies y = 1
+                        \end{aligned}$$
+                        Since $0^2 = 0 &lt; 1 &lt; 4$, $(0, 1)$ lies strictly inside $R$ with $f(0, 1) = 0 + 2 - 4 = -2$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Optimize $f$ along both boundary curves.</strong>
+                        <p>On the top segment ($y = 4$, $-2 \le x \le 2$):</p>
+                        $$g_1(x) = f(x, 4) = 3x^2 + 2(16) - 4(4) = 3x^2 + 16$$
+                        <p>Setting $g_1'(x) = 6x = 0$ gives $x = 0$, so $(0, 4)$ yields $f(0, 4) = 16$, while endpoints $x = \pm 2$ yield $f(\pm 2, 4) = 3(4) + 16 = 28$.</p>
+                        <p>On the parabolic arc ($y = x^2$, $-2 \le x \le 2$):</p>
+                        $$\begin{aligned}
+                        g_2(x) = f(x, x^2) &amp;= 3x^2 + 2x^4 - 4x^2 = 2x^4 - x^2 \\
+                        g_2'(x) &amp;= 8x^3 - 2x = 2x(4x^2 - 1) = 0
+                        \end{aligned}$$
+                        <p>This gives $x = 0$ with $f(0, 0) = 0$, and $x = \pm\tfrac{1}{2}$ (both in $[-2, 2]$) where:</p>
+                        $$f\!\left(\pm\frac{1}{2}, \frac{1}{4}\right) = 2\left(\frac{1}{16}\right) - \frac{1}{4} = -\frac{1}{8}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Compare all candidates in one list.</strong>
+                        <p>The candidate values are $f(0, 1) = -2$, $f(0, 0) = 0$, $f(0, 4) = 16$, $f(\pm 2, 4) = 28$, and at the parabolic critical points:</p>
+                        $$f\!\left(\pm\frac{1}{2}, \frac{1}{4}\right) = -\frac{1}{8}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result by completing the square.</strong>
+                        Rewrite $f$ as:
+                        $$f(x, y) = 3x^2 + 2(y - 1)^2 - 2$$
+                        Thus $f(x, y) \ge -2$ everywhere (confirming $m = -2$ at $(0, 1)$), while on $R$ we have $|x| \le 2$ and $|y - 1| \le 3$, bounding $f(x, y) \le 3(4) + 2(9) - 2 = 28$, achieved at $(\pm 2, 4)$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        <p>Absolute maximum at $(-2, 4)$ and $(2, 4)$:</p>
+                        $$M = 28$$
+                        <p>Absolute minimum at $(0, 1)$:</p>
+                        $$m = -2$$
+                    </div>
+                    <span class="n-src">Textbook p. 947, Exercise 43; Instructor Notes &amp; KFUPM Final Term 242, Q11</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v2-ex-5">
+                    <div class="n-bt">Example: Absolute Extrema of $f(x, y) = (2x - y)^2$ on a Triangle</div>
+                    <div class="n-problem">
+                        Let $T$ be the closed triangular region in the $xy$-plane with vertices $(2, 0)$, $(0, 1)$, and $(1, 2)$. If $M$ and $m$ are the absolute maximum and absolute minimum values of
+                        $$f(x, y) = (2x - y)^2$$
+                        over $T$, find $M + m$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find the interior critical line $y = 2x$.</strong>
+                        Compute both first partial derivatives:
+                        $$\begin{aligned}
+                        f_x &amp;= 4(2x - y) = 0 \\
+                        f_y &amp;= -2(2x - y) = 0
+                        \end{aligned}$$
+                        Both equations reduce to $y = 2x$, where $f(x, 2x) = 0$. The vertex $(1, 2)$ lies on this line, and $y = 2x$ slices right through the interior of $T$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Parameterize all three triangle edges ($S_1, S_2, S_3$).</strong>
+                        <p>On edge $S_1$ from $(2, 0)$ to $(1, 2)$, the slope is $-2$, giving $y = -2x + 4$ ($1 \le x \le 2$):</p>
+                        $$\begin{aligned}
+                        g_1(x) &amp;= \big(2x - (-2x + 4)\big)^2 = (4x - 4)^2 \\
+                        g_1'(x) &amp;= 32x - 32 = 0 \implies x = 1,\; y = 2
+                        \end{aligned}$$
+                        <p>On edge $S_2$ from $(0, 1)$ to $(1, 2)$, the slope is $1$, giving $y = x + 1$ ($0 \le x \le 1$):</p>
+                        $$\begin{aligned}
+                        g_2(x) &amp;= \big(2x - (x + 1)\big)^2 = (x - 1)^2 \\
+                        g_2'(x) &amp;= 2(x - 1) = 0 \implies x = 1,\; y = 2
+                        \end{aligned}$$
+                        <p>On edge $S_3$ from $(2, 0)$ to $(0, 1)$, the slope is $-\tfrac{1}{2}$, giving $y = -\tfrac{1}{2}x + 1$ ($0 \le x \le 2$):</p>
+                        $$\begin{aligned}
+                        g_3(x) &amp;= \left(2x - \left(-\frac{1}{2}x + 1\right)\right)^2 = \left(\frac{5}{2}x - 1\right)^2 \\
+                        g_3'(x) &amp;= 2\left(\frac{5}{2}x - 1\right)\left(\frac{5}{2}\right) = \frac{25}{2}x - 5 = 0 \implies x = \frac{2}{5},\; y = \frac{4}{5}
+                        \end{aligned}$$
+                        <p>At $(\tfrac{2}{5}, \tfrac{4}{5})$, we have $y = 2x$, so $f(\tfrac{2}{5}, \tfrac{4}{5}) = 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Compare all candidates and compute $M + m$.</strong>
+                        Evaluating at all vertices and critical points gives $f(1, 2) = 0$, $f(0, 1) = 1$, $f(2, 0) = 16$, $f(\tfrac{2}{5}, \tfrac{4}{5}) = 0$, and $f(x, 2x) = 0$ along $y = 2x$ inside $T$. Thus $M = 16$, $m = 0$, and $M + m = 16$.
+                    </div>
+                    <!-- DIAGRAM 5 -->
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 245" role="img" aria-label="Triangular region T with vertices (2,0), (0,1), (1,2) sliced by critical line y=2x at (2/5, 4/5)">
+                            <defs>
+                                <marker id="v2-arrAx-5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            </defs>
+                            <!-- Origin (200, 205), scale 80 px/unit -->
+                            <line x1="145" y1="205" x2="435" y2="205" stroke="#64748b" stroke-width="1.5" marker-end="url(#v2-arrAx-5)"></line>
+                            <line x1="200" y1="230" x2="200" y2="20" stroke="#64748b" stroke-width="1.5" marker-end="url(#v2-arrAx-5)"></line>
+                            <!-- Triangle T: (360, 205), (200, 125), (280, 45) -->
+                            <polygon points="360,205 200,125 280,45" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.5"></polygon>
+                            <!-- Critical line y = 2x -->
+                            <line x1="190" y1="225" x2="295" y2="15" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"></line>
+                            <line x1="232" y1="141" x2="280" y2="45" stroke="#7c3aed" stroke-width="3.2"></line>
+                            <!-- Vertices & boundary point -->
+                            <circle cx="360" cy="205" r="5.5" fill="#dc2626"></circle>
+                            <circle cx="200" cy="125" r="4.8" fill="#d97706"></circle>
+                            <circle cx="280" cy="45" r="5" fill="#16a34a"></circle>
+                            <circle cx="232" cy="141" r="5" fill="#16a34a"></circle>
+                            <text x="440" y="209" fill="#64748b" font-size="12" font-weight="700">x</text>
+                            <text x="208" y="28" fill="#64748b" font-size="12" font-weight="700">y</text>
+                            <text x="368" y="198" fill="#dc2626" font-size="12" font-weight="700">(2, 0) → M = 16</text>
+                            <text x="191" y="120" text-anchor="end" fill="#d97706" font-size="12" font-weight="700">(0, 1) → 1</text>
+                            <text x="290" y="47" fill="#16a34a" font-size="12" font-weight="700">(1, 2) → 0</text>
+                            <text x="242" y="145" fill="#16a34a" font-size="11.5" font-weight="700">(2/5, 4/5) → 0</text>
+                            <text x="304" y="28" fill="#7c3aed" font-size="12" font-weight="700">y = 2x (m = 0)</text>
+                            <text x="330" y="122" fill="#0284c7" font-size="11.5" font-weight="700">S<tspan dy="3" font-size="9">1</tspan></text>
+                            <text x="228" y="79" fill="#0284c7" font-size="11.5" font-weight="700">S<tspan dy="3" font-size="9">2</tspan></text>
+                            <text x="290" y="183" fill="#0284c7" font-size="11.5" font-weight="700">S<tspan dy="3" font-size="9">3</tspan></text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">Triangular region $T$ and edges $S_1, S_2, S_3$</span>
+                            <span class="n-lgi">Critical line $y = 2x$ (attains $m = 0$)</span>
+                            <span class="n-lgi">Vertex $(2, 0)$ (attains $M = 16$)</span>
+                        </figcaption>
+                        <p>Triangular region sliced by a critical line of zero values: the line enters along the bottom edge and exits at the top vertex to achieve the absolute minimum of zero, while the farthest right corner achieves the absolute maximum.</p>
+                    </figure>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result using linearity of $2x - y$.</strong>
+                        Since $f(x, y) = (2x - y)^2 \ge 0$ everywhere and $y = 2x$ intersects $T$, $m = 0$ is immediate. On any line segment, $2x - y$ is linear, so $|2x - y|$ is maximized at one of the three vertices: $|4 - 0| = 4$, $|0 - 1| = 1$, and $|2 - 2| = 0$, confirming $M = 4^2 = 16$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$M + m = 16 + 0 = 16$$
+                    </div>
+                    <span class="n-src">Textbook p. 947, Exercise 42; Instructor Notes &amp; KFUPM Final Term 241, Q10</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v2-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Critical points require BOTH partials $= 0$ OR at least one partial DNE:</strong> Never stop after solving $f_x = 0$ alone, and always inspect denominators and fractional powers like $(x^2+y^2)^{1/3}$ where partials fail to exist.</li>
+                    <li><strong>Use Dr. Alhumaidy’s $D$-table ($D = f_{xx}f_{yy} - [f_{xy}]^2$):</strong> At every smooth critical point, $D &gt; 0$ and $f_{xx} &gt; 0$ gives a relative minimum; $D &gt; 0$ and $f_{xx} &lt; 0$ gives a relative maximum; $D &lt; 0$ gives a saddle point.</li>
+                    <li><strong>When $D = 0$ or partials DNE, switch immediately to direct comparison:</strong> Check whether $f(x, y) - f(a, b)$ keeps a fixed sign near $(a, b)$ (using squares/roots) or changes sign along two paths through $(a, b)$.</li>
+                    <li><strong>For absolute extrema on a closed bounded region $R$, sketch $R$ first:</strong> Keep only interior critical points strictly inside $R$, substitute every boundary curve to find 1D critical points along each edge, and put all corners into one candidate table.</li>
+                    <li><strong>Read KFUPM MCQ targets carefully:</strong> Check whether the question asks for the <em>number</em> of saddles/maxima/minima, the extreme <em>value</em> $M$ or $m$, or a combination like $M + m$.</li>
+                </ol>
+            </div>
+        </section>
+    </div>

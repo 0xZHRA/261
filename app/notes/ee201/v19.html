@@ -1,0 +1,46 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Sec 9.3–9.4 Peak phasors $V_m\angle\theta_v,\ I_m\angle\theta_i$, Cosine-before-angle rule, and Passive Sign Convention.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Why do engineers split AC power into <strong>Average Power $P$ (Watts)</strong> and <strong>Reactive Power $Q$ (VARs)</strong>?<br>
+• <strong>$P$ (Real/Average Power)</strong> is energy permanently converted to heat/work by resistors ($P = \frac{1}{2} V_m I_m \cos(\theta_v - \theta_i)$).<br>
+• <strong>$Q$ (Reactive Power)</strong> is energy sloshing back and forth twice every cycle inside inductors and capacitors with ZERO net energy burned ($Q = \frac{1}{2} V_m I_m \sin(\theta_v - \theta_i)$)!<br>
+And why use <strong>RMS</strong>? Because $V_{\text{rms}} = V_m/\sqrt{2}$ drops the annoying $\frac{1}{2}$ factor so AC formulas look identical to DC: $P = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)$ and $P_R = I_{\text{rms}}^2 R$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$P = \frac{1}{2}V_m I_m \cos(\theta_v - \theta_i) = V_{\text{rms}} I_{\text{rms}} \cos(\theta_v - \theta_i)\ [\text{W}]$$</div><div class="n-box n-formula">$$Q = \frac{1}{2}V_m I_m \sin(\theta_v - \theta_i) = V_{\text{rms}} I_{\text{rms}} \sin(\theta_v - \theta_i)\ [\text{VAR}]$$</div><div class="n-box n-formula">$$\text{pf} = \cos(\theta_v - \theta_i) \quad (\text{Lagging: }\theta_v - \theta_i &gt; 0,\ Q &gt; 0\text{ [inductive]};\quad \text{Leading: } Q &lt; 0\text{ [capacitive]})$$</div><div class="n-box n-formula">$$V_{\text{rms}} = \frac{V_m}{\sqrt{2}}\ (\text{sinusoid}), \qquad X_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}\ (\text{general periodic})$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip AC Power Sign &amp; Trig Walkthrough (Textbook Ex 10.1 + Quiz 7!):</strong><br>
+<strong>Case A (Time-Domain Signals — Ex 10.1):</strong> Inside-box passive sign convention, $v(t) = 100\cos(\omega t + 15^\circ)\text{ V}$ and $i(t) = 4\sin(\omega t - 15^\circ)\text{ A}$. Find $P$ and $Q$!<br>
+1. <strong>Convert $\sin \to \cos$ FIRST:</strong> $i(t) = 4\cos(\omega t - 15^\circ - 90^\circ) = 4\cos(\omega t - 105^\circ)\text{ A}$, so $\theta_v = +15^\circ,\ \theta_i = -105^\circ \implies \theta_v - \theta_i = +120^\circ$.<br>
+2. <strong>Peak Phasors $\implies$ Use the $\frac{1}{2}$ Factor!!</strong><br>
+$$P = \frac{1}{2}(100)(4)\cos(120^\circ) = 200(-0.5) = \mathbf{-100\text{ W}}\ (\text{delivering real power!})$$
+$$Q = \frac{1}{2}(100)(4)\sin(120^\circ) = 200(0.866) = \mathbf{+173.21\text{ VAR}}\ (\text{absorbing magnetizing VARs!}).$$<br>
+<strong>Case B (RMS Phasor Load — Quiz 7):</strong> $V_L = 300\angle 75^\circ\text{ V}_{\text{rms}}$ across $Z_L = 120 + j50 = 130\angle 22.62^\circ\,\Omega$.<br>
+$I_L = \frac{300\angle 75^\circ}{130\angle 22.62^\circ} = 2.308\angle 52.38^\circ\text{ A}_{\text{rms}} \implies S = V_L I_L^* = 692.3\angle 22.62^\circ = \mathbf{639.1 + j266.3\text{ VA}}$ (No $\frac{1}{2}$ because $V_L$ is RMS!)!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/quiz7_071.png" alt="Section 10.1–10.3 diagram" loading="lazy">
+                            <figcaption>Quiz 7 (071): Given $300\angle 75^\circ\text{ V}_{\text{rms}}$ across $120+j50\,\Omega$, notice NO $\frac{1}{2}$ factor is used because voltage is already RMS!</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Check PEAK vs RMS Immediately:</strong> KFUPM Finals love mixing $10\cos(300t - 45^\circ)\text{ A}$ (PEAK $\implies I_{\text{rms}} = 10/\sqrt{2}$) with $220\angle 0^\circ\text{ V rms}$! Always label every phasor <code>peak</code> or <code>rms</code> in your first line!</li><li><strong>Step 2 — Check Lagging vs Leading:</strong> <em>Current LAGS Voltage</em> ($Q &gt; 0$, inductive $+jX$, $\theta = +\cos^{-1}(\text{pf})$); <em>Current LEADS Voltage</em> ($Q &lt; 0$, capacitive $-jX$, $\theta = -\cos^{-1}(\text{pf})$)!</li><li><strong>Step 3 — Sign of $P$ and $Q$ Under Passive Sign Convention:</strong> $P &gt; 0$ = absorbing average power; $Q &gt; 0$ = absorbing magnetizing VARs (like inductors); $Q &lt; 0$ = delivering/supplying magnetizing VARs (like capacitors!).</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Missing the $\frac{1}{2}$ (or $2\times$ Too Big Power!):</strong> Using $V_m I_m \cos\theta$ without dividing by $2$ (or using $V_m^2 / R$ instead of $V_m^2 / (2R)$) is the #1 Ch. 10 point deduction on KFUPM exams!</div><div class="n-box n-trap"><strong>Forgetting $\sin(\theta_v - \theta_i)$ Order:</strong> Always compute $\theta_v - \theta_i$ (voltage angle MINUS current angle), NOT $\theta_i - \theta_v$!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Weeks 13–14 (Final Exam): Instantaneous power $p(t)$, average $P$ &amp; reactive $Q$ power, passive sign convention, RMS effective values, and lagging vs. leading power factor.
+                        </div>
+                    </div>
+                </div>
+            

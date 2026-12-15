@@ -1,0 +1,767 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;VaKqMw7_6nw&quot;,&quot;title&quot;:&quot;Play Lecture Here&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I, optimization meant writing a quantity as a function of one variable $x$ using a constraint, solving $f'(x) = 0$, and checking endpoints and $f''(x)$. In Section 13.8, you scaled that toolkit up to two variables by solving $f_x(x, y) = 0$ and $f_y(x, y) = 0$ simultaneously.</p>
+            <p>You also classified interior critical points with the Second Partials Test and compared boundary values on closed bounded domains. Section 13.9 applies that exact machinery to 3D geometry, shortest-distance, box-design, and profit/revenue problems.</p>
+        </div>
+        <!-- SECTION 1: REDUCING CONSTRAINED 3-VARIABLE OPTIMIZATION TO 2 VARIABLES -->
+        <section id="v3-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Reducing Constrained 3-Variable Optimization to 2 Variables</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Real geometric problems naturally involve three variables $(x, y, z)$, such as length, width, and height of a box, or coordinates on a 3D surface.</p>
+                <p>Because the Second Partials Test applies to <em>two</em> independent variables, our first move is to solve the constraint equation for one variable (usually $z$) and substitute it into the quantity we want to optimize. That turns a constrained 3D problem into an ordinary 2-variable function $f(x, y)$.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> The textbook covers both Applied Optimization Problems and the Method of Least Squares. In Dr. Alhumaidy’s annotated notes, the Method of Least Squares is crossed out and omitted; coverage focuses exclusively on Applied Optimization word problems, distance minimization, number problems, box problems, and revenue optimization. Dr. Alhumaidy also labels the 3-variable target quantity $M$ (such as $M = x + y + z$ or $M = x^2 + y^2 + z^2$) before substituting the constraint to form $f(x, y)$, and emphasizes symmetry shortcuts ($x = y = z$) to save time on exams.
+                    <span class="n-src">Textbook pp. 948–954; Dr. Alhumaidy Notes</span>
+                </div>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 275" role="img" aria-label="First-octant rectangular box under plane 6x+4y+3z=24 and its 2D triangular domain in the xy-plane">
+                        <defs>
+                            <marker id="v3-arrAx1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v3-arrBlue1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#2563eb"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Divider -->
+                        <line x1="322" y1="16" x2="322" y2="258" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.5"></line>
+                        <!-- LEFT PANEL: 3D Box under Plane 6x+4y+3z=24 -->
+                        <text x="160" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">3D Box: 6x + 4y + 3z = 24</text>
+                        <!-- Plane triangle (4,0,0)=(63,240), (0,6,0)=(267,212), (0,0,8)=(135,40) -->
+                        <polygon points="63,240 267,212 135,40" fill="#0ea5e9" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.8"></polygon>
+                        <!-- Axes -->
+                        <line x1="135" y1="200" x2="42" y2="251.7" stroke="#64748b" stroke-width="1.6" marker-end="url(#v3-arrAx1)"></line>
+                        <line x1="135" y1="200" x2="296" y2="214.6" stroke="#64748b" stroke-width="1.6" marker-end="url(#v3-arrAx1)"></line>
+                        <line x1="135" y1="200" x2="135" y2="22" stroke="#64748b" stroke-width="1.6" marker-end="url(#v3-arrAx1)"></line>
+                        <!-- Box hidden back edges -->
+                        <line x1="135" y1="200" x2="111" y2="213.3" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 3"></line>
+                        <line x1="135" y1="200" x2="179" y2="204" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 3"></line>
+                        <line x1="135" y1="200" x2="135" y2="146.7" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 3"></line>
+                        <!-- Box visible faces -->
+                        <polygon points="111,213.3 155,217.3 155,164 111,160" fill="#f59e0b" fill-opacity="0.22" stroke="#d97706" stroke-width="1.8"></polygon>
+                        <polygon points="155,217.3 179,204 179,150.7 155,164" fill="#f59e0b" fill-opacity="0.14" stroke="#d97706" stroke-width="1.8"></polygon>
+                        <polygon points="135,146.7 179,150.7 155,164 111,160" fill="#f59e0b" fill-opacity="0.28" stroke="#d97706" stroke-width="1.8"></polygon>
+                        <!-- Optimal vertex (4/3, 2, 8/3) = (155, 164) -->
+                        <circle cx="63" cy="240" r="3.5" fill="#0284c7"></circle>
+                        <circle cx="267" cy="212" r="3.5" fill="#0284c7"></circle>
+                        <circle cx="135" cy="40" r="3.5" fill="#0284c7"></circle>
+                        <circle cx="155" cy="164" r="4.5" fill="#dc2626"></circle>
+                        <text x="34" y="264" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="299" y="220" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="142" y="28" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <text x="68" y="253" fill="#0284c7" font-size="11" font-weight="600">(4, 0, 0)</text>
+                        <text x="242" y="232" fill="#0284c7" font-size="11" font-weight="600">(0, 6, 0)</text>
+                        <text x="144" y="45" fill="#0284c7" font-size="11" font-weight="600">(0, 0, 8)</text>
+                        <text x="168" y="138" fill="#dc2626" font-size="11.5" font-weight="700">(4/3, 2, 8/3)</text>
+                        <line x1="166" y1="142" x2="157" y2="160" stroke="#dc2626" stroke-width="1.2"></line>
+                        <!-- RIGHT PANEL: 2D Domain in xy-plane -->
+                        <text x="480" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">2D Domain in xy-Plane</text>
+                        <!-- Triangular feasible domain: (0,0)=(390,225), (4,0)=(550,225), (0,6)=(390,69) -->
+                        <polygon points="390,225 550,225 390,69" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="2"></polygon>
+                        <!-- 2D Axes -->
+                        <line x1="365" y1="225" x2="595" y2="225" stroke="#64748b" stroke-width="1.6" marker-end="url(#v3-arrAx1)"></line>
+                        <line x1="390" y1="248" x2="390" y2="40" stroke="#64748b" stroke-width="1.6" marker-end="url(#v3-arrAx1)"></line>
+                        <!-- Critical point (4/3, 2) = (443.3, 173) -->
+                        <line x1="443.3" y1="225" x2="443.3" y2="173" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"></line>
+                        <line x1="390" y1="173" x2="443.3" y2="173" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"></line>
+                        <circle cx="443.3" cy="173" r="5" fill="#dc2626"></circle>
+                        <circle cx="390" cy="225" r="3.5" fill="#64748b"></circle>
+                        <circle cx="550" cy="225" r="3.5" fill="#64748b"></circle>
+                        <circle cx="390" cy="69" r="3.5" fill="#64748b"></circle>
+                        <text x="598" y="229" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="396" y="45" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="443.3" y="242" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">4/3</text>
+                        <text x="378" y="177" text-anchor="end" fill="#dc2626" font-size="11" font-weight="700">2</text>
+                        <text x="550" y="242" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">(4, 0)</text>
+                        <text x="400" y="72" fill="currentColor" font-size="11" font-weight="600">(0, 6)</text>
+                        <text x="454" y="169" fill="#dc2626" font-size="11.5" font-weight="700">Max V = 64/9</text>
+                        <text x="488" y="128" fill="#16a34a" font-size="11" font-weight="700" transform="rotate(44 488 128)">6x + 4y = 24 (V = 0)</text>
+                        <text x="468" y="260" text-anchor="middle" fill="#64748b" font-size="11">Boundary edges give V = 0</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Constraint plane $6x+4y+3z=24$</span>
+                        <span class="n-lgi">Inscribed box with volume $V(x,y)$</span>
+                        <span class="n-lgi">Closed triangular domain $D$</span>
+                        <span class="n-lgi">Interior maximizer $(\tfrac{4}{3}, 2)$</span>
+                    </figcaption>
+                    <p>Solving the linear constraint plane equation for z projects the three-dimensional inscribed box problem onto a triangular domain in the xy-plane, where volume is zero on all boundary edges and reaches its maximum at an interior critical point.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">3-to-2 Variable Reduction &amp; Plane-Constrained Box Rule</div>
+                    <p>Given an objective $M(x, y, z)$ and a single constraint $g(x, y, z) = C$, solve the constraint for $z = h(x, y)$ (choosing the variable that avoids roots or fractions when possible) and define:</p>
+                    $$f(x, y) = M\big(x, y, h(x, y)\big)$$
+                    <p>Solve the interior critical-point system $f_x(x, y) = 0$ and $f_y(x, y) = 0$ inside the physical domain. For a first-octant rectangular box ($x, y, z &gt; 0$) under a plane $ax + by + cz = K$ with $a, b, c, K &gt; 0$, the maximum volume splits $K$ equally:</p>
+                    $$ax = by = cz = \frac{K}{3}$$
+                    <p>This gives the maximum volume directly:</p>
+                    $$V_{\max} = \frac{K^3}{27abc}$$
+                    <span class="n-src">Textbook p. 948, Example 1; Dr. Alhumaidy Notes</span>
+                </div>
+                <div class="n-box n-example" id="v3-tiny-ex-1">
+                    <div class="n-bt">Example: Minimizing Sum of Squares Under a Fixed Sum</div>
+                    <div class="n-problem">Find three positive integers $x, y, z$ whose sum is $30$ and whose sum of squares is a minimum.</div>
+                    <div class="n-step"><strong>Step 1: Eliminate $z$ to form $f(x, y)$.</strong> Write the objective $M = x^2 + y^2 + z^2$ and substitute $z = 30 - x - y$:
+                        $$f(x, y) = x^2 + y^2 + (30 - x - y)^2$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Set both first partial derivatives equal to zero.</strong> Differentiate with respect to $x$ and $y$:
+                        $$\begin{aligned} f_x &amp;= 2x - 2(30 - x - y) = 4x + 2y - 60 = 0 \\ f_y &amp;= 2y - 2(30 - x - y) = 2x + 4y - 60 = 0 \end{aligned}$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Solve the symmetric system.</strong> Equating $4x + 2y = 2x + 4y$ gives $2x = 2y$, so $x = y$. Substituting $y = x$ into $4x + 2y = 60$ gives $6x = 60$, so $x = 10$, $y = 10$, and $z = 30 - 10 - 10 = 10$.</div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> Compute $f_{xx} = 4 &gt; 0$, $f_{yy} = 4$, and $f_{xy} = 2$, so the Second Partials discriminant is:
+                        $$D = f_{xx}f_{yy} - (f_{xy})^2 = (4)(4) - 2^2 = 12 &gt; 0$$
+                        Thus $(10, 10)$ is a strict minimum, and $x + y + z = 30$ with positive integers $10, 10, 10$.</div>
+                    <div class="n-answer"><strong>Answer:</strong> The three positive integers are $x = 10$, $y = 10$, and $z = 10$, giving minimum sum of squares:
+                        $$M_{\min} = 10^2 + 10^2 + 10^2 = 300$$
+                    </div>
+                    <span class="n-src">Textbook p. 953, Exercise 9; Dr. Alhumaidy Notes pp. 953–954</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Constrained Surface Reduction</div>
+                    <p>Any point $(x, y, z)$ satisfying the constraint $z = h(x, y)$ has its third coordinate, and therefore its objective value, uniquely fixed by $(x, y)$.</p>
+                    <p>Maximizing or minimizing $M(x, y, z)$ over the constraint surface is therefore identical to optimizing the two-variable function $f(x, y)$ over its allowable domain in the $xy$-plane.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Find three positive integers $x, y, z$ whose product is $27$ and whose sum $M = x + y + z$ is a minimum. What is the minimum sum?</p>
+                    <div class="n-opts">
+                        <div>(A) $9$</div>
+                        <div>(B) $11$</div>
+                        <div>(C) $13$</div>
+                        <div>(D) $27$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> Eliminate $z$ using $xyz = 27$ to get:</p>
+                            $$f(x, y) = x + y + \frac{27}{xy}$$
+                            <p>Setting the first partial derivatives to zero yields:</p>
+                            $$\begin{aligned} f_x &amp;= 1 - \frac{27}{x^2 y} = 0 \implies x^2 y = 27 \\ f_y &amp;= 1 - \frac{27}{x y^2} = 0 \implies x y^2 = 27 \end{aligned}$$
+                            <p>Dividing gives $x = y$, so $x^3 = 27$ and $x = y = z = 3$, giving minimum sum $3 + 3 + 3 = 9$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 953, Exercise 7; Dr. Alhumaidy Notes p. 953</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: THE D^2 SHORTEST-DISTANCE TRICK -->
+        <section id="v3-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. The $D^2$ Trick for Shortest Distance to a Surface or Plane</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Finding the closest point on a plane or curved surface to a fixed point $P_0(x_0, y_0, z_0)$ starts with the 3D Euclidean distance formula:</p>
+                $$d = \sqrt{(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2}$$
+                <p>Differentiating a square root directly wastes time and invites chain-rule algebra errors. Because distance $d \ge 0$ and $u \mapsto u^2$ is strictly increasing on $[0, \infty)$, minimizing $d$ occurs at the exact same point as minimizing the squared distance $D = d^2$.</p>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Diagonal slice x=y showing shortest distance from P0(-2,-2,0) to surface z = sqrt(1 - 2x - 2y) at Q(-1,-1,sqrt(5))">
+                        <defs>
+                            <marker id="v3-arrAx2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v3-arrRed2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#dc2626"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Left Panel: Strategy comparison -->
+                        <rect x="20" y="22" width="222" height="200" rx="10" fill="#0ea5e9" fill-opacity="0.06" stroke="#0284c7" stroke-width="1.4"></rect>
+                        <text x="131" y="46" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Why Minimize D = d²?</text>
+                        <text x="34" y="74" fill="#dc2626" font-size="11.5" font-weight="700">Direct d = √(dx² + dy² + dz²)</text>
+                        <text x="34" y="92" fill="currentColor" font-size="11">Messy chain-rule fractions 1/(2√...)</text>
+                        <line x1="34" y1="106" x2="228" y2="106" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"></line>
+                        <text x="34" y="128" fill="#16a34a" font-size="11.5" font-weight="700">Squared D = dx² + dy² + dz²</text>
+                        <text x="34" y="146" fill="currentColor" font-size="11">1) Kills outer √ immediately</text>
+                        <text x="34" y="164" fill="currentColor" font-size="11">2) Uses z² = 1 − 2x − 2y directly</text>
+                        <text x="34" y="182" fill="currentColor" font-size="11">3) Same minimizer (since d ≥ 0)</text>
+                        <text x="34" y="204" fill="#2563eb" font-size="11.5" font-weight="700">Final step: d = √(D_min)</text>
+                        <!-- Right Panel: Exact x=y cross-section (s = (x+y)/sqrt(2), z) -->
+                        <text x="445" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Exact Cross-Section x = y</text>
+                        <line x1="275" y1="210" x2="595" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#v3-arrAx2)"></line>
+                        <line x1="500" y1="226" x2="500" y2="30" stroke="#64748b" stroke-width="1.5" marker-end="url(#v3-arrAx2)"></line>
+                        <!-- Surface slice z = sqrt(1 - 2*sqrt(2)*s) -->
+                        <polyline points="521.9,210.0 518.6,185.9 512.4,169.1 500.0,148.0 469.0,113.7 438.0,88.7 412.3,71.4 376.0,50.0 338.8,30.8" fill="none" stroke="#0284c7" stroke-width="2.8"></polyline>
+                        <!-- Tangent line at Q -->
+                        <line x1="365" y1="41.5" x2="459" y2="101.0" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"></line>
+                        <!-- Shortest distance segment P0 to Q -->
+                        <line x1="324.6" y1="210" x2="412.3" y2="71.4" stroke="#dc2626" stroke-width="2.6" marker-end="url(#v3-arrRed2)"></line>
+                        <!-- Right angle box at Q -->
+                        <polyline points="406.4,80.7 415.7,86.6 421.6,77.3" fill="none" stroke="#dc2626" stroke-width="1.5"></polyline>
+                        <!-- Points -->
+                        <circle cx="324.6" cy="210" r="4.5" fill="#7c3aed"></circle>
+                        <circle cx="412.3" cy="71.4" r="4.8" fill="#dc2626"></circle>
+                        <circle cx="521.9" cy="210" r="3.5" fill="#0284c7"></circle>
+                        <!-- Labels -->
+                        <text x="580" y="226" fill="#64748b" font-size="11" font-weight="700">s = (x+y)/√2</text>
+                        <text x="508" y="42" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <text x="318" y="230" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="700">P<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">(-2, -2, 0)</tspan></text>
+                        <text x="422" y="64" fill="#dc2626" font-size="11.5" font-weight="700">Q(-1, -1, √5)</text>
+                        <text x="338" y="136" fill="#dc2626" font-size="12" font-weight="700">d = √7</text>
+                        <text x="466" y="112" fill="#d97706" font-size="11" font-weight="600">Tangent</text>
+                        <text x="308" y="44" fill="#0284c7" font-size="11.5" font-weight="700">z = √(1 − 2x − 2y)</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Surface slice along $x = y$</span>
+                        <span class="n-lgi">Shortest orthogonal segment $P_0Q$</span>
+                        <span class="n-lgi">Tangent perpendicular to $P_0Q$</span>
+                    </figcaption>
+                    <p>Diagonal cross-section showing how minimizing squared distance avoids the outer square root and locates the closest point on the surface along an orthogonal segment.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Squared-Distance ($D^2$) Minimization Formula</div>
+                    <p>To minimize the distance from $P_0(x_0, y_0, z_0)$ to a surface $z = h(x, y)$ or $z^2 = g(x, y)$, minimize:</p>
+                    $$D(x, y) = d^2 = (x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2$$
+                    <p>Substitute $z$ (or $z^2$ directly when $z_0 = 0$), solve $D_x = 0$ and $D_y = 0$, verify the critical point lies in the surface domain, and recover the minimum distance via:</p>
+                    $$d_{\min} = \sqrt{D_{\min}}$$
+                    <span class="n-src">Textbook p. 953, Exercises 3–6; Dr. Alhumaidy Notes p. 953</span>
+                </div>
+                <div class="n-box n-example" id="v3-tiny-ex-2">
+                    <div class="n-bt">Example: Minimum Distance to a Square-Root Surface</div>
+                    <div class="n-problem">Find the minimum distance from the point $(-2, -2, 0)$ to the surface:
+                        $$z = \sqrt{1 - 2x - 2y}$$
+                    </div>
+                    <div class="n-step"><strong>Step 1: Substitute $z^2$ into the squared distance $D(x, y)$.</strong> Since $z_0 = 0$ and $z^2 = 1 - 2x - 2y$ (domain $1 - 2x - 2y \ge 0$), form:
+                        $$D(x, y) = (x + 2)^2 + (y + 2)^2 + (1 - 2x - 2y)$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Set $D_x = 0$ and $D_y = 0$.</strong> Differentiate and solve for $x$ and $y$:
+                        $$\begin{aligned} D_x &amp;= 2(x + 2) - 2 = 2x + 2 = 0 \implies x = -1 \\ D_y &amp;= 2(y + 2) - 2 = 2y + 2 = 0 \implies y = -1 \end{aligned}$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Verify the result.</strong> Check domain feasibility: $1 - 2(-1) - 2(-1) = 5 \ge 0$, so the surface height is valid:
+                        $$z = \sqrt{5}$$
+                        <p>Expanding and completing the square confirms a global minimum:</p>
+                        $$D(x, y) = (x + 1)^2 + (y + 1)^2 + 7 \ge 7$$
+                        <p>Thus $D_{\min} = 7$ at $(-1, -1)$.</p></div>
+                    <div class="n-answer"><strong>Answer:</strong> Taking the square root gives the minimum distance:
+                        $$d_{\min} = \sqrt{7}$$
+                    </div>
+                    <span class="n-src">Textbook p. 953, Exercise 5; Dr. Alhumaidy Notes p. 953</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Monotonicity and Gradient Alignment of $D = d^2$</div>
+                    <p>Because $d \ge 0$, we have $d(x_1, y_1) &lt; d(x_2, y_2)$ if and only if $[d(x_1, y_1)]^2 &lt; [d(x_2, y_2)]^2$, so both functions share the exact same minimizer.</p>
+                    <p>Differentiating $D = d^2$ by the Chain Rule gives $D_x = 2d\,d_x$ and $D_y = 2d\,d_y$, so whenever $d &gt; 0$, $\nabla D = \mathbf{0}$ holds at the exact same points as $\nabla d = \mathbf{0}$.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>If $(a, b, c)$, with $c &gt; 0$, is the point on the cone $z^2 = x^2 + y^2$ that is closest to $(1, 2, 0)$, what is $8abc$?</p>
+                    <div class="n-opts">
+                        <div>(A) $$4\sqrt{5}$$</div>
+                        <div>(B) $$\sqrt{5}$$</div>
+                        <div>(C) $$5\sqrt{5}$$</div>
+                        <div>(D) $$2\sqrt{5}$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (D).</strong> Using $z^2 = x^2 + y^2$, the squared distance to $(1, 2, 0)$ is:</p>
+                            $$D(x, y) = (x - 1)^2 + (y - 2)^2 + x^2 + y^2$$
+                            <p>Setting $D_x = 4x - 2 = 0$ and $D_y = 4y - 4 = 0$ gives $a = \tfrac{1}{2}$ and $b = 1$. Since $c &gt; 0$, we compute:</p>
+                            $$c = \sqrt{\left(\frac{1}{2}\right)^2 + 1^2} = \frac{\sqrt{5}}{2}$$
+                            <p>Therefore:</p>
+                            $$8abc = 8\left(\frac{1}{2}\right)(1)\left(\frac{\sqrt{5}}{2}\right) = 2\sqrt{5}$$
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 242, Q12</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: BOX VOLUME, SURFACE AREA & COST OPTIMIZATION -->
+        <section id="v3-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Box Volume, Surface-Area &amp; Cost Optimization</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Rectangular-box optimization problems test your ability to translate a physical description into the correct area or cost formula before eliminating $z$.</p>
+                <p>The single biggest distinction is whether the box is <strong>closed</strong> (two bases plus four walls) or <strong>open-top</strong> (one base plus four walls), and whether the base material costs more per square unit than the side walls.</p>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 230" role="img" aria-label="Open-top box anatomy showing base area xy and four side walls 2xz + 2yz with different unit costs">
+                        <!-- Left Panel: Open-Top Box -->
+                        <text x="160" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Open-Top Box Geometry (x, y, z &gt; 0)</text>
+                        <!-- Base polygon (amber): (90,175), (210,192), (275,152), (155,135) -->
+                        <polygon points="90,175 210,192 275,152 155,135" fill="#f59e0b" fill-opacity="0.28" stroke="#d97706" stroke-width="2"></polygon>
+                        <!-- Back-left wall -->
+                        <polygon points="90,175 155,135 155,60 90,100" fill="#0ea5e9" fill-opacity="0.10" stroke="#0284c7" stroke-width="1.6"></polygon>
+                        <!-- Back-right wall -->
+                        <polygon points="155,135 275,152 275,77 155,60" fill="#0ea5e9" fill-opacity="0.10" stroke="#0284c7" stroke-width="1.6"></polygon>
+                        <!-- Front-left wall -->
+                        <polygon points="90,175 210,192 210,117 90,100" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2"></polygon>
+                        <!-- Front-right wall -->
+                        <polygon points="210,192 275,152 275,77 210,117" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2"></polygon>
+                        <!-- Dashed hidden base edges redraw -->
+                        <line x1="90" y1="175" x2="155" y2="135" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                        <line x1="155" y1="135" x2="275" y2="152" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                        <line x1="155" y1="135" x2="155" y2="60" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                        <!-- Dimension labels -->
+                        <text x="145" y="204" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">x</text>
+                        <text x="252" y="182" fill="currentColor" font-size="12" font-weight="700">y</text>
+                        <text x="285" y="118" fill="currentColor" font-size="12" font-weight="700">z</text>
+                        <text x="180" y="166" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">1 Base: xy</text>
+                        <text x="182" y="88" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="700">Open Top (No Lid)</text>
+                        <!-- Right Panel: Cost & Area Breakdown -->
+                        <rect x="335" y="20" width="286" height="192" rx="10" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.4"></rect>
+                        <text x="478" y="44" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Area &amp; Cost Formulas</text>
+                        <text x="350" y="72" fill="#d97706" font-size="11.5" font-weight="700">Base (1 face): area = xy</text>
+                        <text x="350" y="92" fill="#0284c7" font-size="11.5" font-weight="700">4 Sides: area = 2xz + 2yz</text>
+                        <line x1="350" y1="106" x2="604" y2="106" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"></line>
+                        <text x="350" y="128" fill="currentColor" font-size="11.5" font-weight="700">Open-Box Cost: C = c<tspan dy="3" font-size="9">b</tspan><tspan dy="-3">xy + c</tspan><tspan dy="3" font-size="9">s</tspan><tspan dy="-3">(2xz + 2yz)</tspan></text>
+                        <text x="350" y="152" fill="#16a34a" font-size="11" font-weight="700">If c<tspan dy="3" font-size="9">b</tspan><tspan dy="-3"> = 2c</tspan><tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> ⇒ xy + xz + yz = const</tspan></text>
+                        <text x="350" y="170" fill="#16a34a" font-size="11" font-weight="600">(Symmetric in x, y, z ⇒ Cube x = y = z!)</text>
+                        <text x="350" y="194" fill="#7c3aed" font-size="11" font-weight="700">Closed Box: S = 2xy + 2xz + 2yz ⇒ Cube</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Single base face ($xy$)</span>
+                        <span class="n-lgi">Four vertical side walls ($2xz + 2yz$)</span>
+                        <span class="n-lgi">Symmetry result when $c_b = 2c_s$</span>
+                    </figcaption>
+                    <p>Distinguishing the single rectangular base from the four vertical walls reveals when the base-to-side unit cost ratio creates full symmetry and makes the optimal open-top box a cube.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Box Volume, Surface-Area &amp; Cost Formulas</div>
+                    <p>For a rectangular box with positive dimensions $x, y, z &gt; 0$:</p>
+                    <p>Volume:</p>
+                    $$V = xyz$$
+                    <p>Closed-box surface area (fixed $V$ or $S$ yields a cube $x = y = z$):</p>
+                    $$S = 2xy + 2xz + 2yz$$
+                    <p>Open-top box cost with base unit cost $c_b$ and side unit cost $c_s$:</p>
+                    $$C = c_b(xy) + c_s(2xz + 2yz)$$
+                    <span class="n-src">Textbook p. 953, Exercises 11–13; KFUPM Final Term 241, Q11</span>
+                </div>
+                <div class="n-box n-example" id="v3-tiny-ex-3">
+                    <div class="n-bt">Example: Closed Rectangular Box of Minimum Surface Area</div>
+                    <div class="n-problem">Show that a closed rectangular box of given volume $V = C$ ($C &gt; 0$) and minimum surface area is a cube.</div>
+                    <div class="n-step"><strong>Step 1: Eliminate $z$ using $xyz = C$.</strong> Substitute $z = C / (xy)$ into $S = 2xy + 2xz + 2yz$ over $x &gt; 0, y &gt; 0$:
+                        $$S(x, y) = 2xy + \frac{2C}{y} + \frac{2C}{x}$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Set $S_x = 0$ and $S_y = 0$.</strong> Compute the partial derivatives:
+                        $$\begin{aligned} S_x &amp;= 2y - \frac{2C}{x^2} = 0 \implies y = \frac{C}{x^2} \\ S_y &amp;= 2x - \frac{2C}{y^2} = 0 \implies x y^2 = C \end{aligned}$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Solve for $x$, $y$, and $z$.</strong> Substitute $y = C / x^2$ into $x y^2 = C$:
+                        $$x\left(\frac{C}{x^2}\right)^2 = C \implies \frac{C^2}{x^3} = C \implies x^3 = C \implies x = C^{1/3}$$
+                        <p>Then $y$ and $z$ simplify to the same value:</p>
+                        $$y = \frac{C}{C^{2/3}} = C^{1/3}$$
+                        $$z = \frac{C}{C^{1/3} C^{1/3}} = C^{1/3}$$
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> Evaluate the second partial derivatives at $(C^{1/3}, C^{1/3})$:
+                        $$S_{xx} = \frac{4C}{x^3} = 4 &gt; 0$$
+                        $$S_{yy} = \frac{4C}{y^3} = 4$$
+                        $$S_{xy} = 2$$
+                        <p>Thus $S_{xx} &gt; 0$ and the discriminant is positive, confirming a minimum:</p>
+                        $$S_{xx}S_{yy} - (S_{xy})^2 = (4)(4) - 2^2 = 12 &gt; 0$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> Since all three dimensions are equal ($x = y = z = C^{1/3}$), the closed box of minimum surface area is a cube:
+                        $$x = y = z = C^{1/3}$$
+                    </div>
+                    <span class="n-src">Textbook p. 953, Exercise 13; Dr. Alhumaidy Notes p. 953</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Boundary Blow-Up on the Open Quadrant</div>
+                    <p>Whenever $x \to 0^+$, $y \to 0^+$, or $x + y \to \infty$ while $xyz = C &gt; 0$, at least one term of $S(x, y)$ grows without bound to $+\infty$.</p>
+                    $$S(x, y) = 2xy + \frac{2C}{y} + \frac{2C}{x} \to +\infty$$
+                    <p>Because $S(x, y)$ is positive and smooth on $(0, \infty) \times (0, \infty)$, its unique interior critical point $(C^{1/3}, C^{1/3})$ must be the global minimum.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>A company manufactures running shoes ($x_1$ thousand units) and basketball shoes ($x_2$ thousand units) with total revenue given by:</p>
+                    $$R(x_1, x_2) = -5x_1^2 - 8x_2^2 - 2x_1 x_2 + 42x_1 + 102x_2$$
+                    <p>Which production levels $(x_1, x_2)$ maximize revenue?</p>
+                    <div class="n-opts">
+                        <div>(A) $(3, 6)$</div>
+                        <div>(B) $(6, 3)$</div>
+                        <div>(C) $(4, 5)$</div>
+                        <div>(D) $(2, 11)$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> Setting the partial derivatives equal to zero gives a linear system:</p>
+                            $$\begin{aligned} R_{x_1} &amp;= -10x_1 - 2x_2 + 42 = 0 \implies 5x_1 + x_2 = 21 \\ R_{x_2} &amp;= -16x_2 - 2x_1 + 102 = 0 \implies x_1 + 8x_2 = 51 \end{aligned}$$
+                            <p>Substituting $x_2 = 21 - 5x_1$ into the second equation gives $8(21 - 5x_1) + x_1 = 51$, so $-39x_1 = -117$, yielding $x_1 = 3$ and $x_2 = 6$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 953, Exercise 15; Dr. Alhumaidy Notes pp. 952–953</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: DOMAIN FEASIBILITY, BOUNDARY CHECKS & SECOND PARTIALS TEST -->
+        <section id="v3-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Checking Domain Feasibility, Boundaries &amp; the Second Partials Test</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Solving $f_x = 0$ and $f_y = 0$ yields candidate points, <em>not</em> a finished proof.</p>
+                <p>In applied optimization, three checks stand between a candidate point and full credit: confirming the point lies in the physical or square-root domain, rejecting degenerate boundary roots like $x = 0$, and verifying the extremum via the Second Partials Test or completing the square.</p>
+                <!-- DIAGRAM 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 235" role="img" aria-label="Feasible half-plane domain for z = sqrt(1 - 2x - 2y) and Second Partials Test classification guide">
+                        <defs>
+                            <marker id="v3-arrAx4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Left Panel: Domain 1 - 2x - 2y >= 0 -->
+                        <text x="165" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Domain Check: 1 − 2x − 2y ≥ 0</text>
+                        <!-- Shaded feasible region -->
+                        <polygon points="40,38 125,38 295,208 295,215 40,215" fill="#16a34a" fill-opacity="0.14"></polygon>
+                        <line x1="125" y1="38" x2="295" y2="208" stroke="#0284c7" stroke-width="2.2"></line>
+                        <!-- Axes -->
+                        <line x1="45" y1="130" x2="298" y2="130" stroke="#64748b" stroke-width="1.5" marker-end="url(#v3-arrAx4)"></line>
+                        <line x1="195" y1="215" x2="195" y2="38" stroke="#64748b" stroke-width="1.5" marker-end="url(#v3-arrAx4)"></line>
+                        <!-- Valid CP (-1, -1) -->
+                        <circle cx="151" cy="174" r="5" fill="#16a34a"></circle>
+                        <!-- Invalid sample point (1, 1) -->
+                        <circle cx="239" cy="86" r="5" fill="#dc2626"></circle>
+                        <!-- Intercepts -->
+                        <circle cx="217" cy="130" r="3.2" fill="#0284c7"></circle>
+                        <circle cx="195" cy="108" r="3.2" fill="#0284c7"></circle>
+                        <text x="298" y="123" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="202" y="48" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="132" y="193" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="700">(-1, -1): Valid (√5)</text>
+                        <text x="242" y="75" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">(1, 1): Outside</text>
+                        <text x="155" y="92" fill="#0284c7" font-size="11" font-weight="600" transform="rotate(45 155 92)">x + y = 1/2</text>
+                        <!-- Right Panel: Verification Checklist -->
+                        <rect x="330" y="20" width="292" height="198" rx="10" fill="#7c3aed" fill-opacity="0.06" stroke="#7c3aed" stroke-width="1.4"></rect>
+                        <text x="476" y="44" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Three-Step Verification Checklist</text>
+                        <text x="344" y="72" fill="#0284c7" font-size="11.5" font-weight="700">1) Domain Feasibility:</text>
+                        <text x="352" y="89" fill="currentColor" font-size="11">Check x, y, z &gt; 0 (boxes) or radicand ≥ 0</text>
+                        <text x="344" y="114" fill="#d97706" font-size="11.5" font-weight="700">2) Boundary Check (Bounded Regions):</text>
+                        <text x="352" y="131" fill="currentColor" font-size="11">On edges where x=0, y=0, or z=0, V = 0</text>
+                        <text x="344" y="156" fill="#16a34a" font-size="11.5" font-weight="700">3) Second Partials Test: D = f<tspan dy="3" font-size="8.5">xx</tspan><tspan dy="-3">f</tspan><tspan dy="3" font-size="8.5">yy</tspan><tspan dy="-3"> − (f</tspan><tspan dy="3" font-size="8.5">xy</tspan><tspan dy="-3">)²</tspan></text>
+                        <text x="352" y="174" fill="#16a34a" font-size="11">D &gt; 0, f<tspan dy="3" font-size="8.5">xx</tspan><tspan dy="-3"> &gt; 0 ⇒ Min | D &gt; 0, f</tspan><tspan dy="3" font-size="8.5">xx</tspan><tspan dy="-3"> &lt; 0 ⇒ Max</tspan></text>
+                        <text x="352" y="194" fill="#dc2626" font-size="11">Or complete the square: (x−a)² + (y−b)² + k</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Feasible domain &amp; valid critical point</span>
+                        <span class="n-lgi">Domain boundary ($1 - 2x - 2y = 0$)</span>
+                        <span class="n-lgi">Infeasible exterior point</span>
+                    </figcaption>
+                    <p>Always verify that your critical point satisfies the surface domain (left) and passes either the Second Partials Test or a global completing-the-square bound (right).</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Second Partials Test &amp; Closed Bounded Domain Rule</div>
+                    <p>Let $f$ have continuous second partial derivatives on an open region containing $(a, b)$, where $f_x(a, b) = 0$ and $f_y(a, b) = 0$. Define the discriminant:</p>
+                    $$D = f_{xx}(a, b)f_{yy}(a, b) - [f_{xy}(a, b)]^2$$
+                    <ul>
+                        <li>If $D &gt; 0$ and $f_{xx}(a, b) &gt; 0$, then $f(a, b)$ is a <strong>relative minimum</strong>.</li>
+                        <li>If $D &gt; 0$ and $f_{xx}(a, b) &lt; 0$, then $f(a, b)$ is a <strong>relative maximum</strong>.</li>
+                        <li>If $D &lt; 0$, then $\big(a, b, f(a, b)\big)$ is a <strong>saddle point</strong> (not an extremum).</li>
+                        <li>If $D = 0$, the test is <strong>inconclusive</strong>.</li>
+                    </ul>
+                    <p><strong>Completing-the-Square Bound:</strong> If $D(x, y) = A(x - a)^2 + B(y - b)^2 + k$ with $A, B &gt; 0$, then $(a, b)$ is immediately the strict global minimum with $D_{\min} = k$.</p>
+                    <p><strong>Closed Bounded Domain Remark:</strong> When the domain is a closed bounded region (such as a triangle $x \ge 0, y \ge 0, 6x + 4y \le 24$), compare interior critical values against all boundary values.</p>
+                    <span class="n-src">Textbook p. 948, Remark; Section 13.8 Second Partials Test</span>
+                </div>
+                <div class="n-box n-example" id="v3-tiny-ex-4">
+                    <div class="n-bt">Example: Profit Maximization &amp; Second Partials Verification</div>
+                    <div class="n-problem">A manufacturer determines that the profit $P$ (in dollars) obtained by producing and selling $x$ units of Product 1 and $y$ units of Product 2 is approximated by:
+                        $$P(x, y) = 8x + 10y - 0.001(x^2 + xy + y^2) - 10{,}000$$
+                        Find the production level that maximizes profit and verify the maximum.</div>
+                    <div class="n-step"><strong>Step 1: Set $P_x = 0$ and $P_y = 0$.</strong> Compute the first partial derivatives:
+                        $$\begin{aligned} P_x &amp;= 8 - 0.001(2x + y) = 0 \implies 2x + y = 8000 \\ P_y &amp;= 10 - 0.001(x + 2y) = 0 \implies x + 2y = 10{,}000 \end{aligned}$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Solve the linear system.</strong> Solving $2x + y = 8000$ and $x + 2y = 10{,}000$ yields $x = 2000$ and $y = 4000$, which are feasible ($x, y &gt; 0$).</div>
+                    <div class="n-step"><strong>Step 3: Verify the result.</strong> Compute $P_{xx} = -0.002 &lt; 0$, $P_{yy} = -0.002$, and $P_{xy} = -0.001$. Then:
+                        $$D = (-0.002)(-0.002) - (-0.001)^2 = 0.000003 &gt; 0$$
+                        Since $D &gt; 0$ and $P_{xx} &lt; 0$, $(2000, 4000)$ yields the maximum profit.</div>
+                    <div class="n-answer"><strong>Answer:</strong> Producing $x = 2000$ units and $y = 4000$ units yields the maximum profit:
+                        $$P(2000, 4000) = \text{$18,000}$$
+                    </div>
+                    <span class="n-src">Textbook p. 949, Example 2</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Hidden Domain Constraints &amp; Hessian Definiteness</div>
+                    <p>Squaring a radical surface equation into $z^2 = 1 - 2x - 2y$ hides the inequality $1 - 2x - 2y \ge 0$ from the polynomial $D(x, y)$:</p>
+                    $$z = \sqrt{1 - 2x - 2y}$$
+                    <p>Checking feasibility restores the true surface domain. Likewise, $D &gt; 0$ ensures the quadratic Taylor approximation at $(a, b)$ curves purely upward ($f_{xx} &gt; 0$, minimum) or purely downward ($f_{xx} &lt; 0$, maximum) in every direction.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>To find three positive numbers $x, y, z$ with $xyz = 1$ minimizing:</p>
+                    $$f(x, y) = x^2 + y^2 + \frac{1}{x^2 y^2}$$
+                    <p>the unique positive critical point is $(1, 1)$, where $f_{xx}(1, 1) = 8$, $f_{yy}(1, 1) = 8$, and $f_{xy}(1, 1) = 4$. What does the Second Partials Test show?</p>
+                    <div class="n-opts">
+                        <div>(A) Local minimum ($D = 48 &gt; 0,\; f_{xx} &gt; 0$)</div>
+                        <div>(B) Local maximum ($D = 48 &gt; 0,\; f_{xx} &lt; 0$)</div>
+                        <div>(C) Saddle point ($D = -16 &lt; 0$)</div>
+                        <div>(D) Inconclusive ($D = 0$)</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> Compute the Second Partials discriminant at $(1, 1)$:</p>
+                            $$D = f_{xx}f_{yy} - (f_{xy})^2 = (8)(8) - 4^2 = 64 - 16 = 48 &gt; 0$$
+                            <p>Since $D &gt; 0$ and $f_{xx}(1, 1) = 8 &gt; 0$, $(1, 1)$ gives a minimum at $x = y = z = 1$ with minimum sum of squares $3$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 953, Exercise 10; Dr. Alhumaidy Notes p. 954</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v3-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 13.9 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Core Optimization Templates &amp; Required Conditions</div>
+                    <p><strong>1. Constrained 3-to-2 Variable Reduction:</strong> Solve $g(x, y, z) = C$ for $z = h(x, y)$ and optimize:</p>
+                    $$f(x, y) = M\big(x, y, h(x, y)\big)$$
+                    <p><strong>2. Squared-Distance ($D^2$) Formula:</strong> Minimize the squared distance from $P_0(x_0, y_0, z_0)$ to the surface, checking that $(x, y)$ lies in the surface domain:</p>
+                    $$D(x, y) = (x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2$$
+                    <p>Then recover the actual minimum distance:</p>
+                    $$d_{\min} = \sqrt{D_{\min}}$$
+                    <p><strong>3. Plane-Constrained First-Octant Box ($ax + by + cz = K$, with $a, b, c, K &gt; 0$):</strong> The maximum volume splits $K$ equally:</p>
+                    $$ax = by = cz = \frac{K}{3}$$
+                    <p>Maximum box volume:</p>
+                    $$V_{\max} = \frac{K^3}{27abc}$$
+                    <p><strong>4. Open-Top vs. Closed Box ($x, y, z &gt; 0$):</strong> Closed-box surface area vs. open-top cost (base cost $c_b$, side cost $c_s$):</p>
+                    $$S_{\text{closed}} = 2xy + 2xz + 2yz$$
+                    $$C_{\text{open}} = c_b(xy) + c_s(2xz + 2yz)$$
+                    <span class="n-src">Textbook pp. 948–953; Dr. Alhumaidy Notes</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.18: Least Squares Regression Line (Textbook-Only / Omitted in Notes)</div>
+                    <p><em>Syllabus Note:</em> This theorem is covered in the textbook but is crossed out and omitted in Dr. Alhumaidy’s Section 13.9 notes. Stated here in full for completeness.</p>
+                    <p>For a set of $n$ data points $(x_i, y_i)$ ($i = 1, \dots, n$), the sum of squared errors for a model $y = f(x)$ is:</p>
+                    $$S = \sum_{i=1}^n [f(x_i) - y_i]^2$$
+                    <p>The least squares regression line minimizing $S(a, b)$ is $f(x) = ax + b$, where slope $a$ and intercept $b$ are:</p>
+                    $$a = \frac{n\sum_{i=1}^n x_i y_i - \sum_{i=1}^n x_i \sum_{i=1}^n y_i}{n\sum_{i=1}^n x_i^2 - \left(\sum_{i=1}^n x_i\right)^2}$$
+                    $$b = \frac{1}{n}\left(\sum_{i=1}^n y_i - a\sum_{i=1}^n x_i\right)$$
+                    <span class="n-src">Textbook pp. 950–951, Theorem 13.18</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v3-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Returning $D_{\min}$ instead of $d_{\min}$ (forgetting the square root):</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Finding $D(-1, -2) = 11$ and answering that the minimum distance is $11$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Since $D = d^2$, always finish by taking the square root (unless the prompt asks for $d^2$):
+                        $$d_{\min} = \sqrt{D_{\min}} = \sqrt{11}$$
+                    </div>
+                </div>
+                <p><strong>Trap 2 — Dropping a constant factor when differentiating negative powers or squares:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Differentiating the function below without the factor of $2$ in $-2x^{-3}$:
+                        $$f(x, y) = x^2 + y^2 + \frac{1}{x^2 y^2} \implies f_x = 2x - \frac{1}{x^3 y^2}$$
+                    </div>
+                    <div class="n-right"><span class="n-tl">Right</span>Differentiate $x^{-2} y^{-2}$ carefully as $-2x^{-3} y^{-2}$:
+                        $$f_x = 2x - \frac{2}{x^3 y^2} = 0 \implies x^4 y^2 = 1$$
+                    </div>
+                </div>
+                <p><strong>Trap 3 — Using closed-box area for an open-top box (or doubling the wrong cost):</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Writing $C = c_b(2xy) + c_s(2xz + 2yz)$ for a box without a top.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>An open-top box has only ONE base ($xy$) and FOUR sides ($2xz + 2yz$), so:
+                        $$C = c_b(xy) + c_s(2xz + 2yz)$$
+                    </div>
+                </div>
+                <p><strong>Trap 4 — Accepting a spurious algebraic branch without checking the original equations:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Factoring $2(x - y)(2x^2 + 2y^2 - 1) = 0$ and trying to solve $2x^2 + 2y^2 = 1$ as a valid critical curve.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Plug $x^2 + y^2 = \tfrac{1}{2}$ back into $D_x = 0$:
+                        $$2(x - 3) + 4x\left(-\frac{1}{2}\right) = -6 \neq 0$$
+                        This contradiction leaves $x = y$ as the only valid branch.</div>
+                </div>
+                <p><strong>Trap 5 — Ignoring domain constraints ($x, y, z &gt; 0$, $c &gt; 0$, or radicand $\ge 0$):</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Keeping $(0, 0)$ or $(4, 0)$ from $V_x = 0$, picking $c &lt; 0$ when $c &gt; 0$ is required:
+                        $$c = -\frac{\sqrt{5}}{2}$$
+                        or skipping the domain check under a square root.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Reject zero-volume boundary corners, enforce sign conditions like $c &gt; 0$, and verify the radicand is non-negative.</div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v3-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v3-ex-1">
+                    <div class="n-bt">Example 1: Minimum Distance from a Point to a Plane via $D^2$</div>
+                    <div class="n-problem">Find the minimum distance from the point $(4, 0, 6)$ to the plane:
+                        $$x - y + z = 3$$
+                    </div>
+                    <div class="n-step"><strong>Step 1: Eliminate $z$ in the squared distance $D(x, y)$.</strong> From $x - y + z = 3$, solve $z = y - x + 3$ and substitute into $D = (x - 4)^2 + (y - 0)^2 + (z - 6)^2$:
+                        $$D(x, y) = (x - 4)^2 + y^2 + (y - x - 3)^2$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Set $D_x = 0$ and $D_y = 0$ and solve.</strong> Differentiate with respect to $x$ and $y$:
+                        $$\begin{aligned} D_x &amp;= 2(x - 4) - 2(y - x - 3) = 4x - 2y - 2 = 0 \implies y = 2x - 1 \\ D_y &amp;= 2y + 2(y - x - 3) = -2x + 4y - 6 = 0 \end{aligned}$$
+                        <p>Substitute $y = 2x - 1$ into the second equation:</p>
+                        $$-2x + 4(2x - 1) - 6 = 0 \implies 6x - 10 = 0 \implies x = \frac{5}{3}$$
+                        <p>Find $y$ and $z$:</p>
+                        $$\begin{aligned} y &amp;= 2\left(\frac{5}{3}\right) - 1 = \frac{7}{3} \\ z &amp;= \frac{7}{3} - \frac{5}{3} + 3 = \frac{11}{3} \end{aligned}$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Evaluate $D_{\min}$ and take the square root.</strong> Substitute the critical point into $D(x, y)$:
+                        $$\begin{aligned} D_{\min} &amp;= \left(\frac{5}{3} - 4\right)^2 + \left(\frac{7}{3}\right)^2 + \left(\frac{11}{3} - 6\right)^2 \\ &amp;= \left(-\frac{7}{3}\right)^2 + \left(\frac{7}{3}\right)^2 + \left(-\frac{7}{3}\right)^2 = 3 \cdot \frac{49}{9} = \frac{49}{3} \end{aligned}$$
+                        <p>Taking the square root gives:</p>
+                        $$d_{\min} = \sqrt{\frac{49}{3}} = \frac{7}{\sqrt{3}} = \frac{7\sqrt{3}}{3}$$
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> First, $D_{xx} = 4 &gt; 0$, $D_{yy} = 4$, and $D_{xy} = -2$, confirming a strict minimum:
+                        $$D_{xx}D_{yy} - (D_{xy})^2 = 16 - 4 = 12 &gt; 0$$
+                        <p>Second, the point-to-plane distance formula confirms the exact same value:</p>
+                        $$d = \frac{|1(4) - 1(0) + 1(6) - 3|}{\sqrt{1^2 + (-1)^2 + 1^2}} = \frac{7}{\sqrt{3}} = \frac{7\sqrt{3}}{3}$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> The minimum distance is:
+                        $$d_{\min} = \frac{7\sqrt{3}}{3}$$
+                        <p>attained at the point:</p>
+                        $$\left(\frac{5}{3},\; \frac{7}{3},\; \frac{11}{3}\right)$$
+                    </div>
+                    <span class="n-src">Textbook p. 953, Exercise 4; Dr. Alhumaidy Notes p. 953</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v3-ex-2">
+                    <div class="n-bt">Example 2: Minimum Distance to a Square-Root Surface</div>
+                    <div class="n-problem">Find the minimum distance from the point $(-2, -3, 0)$ to the surface:
+                        $$z = \sqrt{3 - 2x - 2y}$$
+                    </div>
+                    <div class="n-step"><strong>Step 1: Form $D(x, y)$ using $z^2 = 3 - 2x - 2y$.</strong> On the surface (defined where $3 - 2x - 2y \ge 0$), substitute $z^2 = 3 - 2x - 2y$ into $D = (x + 2)^2 + (y + 3)^2 + (z - 0)^2$:
+                        $$D(x, y) = (x + 2)^2 + (y + 3)^2 + 3 - 2x - 2y$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Find the critical point and check domain feasibility.</strong> Set the first partial derivatives to zero:
+                        $$\begin{aligned} D_x &amp;= 2(x + 2) - 2 = 2x + 2 = 0 \implies x = -1 \\ D_y &amp;= 2(y + 3) - 2 = 2y + 4 = 0 \implies y = -2 \end{aligned}$$
+                        <p>Check domain feasibility: $3 - 2(-1) - 2(-2) = 9 \ge 0$, so $z = 3$ is valid.</p>
+                    </div>
+                    <div class="n-step"><strong>Step 3: Complete the square and recover $d_{\min}$.</strong> Group squares in $D(x, y)$:
+                        $$\begin{aligned} D(x, y) &amp;= (x^2 + 4x + 4) + (y^2 + 6y + 9) + 3 - 2x - 2y \\ &amp;= (x^2 + 2x + 1) + (y^2 + 4y + 4) + 11 \\ &amp;= (x + 1)^2 + (y + 2)^2 + 11 \ge 11 \end{aligned}$$
+                        <p>Hence $D_{\min} = 11$ at $(-1, -2)$.</p>
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> The normal to $F(x, y, z) = z^2 + 2x + 2y - 3 = 0$ at $(-1, -2, 3)$ is parallel to the displacement vector $\mathbf{v}$ from $(-2, -3, 0)$ to $(-1, -2, 3)$:
+                        $$\begin{aligned} \nabla F &amp;= \langle 2, 2, 6 \rangle = 2\langle 1, 1, 3 \rangle \\ \mathbf{v} &amp;= (-1, -2, 3) - (-2, -3, 0) = \langle 1, 1, 3 \rangle \end{aligned}$$
+                        <p>Its length matches our distance:</p>
+                        $$\|\langle 1, 1, 3 \rangle\| = \sqrt{1^2 + 1^2 + 3^2} = \sqrt{11}$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> The minimum distance is:
+                        $$d_{\min} = \sqrt{11}$$
+                        <p>attained at $(-1, -2, 3)$.</p>
+                    </div>
+                    <span class="n-src">KFUPM Final Term 252, Q12</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v3-ex-3">
+                    <div class="n-bt">Example 3: Symmetry Factoring on a Paraboloid</div>
+                    <div class="n-problem">If $(a, b, c)$ is the point on the paraboloid $z = x^2 + y^2$ that is closest to the point $(3, 3, 1)$, find $a^3 + b^3 + c^3$.</div>
+                    <div class="n-step"><strong>Step 1: Write $D(x, y)$ and differentiate.</strong> Substitute $z = x^2 + y^2$ into the squared distance to $(3, 3, 1)$:
+                        $$D(x, y) = (x - 3)^2 + (y - 3)^2 + (x^2 + y^2 - 1)^2$$
+                        <p>Set both first partial derivatives to zero:</p>
+                        $$\begin{cases} D_x = 2(x - 3) + 4x(x^2 + y^2 - 1) = 0 &amp; (1) \\ D_y = 2(y - 3) + 4y(x^2 + y^2 - 1) = 0 &amp; (2) \end{cases}$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Subtract $(1) - (2)$ and reject the spurious branch.</strong> Subtracting eliminates the $-6$ constants and factors cleanly:
+                        $$\begin{aligned} 2(x - y) + 4(x - y)(x^2 + y^2 - 1) &amp;= 0 \\ 2(x - y)(2x^2 + 2y^2 - 1) &amp;= 0 \end{aligned}$$
+                        <p>Check the second factor: if $2x^2 + 2y^2 - 1 = 0$, then $x^2 + y^2 - 1 = -\tfrac{1}{2}$. Plugging into $(1)$ gives a contradiction:</p>
+                        $$2(x - 3) + 4x\left(-\frac{1}{2}\right) = -6 \neq 0$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Solve the $x = y$ cubic and compute $a^3 + b^3 + c^3$.</strong> Thus $y = x$. Substituting into $(1)$ gives:
+                        $$2(x - 3) + 4x(2x^2 - 1) = 0 \implies 8x^3 - 2x - 6 = 0 \implies 4x^3 - x - 3 = 0$$
+                        <p>Testing $x = 1$ gives $4 - 1 - 3 = 0$, so factor out $(x - 1)$:</p>
+                        $$(x - 1)(4x^2 + 4x + 3) = 0$$
+                        <p>The quadratic factor has discriminant $4^2 - 4(4)(3) = -32 &lt; 0$ (no real roots), so $a = 1$, $b = 1$, and $c = 1^2 + 1^2 = 2$.</p>
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> At $(1, 1)$, $D_{xx} = 14 &gt; 0$, $D_{yy} = 14$, and $D_{xy} = 8$, confirming a local minimum (and global since $D \to \infty$ as $x^2 + y^2 \to \infty$):
+                        $$D_{xx}D_{yy} - (D_{xy})^2 = 196 - 64 = 132 &gt; 0$$
+                        <p>Moreover, the surface normal at $(1, 1, 2)$ equals $(3, 3, 1) - (1, 1, 2)$, confirming orthogonality:</p>
+                        $$\nabla(x^2 + y^2 - z)\big|_{(1,1,2)} = \langle 2, 2, -1 \rangle$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> Evaluating $a^3 + b^3 + c^3$ at $(1, 1, 2)$ gives:
+                        $$a^3 + b^3 + c^3 = 1^3 + 1^3 + 2^3 = 10$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 251, Q12</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v3-ex-4">
+                    <div class="n-bt">Example 4: Maximum Volume of a First-Octant Box</div>
+                    <div class="n-problem">A rectangular box is resting on the $xy$-plane with one vertex at the origin and its opposite vertex lying in the plane:
+                        $$5x + 3y + 2z = 30$$
+                        Find the maximum possible volume of the box.</div>
+                    <div class="n-step"><strong>Step 1: Reduce $V = xyz$ to two variables.</strong> With $x, y, z &gt; 0$, solve the plane equation for $z$:
+                        $$z = 15 - \frac{5}{2}x - \frac{3}{2}y$$
+                        <p>Substitute $z$ into $V = xyz$ over the closed triangle $x \ge 0$, $y \ge 0$, $5x + 3y \le 30$ (where $V = 0$ on all edges):</p>
+                        $$V(x, y) = xy\left(15 - \frac{5}{2}x - \frac{3}{2}y\right) = 15xy - \frac{5}{2}x^2 y - \frac{3}{2}x y^2$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Solve $V_x = 0$ and $V_y = 0$ in the interior ($x, y &gt; 0$).</strong> Set the partial derivatives to zero and divide out $y &gt; 0$ and $x &gt; 0$:
+                        $$\begin{aligned} V_x &amp;= y\left(15 - 5x - \frac{3}{2}y\right) = 0 \implies 10x + 3y = 30 \quad (1) \\ V_y &amp;= x\left(15 - \frac{5}{2}x - 3y\right) = 0 \implies 5x + 6y = 30 \quad (2) \end{aligned}$$
+                        <p>Multiply $(1)$ by $2$ and subtract $(2)$: $(20x + 6y) - (5x + 6y) = 60 - 30$, giving $15x = 30 \implies x = 2$. Then $3y = 10$ gives $y = \tfrac{10}{3}$ and:</p>
+                        $$z = \frac{30 - 5(2) - 3\left(\frac{10}{3}\right)}{2} = 5$$
+                    </div>
+                    <div class="n-step"><strong>Step 3: Compute the maximum volume.</strong> Since $V &gt; 0$ inside the triangle and $V = 0$ on the boundary, $(2, \tfrac{10}{3})$ gives the absolute maximum:
+                        $$V_{\max} = (2)\left(\frac{10}{3}\right)(5) = \frac{100}{3}$$
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> The equal-split shortcut gives $5x = 3y = 2z = \tfrac{30}{3} = 10$, matching $x = 2$, $y = \tfrac{10}{3}$, $z = 5$, and:
+                        $$V_{\max} = \frac{30^3}{27(5)(3)(2)} = \frac{27000}{810} = \frac{100}{3}$$
+                        <p>The Second Partials Test at $(2, \tfrac{10}{3})$ gives $V_{xx} = -5y = -\tfrac{50}{3} &lt; 0$, $V_{yy} = -3x = -6$, and $V_{xy} = -5$, so $D = 100 - 25 = 75 &gt; 0$.</p>
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> The maximum possible volume is:
+                        $$V_{\max} = \frac{100}{3}$$
+                        <p>attained at:</p>
+                        $$(x, y, z) = \left(2,\; \frac{10}{3},\; 5\right)$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 243, Q11</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v3-ex-5">
+                    <div class="n-bt">Example 5: Maximizing Volume of an Open-Top Cost-Constrained Box</div>
+                    <div class="n-problem">A box without a top is to be made, where the material for the base costs twice as much per square unit as the material for the sides. If the sides cost $4 per square unit and the total cost of materials is $600, find the sum of the length, width, and height of the largest possible box.</div>
+                    <div class="n-step"><strong>Step 1: Write the cost constraint and eliminate $z$.</strong> Let $x, y, z &gt; 0$ be length, width, and height. With sides at $4 and the single base at $8 per square unit, the cost constraint is:
+                        $$8(xy) + 4(2xz + 2yz) = 600 \implies xy + xz + yz = 75$$
+                        <p>Solve for $z$ (on the feasible region $x &gt; 0, y &gt; 0, xy &lt; 75$) and substitute into $V = xyz$:</p>
+                        $$z = \frac{75 - xy}{x + y}$$
+                        $$V(x, y) = \frac{75xy - x^2 y^2}{x + y}$$
+                    </div>
+                    <div class="n-step"><strong>Step 2: Set $V_x = 0$ and $V_y = 0$ via the Quotient Rule.</strong> Differentiating with respect to $x$:
+                        $$\begin{aligned} V_x &amp;= \frac{(75y - 2xy^2)(x + y) - (75xy - x^2 y^2)(1)}{(x + y)^2} \\ &amp;= \frac{75xy + 75y^2 - 2x^2 y^2 - 2xy^3 - 75xy + x^2 y^2}{(x + y)^2} \\ &amp;= \frac{y^2(75 - x^2 - 2xy)}{(x + y)^2} = 0 \end{aligned}$$
+                        <p>Since $y &gt; 0$, we obtain $x^2 + 2xy = 75$. By symmetry of $V(x, y)$ in $x$ and $y$, $V_y = 0$ gives $y^2 + 2xy = 75$.</p>
+                    </div>
+                    <div class="n-step"><strong>Step 3: Solve for $x, y, z$ and sum the dimensions.</strong> Subtracting the two equations yields $x^2 - y^2 = 0$, so $(x - y)(x + y) = 0$ and $x = y$ (since $x, y &gt; 0$). Substituting $y = x$ into $x^2 + 2xy = 75$ gives:
+                        $$3x^2 = 75 \implies x^2 = 25 \implies x = 5,\; y = 5$$
+                        <p>Then compute $z$:</p>
+                        $$z = \frac{75 - 25}{5 + 5} = 5$$
+                    </div>
+                    <div class="n-step"><strong>Step 4: Verify the result.</strong> Total cost at $(5, 5, 5)$ matches the $600 budget:
+                        $$8(25) + 4(50 + 50) = 200 + 400 = \text{$600}$$
+                        <p>Because $V \to 0$ as $x \to 0^+$, $y \to 0^+$, or $xy \to 75^-$, the unique interior critical point $(5, 5)$ gives the global maximum volume $125$.</p></div>
+                    <div class="n-answer"><strong>Answer:</strong> The optimal box is $5 \times 5 \times 5$, so the sum of its dimensions is:
+                        $$x + y + z = 5 + 5 + 5 = 15\text{ units}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 241, Q11</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v3-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Eliminate one variable first:</strong> Solve the constraint for $z$ (or $z^2$) to reduce $M(x, y, z)$ to a 2-variable function $f(x, y)$, then solve $f_x = 0$ and $f_y = 0$.</li>
+                    <li><strong>Use $D = d^2$ for every shortest-distance problem:</strong> Minimize squared distance $D(x, y)$ to avoid outer square roots, and remember to take the square root $d_{\min}$ at the end!</li>
+                    <li><strong>Exploit box &amp; symmetry shortcuts:</strong> For a box under $ax + by + cz = K$, the max volume splits $K$ equally ($ax = by = cz = K/3$); for symmetric equations in $x, y$, subtract $f_x - f_y$ and always check every factor against the original equations.</li>
+                    <li><strong>Count faces carefully on box-cost problems:</strong> Closed boxes have surface area $2xy + 2xz + 2yz$; open-top boxes have ONE base ($xy$) and FOUR sides ($2xz + 2yz$).</li>
+                    <li><strong>Check domain feasibility and confirm the extremum:</strong> Verify $x, y, z &gt; 0$, any sign conditions ($c &gt; 0$), and square-root domains ($\ge 0$), then confirm via the Second Partials Test ($D &gt; 0$), completing the square, or boundary comparison ($V = 0$ on edges).</li>
+                </ol>
+            </div>
+        </section>
+    </div>

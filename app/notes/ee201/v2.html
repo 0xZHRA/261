@@ -1,0 +1,48 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Open-Circuit ($i=0$), Short-Circuit ($v=0$), Nodal Analysis (supernodes for floating batteries), or Mesh Analysis + Dependent-Source Test Source ($V_T / I_T$).
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Suppose a huge, complicated circuit feeds two terminals $a$ and $b$. Thévenin's Theorem proves that <strong>NO MATTER how big that linear circuit is</strong>, as long as you only care about what connects to terminals $a$-$b$, you can replace the entire circuit with <strong>ONE single battery $V_{Th}$ in series with ONE single resistor $R_{Th}$</strong>! Norton's Theorem is just its Source Transformation twin: <strong>ONE current source $I_N = V_{Th}/R_{Th}$ in parallel with the exact same resistor $R_{Th}$</strong>.
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$V_{Th} = V_{oc} = V_a - V_b \quad(\text{terminals }a\text{-}b\text{ completely open})$$</div><div class="n-box n-formula">$$I_N = I_{sc} = \frac{V_{Th}}{R_{Th}} \quad(\text{short-circuit wire placed from }a\text{ down to }b)$$</div><div class="n-box n-formula">$$R_{Th} = \frac{V_T}{I_T} \quad(\text{turn OFF independent sources ONLY; inject }V_T\text{ or }I_T\text{ at }a\text{-}b)$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Core Walkthrough (Term 261 HW3 Problem 1 — Dependent Source $V_{oc}/i_{sc}$!):</strong><br>
+See `t261_hw3_p1.png`: $40\text{ V}$ in series with $4\,\Omega$ feeds Node $A$; a $4\,\Omega$ bridges $A \to 2$; Node $2$ connects $4\text{ A}\uparrow$, $8\,\Omega$ ($i_X\downarrow$), and a right $4\,\Omega$ to load $R_X$. Dependent source $2i_X\leftarrow$ pulls out of Node $2$ into Node $A$. Notice $i_X = \frac{v_2}{8}$, so $2i_X = \frac{v_2}{4}$ stays ACTIVE in EVERY step!<br>
+<strong>Step 1 — Open-Circuit Voltage $V_{Th} = v_2$ (Remove $R_X$!):</strong><br>
+With $R_X$ removed, zero current flows through the right $4\,\Omega$, so there is NO drop across it and $V_{Th} = v_2$.<br>
+• KCL at Node $A$ (leaving): $\frac{v_A - 40}{4} + \frac{v_A - v_2}{4} - 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $4$:
+$$(v_A - 40) + (v_A - v_2) - v_2 = 0 \implies 2v_A - 2v_2 = 40 \implies \mathbf{v_A - v_2 = 20}\quad (1)$$
+• KCL at Node $2$ (leaving): $\frac{v_2 - v_A}{4} - 4 + \frac{v_2}{8} + 2i_X = 0$. Substitute $2i_X = \frac{v_2}{4}$ and multiply by $8$:
+$$2(v_2 - v_A) - 32 + v_2 + 2v_2 = 0 \implies \mathbf{5v_2 - 2v_A = 32}\quad (2)$$
+Plug $v_A = v_2 + 20$ into $(2)$: $5v_2 - 2(v_2 + 20) = 32 \implies 3v_2 = 72 \implies \mathbf{V_{Th} = v_2 = 24\text{ V}}$ ($v_A = 44\text{ V}$)!<br>
+<strong>Step 2 — Short-Circuit Current $i_{sc}$ (Place wire across load!):</strong><br>
+Node $A$ is unchanged ($v_A = v_2 + 20$), while Node $2$ loses one extra current $\frac{v_2}{4}$ into the short:
+$$5v_2 - 2v_A + 2v_2 = 32 \implies 7v_2 - 2(v_2 + 20) = 32 \implies 5v_2 = 72 \implies v_2 = 14.4\text{ V}.$$
+Thus $i_{sc} = \frac{14.4}{4} = \mathbf{3.6\text{ A}}$, and $\mathbf{R_{Th} = \frac{V_{Th}}{i_{sc}} = \frac{24}{3.6} = \frac{20}{3} \approx 6.67\,\Omega}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/t261_hw3_p1.png" alt="Section 4.10–4.11 diagram" loading="lazy">
+                            <figcaption>Term 261 HW3 Problem 1: Master $V_{Th}$ (open $R_X$) and $i_{sc}$ (short load) keeping $2i_X$ active, giving $(24\text{ V}, 20/3\,\Omega)$.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Pick the Right Method (3 Cases):</strong><br>(A) <strong>Only independent circles</strong>: Zero all independent sources ($V\to$ Short, $I\to$ Open) and shrink resistors series/parallel for $R_{Th}$; solve original circuit open-circuited for $V_{Th}$.<br>(B) <strong>Mixed independent + diamond dependent sources</strong>: Find TWO of $\{V_{oc},\, I_{sc},\, R_{Th}=V_T/I_T\}$. Computing $V_{oc}$ and then zeroing independent sources with $V_T = 1\text{ V}$ (or $I_T = 1\text{ A}$) is almost always cleanest!<br>(C) <strong>ONLY diamond dependent sources (no circles!)</strong>: Automatically $V_{Th} = 0\text{ V}$ and $I_N = 0\text{ A}$! Only $R_{Th} = V_T / I_T$ remains.</li><li><strong>Step 2 — Always Compute $V_{oc} = V_a - V_b$ Carefully:</strong> Even if terminal $b$ is NOT the bottom ground rail (like floating $b$-$c$ in M2 222 Q4!), compute node voltage $V_a$ and node voltage $V_b$ separately, then subtract $V_a - V_b$!</li><li><strong>Step 3 — Watch Two-Load Lab Measurement Questions (HW Gap!):</strong> If you are given TWO load tests $(R_{L1}, I_{L1})$ and $(R_{L2}, I_{L2})$, use $V_{Th} = I_L (R_{Th} + R_L)$ for BOTH tests and solve the 2-equation system for $V_{Th}$ and $R_{Th}$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>NEVER Turn Off Dependent Sources:</strong> Only circle sources go to zero when finding $R_{Th}$! A diamond source stays alive and reacts to your test voltage $V_T$ or test current $I_T$.</div><div class="n-box n-trap"><strong>$I_{sc}$ Failure Case ($V_{Th}=0$):</strong> If $V_{Th} = 0\text{ V}$, then $I_{sc} = 0\text{ A}$ too, so $V_{oc}/I_{sc} = 0/0$ is useless! Always switch to Test Source ($V_T = 1\text{ V}$ or $I_T = 1\text{ A}$) when $V_{Th} = 0$ (e.g., Ex 4.11 &amp; M2 221 Q2!).</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW3 P1 ($V_{oc}/i_{sc}$ with $2i_X$) + HW4 P2/P4 (test-source $I_T$ with dependent sources)! Remaining 20% Gap: Two-load modeling, $V_{Th}=0$ pure-dependent loops &amp; floating $b$-$c$ ports.
+                        </div>
+                    </div>
+                </div>
+            

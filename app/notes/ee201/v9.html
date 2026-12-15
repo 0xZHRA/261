@@ -1,0 +1,42 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: DC Steady State ($L \to$ Short Wire for $t &lt; 0$), $R_{Th}$ looking into inductor port ($t &gt; 0$), and $e^{-t/\tau}$ exponential decay.
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Suppose a DC battery has charged up an inductor to current $I_0$ for a long time, and at $t = 0$ a switch <strong>disconnects the battery</strong>! Does the current vanish instantly? <strong>NO!</strong> Inductor current refuses to jump ($i_L(0^+) = I_0$). The inductor temporarily acts like a discharging battery, pushing current $I_0$ around the remaining resistors until all magnetic energy $\frac{1}{2}L I_0^2$ burns up as heat: $i_L(t) = I_0 e^{-t/\tau}$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$i_L(t) = I_0\,e^{-t/\tau}\quad (t \ge 0),\qquad \tau = \frac{L}{R_{Th}}$$</div><div class="n-box n-formula">$$v_L(t) = L\frac{di_L}{dt} = -I_0 R_{Th}\,e^{-t/\tau}\quad (t \ge 0^+)$$</div><div class="n-box n-formula">$$w_L(t) = \frac{1}{2}L i_L^2(t) = w_0\,e^{-2t/\tau}\quad (\text{Half-energy }w = 0.5w_0 \implies e^{-2t/\tau}=0.5)$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Example (Matching T261 HW4 P1 Line-by-Line):</strong><br>
+A $54\text{ V}$ battery in series with $6\,\Omega$ feeds two parallel branches: $18\,\Omega$ (with $i_2\downarrow$) and $(9\,\Omega + 0.27\text{ H}\text{ with }i_1\downarrow)$, through a switch that has been closed a long time and opens at $t=0$.<br>
+<strong>Step 1 ($t = 0^-$ just BEFORE switch opens — Inductor = Short Wire!):</strong><br>
+Replace $0.27\text{ H}$ with a straight wire! Now $18\,\Omega \parallel 9\,\Omega = \frac{18\times 9}{18+9} = \frac{162}{27} = 6\,\Omega$. In series with $6\,\Omega$, total $R = 6 + 6 = 12\,\Omega$. Battery current $= 54/12 = 4.5\text{ A}$, so node voltage $= 4.5 \times 6 = 27\text{ V}$.<br>
+Therefore $i_1(0^-) = \frac{27}{9} = \mathbf{3\text{ A}}$ and $i_2(0^-) = \frac{27}{18} = 1.5\text{ A}$.<br>
+<strong>Step 2 ($t = 0^+$ just AFTER switch opens — $i_1$ CANNOT jump!):</strong><br>
+By continuity, $i_1(0^+) = i_1(0^-) = \mathbf{3\text{ A}}$ downward! Because the $54\text{ V}$ source is now disconnected, those $3\text{ A}$ going down through $9\,\Omega$ have ONLY ONE path left: UPWARD backward through $18\,\Omega$! So $i_2(0^+) = \mathbf{-3\text{ A}}$ (it jumped from $+1.5\text{ A}$ to $-3\text{ A}$!).<br>
+<strong>Step 3 ($t &gt; 0$ — Find $R_{Th}$ and $\tau$):</strong><br>
+Seen by the inductor, $9\,\Omega$ and $18\,\Omega$ are in series: $R_{\text{eq}} = 9 + 18 = 27\,\Omega$. Time constant $\tau = \frac{L}{R_{\text{eq}}} = \frac{0.27}{27} = 0.01\text{ s} = 10\text{ ms}$, so $\frac{1}{\tau} = 100\text{ s}^{-1}$. Thus $\mathbf{i_1(t) = 3e^{-100t}\text{ A}}$!<br>
+<strong>Step 4 (Energy split):</strong> Initial energy $w_0 = \frac{1}{2}(0.27)(3)^2 = 1.215\text{ J}$. Since $9\,\Omega$ and $18\,\Omega$ share the same current in series, power splits by resistance: $18\,\Omega$ gets $\frac{18}{9+18} = \mathbf{66.7\%}$ ($0.81\text{ J}$)!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/t261_hw4_p1.png" alt="Section 7.1 diagram" loading="lazy">
+                            <figcaption>Term 261 HW4 Problem 1: Opening the switch traps $3\text{ A}$ in $0.27\text{ H}$, flipping $i_2$ from $+1.5\text{ A} \to -3\text{ A}$ backward through $18\,\Omega$ ($\tau = 10\text{ ms}$).</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — $t &lt; 0$ (DC Steady State):</strong> Replace $L$ with a short wire and solve ONLY for $i_L(0^-)$. Copy directly: $i_L(0^+) = i_L(0^-)$.</li><li><strong>Step 2 — $t &gt; 0$ ($R_{Th}$ &amp; $\tau = L/R_{Th}$):</strong> Look at the circuit AFTER the switch moves. Compute $R_{Th}$ across the inductor terminals (keep dependent sources alive via $V_T / I_T$!).</li><li><strong>Step 3 — Other Branches ($v_x, i_2$):</strong> At $t = 0^+$, freeze $L$ as a constant current source of value $i_L(0^+)$ and solve KCL/KVL/CDR for $i_2(0^+)$ or $v_x(0^+)$—those decay with the SAME $e^{-t/\tau}$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Factor of 2 in Energy Exponent ($e^{-2t/\tau}$)!</strong> Current decays at $e^{-t/\tau}$, so energy $\frac{1}{2}Li^2$ decays TWICE as fast at $e^{-2t/\tau}$. Setting $e^{-t/\tau} = 0.5$ instead of $e^{-2t/\tau} = 0.5$ doubles your time answer!</div><div class="n-box n-trap"><strong>Inverse Extraction from Waveforms (M2 221 Q12 — HW Gap!):</strong> Given $v(t) = V_0 e^{-\alpha t}$ and $i(t) = I_0 e^{-\alpha t}$, immediately read $R = V_0 / I_0$ and $\alpha = R / L \implies L = R / \alpha$!</div><div class="n-box n-trap"><strong>Settling Time Rule ($5\tau$):</strong> A circuit takes $5\tau$ AFTER the switch clicks to settle ($&lt;1\%$): $t_{\text{settle}} = t_{\text{switch}} + 5\tau$ (M2 212 Q2!).</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P1 ($54\text{ V}, 0.27\text{ H}, i_1=3e^{-100t}, i_2\text{ jump}, 66.7\%$ energy, $t_{1/2}=3.47\text{ ms}$)! Remaining 20% Gap: Inverse R-L from waveforms &amp; delayed $5\tau$ settling.
+                        </div>
+                    </div>
+                </div>
+            

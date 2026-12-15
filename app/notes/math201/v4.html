@@ -1,0 +1,847 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;0X_hegI40E0&quot;,&quot;title&quot;:&quot;Play Lecture Here&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I and Section 13.8, you found unconstrained extrema by setting $\nabla f = \mathbf{0}$ and classifying interior critical points with the Second Partials Test $D = f_{xx}f_{yy} - (f_{xy})^2$. In Sections 13.6 and 13.7, you learned that $\nabla f(x, y)$ is always orthogonal to the level curve $f(x, y) = k$, and $\nabla F(x, y, z)$ is orthogonal to the level surface $F(x, y, z) = c$.</p>
+            <p>Section 13.10 turns that orthogonality into a fast, symmetry-preserving engine for optimizing $f$ along curves, surfaces, and intersections of two surfaces without messy root substitutions.</p>
+        </div>
+        <!-- SECTION 1: GEOMETRIC INTUITION & LAGRANGE'S THEOREM -->
+        <section id="v4-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Level-Curve Tangency &amp; Lagrange’s Theorem ($\nabla f = \lambda \nabla g$)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Suppose you want to maximize the area $f(x, y) = 4xy$ of a rectangle inscribed in the ellipse shown below:</p>
+                $$g(x, y) = \frac{x^2}{3^2} + \frac{y^2}{4^2} = 1$$
+                <p>Picture the level curves $4xy = k$ as a family of hyperbolas sweeping outward as $k$ increases. Small values like $k = 12$ cross right through the ellipse, while huge values like $k = 40$ miss the ellipse completely. The largest $k$ that still touches the ellipse occurs at the exact hyperbola that is <em>tangent</em> to the ellipse, meaning their normal vectors $\nabla f$ and $\nabla g$ point along the same line.</p>
+                <!-- DIAGRAM 1: Exact ellipse x^2/9 + y^2/16 = 1 and hyperbolas 4xy = 12, 24, 40 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 295" role="img" aria-label="Ellipse x^2/9 + y^2/16 = 1 tangent to hyperbola 4xy = 24 at (3/sqrt(2), 2*sqrt(2)) with parallel gradients">
+                        <defs>
+                            <marker id="v4-arrAx1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v4-arrB1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v4-arrG1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Axes: origin (190, 245), scale 46 px/unit -->
+                        <line x1="60" y1="245" x2="545" y2="245" stroke="#64748b" stroke-width="1.6" marker-end="url(#v4-arrAx1)"></line>
+                        <line x1="190" y1="278" x2="190" y2="18" stroke="#64748b" stroke-width="1.6" marker-end="url(#v4-arrAx1)"></line>
+                        <!-- Inscribed Q1 rectangle corner at P0(2.121, 2.828) -> (287.6, 114.9) -->
+                        <rect x="190" y="114.9" width="97.6" height="130.1" fill="#0284c7" fill-opacity="0.10" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3"></rect>
+                        <!-- Ellipse x^2/9 + y^2/16 = 1: a=138, b=184; upper half + slight below -->
+                        <path d="M 52 245 A 138 184 0 0 1 328 245" fill="none" stroke="#0284c7" stroke-width="2.8"></path>
+                        <path d="M 52 245 A 138 184 0 0 0 58 272" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 3"></path>
+                        <path d="M 328 245 A 138 184 0 0 1 322 272" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 3"></path>
+                        <!-- Hyperbola k = 12 -> y = 3/x (x from 0.65 to 5.5) -->
+                        <polyline points="219.9,32.7 226.8,61.0 236.0,107.0 259.0,153.0 282.0,176.0 328.0,199.0 374.0,210.5 443.0,219.9" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"></polyline>
+                        <!-- Hyperbola k = 24 -> y = 6/x (exact tangency at (2.121, 2.828) -> (287.6, 114.9)) -->
+                        <polyline points="249.8,33.5 259.0,61.0 270.5,87.4 287.6,114.9 305.0,134.6 328.0,153.0 374.0,176.0 443.0,194.4 489.0,202.4" fill="none" stroke="#d97706" stroke-width="2.8"></polyline>
+                        <!-- Hyperbola k = 40 -> y = 10/x (misses ellipse) -->
+                        <polyline points="282.0,15.0 293.5,40.6 305.0,61.0 328.0,91.7 351.0,113.6 374.0,130.0 420.0,153.0 466.0,168.3 512.0,179.3" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"></polyline>
+                        <!-- Shared tangent line at P0: slope -4/3 in math -> dx=+3u, dy=+4u in SVG -->
+                        <line x1="236.6" y1="46.9" x2="347.6" y2="194.9" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                        <!-- Parallel gradient vectors in direction (4, 3) math -> (+4, -3) SVG -->
+                        <line x1="287.6" y1="114.9" x2="375.6" y2="48.9" stroke="#2563eb" stroke-width="3" marker-end="url(#v4-arrB1)"></line>
+                        <line x1="287.6" y1="114.9" x2="339.6" y2="75.9" stroke="#16a34a" stroke-width="2.6" marker-end="url(#v4-arrG1)"></line>
+                        <!-- Right angle marker between normal ray and tangent -->
+                        <polyline points="296.6,108.1 303.4,117.1 294.4,123.9" fill="none" stroke="#2563eb" stroke-width="1.4"></polyline>
+                        <!-- Tangency point -->
+                        <circle cx="287.6" cy="114.9" r="5" fill="#dc2626"></circle>
+                        <!-- Labels -->
+                        <text x="536" y="238" fill="#64748b" font-size="12" font-weight="700">x</text>
+                        <text x="198" y="26" fill="#64748b" font-size="12" font-weight="700">y</text>
+                        <text x="328" y="260" fill="#64748b" font-size="11" font-weight="600">3</text>
+                        <text x="176" y="65" fill="#64748b" font-size="11" font-weight="600">4</text>
+                        <text x="74" y="138" fill="#0284c7" font-size="12" font-weight="700">x<tspan dy="-4" font-size="9">2</tspan><tspan dy="4">/9 + y</tspan><tspan dy="-4" font-size="9">2</tspan><tspan dy="4">/16 = 1</tspan></text>
+                        <text x="380" y="52" fill="#2563eb" font-size="12.5" font-weight="700">∇f = λ∇g</text>
+                        <text x="342" y="88" fill="#16a34a" font-size="11.5" font-weight="700">∇g</text>
+                        <text x="200" y="110" fill="#dc2626" font-size="11.5" font-weight="700">P<tspan dy="3" font-size="9">0</tspan><tspan dy="-3"> (3/√2, 2√2)</tspan></text>
+                        <text x="448" y="218" fill="#94a3b8" font-size="11" font-weight="600">k = 12 (cuts ellipse)</text>
+                        <text x="454" y="196" fill="#d97706" font-size="11.5" font-weight="700">k = 24 (tangent!)</text>
+                        <text x="488" y="168" fill="#dc2626" font-size="11" font-weight="600">k = 40 (no hit)</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Constraint ellipse $g(x,y) = 1$</span>
+                        <span class="n-lgi">Optimal tangent level curve $4xy = 24$</span>
+                        <span class="n-lgi">Parallel gradients $\nabla f$ and $\nabla g$</span>
+                    </figcaption>
+                    <p>Drawn to exact scale: the hyperbola 4xy equals 24 just kisses the ellipse at the first-quadrant tangency point where the two gradient vectors are collinear.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.19: Lagrange’s Theorem</div>
+                    <p>Let $f$ and $g$ have continuous first partial derivatives such that $f$ has an extremum at a point $(x_0, y_0)$ on the smooth constraint curve $g(x, y) = c$. If $\nabla g(x_0, y_0) \neq \mathbf{0}$, then there exists a real scalar $\lambda$ (the <strong>Lagrange multiplier</strong>) such that:</p>
+                    $$\nabla f(x_0, y_0) = \lambda\,\nabla g(x_0, y_0)$$
+                    <p>Equivalently, to find extrema of $f$ subject to $g(x, y) = c$, solve the three-equation system:</p>
+                    $$\begin{cases} f_x(x, y) = \lambda\, g_x(x, y) \\ f_y(x, y) = \lambda\, g_y(x, y) \\ g(x, y) = c \end{cases}$$
+                    <span class="n-src">Textbook p. 957, Theorem 13.19</span>
+                </div>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> The textbook typically solves the first equation for $\lambda$ and substitutes it into the second equation. Dr. Alhumaidy’s notes show a faster exam shortcut: <strong>divide equation $(1)$ by equation $(2)$ directly</strong> so $\lambda$ cancels in one step whenever both sides are nonzero. Also, for radical objectives involving a square root or distance $d$, Dr. Alhumaidy optimizes the expression inside the square root (such as $d^2$) <em>“for simplicity.”</em>
+                    <span class="n-src">Textbook pp. 958, 962 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Maximum Area Rectangle Inscribed in an Ellipse</div>
+                    <div class="n-problem">
+                        <p>Maximize $f(x, y) = 4xy$ ($x &gt; 0, y &gt; 0$) subject to the ellipse constraint:</p>
+                        $$g(x, y) = \frac{x^2}{9} + \frac{y^2}{16} = 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up the Lagrange system $\nabla f = \lambda \nabla g$.</strong>
+                        <p>Equating partial derivatives of $f(x, y) = 4xy$ and $g(x, y)$ gives:</p>
+                        $$\begin{cases} 4y = \lambda\left(\dfrac{2}{9}x\right) &amp; (1) \\[6pt] 4x = \lambda\left(\dfrac{1}{8}y\right) &amp; (2) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Divide equation $(1)$ by equation $(2)$ to eliminate $\lambda$.</strong>
+                        <p>Because $x, y &gt; 0$, both sides are nonzero and $\lambda \neq 0$, so dividing $(1)$ by $(2)$ yields:</p>
+                        $$\begin{aligned} \frac{4y}{4x} &amp;= \frac{\lambda\left(\frac{2}{9}x\right)}{\lambda\left(\frac{1}{8}y\right)} \\ \frac{y}{x} &amp;= \frac{16x}{9y} \\ y^2 &amp;= \frac{16}{9}x^2 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Substitute into the constraint and solve for $x$ and $y$.</strong>
+                        <p>Plugging $y^2 = \tfrac{16}{9}x^2$ into the ellipse equation and taking positive roots since $x, y &gt; 0$ gives:</p>
+                        $$\begin{aligned} \frac{x^2}{9} + \frac{(16/9)x^2}{16} &amp;= 1 \\ \frac{2x^2}{9} &amp;= 1 \\ x &amp;= \frac{3}{\sqrt{2}} \\ y &amp;= \frac{4}{3}\left(\frac{3}{\sqrt{2}}\right) = 2\sqrt{2} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the constraint and boundary behavior.</strong>
+                        <p>Check the ellipse equation at our point and compare against the quadrant endpoints $(3, 0)$ and $(0, 4)$ where $f = 0$:</p>
+                        $$\frac{(3/\sqrt{2})^2}{9} + \frac{(2\sqrt{2})^2}{16} = \frac{1}{2} + \frac{1}{2} = 1$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\max} = 4\left(\frac{3}{\sqrt{2}}\right)(2\sqrt{2}) = 24$$
+                    </div>
+                    <span class="n-src">Textbook p. 958, Example 1 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Chain Rule Proof &amp; Why $\nabla g \neq \mathbf{0}$ Matters</div>
+                    <p>Represent the smooth constraint curve $g(x, y) = c$ locally by a differentiable curve $\mathbf{r}(t)$ with nonzero tangent vector $\mathbf{r}'(t)$:</p>
+                    $$\mathbf{r}(t) = x(t)\mathbf{i} + y(t)\mathbf{j}$$
+                    <p>Along the curve, $h(t) = f(x(t), y(t))$ has an extremum at $t_0$, so the Chain Rule gives $h'(t_0) = 0$:</p>
+                    $$h'(t_0) = \nabla f(x_0, y_0) \cdot \mathbf{r}'(t_0) = 0$$
+                    <p>Since $\nabla g(x_0, y_0)$ is also orthogonal to $\mathbf{r}'(t_0)$ and nonzero, both gradients must be parallel:</p>
+                    $$\nabla f(x_0, y_0) = \lambda\,\nabla g(x_0, y_0)$$
+                    <p>If $\nabla g(x_0, y_0) = \mathbf{0}$ (such as at a cusp), the curve fails smoothness and $\nabla f = \lambda \nabla g$ can fail to produce any $\lambda$.</p>
+                    <span class="n-src">Textbook p. 957, Theorem 13.19 Proof</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Why can’t you use Lagrange multipliers to find the minimum of $f(x, y) = x$ subject to the constraint $g(x, y) = y^2 + x^4 - x^3 = 0$?</p>
+                    <div class="n-opts">
+                        <div>(A) Because $f(x, y) = x$ has no partial derivatives</div>
+                        <div>(B) Because at the minimum $(0, 0)$, $\nabla g(0, 0) = \mathbf{0}$ while $\nabla f(0, 0) = \langle 1, 0 \rangle$</div>
+                        <div>(C) Because $y^2 + x^4 - x^3 = 0$ is unbounded</div>
+                        <div>(D) Because $\lambda$ must always be positive</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Since $y^2 = x^3(1 - x) \ge 0$, every point on the constraint has $0 \le x \le 1$, so the minimum of $f(x, y) = x$ is $0$ at $(0, 0)$. However, the constraint gradient vanishes at the origin:</p>
+                            $$\nabla g(x, y) = \langle 4x^3 - 3x^2,\; 2y \rangle \implies \nabla g(0, 0) = \langle 0, 0 \rangle$$
+                            <p>Thus the Lagrange equation has no solution at $(0, 0)$:</p>
+                            $$\langle 1, 0 \rangle = \lambda\langle 0, 0 \rangle$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 963, Ex. 41</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: 3-VARIABLE SYSTEMS & SAFE ALGEBRA -->
+        <section id="v4-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Three-Variable Systems &amp; Safe Nonlinear Algebra</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> In three variables, level curves become <strong>level surfaces</strong> $f(x, y, z) = k$ (for example, expanding ellipsoids or spheres) and the constraint $g(x, y, z) = c$ is a fixed surface (such as a plane or sphere). Just as in 2D, an extremum occurs where a level surface touches the constraint surface tangentially, forcing their normal vectors $\nabla f$ and $\nabla g$ to be parallel.</p>
+                <!-- DIAGRAM 2: Ellipsoid 2x^2 + y^2 + 3z^2 = 147 tangent to plane 2x - 3y - 4z = 49 at (3, -9, -4) -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 275" role="img" aria-label="Ellipsoid level surface tangent to constraint plane at P0(3, -9, -4) with parallel normal vectors">
+                        <defs>
+                            <marker id="v4-arrB2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v4-arrG2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Ellipsoid 2x^2 + y^2 + 3z^2 = 147 -->
+                        <ellipse cx="255" cy="112" rx="128" ry="68" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.4"></ellipse>
+                        <path d="M 127 112 Q 255 144 383 112" fill="none" stroke="#0284c7" stroke-width="1.5"></path>
+                        <path d="M 127 112 Q 255 82 383 112" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <path d="M 255 44 Q 282 112 255 180" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 4"></path>
+                        <!-- Tilted tangent constraint plane touching ellipsoid at P0 = (318, 168) -->
+                        <polygon points="150,206 392,102 486,162 244,262" fill="#f59e0b" fill-opacity="0.15" stroke="#d97706" stroke-width="2.2"></polygon>
+                        <!-- Normal vector direction perpendicular to plane edge -->
+                        <line x1="318" y1="168" x2="365" y2="262" stroke="#2563eb" stroke-width="3" marker-end="url(#v4-arrB2)"></line>
+                        <line x1="318" y1="168" x2="340" y2="212" stroke="#16a34a" stroke-width="2.6" marker-end="url(#v4-arrG2)"></line>
+                        <!-- Tangency point P0 -->
+                        <circle cx="318" cy="168" r="5" fill="#dc2626"></circle>
+                        <!-- Labels -->
+                        <text x="148" y="34" fill="#0284c7" font-size="12.5" font-weight="700">Level Surface: 2x<tspan dy="-4" font-size="9">2</tspan><tspan dy="4"> + y</tspan><tspan dy="-4" font-size="9">2</tspan><tspan dy="4"> + 3z</tspan><tspan dy="-4" font-size="9">2</tspan><tspan dy="4"> = 147</tspan></text>
+                        <text x="415" y="122" fill="#d97706" font-size="12" font-weight="700">Constraint Plane:</text>
+                        <text x="415" y="139" fill="#d97706" font-size="12" font-weight="700">2x - 3y - 4z = 49</text>
+                        <text x="202" y="160" fill="#dc2626" font-size="12" font-weight="700">P<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">(3, -9, -4)</tspan></text>
+                        <text x="376" y="256" fill="#2563eb" font-size="12" font-weight="700">∇f = 6∇g (λ = 6)</text>
+                        <text x="348" y="208" fill="#16a34a" font-size="11.5" font-weight="700">∇g</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Smallest ellipsoid touching the plane ($k = 147$)</span>
+                        <span class="n-lgi">Constraint plane $2x - 3y - 4z = 49$</span>
+                        <span class="n-lgi">Parallel normals $\nabla f = 6\nabla g$</span>
+                    </figcaption>
+                    <p>In three dimensions, the minimum of the quadratic objective occurs at (3, -9, -4) where the level ellipsoid just kisses the constraint plane.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Three-Variable Lagrange System</div>
+                    <p>Let $f(x, y, z)$ and $g(x, y, z)$ have continuous first partial derivatives such that $f$ has an extremum at $P_0 = (x_0, y_0, z_0)$ on the smooth surface $g(x, y, z) = c$ with $\nabla g(P_0) \neq \mathbf{0}$. Then $\nabla f = \lambda\,\nabla g$ produces four equations in four unknowns:</p>
+                    $$\begin{cases} f_x(x, y, z) = \lambda\, g_x(x, y, z) \\ f_y(x, y, z) = \lambda\, g_y(x, y, z) \\ f_z(x, y, z) = \lambda\, g_z(x, y, z) \\ g(x, y, z) = c \end{cases}$$
+                    <span class="n-src">Textbook p. 957 Remark &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> The textbook jumps straight to the solution of its 3-variable ellipsoid-and-plane example, whereas Dr. Alhumaidy’s notes write out the pairwise ratio method $(1)/(2)$ and $(1)/(3)$ to express $y$ and $z$ in terms of $x$. Even more importantly, Dr. Alhumaidy warns: <strong>“Don’t assume $x = y$ because they are not positive”</strong> — an equation like $x^2 = y^2$ always splits into $y = x$ and $y = -x$ unless the domain explicitly forces $x, y &gt; 0$. Likewise, never cancel a variable or $(\lambda - 1)$ across an equation without factoring out the zero branch.
+                    <span class="n-src">Textbook pp. 960, 963 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: 3-Variable Ellipsoid Tangent to a Plane</div>
+                    <div class="n-problem">
+                        <p>Find the minimum value of $f(x, y, z) = 2x^2 + y^2 + 3z^2$ subject to the plane constraint:</p>
+                        $$2x - 3y - 4z = 49$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up $\nabla f = \lambda \nabla g$ and confirm $\lambda \neq 0$.</strong>
+                        <p>With $g(x, y, z) = 2x - 3y - 4z$, the gradient equations are:</p>
+                        $$\begin{cases} 4x = 2\lambda &amp; (1) \\ 2y = -3\lambda &amp; (2) \\ 6z = -4\lambda &amp; (3) \end{cases}$$
+                        <p>Notice $\lambda = 0$ would force $x = y = z = 0$, violating $2x - 3y - 4z = 49$; thus $\lambda \neq 0$ and $x, y, z \neq 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Use pairwise ratios to write $y$ and $z$ in terms of $x$.</strong>
+                        <p>Dividing $(1)$ by $(2)$ gives $y$ in terms of $x$:</p>
+                        $$\begin{aligned} \frac{4x}{2y} &amp;= \frac{2\lambda}{-3\lambda} \\ \frac{2x}{y} &amp;= -\frac{2}{3} \\ y &amp;= -3x \end{aligned}$$
+                        <p>Dividing $(1)$ by $(3)$ gives $z$ in terms of $x$:</p>
+                        $$\begin{aligned} \frac{4x}{6z} &amp;= \frac{2\lambda}{-4\lambda} \\ \frac{2x}{3z} &amp;= -\frac{1}{2} \\ z &amp;= -\frac{4}{3}x \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Substitute into the plane constraint to find $(x, y, z)$.</strong>
+                        <p>Plug $y = -3x$ and $z = -\tfrac{4}{3}x$ into $2x - 3y - 4z = 49$:</p>
+                        $$\begin{aligned} 2x - 3(-3x) - 4\left(-\frac{4}{3}x\right) &amp;= 49 \\ \frac{49}{3}x &amp;= 49 \\ x &amp;= 3 \end{aligned}$$
+                        <p>Recover $y$ and $z$:</p>
+                        $$\begin{aligned} y &amp;= -3(3) = -9 \\ z &amp;= -\frac{4}{3}(3) = -4 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the point and confirm it is a minimum.</strong>
+                        <p>Check that $(3, -9, -4)$ lies on the constraint plane:</p>
+                        $$2(3) - 3(-9) - 4(-4) = 6 + 27 + 16 = 49$$
+                        <p>Since $f(x, y, z) \to \infty$ along the unbounded plane (for example, at $(\tfrac{49}{2}, 0, 0)$ we get $f = 1200.5 &gt; 147$), $(3, -9, -4)$ gives the absolute minimum.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\min} = f(3, -9, -4) = 2(3)^2 + (-9)^2 + 3(-4)^2 = 147$$
+                    </div>
+                    <span class="n-src">Textbook p. 960, Example 3 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Factoring &amp; Case-Splitting Preserve All Branches</div>
+                    <p>Lagrange systems $\nabla f = \lambda \nabla g$ are generally nonlinear. Moving all terms to one side and factoring gives two exact branches, $A = 0$ and $B = 0$:</p>
+                    $$AB = 0$$
+                    <p>Dividing both sides by $A$ silently discards the $A = 0$ branch, which on exams frequently contains the true maximum or minimum.</p>
+                    <span class="n-src">Textbook p. 961 Remark &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>What is the maximum value of $f(x, y, z) = xyz$ on the sphere $x^2 + y^2 + z^2 = 12$?</p>
+                    <div class="n-opts">
+                        <div>(A) $4$</div>
+                        <div>(B) $8$</div>
+                        <div>(C) $12$</div>
+                        <div>(D) $16$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B) $8$.</strong> From $yz = 2\lambda x$, $xz = 2\lambda y$, and $xy = 2\lambda z$: if any coordinate is $0$, $f = 0$, which is not the maximum since $f(2, 2, 2) = 8 &gt; 0$. For $x, y, z \neq 0$, multiplying by $x$, $y$, and $z$ gives:</p>
+                            $$xyz = 2\lambda x^2 = 2\lambda y^2 = 2\lambda z^2$$
+                            <p>Since $\lambda \neq 0$, we obtain $x^2 = y^2 = z^2$. Then $3x^2 = 12$ gives $|x| = |y| = |z| = 2$, so $f_{\max} = (2)(2)(2) = 8$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 242, Q13</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: OPTIMIZATION INSIDE A CLOSED REGION -->
+        <section id="v4-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Optimization Inside a Closed Region ($g(x, y) \le c$)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> When a constraint uses an inequality such as the closed disk $x^2 + y^2 \le 10$ or $x^2 + y^2 \le 1$, the domain includes both the <strong>open interior</strong> and the <strong>boundary curve</strong>. Lagrange multipliers only searches along the boundary $g(x, y) = c$; an extreme value sitting strictly inside the disk will never satisfy $g(x, y) = c$. You must combine Section 13.8 (interior) and Section 13.10 (boundary) and compare every candidate value.</p>
+                <!-- DIAGRAM 3: Closed unit disk x^2 + y^2 <= 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 285" role="img" aria-label="Unit disk x^2+y^2 &lt;= 1 showing interior saddle point (0,0) and four boundary Lagrange extrema">
+                        <defs>
+                            <marker id="v4-arrAx3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Disk center (210, 145), radius 92 -->
+                        <circle cx="210" cy="145" r="92" fill="#0ea5e9" fill-opacity="0.12" stroke="#0284c7" stroke-width="2.6"></circle>
+                        <!-- Axes -->
+                        <line x1="88" y1="145" x2="342" y2="145" stroke="#64748b" stroke-width="1.4" marker-end="url(#v4-arrAx3)"></line>
+                        <line x1="210" y1="268" x2="210" y2="20" stroke="#64748b" stroke-width="1.4" marker-end="url(#v4-arrAx3)"></line>
+                        <!-- Lines y = x and y = -x -->
+                        <line x1="125" y1="230" x2="295" y2="60" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                        <line x1="125" y1="60" x2="295" y2="230" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                        <!-- Interior saddle point (0,0) -->
+                        <circle cx="210" cy="145" r="5" fill="#d97706"></circle>
+                        <!-- Four exact boundary points: 92/sqrt(2) = 65.05 -->
+                        <circle cx="275.1" cy="79.9" r="5.5" fill="#16a34a"></circle>
+                        <circle cx="144.9" cy="210.1" r="5.5" fill="#16a34a"></circle>
+                        <circle cx="144.9" cy="79.9" r="5.5" fill="#dc2626"></circle>
+                        <circle cx="275.1" cy="210.1" r="5.5" fill="#dc2626"></circle>
+                        <!-- Labels on disk -->
+                        <text x="334" y="138" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="217" y="30" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="284" y="76" fill="#16a34a" font-size="11.5" font-weight="700">(1/√2, 1/√2)</text>
+                        <text x="52" y="224" fill="#16a34a" font-size="11.5" font-weight="700">(-1/√2, -1/√2)</text>
+                        <text x="48" y="76" fill="#dc2626" font-size="11.5" font-weight="700">(-1/√2, 1/√2)</text>
+                        <text x="284" y="224" fill="#dc2626" font-size="11.5" font-weight="700">(1/√2, -1/√2)</text>
+                        <text x="219" y="160" fill="#d97706" font-size="11.5" font-weight="700">(0, 0) Saddle</text>
+                        <!-- Comparison table on right -->
+                        <rect x="392" y="36" width="224" height="214" rx="10" fill="none" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5"></rect>
+                        <text x="504" y="60" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Candidate Comparison</text>
+                        <line x1="406" y1="70" x2="602" y2="70" stroke="#64748b" stroke-opacity="0.35" stroke-width="1"></line>
+                        <text x="408" y="92" fill="#d97706" font-size="11.5" font-weight="700">1. Interior (x<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> + y</tspan><tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> &lt; 1):</tspan></text>
+                        <text x="414" y="110" fill="currentColor" font-size="11.5">∇f = 0 ⇒ (0, 0), f = 0</text>
+                        <text x="414" y="126" fill="currentColor" font-size="11">(D = 4 - 9 = -5 &lt; 0: saddle)</text>
+                        <text x="408" y="154" fill="#0284c7" font-size="11.5" font-weight="700">2. Boundary (x<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> + y</tspan><tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> = 1):</tspan></text>
+                        <text x="414" y="172" fill="currentColor" font-size="11.5">x<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> = y</tspan><tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4"> ⇒ y = x or y = -x</tspan></text>
+                        <text x="414" y="194" fill="#16a34a" font-size="11.5" font-weight="700">y = x ⇒ f = 5/2 (Abs Max)</text>
+                        <text x="414" y="214" fill="#dc2626" font-size="11.5" font-weight="700">y = -x ⇒ f = -1/2 (Abs Min)</text>
+                        <text x="414" y="236" fill="#64748b" font-size="10.5" font-weight="600">Never drop the y = -x branch!</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Closed disk $x^2 + y^2 \le 1$</span>
+                        <span class="n-lgi">Interior critical point $(0, 0)$</span>
+                        <span class="n-lgi">Boundary max ($y = x$)</span>
+                        <span class="n-lgi">Boundary min ($y = -x$)</span>
+                    </figcaption>
+                    <p>On the closed unit disk for this classic problem, the origin is an interior saddle point while the diagonal boundary branches give the absolute maximum five-halves and absolute minimum negative one-half.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Two-Case Procedure on a Closed Bounded Region $g(x, y) \le c$</div>
+                    <p>To find the absolute extrema of a continuous function $f(x, y)$ on a closed bounded region $g(x, y) \le c$:</p>
+                    <ol>
+                        <li><strong>Interior ($g(x, y) &lt; c$):</strong> Solve $f_x(x, y) = 0$ and $f_y(x, y) = 0$. Keep only critical points strictly inside the region.</li>
+                        <li><strong>Boundary ($g(x, y) = c$):</strong> Solve $\nabla f = \lambda\,\nabla g$ and $g(x, y) = c$ using Lagrange multipliers.</li>
+                        <li><strong>Compare values:</strong> Evaluate $f$ at all interior and boundary candidates; the largest value is the absolute maximum and the smallest is the absolute minimum.</li>
+                    </ol>
+                    <span class="n-src">Textbook p. 960, Example 4 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Extreme Values on a Closed Disk $x^2 + y^2 \le 10$</div>
+                    <div class="n-problem">
+                        <p>Find the extreme values of $f(x, y) = x^2 + 2y^2 - 2x + 3$ subject to the closed disk constraint:</p>
+                        $$x^2 + y^2 \le 10$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find interior critical points ($x^2 + y^2 &lt; 10$).</strong>
+                        <p>Solve $\nabla f = \mathbf{0}$ inside the open disk:</p>
+                        $$\begin{aligned} f_x = 2x - 2 = 0 &amp;\implies x = 1 \\ f_y = 4y = 0 &amp;\implies y = 0 \end{aligned}$$
+                        <p>Since $1^2 + 0^2 = 1 &lt; 10$, $(1, 0)$ lies inside the disk with $f(1, 0) = 2$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Solve $\nabla f = \lambda \nabla g$ on the boundary circle $x^2 + y^2 = 10$.</strong>
+                        <p>Equating partial derivatives on the circle gives:</p>
+                        $$\begin{cases} 2x - 2 = 2x\lambda &amp; (1) \\ 4y = 2y\lambda &amp; (2) \end{cases}$$
+                        <p>Factoring $(2)$ gives $2y(2 - \lambda) = 0$, so $y = 0$ or $\lambda = 2$. Equivalently, cross-multiplying $(x-1)/(2y) = x/y$ gives $2y(x + 1) = 0$, yielding $y = 0$ or $x = -1$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate $f$ on both boundary branches.</strong>
+                        <p>Case $y = 0$: the circle $x^2 = 10$ gives two points:</p>
+                        $$\begin{aligned} x = \sqrt{10} &amp;\implies f(\sqrt{10}, 0) = 13 - 2\sqrt{10} \approx 6.675 \\ x = -\sqrt{10} &amp;\implies f(-\sqrt{10}, 0) = 13 + 2\sqrt{10} \approx 19.325 \end{aligned}$$
+                        <p>Case $x = -1$: substituting into $(-1)^2 + y^2 = 10$ gives $y = \pm 3$:</p>
+                        $$f(-1, \pm 3) = (-1)^2 + 2(\pm 3)^2 - 2(-1) + 3 = 24$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Compare all interior and boundary values to verify extrema.</strong>
+                        <p>Comparing the four candidate values $2$, $6.675$, $19.325$, and $24$, the smallest value occurs strictly inside the circle at $(1, 0)$ and the largest on the boundary at $(-1, \pm 3)$.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\text{Absolute maximum } 24 \text{ at } (-1, \pm 3)$$
+                        $$\text{Absolute minimum } 2 \text{ at } (1, 0)$$
+                    </div>
+                    <span class="n-src">Textbook p. 960, Example 4 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Why Boundary Equations Miss Interior Extrema</div>
+                    <p>Setting $\nabla f = \lambda \nabla g$ along $g(x, y) = c$ only detects points where level curves of $f$ are tangent to the boundary circle. An unconstrained extremum inside $g(x, y) &lt; c$ has $\nabla f = \mathbf{0}$ and never appears on $g(x, y) = c$, so the Extreme Value Theorem requires testing both interior critical points and boundary Lagrange points.</p>
+                    <span class="n-src">Textbook p. 960, Example 4</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>For $f(x, y) = x^2 + 3xy + y^2$ subject to $x^2 + y^2 \le 1$, what is the difference $M - m$ between the absolute maximum $M$ and absolute minimum $m$?</p>
+                    <div class="n-opts">
+                        <div>(A) $\tfrac{5}{2}$</div>
+                        <div>(B) $3$</div>
+                        <div>(C) $2$</div>
+                        <div>(D) $\tfrac{1}{2}$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B) $3$.</strong> On the boundary $x^2 + y^2 = 1$, dividing the Lagrange equations gives:</p>
+                            $$\frac{2x + 3y}{3x + 2y} = \frac{x}{y} \implies 3y^2 = 3x^2 \implies y = \pm x$$
+                            <p>At the boundary branches and the interior saddle $(0, 0)$ (where $f(0, 0) = 0$ and $D = -5 &lt; 0$):</p>
+                            $$\begin{aligned} y = x &amp;: \; M = \frac{1}{2} + \frac{3}{2} + \frac{1}{2} = \frac{5}{2} \\ y = -x &amp;: \; m = \frac{1}{2} - \frac{3}{2} + \frac{1}{2} = -\frac{1}{2} \\ M - m &amp;= \frac{5}{2} - \left(-\frac{1}{2}\right) = 3 \end{aligned}$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 962, Ex. 15 &amp; Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: TWO CONSTRAINTS -->
+        <section id="v4-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Method of Lagrange Multipliers with Two Constraints</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> When a point $(x, y, z)$ must satisfy <em>two</em> constraints simultaneously — say a sphere $g(x, y, z) = c_1$ and a plane $h(x, y, z) = c_2$ — the allowed points form the 1D intersection curve $C$ of those two surfaces. At any point $P_0$ on $C$, both $\nabla g(P_0)$ and $\nabla h(P_0)$ are orthogonal to the curve’s tangent vector $\mathbf{r}'(t_0)$, so together they span the 2D normal plane perpendicular to $C$.</p>
+                <p>For $f$ to be at an extremum along $C$, $\nabla f(P_0)$ must also be orthogonal to $\mathbf{r}'(t_0)$, which forces $\nabla f(P_0)$ to lie inside that same normal plane as a linear combination of $\nabla g(P_0)$ and $\nabla h(P_0)$.</p>
+                <!-- DIAGRAM 4: Two constraints normal plane grad f = lambda grad g + mu grad h -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 265" role="img" aria-label="Intersection curve C of two constraint surfaces with grad f lying in the normal plane spanned by grad g and grad h">
+                        <defs>
+                            <marker id="v4-arrB4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v4-arrP4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#7c3aed"></polygon>
+                            </marker>
+                            <marker id="v4-arrR4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#dc2626"></polygon>
+                            </marker>
+                            <marker id="v4-arrG4" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <!-- Normal plane at P0 -->
+                        <polygon points="150,230 220,28 495,55 425,252" fill="#0ea5e9" fill-opacity="0.10" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"></polygon>
+                        <!-- Intersection curve C passing horizontally/diagonally through P0(285, 160) -->
+                        <path d="M 70 198 Q 180 175 285 160 Q 395 144 555 128" fill="none" stroke="#16a34a" stroke-width="2.5"></path>
+                        <!-- Tangent vector r'(t0) -->
+                        <line x1="285" y1="160" x2="395" y2="145" stroke="#16a34a" stroke-width="3" marker-end="url(#v4-arrG4)"></line>
+                        <!-- Parallelogram of lambda grad g and mu grad h inside normal plane -->
+                        <line x1="245" y1="76" x2="345" y2="44" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <line x1="385" y1="128" x2="345" y2="44" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <line x1="285" y1="160" x2="245" y2="76" stroke="#2563eb" stroke-width="3" marker-end="url(#v4-arrB4)"></line>
+                        <line x1="285" y1="160" x2="385" y2="128" stroke="#7c3aed" stroke-width="3" marker-end="url(#v4-arrP4)"></line>
+                        <line x1="285" y1="160" x2="345" y2="44" stroke="#dc2626" stroke-width="3.2" marker-end="url(#v4-arrR4)"></line>
+                        <!-- Point P0 -->
+                        <circle cx="285" cy="160" r="5" fill="#dc2626"></circle>
+                        <!-- Labels -->
+                        <text x="272" y="180" fill="currentColor" font-size="12.5" font-weight="700">P<tspan dy="3" font-size="9">0</tspan></text>
+                        <text x="195" y="74" fill="#2563eb" font-size="12.5" font-weight="700">λ∇g(P<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+                        <text x="394" y="128" fill="#7c3aed" font-size="12.5" font-weight="700">μ∇h(P<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+                        <text x="355" y="54" fill="#dc2626" font-size="12.5" font-weight="700">∇f = λ∇g + μ∇h</text>
+                        <text x="404" y="156" fill="#16a34a" font-size="12" font-weight="700">r′(t<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">) along C</tspan></text>
+                        <text x="72" y="216" fill="#16a34a" font-size="11.5" font-weight="600">Curve C: g = c<tspan dy="3" font-size="8.5">1</tspan><tspan dy="-3"> ∩ h = c</tspan><tspan dy="3" font-size="8.5">2</tspan></text>
+                        <text x="162" y="218" fill="#0284c7" font-size="11.5" font-weight="600">Normal plane ⊥ r′(t<tspan dy="3" font-size="8.5">0</tspan><tspan dy="-3">)</tspan></text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Intersection curve $C$ &amp; tangent $\mathbf{r}'(t_0)$</span>
+                        <span class="n-lgi">$\lambda\nabla g(P_0)$ normal to $g=c_1$</span>
+                        <span class="n-lgi">$\mu\nabla h(P_0)$ normal to $h=c_2$</span>
+                        <span class="n-lgi">Sum $\nabla f=\lambda\nabla g+\mu\nabla h$</span>
+                    </figcaption>
+                    <p>Every vector in the shaded normal plane is orthogonal to the curve tangent vector; when the two constraint gradients are not parallel, the objective gradient lies in that normal plane as a linear combination of them.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Method of Lagrange Multipliers with Two Constraints</div>
+                    <p>When optimizing $f(x, y, z)$ subject to two smooth constraints $g(x, y, z) = c_1$ and $h(x, y, z) = c_2$ where $\nabla g$ and $\nabla h$ are <strong>not parallel</strong> ($\nabla g\times\nabla h\neq\mathbf{0}$), introduce multipliers $\lambda$ and $\mu$:</p>
+                    $$\nabla f = \lambda\,\nabla g + \mu\,\nabla h$$
+                    <p>Solve the resulting five-equation system simultaneously:</p>
+                    $$\begin{cases} f_x = \lambda g_x + \mu h_x \\ f_y = \lambda g_y + \mu h_y \\ f_z = \lambda g_z + \mu h_z \\ g(x, y, z) = c_1 \\ h(x, y, z) = c_2 \end{cases}$$
+                    <span class="n-src">Textbook p. 961 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Temperature Extrema on Sphere-Plane Intersection</div>
+                    <div class="n-problem">
+                        <p>Find the extreme temperatures of $T(x, y, z) = 100 + x^2 + y^2$ on the intersection curve of the sphere and plane:</p>
+                        $$g(x, y, z) = x^2 + y^2 + z^2 = 50$$
+                        $$h(x, y, z) = x - z = 0$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up the two-multiplier gradient equation.</strong>
+                        <p>Equate $\nabla T$ to $\lambda\nabla g + \mu\nabla h$:</p>
+                        $$\langle 2x, 2y, 0 \rangle = \lambda\langle 2x, 2y, 2z \rangle + \mu\langle 1, 0, -1 \rangle$$
+                        <p>This gives the three gradient equations:</p>
+                        $$\begin{cases} 2x = 2x\lambda + \mu &amp; (1) \\ 2y = 2y\lambda &amp; (2) \\ 0 = 2z\lambda - \mu &amp; (3) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Factor equation $(2)$ to split into two safe branches.</strong>
+                        <p>Rewrite equation $(2)$ by factoring instead of dividing by $y$ or $(1 - \lambda)$:</p>
+                        $$2y(1 - \lambda) = 0$$
+                        <p>This yields two exact branches: either $y = 0$ or $\lambda = 1$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Solve Case 1 ($y = 0$) and Case 2 ($\lambda = 1$).</strong>
+                        <p><strong>Case 1 ($y = 0$):</strong> Since $x = z$ from the plane, the sphere gives $x^2 + 0 + x^2 = 50$, so $x = z = \pm 5$:</p>
+                        $$T(\pm 5, 0, \pm 5) = 100 + 25 + 0 = 125$$
+                        <p><strong>Case 2 ($\lambda = 1$):</strong> Equation $(1)$ gives $2x = 2x + \mu \implies \mu = 0$. Equation $(3)$ then gives $0 = 2z(1) - 0 \implies z = 0$, so $x = z = 0$, and the sphere yields $y^2 = 50$:</p>
+                        $$T(0, \pm\sqrt{50}, 0) = 100 + 0 + 50 = 150$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify along the intersection curve.</strong>
+                        <p>Substituting $z = x$ into the sphere gives $2x^2 + y^2 = 50$, so $x^2 + y^2 = 50 - x^2 \in [25, 50]$, confirming $T \in [125, 150]$.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$T_{\max} = 150 \;\text{ at }\; (0, \pm\sqrt{50}, 0)$$
+                        $$T_{\min} = 125 \;\text{ at }\; (\pm 5, 0, \pm 5)$$
+                    </div>
+                    <span class="n-src">Textbook p. 963, Ex. 46 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Why $\nabla f$ Lies in the Normal Plane of Two Constraints</div>
+                    <p>At any point $P_0$ on the smooth intersection curve $C$, any tangent vector $\mathbf{r}'(t_0)$ is orthogonal to both $\nabla g(P_0)$ and $\nabla h(P_0)$. When $\nabla g(P_0)$ and $\nabla h(P_0)$ are not parallel, they span the entire 2D normal plane perpendicular to $\mathbf{r}'(t_0)$, so $\nabla f(P_0) \perp \mathbf{r}'(t_0)$ forces:</p>
+                    $$\nabla f(P_0) = \lambda\,\nabla g(P_0) + \mu\,\nabla h(P_0)$$
+                    <span class="n-src">Textbook p. 961</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>What is the minimum value of $f(x, y, z) = x^2 + y^2 + z^2$ subject to the two constraints $x + 2z = 6$ and $x + y = 12$?</p>
+                    <div class="n-opts">
+                        <div>(A) $36$</div>
+                        <div>(B) $54$</div>
+                        <div>(C) $72$</div>
+                        <div>(D) $108$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C) $72$.</strong> With $g = x + 2z = 6$ and $h = x + y = 12$, the equation $\nabla f=\lambda\nabla g+\mu\nabla h$ gives $2x = \lambda + \mu$, $2y = \mu$, and $2z = 2\lambda \implies \lambda = z$. Substituting $\lambda = z$ and $\mu = 2y$ into the first equation yields $2x = z + 2y$.</p>
+                            <p>Using $z = \tfrac{1}{2}(6 - x)$ and $y = 12 - x$ gives:</p>
+                            $$2x = \frac{6 - x}{2} + 24 - 2x \implies 9x = 54 \implies x = 6$$
+                            <p>Thus $y = 6$ and $z = 0$, so $f(6, 6, 0) = 6^2 + 6^2 + 0^2 = 72$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 962, Ex. 18</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v4-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 13.10 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Core Lagrange Systems &amp; Required Conditions</div>
+                    <p><strong>1. One Constraint (2D or 3D):</strong> Requires continuous first partials and $\nabla g \neq \mathbf{0}$. Writing $g = c$ or $g - c = 0$ gives the same $\nabla g$ because constants vanish on differentiation.</p>
+                    $$\nabla f = \lambda\,\nabla g$$
+                    <p><strong>2. Closed Bounded Region $g(x, y) \le c$:</strong> Collect both interior critical points and boundary Lagrange points, then compare $f$-values.</p>
+                    $$\text{Candidates} = \{\nabla f = \mathbf{0},\; g &lt; c\} \;\cup\; \{\nabla f = \lambda\nabla g,\; g = c\}$$
+                    <p><strong>3. Two Constraints in 3D:</strong> Requires $\nabla g\times\nabla h\neq\mathbf{0}$ (constraint normals not parallel) alongside $g = c_1$ and $h = c_2$.</p>
+                    $$\nabla f = \lambda\,\nabla g + \mu\,\nabla h$$
+                    <span class="n-src">Textbook pp. 957–961 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Algebraic Shortcuts, Radical Objectives &amp; Economic Meaning</div>
+                    <p><strong>Square-Root Objectives &amp; Squared Surfaces:</strong> Optimize $d^2$ or the radicand instead of a square root, then take the square root at the end. If you square a cone constraint:</p>
+                    $$z = \sqrt{x^2 + y^2} \;\longrightarrow\; x^2 + y^2 - z^2 = 0$$
+                    <p>Always <strong>discard any negative $z$</strong> solution (and check the sharp vertex $(0, 0, 0)$ separately).</p>
+                    <p><strong>Economic Interpretation (Marginal Productivity of Money):</strong> For a Cobb-Douglas production function $f(x, y) = 100 x^{3/4}y^{1/4}$ subject to budget $150x + 250y = 50{,}000$, the Lagrange multiplier $\lambda$ measures extra units produced per additional dollar spent.</p>
+                    <span class="n-src">Textbook p. 959, Example 2; p. 962, Ex. 9, 19–28 &amp; Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v4-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Dividing by a variable or $(\lambda - 1)$ instead of factoring:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>In $2y = 2y\lambda$, canceling $2y$ to conclude $\lambda = 1$ (or dividing by $1 - \lambda$ to get $y = 0$ only).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Move to one side and factor: $2y(1 - \lambda) = 0 \implies y = 0$ OR $\lambda = 1$, and solve <em>both</em> branches completely.</div>
+                </div>
+                <p><strong>Trap 2 — Assuming $x = y$ from $x^2 = y^2$ when signs are unrestricted:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Solving $x^2 = y^2$ on $x^2 + y^2 = 1$ by writing $x = y$ only (missing $y = -x$, where the actual minimum often lies).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>As Dr. Alhumaidy warns: $x^2 = y^2 \implies y = \pm x$ unless the problem explicitly states $x &gt; 0$ and $y &gt; 0$.</div>
+                </div>
+                <p><strong>Trap 3 — Ignoring interior critical points on $g(x, y) \le c$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Running Lagrange multipliers on $x^2 + y^2 = 10$ only and claiming the boundary minimum $6.675$ is the absolute minimum on $x^2 + y^2 \le 10$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Always solve $\nabla f = \mathbf{0}$ inside $x^2 + y^2 &lt; 10$ too: $(1, 0)$ gives $f(1, 0) = 2 &lt; 6.675$.</div>
+                </div>
+                <p><strong>Trap 4 — Squaring a half-cone and keeping $z &lt; 0$ solutions:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Replacing the upper cone $x^2 + y^2 - z^2 = 0$ ($z \ge 0$) without the sign restriction and accepting points with $z &lt; 0$ (which belong to the lower cone).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Square for clean derivatives, then <strong>enforce $z \ge 0$</strong> (and check the sharp vertex $(0, 0, 0)$ separately where $\nabla g = \mathbf{0}$).</div>
+                </div>
+                <p><strong>Trap 5 — Assuming a single Lagrange point on an unbounded constraint is automatically a max or min:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Finding one critical point on a plane or line and calling it the maximum without checking the behavior of $f$ along the constraint.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Test another point on the constraint (or substitute into 1D form) to confirm whether the unique point is a minimum, maximum, or neither.</div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v4-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v4-ex-1">
+                    <div class="n-bt">Example 1: Maximizing $f(x, y) = 6xy$ on an Ellipse Using Ratio Elimination</div>
+                    <div class="n-problem">
+                        <p>Find the maximum value of $f(x, y) = 6xy$, where $x &gt; 0$ and $y &gt; 0$, subject to the constraint:</p>
+                        $$\frac{x^2}{4} + \frac{y^2}{9} = 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up $\nabla f = \lambda \nabla g$ and the constraint.</strong>
+                        <p>Let $g(x, y)$ be the ellipse constraint:</p>
+                        $$g(x, y) = \frac{x^2}{4} + \frac{y^2}{9} = 1$$
+                        <p>Computing $\nabla f = \langle 6y,\; 6x \rangle$ and $\nabla g$ gives:</p>
+                        $$\begin{cases} 6y = \lambda \cdot \dfrac{x}{2} &amp; (1) \\[6pt] 6x = \lambda \cdot \dfrac{2y}{9} &amp; (2) \\[6pt] \dfrac{x^2}{4} + \dfrac{y^2}{9} = 1 &amp; (3) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Divide equation $(1)$ by equation $(2)$ to cancel $\lambda$.</strong>
+                        <p>Since $x &gt; 0$ and $y &gt; 0$, neither side is zero and $\lambda \neq 0$, so dividing $(1)$ by $(2)$ gives:</p>
+                        $$\begin{aligned} \frac{6y}{6x} &amp;= \frac{\lambda \cdot \frac{x}{2}}{\lambda \cdot \frac{2y}{9}} \\ \frac{y}{x} &amp;= \frac{9x}{4y} \\ 4y^2 &amp;= 9x^2 \\ \frac{y^2}{9} &amp;= \frac{x^2}{4} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Substitute into $(3)$ and solve for $(x, y)$.</strong>
+                        <p>Replace $\tfrac{1}{9}y^2$ with $\tfrac{1}{4}x^2$ in the ellipse equation and take positive roots since $x, y &gt; 0$:</p>
+                        $$\begin{aligned} \frac{x^2}{4} + \frac{x^2}{4} &amp;= 1 \\ \frac{x^2}{4} &amp;= \frac{1}{2} \\ x^2 &amp;= 2 \implies x = \sqrt{2} \\ \frac{y^2}{9} &amp;= \frac{1}{2} \implies y = \frac{3}{\sqrt{2}} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong>
+                        <p>Check the constraint and compare against the quadrant boundary endpoints $(2, 0)$ and $(0, 3)$ where $f = 0 &lt; 18$:</p>
+                        $$\frac{(\sqrt{2})^2}{4} + \frac{(3/\sqrt{2})^2}{9} = \frac{1}{2} + \frac{1}{2} = 1$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\max} = f\!\left(\sqrt{2},\; \frac{3}{\sqrt{2}}\right) = 6(\sqrt{2})\!\left(\frac{3}{\sqrt{2}}\right) = 18$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 251, Q2 (cf. Textbook p. 958, Example 1)</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v4-ex-2">
+                    <div class="n-bt">Example 2: Minimizing a Linear Objective Subject to $x^2 y = 6$</div>
+                    <div class="n-problem">
+                        <p>Find the minimum value of the objective function on $x &gt; 0, y &gt; 0$:</p>
+                        $$f(x, y) = \frac{3}{2}x + y + 1$$
+                        <p>Subject to the nonlinear curve constraint:</p>
+                        $$x^2 y = 6$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Write the Lagrange multiplier equations.</strong>
+                        <p>Let $g(x, y) = x^2 y = 6$. Since $x^2 y = 6$ forces $x \neq 0$ and $y \neq 0$, the constraint gradient is never zero along the curve:</p>
+                        $$\nabla g(x, y) = \langle 2xy,\; x^2 \rangle \neq \mathbf{0}$$
+                        <p>Setting $\nabla f = \lambda\nabla g$ together with the constraint gives:</p>
+                        $$\begin{cases} \dfrac{3}{2} = 2\lambda x y &amp; (1) \\[6pt] 1 = \lambda x^2 &amp; (2) \\[6pt] x^2 y = 6 &amp; (3) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Eliminate $\lambda$ by dividing $(1)$ by $(2)$.</strong>
+                        <p>Both sides are nonzero, so dividing $(1)$ by $(2)$ directly relates $y$ to $x$:</p>
+                        $$\begin{aligned} \frac{3/2}{1} &amp;= \frac{2\lambda x y}{\lambda x^2} \\ \frac{3}{2} &amp;= \frac{2y}{x} \\ y &amp;= \frac{3}{4}x \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Substitute into $(3)$ and solve for $(x, y)$.</strong>
+                        <p>Plug $y = \tfrac{3}{4}x$ into $x^2 y = 6$:</p>
+                        $$\begin{aligned} x^2\left(\frac{3}{4}x\right) &amp;= 6 \\ \frac{3}{4}x^3 &amp;= 6 \\ x^3 &amp;= 8 \implies x = 2 \\ y &amp;= \frac{3}{4}(2) = \frac{3}{2} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result is a strict minimum on $x &gt; 0$.</strong>
+                        <p>Check the constraint: $(2)^2(\tfrac{3}{2}) = 6$. Along $y = 6/x^2$ for $x &gt; 0$, the 1D function $h(x) = \tfrac{3}{2}x + 6x^{-2} + 1$ has second derivative $h''(x) = 36x^{-4} &gt; 0$, confirming a strict global minimum on the positive branch.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\min} = f\!\left(2,\; \frac{3}{2}\right) = \frac{3}{2}(2) + \frac{3}{2} + 1 = \frac{11}{2}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 243, Q10 (cf. Textbook p. 962, Ex. 8)</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v4-ex-3">
+                    <div class="n-bt">Example 3: Minimizing $f(x, y, z) = xyz + 228$ on a Compact Sphere</div>
+                    <div class="n-problem">
+                        <p>Find the minimum value of $f(x, y, z) = xyz + 228$ on the sphere:</p>
+                        $$x^2 + y^2 + z^2 = 27$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up $\nabla f = \lambda \nabla g$ on the sphere.</strong>
+                        <p>Let $g(x, y, z) = x^2 + y^2 + z^2 = 27$. Notice the constraint gradient never vanishes on the sphere:</p>
+                        $$\nabla g(x, y, z) = \langle 2x, 2y, 2z \rangle \neq \mathbf{0}$$
+                        <p>The Lagrange system is:</p>
+                        $$\begin{cases} yz = 2\lambda x &amp; (1) \\ xz = 2\lambda y &amp; (2) \\ xy = 2\lambda z &amp; (3) \\ x^2 + y^2 + z^2 = 27 &amp; (4) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Symmetrize and analyze both $xyz = 0$ and $xyz \neq 0$ safely.</strong>
+                        <p>Multiply $(1)$ by $x$, $(2)$ by $y$, and $(3)$ by $z$ so all left-hand sides become $xyz$:</p>
+                        $$xyz = 2\lambda x^2 = 2\lambda y^2 = 2\lambda z^2$$
+                        <p><strong>Case 1 ($xyz = 0$):</strong> At least one coordinate is zero, giving $f(x, y, z) = 228$.</p>
+                        <p><strong>Case 2 ($xyz \neq 0$):</strong> We must have $\lambda \neq 0$, so dividing by $2\lambda$ gives $x^2 = y^2 = z^2$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Solve for all symmetric points and pick the minimum.</strong>
+                        <p>Substitute $y^2 = x^2$ and $z^2 = x^2$ into the sphere constraint $(4)$:</p>
+                        $$\begin{aligned} 3x^2 &amp;= 27 \\ x^2 &amp;= y^2 = z^2 = 9 \\ |x| &amp;= |y| = |z| = 3 \end{aligned}$$
+                        <p>Choosing an odd number of negative signs (such as $(-3, 3, 3)$) yields $xyz = -27$, giving $f = -27 + 228 = 201 &lt; 228$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result using AM-GM.</strong>
+                        <p>At $(-3, 3, 3)$, $(-3)^2 + 3^2 + 3^2 = 27$. By the AM-GM inequality, $|xyz| \le 27$ everywhere on the sphere:</p>
+                        $$(x^2 y^2 z^2)^{1/3} \le \frac{x^2 + y^2 + z^2}{3} = 9 \implies xyz + 228 \ge 201$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\min} = 201 \;\text{ at } (-3, 3, 3),\; (3, -3, 3),\; (3, 3, -3),\; (-3, -3, -3)$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 252, Q13</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v4-ex-4">
+                    <div class="n-bt">Example 4: Sign-Branching $x^2 = y^2$ on the Unit Circle</div>
+                    <div class="n-problem">
+                        <p>Find the minimum value of $f(x, y) = e^{-xy/4}$ subject to the unit circle constraint:</p>
+                        $$x^2 + y^2 = 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Form $\nabla f = \lambda \nabla g$ on $x^2 + y^2 = 1$.</strong>
+                        <p>Compute $\nabla f$ and $\nabla g = \langle 2x, 2y \rangle$:</p>
+                        $$\nabla f = \left\langle -\frac{y}{4}e^{-xy/4},\; -\frac{x}{4}e^{-xy/4} \right\rangle$$
+                        <p>Equating $\nabla f = \lambda \nabla g$ along with the constraint gives:</p>
+                        $$\begin{cases} -\dfrac{y}{4}e^{-xy/4} = 2\lambda x &amp; (1) \\[6pt] -\dfrac{x}{4}e^{-xy/4} = 2\lambda y &amp; (2) \\[6pt] x^2 + y^2 = 1 &amp; (3) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Cross-eliminate $\lambda$ without dividing by $x$ or $y$.</strong>
+                        <p>Multiply $(1)$ by $y$ and $(2)$ by $x$ so both right-hand sides equal $2\lambda xy$:</p>
+                        $$-\frac{y^2}{4}e^{-xy/4} = 2\lambda xy = -\frac{x^2}{4}e^{-xy/4}$$
+                        <p>Since $-\tfrac{1}{4}e^{-xy/4} \neq 0$ everywhere, dividing by it gives $y^2 = x^2$ (both $y = x$ and $y = -x$). Substituting into $(3)$ yields:</p>
+                        $$\begin{aligned} 2x^2 &amp;= 1 \\ x &amp;= \pm\frac{1}{\sqrt{2}} \\ y &amp;= \pm\frac{1}{\sqrt{2}} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Test all four critical points.</strong>
+                        <p>When $x$ and $y$ have the <strong>same sign</strong>, $xy = \tfrac{1}{2}$, whereas when $x$ and $y$ have <strong>opposite signs</strong>, $xy = -\tfrac{1}{2}$:</p>
+                        $$\begin{aligned} \text{Same sign: } f &amp;= e^{-(1/2)/4} = e^{-1/8} \\ \text{Opposite sign: } f &amp;= e^{-(-1/2)/4} = e^{1/8} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify by trigonometric parameterization.</strong>
+                        <p>Parameterizing the unit circle by $x = \cos\theta$ and $y = \sin\theta$ bounds the exponent directly:</p>
+                        $$\begin{aligned} xy &amp;= \frac{1}{2}\sin(2\theta) \in \left[-\frac{1}{2},\; \frac{1}{2}\right] \\ -\frac{xy}{4} &amp;\in \left[-\frac{1}{8},\; \frac{1}{8}\right] \implies f_{\min} = e^{-1/8} \end{aligned}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\begin{aligned} f_{\min} &amp;= e^{-1/8} \\ \text{Attained at: } &amp;\left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right),\; \left(-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}\right) \end{aligned}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 241, Q12 (cf. Textbook p. 962, Ex. 16)</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v4-ex-5">
+                    <div class="n-bt">Example 5: Highest Point on the Intersection of a Cone and a Plane</div>
+                    <div class="n-problem">
+                        <p>Find the highest point on the curve of intersection of the cone and the plane:</p>
+                        $$g(x, y, z) = x^2 + y^2 - z^2 = 0$$
+                        $$h(x, y, z) = x + 4z = 9$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up $\nabla f=\lambda\nabla g+\mu\nabla h$.</strong>
+                        <p>Maximizing height means maximizing $f(x, y, z) = z$. Equating the gradients gives:</p>
+                        $$\langle 0, 0, 1 \rangle = \lambda\langle 2x, 2y, -2z \rangle + \mu\langle 1, 0, 4 \rangle$$
+                        <p>Comparing components yields:</p>
+                        $$\begin{cases} 2\lambda x + \mu = 0 &amp; (1) \\ 2\lambda y = 0 &amp; (2) \\ -2\lambda z + 4\mu = 1 &amp; (3) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Factor equation $(2)$ and eliminate the impossible branch.</strong>
+                        <p>From $2\lambda y = 0$, either $\lambda = 0$ or $y = 0$. If $\lambda = 0$, equation $(1)$ forces $\mu = 0$, turning equation $(3)$ into $0 = 1$ (impossible), so $\lambda \neq 0$ and therefore $y = 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Solve both constraints with $y = 0$.</strong>
+                        <p>Plugging $y = 0$ into the cone $x^2 + y^2 - z^2 = 0$ gives $x^2 = z^2$, so $x = z$ or $x = -z$:</p>
+                        $$\begin{aligned} x = z &amp;\implies z + 4z = 9 \implies z = \frac{9}{5}, \; x = \frac{9}{5} \\ x = -z &amp;\implies -z + 4z = 9 \implies z = 3, \; x = -3 \end{aligned}$$
+                        <p>Comparing heights $3 &gt; \tfrac{9}{5}$, $(-3, 0, 3)$ is the highest point and $(\tfrac{9}{5}, 0, \tfrac{9}{5})$ is the lowest point.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify geometrically and algebraically.</strong>
+                        <p>Substituting $x = 9 - 4z$ into $x^2 + y^2 = z^2$ gives $y^2 = -3(5z - 9)(z - 3) \ge 0$, which holds precisely for $\tfrac{9}{5} \le z \le 3$, confirming the highest point is at $z = 3$ with $y = 0$ and $x = -3$.</p>
+                        <!-- DIAGRAM 5: y = 0 cross-section of cone and plane x + 4z = 9 -->
+                        <figure class="n-fig">
+                            <svg viewBox="0 0 640 265" role="img" aria-label="Cross-section y = 0 of cone x^2+y^2-z^2=0 and plane x+4z=9 showing highest point (-3, 0, 3) and lowest point (9/5, 0, 9/5)">
+                                <defs>
+                                    <marker id="v4-arrAx5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                        <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                                    </marker>
+                                </defs>
+                                <!-- Origin (300, 195), scale 34 px/unit -->
+                                <line x1="90" y1="195" x2="520" y2="195" stroke="#64748b" stroke-width="1.5" marker-end="url(#v4-arrAx5)"></line>
+                                <line x1="300" y1="252" x2="300" y2="20" stroke="#64748b" stroke-width="1.5" marker-end="url(#v4-arrAx5)"></line>
+                                <!-- Lower cone dashed -->
+                                <line x1="245.6" y1="249.4" x2="300" y2="195" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"></line>
+                                <line x1="354.4" y1="249.4" x2="300" y2="195" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"></line>
+                                <!-- Upper cone z = |x| -->
+                                <polyline points="147,42 300,195 453,42" fill="none" stroke="#0284c7" stroke-width="2.8"></polyline>
+                                <!-- Plane x + 4z = 9 -->
+                                <line x1="147" y1="80.25" x2="470" y2="161" stroke="#d97706" stroke-width="2.6"></line>
+                                <!-- Intersection dots: (-3, 3) -> (198, 93); (1.8, 1.8) -> (361.2, 133.8) -->
+                                <circle cx="198" cy="93" r="5.5" fill="#dc2626"></circle>
+                                <circle cx="361.2" cy="133.8" r="5" fill="#16a34a"></circle>
+                                <!-- Labels -->
+                                <text x="508" y="188" fill="#64748b" font-size="11.5" font-weight="700">x (slice y = 0)</text>
+                                <text x="308" y="28" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                                <text x="415" y="42" fill="#0284c7" font-size="12" font-weight="700">Cone: z = |x|</text>
+                                <text x="442" y="148" fill="#d97706" font-size="12" font-weight="700">Plane: x + 4z = 9</text>
+                                <text x="86" y="76" fill="#dc2626" font-size="12" font-weight="700">Highest: (-3, 0, 3)</text>
+                                <text x="368" y="126" fill="#16a34a" font-size="11.5" font-weight="700">Lowest: (9/5, 0, 9/5)</text>
+                            </svg>
+                            <figcaption class="n-legend">
+                                <span class="n-lgi">$y=0$ trace of cone $x^2 + y^2 - z^2 = 0$</span>
+                                <span class="n-lgi">Plane trace $x + 4z = 9$</span>
+                                <span class="n-lgi">Highest point $(-3, 0, 3)$ ($z = 3$)</span>
+                            </figcaption>
+                            <p>Exact vertical cross-section where y equals zero: the tilted plane cuts both upper cone branches at height 3 (highest) and height nine-fifths (lowest).</p>
+                        </figure>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\text{Highest point: } (-3, 0, 3)$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 251, Q13 (cf. Textbook p. 962, Ex. 29)</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v4-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>One constraint = parallel gradients ($\nabla f = \lambda \nabla g$, $g = c$):</strong> Always ensure $\nabla g \neq \mathbf{0}$ (Lagrange fails at cusps where $\nabla g = \mathbf{0}$), and remember that the constant $c$ vanishes when differentiating $g$.</li>
+                    <li><strong>Cancel $\lambda$ by dividing equations — or factor, NEVER blindly divide by variables:</strong> Dividing $(1)$ by $(2)$ is super fast when $x, y &gt; 0$; otherwise factor $AB = 0 \implies A = 0$ or $B = 0$ and remember $x^2 = y^2 \implies y = \pm x$.</li>
+                    <li><strong>Closed inequality constraints $g(x, y) \le c$ require TWO searches:</strong> Find interior critical points ($\nabla f = \mathbf{0}$ inside $g &lt; c$) AND boundary points ($\nabla f = \lambda \nabla g$ on $g = c$), then compare all $f$-values.</li>
+                    <li><strong>Two constraints in 3D use two multipliers ($\nabla f=\lambda\nabla g+\mu\nabla h$):</strong> Requires $\nabla g$ and $\nabla h$ not parallel; solve the 3 gradient equations together with $g = c_1$ and $h = c_2$, checking every zero branch (like $\lambda = 0$ or $y = 0$).</li>
+                    <li><strong>Simplify square roots carefully:</strong> You may optimize $d^2$ or the expression under a radical instead of the square root itself, but if you square a surface like an upper cone ($z \ge 0$), immediately reject any solution with $z &lt; 0$.</li>
+                </ol>
+            </div>
+        </section>
+    </div>

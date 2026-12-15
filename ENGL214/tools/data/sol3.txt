@@ -1,0 +1,145 @@
+ABD-1|C|R|C names a specific problem (respiratory problems), a specific setting (low-income apartment AC systems) and a specific solution approach (without replacing units). A and B are vague, and D is an analysis or case study, not a problem-solution report.
+ABD-4|C|R|Purpose statements in analytical reports use evaluative verbs such as analyze, assess and evaluate. "Describe" only reports and does not analyse.
+ABD-5|D|R|A letterhead belongs to business letters, not a report cover page. The cover page carries the title, writer's details and submission date, and course templates may also show the theme or abstract.
+ABD-11|A|R|Emailing an expert (to interview or survey them) gathers original data: primary research. Library and internet searches find published (secondary) sources.
+ABD-13|C|A|Personal communications are cited only in the text, because readers cannot retrieve them, so they never go in the reference list.
+ABD-14|B|R|Press releases and marketing materials exist to promote, so they are the least objective and reliable. International organizations, newspapers and even non-peer-reviewed articles are more neutral.
+ABD-16|A|R|The author's nationality has nothing to do with reliability. Date, quality of evidence and tone (a clue to bias) all matter.
+ABD-17|B|R|Brainstorming generates and narrows ideas first. Then you find sources, take notes and outline.
+ABD-18|A|R|Establish your purpose (4), analyse your audience (2), make a rough plan (1), then find sources (3).
+ABD-22|A|R|Broken links show the page is out of date or no longer maintained, which falls under timeliness (currency) in TRAAP.
+ABD-23|C|R|A magazine funded by an oil company has a money interest in how renewables are portrayed: financial bias.
+ABD-24|A|R|Peer-reviewed articles in reputable journals are checked by experts and are the most likely to be balanced. Activist sites, one-sided blogs and adverts push a position or product.
+ABD-26|A|G|A uses the gender-neutral singular "they". B ("spokesman"), C ("his/him") and D ("Man") all use masculine terms for people in general.
+ABD-27|C|R|Headings use title case: capitalize the major words and keep short prepositions/articles lowercase. A is sentence case, B wrongly capitalizes "Of" and "In", and D is all capitals.
+ABD-28|A|R|Subordination means a subheading must be a part or type of its parent heading. "Situational Test Anxiety" is one form of test anxiety. Causes, settings and solutions are not forms.
+ABD-29|A|R|Coordination means headings at the same level are of equal rank and format: "2. Reducing Test Anxiety" pairs with "1. Forms of Test Anxiety".
+ABD-30|C|R|An analytical report evaluates, analyzes and assesses. "Describes" is purely descriptive and least appropriate.
+ABD-31|D|R|Division rule: a section split into subsections needs at least two. 1.2 has only one subheading (1.2.1), which breaks division.
+ABD-32|D|R|An educated lay reader is well educated but not a specialist in your subject.
+ABD-33|A|R|The ENGL 214 introduction contains background, problem statement, purpose statement and scope. Hooks, thesis and topic sentences are essay terms.
+ABD-36|A|R|Recommendations come at the end of the report, never in the introduction.
+ABD-37|C|R|The scope paragraph contains the parameter statement and the audience statement.
+ABD-38|A|R|The parameter statement draws the boundaries (what is in and out), and the purpose statement says what the report sets out to do.
+ABD-39|C|A|An ellipsis (...) marks words deleted from a quotation. [ ] marks added or changed words, and [sic] marks an original error.
+ABD-43|B|A|Removing unnecessary words from a quotation is shown with an ellipsis. Square brackets are for words you add or change, and [sic] marks an error.
+ABD-44|C|G|"Round and smooth" gives two separate qualities. The other three repeat meaning already contained in the first word.
+ABD-45|A|G|A says the same thing in the fewest words. B and C keep the wordy "due to / owing to the fact that" structures, and D is wordy and ungrammatical.
+ABD-46|C|A|"Over 25%" means more than a quarter, and "unknown to" means people are unaware of (ignorant of) it. A says a third, B reverses the meaning, and D changes the concept.
+ABD-48|A|R|The recommendation has an action (enforce safety protocols) and a purpose (lower chemical exposure) but no agent: who should enforce them?
+ABD-49|A|A|APA 7 cites any source with three or more authors as first author + "et al." from the first citation.
+ABD-50|B|A|APA 7 references list up to 20 authors. With 21 or more, give the first 19, an ellipsis and the final author, so 20 names.
+ABD-51|A|A|A missing date is written (n.d.), lowercase with periods.
+ABD-52|C|A|(Surname, year, p. 42). Do not write "page", the title or initials.
+ABD-53|C|A|Parenthetical: (Smith &amp; Brown, 2019, p. 115). Use &amp; inside parentheses, "p." for a single page, and no initials.
+ABD-55|B|A|APA has only tables and figures, and a graph is a figure.
+ABD-56|B|A|If a DOI exists, give only the DOI, not the URL.
+ABD-58|A|A|APA 7 formats DOIs as URLs: https://doi.org/10.xxxx/xxxx. Labels like "DOI:" are outdated.
+ABD-59|B|A|Volume italic, issue in parentheses and not italic: <i>23</i>(3).
+ABD-60|C|A|Journal article references give only the year (2020). Full dates are for newspapers, magazines and web pages.
+ABD-61|B|A|Full date, article title, italic newspaper name and URL: a newspaper article (The New York Times).
+ABD-62|C|A|An organization as author, no date, an italic page title and the site name with URL: a web page or website.
+ABD-63|D|A|An italic title issued by an organization (US Department of Energy) with a URL to a report document: a report.
+ABD-64|B|A|Journal names are written in title case and italic: <i>Journal of Environmental Research</i>. The authors, article title (sentence case) and pages are fine.
+ABD-65|A|A|Newspaper article: Author. (Year, Month Day). Title in sentence case (not italic). <i>Newspaper Name</i>. URL. B italicizes the article title, C drops month and day, and D uses title case plus the outdated "Retrieved from".
+ABD-66|B|A|The author must come first as Surname, Initial: Al-Awami, H.
+ABD-68|D|A|The entry starts with the title, which APA does when there is no author.
+ABD-69|C|A|Book titles in references are italic and in sentence case: <i>Technical communication today</i>.
+ABD-70|D|A|Three or more authors are cited as (First author et al., year) from the first citation in APA 7.
+ABD-76|B|A|The traditional wording is "Retrieved from" + URL. APA 7 now uses it only when a retrieval date is needed, but it is the only correct phrase here.
+ABD-80|B|L|A good subject line is specific and identifies purpose, course, section and sender. A is too bare, C shouts, and D is vague.
+ABD-81|B|L|Avoid vague one-word subjects like "Hi". Exclamation marks, no greeting or only bullets are poor practice.
+ABD-82|A|L|Responding promptly is good netiquette. Emoticons, text abbreviations and repeated sending break the rules.
+ABD-83|A|L|Considering an international audience (clear language, no slang) is good netiquette. The others break it.
+ABD-84|C|L|Forwarding someone's email without permission violates their privacy: an ethical issue.
+ABD-87|A|L|Emojis are inappropriate in formal correspondence and show poor netiquette.
+ABD-88|B|L|An application letter's goal is to persuade the employer to invite you to an interview.
+ABD-92|A|L|A letterhead is the company name, address and logo pre-printed on its stationery.
+ABD-94|A|L|After the heading and date: inside address, salutation, body, complimentary close, signature block.
+ABD-96|A|L|Capitalize only the first word and end with a comma: "Yours sincerely,".
+ABD-99|D|L|"Dear" belongs in the salutation, not the inside address. Titles such as Dr. are correct in the address.
+ABD-100|A|L|Open punctuation: no commas or periods at the line ends of an address.
+ABD-101|C|L|The international (day-month-year) format is 3 June 2022: no ordinal, no comma and no all-number date.
+ABD-104|A|L|Close an application letter by requesting an interview and giving your availability.
+ABD-105|B|L|The body highlights your specific qualifications and links them to the job's requirements. It does not repeat the résumé, discuss finances or exaggerate.
+ABD-106|B|L|The inside address is the recipient's name (if known) and address.
+ABD-109|A|L|Opening a cover letter with a question to the hiring manager is gimmicky. State the position, where you saw it and why you are writing.
+ABD-110|C|L|Claiming other employers want you sounds arrogant and pushy. Asking for an interview, giving your availability and thanking the reader are standard.
+ABD-111|D|L|Starting most sentences with "I" sounds self-centred and breaks the you attitude. The other practices are recommended.
+ABD-116|D|R|A summary gives only the essential main ideas of the original, with no opinion, new information or author biography.
+ABD-118|C|J|Networking means building professional connections, for example on LinkedIn. Travelling, browsing job boards and mass-mailing résumés are not networking.
+ABD-119|A|L|Mentioning a contact who recommended you to apply is networking used directly in the letter.
+ABD-120|A|J|Relatives are seen as biased and are not acceptable referees. Supervisors, professors and community officials can speak about your work.
+ABD-121|D|J|A résumé is also called a curriculum vitae (CV).
+ABD-122|B|J|An effective CV is tailored to the specific job. It need not be one page, can include some broader experience, and has no salutation.
+ABD-123|D|J|A university email based on a student number is professional. The other three are hobby or boastful nicknames.
+ABD-125|D|J|Reasons for leaving previous jobs are not given on a résumé (they may come up in an interview).
+ABD-126|B|J|Salary expectations do not belong on a résumé. Coursework, skills and volunteering can all be relevant.
+ABD-127|B|J|Holiday requests have no place on a résumé. The other items can show relevant qualifications.
+ABD-128|A|J|A photo is unnecessary or discouraged in standard résumés (and in many countries invites bias). Education, skills and portfolio links are expected.
+ABD-129|A|J|A job search starts with assessing your skills and preparing a tailored résumé. Applications, interviews and offers follow.
+ABD-130|D|J|A clear career objective (or summary) belongs on the résumé. Salary, unrelated hobbies and friends' names do not.
+ABD-132|B|J|Soft skills like leadership are easy to claim and hard to verify. Languages, databases and software can be tested.
+ABD-133|C|J|The experience section gives concise descriptions of duties and achievements, in reverse chronological order. Motives and supervisor contacts do not belong.
+ABD-134|C|J|Basic Office skills are assumed for any technical job, so they add the least. Specialist software, databases and programming languages stand out.
+ABD-135|D|J|Travel can show cross-cultural awareness, which employers value. It does not prove fluency or independence, and wealth is irrelevant.
+ABD-136|D|J|A previous employer can speak to your work performance. Community leaders, friends and LinkedIn contacts are weaker or biased.
+ABD-137|A|J|Common practice in the course is to keep reference details off the page and write "References available upon request." Never use relatives.
+ABD-138|A|J|Once you are at university, secondary-school details are usually dropped from the CV. Part-time jobs, referees and university studies are relevant.
+ABD-139|D|J|Experience and education sections give facts (institution, place, dates, title) plus specific duties and achievements, not lists of abstract skills, which belong in the skills section.
+ABD-140|B|J|Reverse chronological order (most recent first): Job 1 (2023 to present), Job 3 (2020 to 2023), Job 2 (2018 to 2020).
+ABD-142|D|J|Personal family background is private and irrelevant to the job, and asking about it can be discriminatory. Strengths, goals and conflict handling are standard questions.
+ABD-143|D|J|Give a real but manageable weakness and show how you deal with it. A and B are damaging, and C sounds arrogant or dishonest.
+ABD-144|D|P|Slides should use short phrases, not complete sentences. Contrast, few bullets and consistent typography are good practice.
+ABD-145|C|P|Giving the audience a clear overview helps them follow. References are expected, slides should be light, and reading from cards is poor delivery.
+ABD-146|C|P|Reading from the slides breaks eye contact and rapport. A confident tone and eye contact are good delivery.
+ABD-147|D|P|Both the report and the talk must be adapted to their audience. They need not match word for word, should not be casual, and can use defined technical terms.
+ABD-148|A|P|Keep slide text brief. White-only backgrounds, one image per slide and a quote on every slide are not rules.
+ABD-149|B|P|Improvising the whole talk without preparation is poor advice. The others are sound tips.
+ABD-150|D|P|Keep the typeface and size consistent. Changing them repeatedly looks messy.
+ABD-153|A|P|A presentation based on your report summarizes its main ideas (problem, solution, recommendations).
+ABD-154|A|P|The introduction is critical: it gains attention, builds credibility and previews the talk. If you lose the audience at the start, the rest suffers.
+ABD-155|A|P|Animated graphics are distracting and not "universally superior". The other statements are correct guidelines.
+ABD-156|C|P|The conclusion summarizes and calls for action. Never introduce new ideas there.
+ABD-157|D|P|Outlines and transitions guide the audience through the structure of the talk.
+ABD-158|C|P|"Good morning" is a greeting, not a transition. The others signal sequence, result or conclusion.
+ABD-159|C|P|Gestures are movements of the body (especially hands and arms) used to express ideas or feelings.
+ABD-160|C|P|Posture is the way you hold and position your body while speaking.
+ABD-161|A|P|Use visuals with universally understood concepts. Avoid humour about nationalities, politics and irrelevant stories.
+ABD-163|C|P|A summary of main points is the preview or overview, not a hook. Quotes, surprising facts and stories grab attention.
+ABD-165|C|P|Listing subtopics is a preview, not an attention-getter. Questions, striking data and quotes are hooks.
+ABD-167|A|L|The sender's name and contact details at the top form the heading.
+ABD-168|B|L|The recipient's name, title, company and address form the inside address.
+ABD-169|A|L|Saying a friend recommended you is reference information that does not belong here (and adds nothing). The opening does mention the job and is short, with a greeting before it.
+ABD-170|B|L|The body only makes general claims ("hardworking", "excellent communication skills") without examples or evidence.
+ABD-171|A|G|"Although the budget was approved last week." is a subordinate clause standing alone, so it is a fragment.
+ABD-172|A|A|Al-Mansoor makes a claim, so "argues" fits. Contrasts, differentiates and contradicts need two things being compared or opposed.
+ABD-173|A|G|The sentence needs a finite verb: "Autonomous vehicles usually make decisions...". The other options leave no main verb.
+ABD-174|C|G|The correct preposition is "relying on", not "relying at".
+ABD-175|A|G|A is grammatical. B mixes voices ("were canceled the conference"), and C and D are illogical.
+ABD-176|B|G|Dangling modifier: "Having analyzed the data, the report was submitted" makes the report do the analysis.
+ABD-177|A|G|A uses a participle phrase correctly. B uses "that" after a comma, C uses an illogical infinitive, and D has "which lead" (should be "led").
+ABD-178|B|G|The last sentence (brine harming ecosystems) shifts off topic from energy and costs, and "Therefore" is illogical, which breaks unity.
+ABD-179|A|G|For a cause-and-effect condition, "If" is the logical word (If efficiency is optimized...). "Unless" means "if not".
+ABD-180|D|G|It should be "recycled water processed by local treatment plants". The past participle is needed, not "processing".
+ABD-181|C|G|C correctly places the "because of" phrase between commas after the subject. A capitalizes "Copper" mid-sentence, B is a comma splice, and D puts an unnecessary comma before the "because of" phrase.
+ABD-182|B|G|A colon follows a complete sentence, and the list after it starts in lowercase. A capitalizes "Low", C puts the colon after the verb "are", and D misuses the semicolon.
+ABD-183|B|G|"These documents" points back to the plural "Feasibility reports" in the previous sentence. "They documents" is ungrammatical, "Those" suggests distance, and "This" is singular.
+ABD-184|B|G|"Whereas they were shocked..." is a subordinate clause standing alone after a full stop, so it is a fragment.
+ABD-185|C|G|Present perfect ("has worked for 8 years") plus a past start date is consistent. The others mix tenses illogically.
+ABD-186|A|G|No comma is used before "because" when the because-clause is essential to the meaning.
+ABD-187|B|G|Parallel verbs with neither...nor: "neither reduces ... nor improves".
+ABD-188|D|G|D is a complete, correct sentence. A has "although ... but", B lacks the helping verb ("are using"), and C is a fragment.
+ABD-189|B|G|"Moreover" adds a further benefit. "Basically" and "Actually" are informal, and "Finally" signals the last item in a sequence.
+ABD-190|A|G|"Traveling to Riyadh and Dammam..." has no subject or main verb, so it is a fragment.
+ABD-191|B|G|"With five years of experience" must sit next to "engineer". The other placements make bridges or the firm have the experience.
+ABD-192|B|G|"It is critical to complete the safety check, proper documentation is also required" is a comma splice.
+ABD-193|B|G|Burst pipes lead to the boil-water advice (cause and effect), so "Consequently".
+ABD-194|A|G|"Discovery" is singular, so the verb must be "means".
+ABD-195|A|G|After "will" use the base form: "will operate".
+ABD-196|C|G|"The department's managers" (one department) and "the two engineers' progress" (plural possessive) are both correct only in C.
+ABD-197|B|G|"The candidate was disqualified, he failed..." is a comma splice.
+ABD-198|B|G|A comma before "however" between two independent clauses creates a run-on. It needs a semicolon.
+ABD-199|A|G|Possessive "its": "one of its main emergency exit doors".
+ABD-200|B|G|"On porcelain dishes" must modify the steak, so B places it right after "the steak". A makes the customers sit on dishes, and C and D put the chef on dishes.
+ABD-201|B|G|"Before" sets the time order of two actions. "During" needs a noun, and "Later/Finally" cannot introduce a clause.

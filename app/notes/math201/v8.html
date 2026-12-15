@@ -1,0 +1,851 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;uJgQWjvrGwY&quot;,&quot;title&quot;:&quot;Play Lecture HereStarts at 00:18&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>Earlier in this chapter, you evaluated a double integral $\iint_R f(x,y)\,dA$ by slicing a flat 2D region $R$ vertically ($dy\,dx$) or horizontally ($dx\,dy$), and reversing the order of integration when an antiderivative was non-elementary.</p>
+            <p>You also switched circular 2D regions to polar coordinates using $dA = r\,dr\,d\theta$.</p>
+            <p>Section 14.6 lifts those exact slicing and reversal skills into 3D space: you first integrate along one coordinate between a floor and roof surface, then integrate over the resulting 2D shadow using your double-integral toolkit.</p>
+        </div>
+        <!-- SECTION 1: TRIPLE INTEGRALS IN RECTANGULAR COORDINATES -->
+        <section id="v8-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Triple Iterated Integrals ($dV = dz\,dy\,dx$)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Imagine packing a 3D solid region $Q$ tightly with tiny rectangular boxes of dimensions $\Delta x_i$ by $\Delta y_i$ by $\Delta z_i$, each having volume:</p>
+                $$\Delta V_i = \Delta x_i \Delta y_i \Delta z_i$$
+                <p>Multiply a function value $f(x_i, y_i, z_i)$ (such as density or temperature) at a sample point inside each box by $\Delta V_i$, sum over every box inside $Q$, and let the longest box diagonal $\|\Delta\| \to 0$.</p>
+                <p>To compute this limit without summing millions of boxes, we stack boxes into vertical columns from a bottom surface $z = g_1(x, y)$ up to a top surface $z = g_2(x, y)$, then sweep those columns across the 2D floor shadow $R$ in the $xy$-plane.</p>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 295" role="img" aria-label="Solid Q bounded below by z=g1(x,y) and above by z=g2(x,y) projecting onto region R in the xy-plane">
+                        <defs>
+                            <marker id="v8-arrAx-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"></polygon></marker>
+                            <marker id="v8-arrB-1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                        </defs>
+                        <!-- 3D Coordinate Axes -->
+                        <line x1="175" y1="220" x2="175" y2="20" stroke="#64748b" stroke-width="1.8" marker-end="url(#v8-arrAx-1)"></line>
+                        <line x1="175" y1="220" x2="565" y2="220" stroke="#64748b" stroke-width="1.8" marker-end="url(#v8-arrAx-1)"></line>
+                        <line x1="175" y1="220" x2="68" y2="282" stroke="#64748b" stroke-width="1.8" marker-end="url(#v8-arrAx-1)"></line>
+                        <text x="184" y="30" fill="#64748b" font-size="13" font-weight="700">z</text>
+                        <text x="556" y="210" fill="#64748b" font-size="13" font-weight="700">y</text>
+                        <text x="58" y="275" fill="#64748b" font-size="13" font-weight="700">x</text>
+                        <!-- 2D Projection Shadow R on xy-plane -->
+                        <path d="M 235 246 Q 320 218 445 232 Q 485 256 385 274 Q 260 280 235 246 Z" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="2"></path>
+                        <text x="415" y="266" fill="#16a34a" font-size="12.5" font-weight="700">Projection R (xy-plane)</text>
+                        <!-- Dashed Projection Drop Lines from Q to R -->
+                        <line x1="235" y1="166" x2="235" y2="246" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4"></line>
+                        <line x1="452" y1="158" x2="452" y2="244" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4"></line>
+                        <line x1="342" y1="168" x2="342" y2="250" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"></line>
+                        <!-- Solid Region Q: Floor Surface z = g1(x,y) -->
+                        <path d="M 235 166 Q 320 138 445 152 Q 485 176 385 194 Q 260 200 235 166 Z" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"></path>
+                        <!-- Solid Region Q: Side Walls & Fill -->
+                        <path d="M 235 92 L 235 166 Q 260 200 385 194 Q 465 180 452 158 L 452 84 Q 465 106 385 120 Q 260 126 235 92 Z" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="1.8"></path>
+                        <!-- Solid Region Q: Roof Surface z = g2(x,y) -->
+                        <path d="M 235 92 Q 325 56 445 78 Q 485 102 385 120 Q 260 126 235 92 Z" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2.2"></path>
+                        <!-- Vertical Column dz inside Q -->
+                        <rect x="336" y="92" width="12" height="74" fill="#f59e0b" fill-opacity="0.35" stroke="#d97706" stroke-width="2"></rect>
+                        <line x1="342" y1="166" x2="342" y2="94" stroke="#2563eb" stroke-width="2.2" marker-end="url(#v8-arrB-1)"></line>
+                        <rect x="336" y="245" width="12" height="8" fill="#d97706" fill-opacity="0.4" stroke="#d97706" stroke-width="1.5"></rect>
+                        <!-- Labels -->
+                        <text x="342" y="54" text-anchor="middle" fill="#0284c7" font-size="13" font-weight="700">Roof: z = g<tspan dy="3" font-size="9.5">2</tspan><tspan dy="-3">(x, y)</tspan></text>
+                        <text x="506" y="132" fill="#0284c7" font-size="14" font-weight="700">Solid Q</text>
+                        <text x="148" y="142" fill="#0284c7" font-size="12.5" font-weight="700">Floor: z = g<tspan dy="3" font-size="9.5">1</tspan><tspan dy="-3">(x, y)</tspan></text>
+                        <text x="355" y="135" fill="#d97706" font-size="12" font-weight="700">dz column</text>
+                        <text x="342" y="238" text-anchor="middle" fill="#d97706" font-size="11.5" font-weight="700">dy dx</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Solid $Q$ between $z = g_1(x,y)$ and $z = g_2(x,y)$</span>
+                        <span class="n-lgi">Innermost $dz$ column over patch $dy\,dx$</span>
+                        <span class="n-lgi">2D shadow $R$ on the $xy$-plane</span>
+                    </figcaption>
+                    <p>For the dz dy dx order, first integrate vertically along z from the lower floor surface to the upper roof surface, then integrate over the two-dimensional shadow R in the xy-plane.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Triple Integral and Volume</div>
+                    <p>If $f$ is continuous over a bounded solid region $Q$ partitioned into $n$ interior boxes of volume $\Delta V_i$ with longest diagonal norm $\|\Delta\|$, the triple integral of $f$ over $Q$ is:</p>
+                    $$\Delta V_i = \Delta x_i \Delta y_i \Delta z_i$$
+                    $$\iiint_Q f(x, y, z)\,dV = \lim_{\|\Delta\|\to 0}\sum_{i=1}^n f(x_i, y_i, z_i)\,\Delta V_i$$
+                    <p>Setting $f(x, y, z) = 1$ gives the volume of $Q$:</p>
+                    $$\text{Volume of } Q = \iiint_Q dV$$
+                    <p>Triple integrals satisfy linearity for constants $c$ and additivity over nonoverlapping subregions $Q = Q_1 \cup Q_2$:</p>
+                    $$\iiint_Q \big[c_1 f(x, y, z) \pm c_2 g(x, y, z)\big]\,dV = c_1 \iiint_Q f(x, y, z)\,dV \pm c_2 \iiint_Q g(x, y, z)\,dV$$
+                    $$\iiint_{Q_1 \cup Q_2} f(x, y, z)\,dV = \iiint_{Q_1} f(x, y, z)\,dV + \iiint_{Q_2} f(x, y, z)\,dV$$
+                    <span class="n-src">Textbook p. 1013, Definition &amp; Properties</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 14.4: Evaluation by Iterated Integrals</div>
+                    <p>Let $f$ be continuous on a solid region $Q$ defined by $a \le x \le b$, $h_1(x) \le y \le h_2(x)$, and $g_1(x, y) \le z \le g_2(x, y)$, where $h_1$, $h_2$, $g_1$, and $g_2$ are continuous functions. Then:</p>
+                    $$\iiint_Q f(x, y, z)\,dV = \int_a^b \int_{h_1(x)}^{h_2(x)} \int_{g_1(x,y)}^{g_2(x,y)} f(x, y, z)\,dz\,dy\,dx$$
+                    <p>Similar versions of Fubini’s Theorem hold for the other five orders of integration.</p>
+                    <span class="n-src">Textbook p. 1014, Theorem 14.4</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Evaluating a Triple Iterated Integral</div>
+                    <div class="n-problem">
+                        <p>Evaluate the triple iterated integral:</p>
+                        $$\int_0^2 \int_0^x \int_0^{x+y} e^x(y + 2z)\,dz\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Integrate with respect to $z$.</strong> Hold $x$ and $y$ constant during the innermost integration:
+                        $$\begin{aligned} \int_0^{x+y} e^x(y + 2z)\,dz &amp;= e^x\Big[yz + z^2\Big]_0^{x+y} \\ &amp;= e^x\big(y(x+y) + (x+y)^2\big) \\ &amp;= e^x(x^2 + 3xy + 2y^2) \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Integrate with respect to $y$.</strong> Hold $x$ constant during the middle integration:
+                        $$\begin{aligned} \int_0^x e^x(x^2 + 3xy + 2y^2)\,dy &amp;= e^x\left[x^2y + \frac{3}{2}xy^2 + \frac{2}{3}y^3\right]_0^x \\ &amp;= e^x\left(1 + \frac{3}{2} + \frac{2}{3}\right)x^3 \\ &amp;= \frac{19}{6}x^3 e^x \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Integrate with respect to $x$.</strong> Apply integration by parts three times on $[0, 2]$:
+                        $$\begin{aligned} \frac{19}{6}\int_0^2 x^3 e^x\,dx &amp;= \frac{19}{6}\Big[e^x(x^3 - 3x^2 + 6x - 6)\Big]_0^2 \\ &amp;= \frac{19}{6}\big(e^2(8 - 12 + 12 - 6) - (-6)\big) \\ &amp;= \frac{19}{6}(2e^2 + 6) = 19\left(\frac{e^2}{3} + 1\right) \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Since $e^2 \approx 7.389$, the numerical value is:
+                        $$19\left(\frac{e^2}{3} + 1\right) \approx 65.797$$
+                        Differentiating $e^x(x^3 - 3x^2 + 6x - 6)$ confirms that all intermediate terms cancel back to $x^3 e^x$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$19\left(\frac{e^2}{3} + 1\right)$$
+                    </div>
+                    <span class="n-src">Textbook p. 1014, Example 1 &amp; Alhumaidy Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Collapsing 3D into 2D</div>
+                    <p>Holding the outer two variables constant during the innermost integral turns a 3D problem into a single-variable Calculus I integral along a line segment piercing $Q$.</p>
+                    <p>Once integrated out, that innermost variable disappears completely, leaving a standard 2D double integral over the shadow $R$.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>What is the exact value of the triple iterated integral below?</p>
+                    $$\int_0^{\pi/2} \int_0^{y/2} \int_0^{1/y} \sin y\,dz\,dx\,dy$$
+                    <div class="n-opts">
+                        <div>(A) $1$</div>
+                        <div>(B) $\tfrac{1}{2}$</div>
+                        <div>(C) $\tfrac{\pi}{4}$</div>
+                        <div>(D) $\tfrac{1}{4}$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Evaluate from the inside out: first integrate $dz$, then $dx$, and finally $dy$:</p>
+                            $$\begin{aligned} \int_0^{1/y} \sin y\,dz &amp;= \frac{\sin y}{y} \\ \int_0^{y/2} \frac{\sin y}{y}\,dx &amp;= \frac{\sin y}{y}\cdot\frac{y}{2} = \frac{1}{2}\sin y \\ \frac{1}{2}\int_0^{\pi/2}\sin y\,dy &amp;= \frac{1}{2}\big[-\cos y\big]_0^{\pi/2} = \frac{1}{2}(0 + 1) = \frac{1}{2} \end{aligned}$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 1021, Ex. 10 &amp; Alhumaidy Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: 2D COORDINATE-PLANE SHADOWS & ALL 6 ORDERS OF INTEGRATION -->
+        <section id="v8-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. All 6 Orders of Integration via 2D Coordinate-Plane Shadows</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Because there are $3! = 6$ ways to order $dx$, $dy$, and $dz$, every simple solid $Q$ admits six equivalent iterated integrals.</p>
+                <p>Regardless of which order you pick, always use the two-step <strong>Spear &amp; Shadow</strong> method: first fire a ray parallel to the <em>innermost</em> axis to read its entry and exit surfaces.</p>
+                <p>Then squash $Q$ onto the coordinate plane of the <em>outer two</em> variables to read their 2D bounds.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy emphasizes two practical exam habits: (1) always draw the 2D shadow separately with a directional slice arrow matching the middle differential, and (2) when $Q$ is bounded by two surfaces $z = g_1(x, y)$ and $z = g_2(x, y)$ that meet above the $xy$-plane, find the shadow boundary by setting $g_1(x, y) = g_2(x, y)$ (“equate them”) rather than setting $z = 0$.
+                    <span class="n-src">Instructor Notes (cf. Textbook p. 1015, p. 1021)</span>
+                </div>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 225" role="img" aria-label="Three 2D coordinate plane shadows (xy, xz, yz) of the tetrahedron x + 2y + 3z &lt;= 6 in the first octant">
+                        <defs>
+                            <marker id="v8-arrAx-2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <!-- Dividers -->
+                        <line x1="213" y1="14" x2="213" y2="212" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <line x1="426" y1="14" x2="426" y2="212" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Panel (a): xy-shadow (for dz first) -->
+                        <text x="106" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) xy-Shadow (dz first)</text>
+                        <line x1="46" y1="168" x2="196" y2="168" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <line x1="46" y1="168" x2="46" y2="62" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <polygon points="46,168 178,168 46,102" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.2"></polygon>
+                        <rect x="92" y="125" width="7" height="43" fill="#d97706" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5"></rect>
+                        <text x="192" y="182" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="34" y="68" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="174" y="183" fill="currentColor" font-size="11" font-weight="600">6</text>
+                        <text x="32" y="106" fill="currentColor" font-size="11" font-weight="600">3</text>
+                        <text x="118" y="114" fill="#0284c7" font-size="11.5" font-weight="700">x + 2y = 6</text>
+                        <text x="106" y="204" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">0 ≤ z ≤ (6 - x - 2y)/3</text>
+                        <!-- Panel (b): xz-shadow (for dy first) -->
+                        <text x="320" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) xz-Shadow (dy first)</text>
+                        <line x1="258" y1="168" x2="408" y2="168" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <line x1="258" y1="168" x2="258" y2="62" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <polygon points="258,168 390,168 258,124" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="2.2"></polygon>
+                        <rect x="308" y="140.7" width="7" height="27.3" fill="#d97706" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5"></rect>
+                        <text x="404" y="182" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="246" y="68" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <text x="386" y="183" fill="currentColor" font-size="11" font-weight="600">6</text>
+                        <text x="244" y="128" fill="currentColor" font-size="11" font-weight="600">2</text>
+                        <text x="330" y="126" fill="#16a34a" font-size="11.5" font-weight="700">x + 3z = 6</text>
+                        <text x="320" y="204" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">0 ≤ y ≤ (6 - x - 3z)/2</text>
+                        <!-- Panel (c): yz-shadow (for dx first) -->
+                        <text x="533" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(c) yz-Shadow (dx first)</text>
+                        <line x1="474" y1="168" x2="612" y2="168" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <line x1="474" y1="168" x2="474" y2="62" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-2)"></line>
+                        <polygon points="474,168 582,168 474,96" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="2.2"></polygon>
+                        <rect x="474" y="132" width="54" height="7" fill="#d97706" fill-opacity="0.45" stroke="#d97706" stroke-width="1.5"></rect>
+                        <text x="606" y="182" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="462" y="68" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <text x="578" y="183" fill="currentColor" font-size="11" font-weight="600">3</text>
+                        <text x="460" y="100" fill="currentColor" font-size="11" font-weight="600">2</text>
+                        <text x="536" y="114" fill="#7c3aed" font-size="11.5" font-weight="700">2y + 3z = 6</text>
+                        <text x="533" y="204" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">0 ≤ x ≤ 6 - 2y - 3z</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">$xy$-shadow ($z=0$) for $dz\,dy\,dx$ / $dz\,dx\,dy$</span>
+                        <span class="n-lgi">$xz$-shadow ($y=0$) for $dy\,dz\,dx$ / $dy\,dx\,dz$</span>
+                        <span class="n-lgi">$yz$-shadow ($x=0$) for $dx\,dy\,dz$ / $dx\,dz\,dy$</span>
+                    </figcaption>
+                    <p>Coordinate-plane shadows for the first-octant tetrahedron bounded by x + 2y + 3z = 6: each innermost differential picks which variable you solve for first, while the outer two differentials govern the slice direction in the corresponding shadow.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">All 6 Orders Recipe for a First-Octant Tetrahedron</div>
+                    <p>For the tetrahedron $Q$ defined by $x + 2y + 3z \le 6$ with $x, y, z \ge 0$, each innermost differential corresponds to one 2D shadow:</p>
+                    <p><strong>1. $dz$ innermost ($xy$-shadow $x + 2y \le 6$):</strong></p>
+                    $$\begin{aligned} \iiint_Q f\,dV &amp;= \int_0^6 \int_0^{(6-x)/2} \int_0^{(6-x-2y)/3} f\,dz\,dy\,dx \\ &amp;= \int_0^3 \int_0^{6-2y} \int_0^{(6-x-2y)/3} f\,dz\,dx\,dy \end{aligned}$$
+                    <p><strong>2. $dy$ innermost ($xz$-shadow $x + 3z \le 6$):</strong></p>
+                    $$\begin{aligned} \iiint_Q f\,dV &amp;= \int_0^6 \int_0^{(6-x)/3} \int_0^{(6-x-3z)/2} f\,dy\,dz\,dx \\ &amp;= \int_0^2 \int_0^{6-3z} \int_0^{(6-x-3z)/2} f\,dy\,dx\,dz \end{aligned}$$
+                    <p><strong>3. $dx$ innermost ($yz$-shadow $2y + 3z \le 6$):</strong></p>
+                    $$\begin{aligned} \iiint_Q f\,dV &amp;= \int_0^3 \int_0^{(6-2y)/3} \int_0^{6-2y-3z} f\,dx\,dz\,dy \\ &amp;= \int_0^2 \int_0^{(6-3z)/2} \int_0^{6-2y-3z} f\,dx\,dy\,dz \end{aligned}$$
+                    <span class="n-src">Textbook pp. 1013, 1015</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Volume Bounds Between a Cylinder and Slanted Planes</div>
+                    <div class="n-problem">
+                        <p>Set up a triple integral for the volume of the first-octant solid bounded above by the cylinder $z = 1 - y^2$ and lying between the vertical planes $x + y = 1$ and $x + y = 3$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Determine the $z$-bounds.</strong> In the first octant, the solid sits on the $xy$-plane ($z = 0$) below the cylinder $z = 1 - y^2$:
+                        $$0 \le z \le 1 - y^2$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Slice the $xy$-shadow horizontally.</strong> The cylinder hits $z = 0$ at $y = 1$, so the $xy$-shadow is a parallelogram with horizontal sides $y = 0$ and $y = 1$ between $x = 1 - y$ and $x = 3 - y$:
+                        $$1 - y \le x \le 3 - y$$
+                        $$0 \le y \le 1$$
+                        <p>Assemble the iterated integral in the order $dz\,dx\,dy$:</p>
+                        $$V = \int_0^1 \int_{1-y}^{3-y} \int_0^{1-y^2} dz\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong> For every $y \in [0, 1]$, the horizontal strip width is $(3 - y) - (1 - y) = 2$, so the shadow area is $2$ and the volume evaluates to:
+                        $$V = \int_0^1 2(1 - y^2)\,dy = 2\left[y - \frac{y^3}{3}\right]_0^1 = \frac{4}{3}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = \int_0^1 \int_{1-y}^{3-y} \int_0^{1-y^2} dz\,dx\,dy$$
+                    </div>
+                    <span class="n-src">Textbook p. 1017, Example 4a</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Volume Bounds Between a Paraboloid and a Sphere</div>
+                    <div class="n-problem">
+                        <p>Set up a triple integral in the order $dz\,dy\,dx$ for the volume of the solid bounded below by the paraboloid $z = x^2 + y^2$ and above by the sphere $x^2 + y^2 + z^2 = 6$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Determine the $z$-bounds.</strong> Solving the upper hemisphere for $z \ge 0$ gives the roof, while the paraboloid forms the floor:
+                        $$x^2 + y^2 \le z \le \sqrt{6 - x^2 - y^2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Equate the surfaces to find the $xy$-shadow.</strong> Substitute $x^2 + y^2 = z$ into $x^2 + y^2 + z^2 = 6$:
+                        $$z + z^2 = 6 \implies (z + 3)(z - 2) = 0$$
+                        <p>Since $z = x^2 + y^2 \ge 0$, the intersection occurs at $z = 2$, projecting onto the disk $x^2 + y^2 \le 2$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Write the rectangular bounds for $x$ and $y$.</strong> Slicing vertically ($dy\,dx$) over the disk $x^2 + y^2 \le 2$ gives:
+                        $$-\sqrt{2} \le x \le \sqrt{2}$$
+                        $$-\sqrt{2 - x^2} \le y \le \sqrt{2 - x^2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> At $(x, y) = (0, 0)$, the floor $z = 0$ lies strictly below the upper hemisphere roof:
+                        $$z = \sqrt{6} &gt; 0$$
+                        <p>Along the rim $x^2 + y^2 = 2$, both surfaces meet at $z = 2$.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = \int_{-\sqrt{2}}^{\sqrt{2}} \int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}} \int_{x^2+y^2}^{\sqrt{6-x^2-y^2}} dz\,dy\,dx$$
+                    </div>
+                    <span class="n-src">Textbook p. 1017, Example 4c &amp; KFUPM Final Term 232, Q24</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Equating Floor and Roof for the Shadow</div>
+                    <p>For a solid lying between two surfaces $z = g_1(x,y)$ and $z = g_2(x,y)$ that do not rest on $z = 0$, the solid exists only where the floor lies beneath the roof: $g_1(x,y) \le g_2(x,y)$.</p>
+                    <p>Thus the outer rim of its vertical shadow onto the $xy$-plane is always the intersection curve:</p>
+                    $$g_1(x,y) = g_2(x,y)$$
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>For the solid bounded above by the cylinder $z = 4 - x^2$ and below by the paraboloid $z = x^2 + 3y^2$, what curve bounds its projection onto the $xy$-plane?</p>
+                    <div class="n-opts">
+                        <div>(A) $x^2 + 3y^2 = 4$</div>
+                        <div>(B) $2x^2 + 3y^2 = 4$</div>
+                        <div>(C) $x^2 + y^2 = 4$</div>
+                        <div>(D) $x = \pm 2$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Following Dr. Alhumaidy’s rule (“equate them”), set the lower and upper $z$-surfaces equal to find the elliptical shadow in the $xy$-plane:</p>
+                            $$x^2 + 3y^2 = 4 - x^2 \implies 2x^2 + 3y^2 = 4$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 1021, Ex. 18 &amp; Alhumaidy Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: CHANGING THE ORDER OF TRIPLE INTEGRATION -->
+        <section id="v8-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Changing the Order of Triple Integration</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Sometimes a triple integral is handed to you in an order that traps an impossible inner integral (such as $\int \sin(y^2)\,dy$ or $\int e^{y^2}\,dy$), or forces piecewise splitting across corners.</p>
+                <p>Because the value of a triple integral over $Q$ is independent of the order of integration, you can rescue the integral by translating the given limits back into 3D inequalities, sketching $Q$ (“draw!”), and slicing in a better order.</p>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="3D prism and xy-plane triangle for changing dz dy dx to dz dx dy">
+                        <defs>
+                            <marker id="v8-arrAx-3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v8-arrG-3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#16a34a"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="14" x2="320" y2="232" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: 3D Prism 1 <= z <= 3 over 0 <= x <= y <= sqrt(pi/2) -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">3D Solid Q: 1 ≤ z ≤ 3</text>
+                        <line x1="120" y1="196" x2="120" y2="34" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-3)"></line>
+                        <line x1="120" y1="196" x2="275" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-3)"></line>
+                        <line x1="120" y1="196" x2="50" y2="232" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-3)"></line>
+                        <text x="128" y="42" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <text x="272" y="198" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="42" y="224" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <!-- Base triangle on xy-plane -->
+                        <polygon points="120,196 225,203 175,229" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"></polygon>
+                        <!-- Prism faces -->
+                        <polygon points="120,151 225,158 225,68 120,61" fill="#0ea5e9" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.6"></polygon>
+                        <polygon points="225,158 175,184 175,94 225,68" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.8"></polygon>
+                        <polygon points="120,151 175,184 175,94 120,61" fill="#0ea5e9" fill-opacity="0.17" stroke="#0284c7" stroke-width="1.8"></polygon>
+                        <polygon points="120,61 225,68 175,94" fill="#0ea5e9" fill-opacity="0.28" stroke="#0284c7" stroke-width="2"></polygon>
+                        <text x="108" y="155" text-anchor="end" fill="currentColor" font-size="11" font-weight="600">z=1</text>
+                        <text x="108" y="65" text-anchor="end" fill="currentColor" font-size="11" font-weight="600">z=3</text>
+                        <text x="228" y="218" fill="#0284c7" font-size="11" font-weight="700">y = √(π/2)</text>
+                        <!-- Right Panel: 2D xy-Shadow Reversal -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">2D xy-Shadow: dy dx → dx dy</text>
+                        <line x1="400" y1="196" x2="578" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-3)"></line>
+                        <line x1="400" y1="196" x2="400" y2="42" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-3)"></line>
+                        <polygon points="400,196 400,66 530,66" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.2"></polygon>
+                        <!-- Old vertical slice (dy first) -->
+                        <line x1="458" y1="138" x2="458" y2="66" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"></line>
+                        <!-- New horizontal slice (dx first) -->
+                        <line x1="400" y1="100" x2="494" y2="100" stroke="#16a34a" stroke-width="2.6" marker-end="url(#v8-arrG-3)"></line>
+                        <text x="574" y="212" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="386" y="48" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="392" y="70" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="600">√(π/2)</text>
+                        <text x="488" y="156" fill="#0284c7" font-size="11.5" font-weight="700">y = x</text>
+                        <text x="462" y="126" fill="#dc2626" font-size="10.5" font-weight="600">Old: dy</text>
+                        <text x="412" y="92" fill="#16a34a" font-size="11" font-weight="700">New: 0 ≤ x ≤ y</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Vertical prism $1 \le z \le 3$ over $0 \le x \le y$</span>
+                        <span class="n-lgi">Original slice ($dy$ inner) hits $\int \sin(y^2)\,dy$</span>
+                        <span class="n-lgi">Reversed slice ($0 \le x \le y$) creates $y\sin(y^2)$</span>
+                    </figcaption>
+                    <p>Because z ranges between constants 1 and 3 independently of x and y, switching from dz dy dx to dz dx dy only flips the triangular shadow in the xy-plane from vertical slices to horizontal slices.</p>
+                </figure>
+                <p><strong>4-Step Order-Reversal Method:</strong></p>
+                <ol>
+                    <li><strong>Extract inequalities:</strong> Write down the lower and upper bounds for all three variables directly from the limits.</li>
+                    <li><strong>Identify &amp; sketch $Q$:</strong> Rewrite curved or plane inequalities (such as clearing denominators to get $3x + 6y + 4z \le 12$) to see the 3D surfaces bounding $Q$.</li>
+                    <li><strong>Pick the new innermost bounds:</strong> Solve the bounding surface inequalities for the new innermost variable.</li>
+                    <li><strong>Re-project onto the new outer plane:</strong> Squash $Q$ onto the plane of the remaining two variables and read Type I or Type II bounds.</li>
+                </ol>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Rescuing an Integral by Reversing Order</div>
+                    <div class="n-problem">
+                        <p>Evaluate the triple iterated integral:</p>
+                        $$\int_0^{\sqrt{\pi/2}} \int_x^{\sqrt{\pi/2}} \int_1^3 \sin(y^2)\,dz\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Evaluate $dz$ and diagnose the bottleneck.</strong> Integrating $\sin(y^2)$ with respect to $z$ from $1$ to $3$ multiplies by $2$, leaving:
+                        $$2\int_0^{\sqrt{\pi/2}} \int_x^{\sqrt{\pi/2}} \sin(y^2)\,dy\,dx$$
+                        <p>Because $\sin(y^2)$ has no elementary antiderivative in $y$, we must reverse $dy\,dx$ to $dx\,dy$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Reverse the 2D $xy$-triangle bounds.</strong> The original limits describe the upper triangle with $1 \le z \le 3$:
+                        $$\begin{aligned} 0 &amp;\le x \le \sqrt{\pi/2} \\ x &amp;\le y \le \sqrt{\pi/2} \end{aligned}$$
+                        <p>Slicing horizontally ($dx$ first) gives:</p>
+                        $$\begin{aligned} 0 &amp;\le x \le y \\ 0 &amp;\le y \le \sqrt{\pi/2} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate in the new order $dz\,dx\,dy$.</strong>
+                        $$\begin{aligned} \int_0^{\sqrt{\pi/2}} \int_0^y \int_1^3 \sin(y^2)\,dz\,dx\,dy &amp;= 2\int_0^{\sqrt{\pi/2}} \left(\int_0^y \sin(y^2)\,dx\right) dy \\ &amp;= 2\int_0^{\sqrt{\pi/2}} y\sin(y^2)\,dy \\ &amp;= \Big[-\cos(y^2)\Big]_0^{\sqrt{\pi/2}} = 0 - (-1) = 1 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> On the $y$-interval of integration, we have:
+                        $$0 \le y^2 \le \frac{\pi}{2}$$
+                        <p>Thus $\sin(y^2) \ge 0$ everywhere, and the positive value $1$ is consistent with integrating over a prism of volume $\tfrac{\pi}{2} \approx 1.57$.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$1$$
+                    </div>
+                    <span class="n-src">Textbook p. 1016, Example 3 (cf. KFUPM Final 251 Q1 &amp; Final 252 Q6)</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Supplying the Missing Chain-Rule Factor</div>
+                    <p>Reversing $dy\,dx \to dx\,dy$ while keeping $dz$ innermost multiplies $\sin(y^2)$ by the horizontal strip width $\int_0^y dx = y$.</p>
+                    <p>That geometric width supplies the exact factor needed for the substitution $u = y^2$:</p>
+                    $$du = 2y\,dy \implies y\,dy = \frac{1}{2}\,du$$
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>Which integral equals the given integral in the order $dy\,dz\,dx$?</p>
+                    $$\int_0^1 \int_{-1}^0 \int_0^{y^2} dz\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $$\int_0^1 \int_0^1 \int_{\sqrt{z}}^1 dy\,dz\,dx$$</div>
+                        <div>(B) $$\int_0^1 \int_0^1 \int_{-1}^{-\sqrt{z}} dy\,dz\,dx$$</div>
+                        <div>(C) $$\int_0^1 \int_0^1 \int_{-\sqrt{z}}^0 dy\,dz\,dx$$</div>
+                        <div>(D) $$\int_0^1 \int_{-1}^0 \int_0^{\sqrt{z}} dy\,dz\,dx$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> From the limits, $0 \le x \le 1$ is independent, while in the $yz$-plane $-1 \le y \le 0$ and $0 \le z \le y^2$. Because $y \le 0$, solving $z \le y^2$ with $y \ge -1$ yields:</p>
+                            $$-1 \le y \le -\sqrt{z}$$
+                            $$0 \le z \le 1$$
+                            <p>Volume check:</p>
+                            $$\int_0^1 \int_0^1 \int_{-1}^{-\sqrt{z}} dy\,dz\,dx = \int_0^1 (1 - \sqrt{z})\,dz = \frac{1}{3} = \int_0^1 \int_{-1}^0 y^2\,dy\,dx$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 1021, Ex. 25 &amp; Alhumaidy Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: APPLICATIONS — VOLUME, MASS, CENTER OF MASS & AVERAGE VALUE -->
+        <section id="v8-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Applications: Volume, Mass, Center of Mass &amp; Average Value</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Setting the integrand $f(x,y,z) = 1$ adds up pure box volumes $\Delta V_i$ to yield the <strong>Volume</strong> of $Q$.</p>
+                <p>If $Q$ has variable mass density $\rho(x, y, z)$, integrating $\rho(x,y,z)\,dV$ adds up tiny box masses $dm = \rho\,dV$ to get total <strong>Mass</strong> $m$.</p>
+                <p>Weighting each tiny mass by its signed distance to the three coordinate planes gives the first moments $M_{yz}, M_{xz}, M_{xy}$, and dividing by $m$ yields the 3D balance point $(\bar{x}, \bar{y}, \bar{z})$ — the <strong>Center of Mass</strong>.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy’s annotated notes mark Moments of Inertia and the Center of Mass examples as skipped while circling Volume and Average Value exercises. We include Mass, Center of Mass, and Average Value here for complete section mastery, while omitting Moments of Inertia.
+                    <span class="n-src">Instructor Notes (cf. Textbook pp. 1018–1023)</span>
+                </div>
+                <!-- DIAGRAM 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Unit cube with variable density rho = k(x^2+y^2+z^2) showing center of mass shifted from (1/2,1/2,1/2) to (7/12,7/12,7/12)">
+                        <defs>
+                            <marker id="v8-arrAx-4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v8-arrR-4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#dc2626"></polygon></marker>
+                        </defs>
+                        <!-- Axes from O=(155, 175) -->
+                        <line x1="155" y1="175" x2="155" y2="26" stroke="#64748b" stroke-width="1.7" marker-end="url(#v8-arrAx-4)"></line>
+                        <line x1="155" y1="175" x2="340" y2="162" stroke="#64748b" stroke-width="1.7" marker-end="url(#v8-arrAx-4)"></line>
+                        <line x1="155" y1="175" x2="62" y2="228" stroke="#64748b" stroke-width="1.7" marker-end="url(#v8-arrAx-4)"></line>
+                        <text x="163" y="34" fill="#64748b" font-size="12" font-weight="700">z</text>
+                        <text x="334" y="153" fill="#64748b" font-size="12" font-weight="700">y</text>
+                        <text x="54" y="218" fill="#64748b" font-size="12" font-weight="700">x</text>
+                        <!-- Unit Cube [0,1]^3 -->
+                        <line x1="155" y1="175" x2="85" y2="215" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <line x1="155" y1="175" x2="295" y2="165" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <line x1="155" y1="175" x2="155" y2="55" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <!-- Cube visible faces -->
+                        <polygon points="85,215 225,205 225,85 85,95" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2"></polygon>
+                        <polygon points="225,205 295,165 295,45 225,85" fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2"></polygon>
+                        <polygon points="85,95 225,85 295,45 155,55" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2"></polygon>
+                        <!-- Distance x arrow from yz-plane -->
+                        <line x1="225" y1="110" x2="195.8" y2="126.7" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 2"></line>
+                        <!-- Geometric Centroid (1/2, 1/2, 1/2) -->
+                        <circle cx="190" cy="130" r="4.5" fill="#2563eb"></circle>
+                        <!-- Center of Mass (7/12, 7/12, 7/12) -->
+                        <line x1="190" y1="130" x2="195.8" y2="122.5" stroke="#dc2626" stroke-width="1.8"></line>
+                        <circle cx="195.8" cy="122.5" r="5" fill="#dc2626"></circle>
+                        <!-- Tick labels on cube -->
+                        <text x="74" y="218" fill="currentColor" font-size="11" font-weight="600">1</text>
+                        <text x="298" y="178" fill="currentColor" font-size="11" font-weight="600">1</text>
+                        <text x="142" y="58" fill="currentColor" font-size="11" font-weight="600">1</text>
+                        <!-- Callout box on right -->
+                        <rect x="372" y="34" width="248" height="174" rx="10" fill="none" stroke="var(--border-subtle, #cbd5e1)" stroke-width="1.5"></rect>
+                        <text x="496" y="60" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Unit Cube [0, 1]³ Balance Shift</text>
+                        <circle cx="394" cy="88" r="4.5" fill="#2563eb"></circle>
+                        <text x="408" y="92" fill="#2563eb" font-size="12" font-weight="700">Centroid (ρ = const): (1/2, 1/2, 1/2)</text>
+                        <circle cx="394" cy="118" r="5" fill="#dc2626"></circle>
+                        <text x="408" y="122" fill="#dc2626" font-size="12" font-weight="700">Center of Mass: (7/12, 7/12, 7/12)</text>
+                        <text x="390" y="152" fill="currentColor" font-size="11.5" font-weight="600">Density ρ = k(x² + y² + z²) grows</text>
+                        <text x="390" y="170" fill="currentColor" font-size="11.5" font-weight="600">away from (0,0,0), pulling (x̄,ȳ,z̄)</text>
+                        <text x="390" y="188" fill="currentColor" font-size="11.5" font-weight="600">outward from 6/12 to 7/12.</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Unit cube $Q = [0,1]^3$</span>
+                        <span class="n-lgi">Uniform centroid $\bar{x} = \tfrac{1}{2}$ (by symmetry)</span>
+                        <span class="n-lgi">Center of mass $\bar{x} = \tfrac{7}{12}$ (by symmetry)</span>
+                    </figcaption>
+                    <p>Because the density of the unit cube grows with the square of the distance from the origin and is heaviest near the far corner (1, 1, 1), the center of mass shifts outward past the geometric center at one-half to seven-twelfths along each axis.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Volume, Mass, Center of Mass &amp; Average Value</div>
+                    <p>Let $Q$ be a solid region with continuous density $\rho(x, y, z) &gt; 0$ and volume $V &gt; 0$.</p>
+                    <p><strong>Volume and Mass:</strong></p>
+                    $$\begin{aligned} V &amp;= \iiint_Q dV \\ m &amp;= \iiint_Q \rho(x, y, z)\,dV \end{aligned}$$
+                    <p><strong>First Moments about the Coordinate Planes:</strong></p>
+                    $$\begin{aligned} M_{yz} &amp;= \iiint_Q x\rho(x, y, z)\,dV \\ M_{xz} &amp;= \iiint_Q y\rho(x, y, z)\,dV \\ M_{xy} &amp;= \iiint_Q z\rho(x, y, z)\,dV \end{aligned}$$
+                    <p><strong>Center of Mass $(\bar{x}, \bar{y}, \bar{z})$:</strong></p>
+                    $$\begin{aligned} \bar{x} &amp;= \frac{M_{yz}}{m} \\ \bar{y} &amp;= \frac{M_{xz}}{m} \\ \bar{z} &amp;= \frac{M_{xy}}{m} \end{aligned}$$
+                    <p><strong>Average Value of a Continuous Function $f$ over $Q$:</strong></p>
+                    $$f_{\text{avg}} = \frac{1}{V}\iiint_Q f(x, y, z)\,dV$$
+                    <span class="n-src">Textbook pp. 1013, 1018, 1023</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Center of Mass of a Variable-Density Unit Cube</div>
+                    <div class="n-problem">
+                        <p>Find the center of mass of the unit cube $0 \le x, y, z \le 1$ given that the density is $\rho(x, y, z) = k(x^2 + y^2 + z^2)$ with $k &gt; 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Compute the total mass $m$.</strong> Integrate $\rho(x, y, z)$ over $[0, 1]^3$:
+                        $$\begin{aligned} m &amp;= k\int_0^1 \int_0^1 \int_0^1 (x^2 + y^2 + z^2)\,dz\,dy\,dx \\ &amp;= k\int_0^1 \int_0^1 \left(x^2 + y^2 + \frac{1}{3}\right) dy\,dx \\ &amp;= k\int_0^1 \left(x^2 + \frac{2}{3}\right) dx = k\left[\frac{x^3}{3} + \frac{2x}{3}\right]_0^1 = k \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute the first moment $M_{yz}$.</strong> Factor $x$ out of the inner $dz\,dy$ integrals:
+                        $$\begin{aligned} M_{yz} &amp;= k\int_0^1 x\left[\int_0^1 \int_0^1 (x^2 + y^2 + z^2)\,dz\,dy\right] dx \\ &amp;= k\int_0^1 x\left(x^2 + \frac{2}{3}\right) dx \\ &amp;= k\left[\frac{x^4}{4} + \frac{x^2}{3}\right]_0^1 = \frac{7k}{12} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Divide by $m$ and apply symmetry.</strong>
+                        $$\bar{x} = \frac{M_{yz}}{m} = \frac{7k/12}{k} = \frac{7}{12}$$
+                        <p>Because both the cube $[0, 1]^3$ and $\rho(x, y, z)$ are symmetric in $x$, $y$, and $z$, all three coordinates are equal:</p>
+                        $$\bar{x} = \bar{y} = \bar{z} = \frac{7}{12}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Since $\rho$ increases away from $(0, 0, 0)$, the balance point must shift past the geometric centroid $\tfrac{1}{2} = \tfrac{6}{12}$ toward $1$, matching $\tfrac{7}{12} \in (\tfrac{1}{2}, 1)$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{7}{12}, \frac{7}{12}, \frac{7}{12}\right)$$
+                    </div>
+                    <span class="n-src">Textbook p. 1019, Example 5</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Lever Arms from Coordinate Planes</div>
+                    <p>Why does $\bar{x}$ use $M_{yz}$ (and not $M_{xy}$)? Because the $yz$-plane has equation $x = 0$, so the signed perpendicular lever arm of a point $(x, y, z)$ from the $yz$-plane is $x$.</p>
+                    <p>Likewise, $y$ is the distance from the $xz$-plane ($y=0$), and $z$ is the distance from the $xy$-plane ($z=0$).</p>
+                    <p>When $\rho$ is constant, $\rho$ cancels out of $\bar{x} = M_{yz}/m$ and the center of mass becomes the purely geometric <strong>centroid</strong>:</p>
+                    $$\bar{x} = \frac{1}{V}\iiint_Q x\,dV$$
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>Find the average value of $f(x, y, z) = z^2 + 4$ over the unit cube in the first octant bounded by the coordinate planes and $x = 1$, $y = 1$, $z = 1$.</p>
+                    <div class="n-opts">
+                        <div>(A) $\tfrac{1}{3}$</div>
+                        <div>(B) $\tfrac{13}{3}$</div>
+                        <div>(C) $4$</div>
+                        <div>(D) $\tfrac{14}{3}$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> The unit cube has volume $V = 1^3 = 1$, so the average value equals the triple integral:</p>
+                            $$f_{\text{avg}} = \frac{1}{1}\int_0^1 \int_0^1 \int_0^1 (z^2 + 4)\,dz\,dy\,dx = \int_0^1 (z^2 + 4)\,dz = \left[\frac{z^3}{3} + 4z\right]_0^1 = \frac{1}{3} + 4 = \frac{13}{3}$$
+                            <p>For comparison, for $f(x, y, z) = x + y$ over the symmetric sphere $x^2 + y^2 + z^2 \le 3$, odd symmetry immediately gives $f_{\text{avg}} = 0$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 1023, Ex. 63 &amp; Ex. 66 (Alhumaidy Notes)</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v8-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 14.6 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Core Equations &amp; Required Conditions</div>
+                    <p>All formulas below assume $f$ and $\rho$ are continuous on a bounded simple solid $Q$ with $V &gt; 0$ and $m &gt; 0$.</p>
+                    <p><strong>1. Definition of Triple Integral &amp; Volume:</strong></p>
+                    $$\begin{aligned} \iiint_Q f(x, y, z)\,dV &amp;= \lim_{\|\Delta\|\to 0}\sum_{i=1}^n f(x_i, y_i, z_i)\,\Delta V_i \\ V &amp;= \iiint_Q dV \end{aligned}$$
+                    <p><strong>2. Theorem 14.4 ($dz\,dy\,dx$ Form):</strong></p>
+                    $$\iiint_Q f(x, y, z)\,dV = \int_a^b \int_{h_1(x)}^{h_2(x)} \int_{g_1(x,y)}^{g_2(x,y)} f(x, y, z)\,dz\,dy\,dx$$
+                    <p><em>Order-shadow pairing:</em> Inner $dz \implies xy$-shadow; inner $dy \implies xz$-shadow; inner $dx \implies yz$-shadow. Outermost limits must always be constants.</p>
+                    <p><strong>3. Two-Surface Shadow Rule:</strong> If $Q$ lies between $z = g_1(x, y)$ and $z = g_2(x, y)$ with $g_1 \le g_2$, find the $xy$-projection boundary by solving $g_1(x, y) = g_2(x, y)$ (do <em>not</em> assume $z = 0$).</p>
+                    <p><strong>4. Symmetry Shortcuts:</strong></p>
+                    <ul>
+                        <li><em>Octant symmetry:</em> If $Q$ and $f$ are symmetric across all three coordinate planes (e.g., $4x^2 + 4y^2 + z^2 \le 16$), integrate over the first octant and multiply by $8$.</li>
+                        <li><em>Odd symmetry:</em> If $Q$ is symmetric across $x = 0$ and $f(-x, y, z) = -f(x, y, z)$, then $\iiint_Q f\,dV = 0$.</li>
+                    </ul>
+                    <p><strong>5. Mass &amp; Center of Mass (when $\rho = k$ constant, $(\bar{x}, \bar{y}, \bar{z})$ is the geometric centroid):</strong></p>
+                    $$\begin{aligned} m &amp;= \iiint_Q \rho(x, y, z)\,dV \\ \bar{x} &amp;= \frac{M_{yz}}{m} = \frac{1}{m}\iiint_Q x\rho(x, y, z)\,dV \\ \bar{y} &amp;= \frac{M_{xz}}{m} = \frac{1}{m}\iiint_Q y\rho(x, y, z)\,dV \\ \bar{z} &amp;= \frac{M_{xy}}{m} = \frac{1}{m}\iiint_Q z\rho(x, y, z)\,dV \end{aligned}$$
+                    <p><strong>6. Average Value of $f$ over $Q$:</strong></p>
+                    $$f_{\text{avg}} = \frac{1}{V}\iiint_Q f(x, y, z)\,dV$$
+                    <span class="n-src">Textbook pp. 1013–1014, 1018, 1023</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v8-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Setting $z = 0$ instead of equating the floor and roof surfaces for the $xy$-shadow:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Setting $z = 0$ in $x^2 + y^2 + z^2 = 6$ to get the disk $x^2 + y^2 \le 6$ for the solid between $z = x^2 + y^2$ and $x^2 + y^2 + z^2 = 6$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Equate the two surfaces ($z = x^2 + y^2$ into $z + z^2 = 6 \implies z = 2$) to get the true shadow $x^2 + y^2 \le 2$.</div>
+                </div>
+                <p><strong>Trap 2 — Leaving variables inside the outermost limits of integration:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Leaving $y$ inside the outer $dx$-integral: $$\int_0^{4-2y} \int_0^2 \int_0^3 f\,dz\,dy\,dx$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Outermost bounds MUST be constants, middle bounds may depend only on the outermost variable, and innermost bounds on the outer two.</div>
+                </div>
+                <p><strong>Trap 3 — Picking the positive square root when inverting a negative-half-axis region:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Rewriting $-1 \le y \le 0$ and $0 \le z \le y^2$ in $dy\,dz$ order as: $$\sqrt{z} \le y \le 1$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Since $y \le 0$, $y^2 \ge z$ solves with a negative root for $0 \le z \le 1$: $$-1 \le y \le -\sqrt{z}$$</div>
+                </div>
+                <p><strong>Trap 4 — Reusing the $xy$-projection limits when changing to a new outer variable:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Changing $dz\,dy\,dx \to dy\,dx\,dz$ by keeping $0 \le x \le 4$ for the middle integral.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Re-project $Q$ onto the $xz$-plane ($y = 0$) first so the middle $x$-bounds are expressed in terms of $z$ alone.</div>
+                </div>
+                <p><strong>Trap 5 — Swapping coordinate-plane moment subscripts in Center of Mass:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Using the wrong plane moment for $\bar{x}$: $$\bar{x} = \frac{M_{xy}}{m} = \frac{1}{m}\iiint_Q z\rho\,dV$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>$\bar{x}$ pairs with the $yz$-plane ($x = 0$): $$\bar{x} = \frac{M_{yz}}{m} = \frac{1}{m}\iiint_Q x\rho\,dV$$</div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v8-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v8-ex-1">
+                    <div class="n-bt">Example 1: Evaluating a Triple Iterated Integral in $dy\,dx\,dz$ Order</div>
+                    <div class="n-problem">
+                        <p>Evaluate the triple iterated integral:</p>
+                        $$\int_1^4 \int_0^1 \int_0^x 2z\,e^{-x^2}\,dy\,dx\,dz$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Integrate with respect to $y$.</strong> Hold $x$ and $z$ constant:
+                        $$\int_0^x 2z\,e^{-x^2}\,dy = 2z\,e^{-x^2}\Big[y\Big]_0^x = 2zx\,e^{-x^2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Integrate with respect to $x$ via $u$-substitution.</strong> Hold $z$ constant and let $u = -x^2$, so $du = -2x\,dx$ (when $x = 0$, $u = 0$; when $x = 1$, $u = -1$):
+                        $$\begin{aligned} \int_0^1 2zx\,e^{-x^2}\,dx &amp;= z\int_0^1 2x\,e^{-x^2}\,dx \\ &amp;= z\Big[-e^{-x^2}\Big]_0^1 \\ &amp;= z(-e^{-1} + e^0) = z(1 - e^{-1}) \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the outer $z$-integral.</strong>
+                        $$\int_1^4 z(1 - e^{-1})\,dz = (1 - e^{-1})\left[\frac{z^2}{2}\right]_1^4 = (1 - e^{-1})\left(\frac{16}{2} - \frac{1}{2}\right) = \frac{15}{2}(1 - e^{-1})$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Because the $z$-limits $[1,4]$ are constants independent of $(x,y)$, the integral separates directly:
+                        $$\left(\int_1^4 2z\,dz\right)\left(\int_0^1 x e^{-x^2}\,dx\right) = (16 - 1)\cdot \frac{1}{2}(1 - e^{-1}) = \frac{15}{2}(1 - e^{-1})$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\frac{15}{2}(1 - e^{-1})$$
+                    </div>
+                    <span class="n-src">Textbook p. 1021, Ex. 7 &amp; KFUPM Final Term 243, Q9</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v8-ex-2">
+                    <div class="n-bt">Example 2: Volume in the First Octant Above $z = 1$</div>
+                    <div class="n-problem">
+                        <p>Find the volume of the solid in the first octant bounded by the planes $z = 1$ and $3x + 3y + z = 4$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find the $z$-bounds and the $xy$-shadow.</strong> In the first octant ($x, y, z \ge 0$), the solid sits on the floor $z = 1$ under the roof $z = 4 - 3x - 3y$. Equate $z = 1$ with $z = 4 - 3x - 3y$ to find where the slanted roof meets the floor:
+                        $$3x + 3y + 1 = 4 \implies 3x + 3y = 3 \implies x + y = 1$$
+                        <p>In the first quadrant, this bounds the triangle $0 \le x \le 1$ and $0 \le y \le 1 - x$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Set up and evaluate the $z$- and $y$-integrals.</strong>
+                        $$\begin{aligned} V &amp;= \int_0^1 \int_0^{1-x} \int_1^{4-3x-3y} dz\,dy\,dx \\ &amp;= \int_0^1 \int_0^{1-x} (3 - 3x - 3y)\,dy\,dx \\ &amp;= \int_0^1 3\left[(1 - x)y - \frac{y^2}{2}\right]_{y=0}^{y=1-x} dx \\ &amp;= \int_0^1 3\left((1 - x)^2 - \frac{(1 - x)^2}{2}\right) dx = \frac{3}{2}\int_0^1 (1 - x)^2\,dx \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the outer $x$-integral.</strong>
+                        $$V = \frac{3}{2}\left[-\frac{(1 - x)^3}{3}\right]_0^1 = \frac{3}{2}\left(0 - \left(-\frac{1}{3}\right)\right) = \frac{1}{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> Geometrically, the solid is a right tetrahedron with corner $(0, 0, 1)$ and three mutually perpendicular edges of lengths $1$, $1$, and $4 - 1 = 3$, so its volume is:
+                        $$V = \frac{1}{6}(1)(1)(3) = \frac{1}{2}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = \frac{1}{2}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q18</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v8-ex-3">
+                    <div class="n-bt">Example 3: Volume Between a Parabolic Cylinder and a Paraboloid</div>
+                    <div class="n-problem">
+                        <p>Find the volume of the solid bounded above by the parabolic cylinder $z = 4 - x^2$ and below by the paraboloid $z = x^2 + 2y^2$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Equate the two $z$-surfaces to find the $xy$-shadow.</strong> The solid exists where the floor $z = x^2 + 2y^2$ lies below the roof $z = 4 - x^2$. Equating them gives the projected intersection curve:
+                        $$x^2 + 2y^2 = 4 - x^2 \implies 2x^2 + 2y^2 = 4 \implies x^2 + y^2 = 2$$
+                        <p>Thus the $xy$-shadow is the full disk $R: x^2 + y^2 \le 2$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Set up the triple integral and integrate $dz$.</strong>
+                        $$\begin{aligned} V &amp;= \int_{-\sqrt{2}}^{\sqrt{2}} \int_{-\sqrt{2-x^2}}^{\sqrt{2-x^2}} \int_{x^2+2y^2}^{4-x^2} dz\,dy\,dx \\ &amp;= \iint_R \big[(4 - x^2) - (x^2 + 2y^2)\big]\,dA \\ &amp;= \iint_R \big(4 - 2(x^2 + y^2)\big)\,dA \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the circular disk integral using polar coordinates.</strong> On $R$, we have $x^2 + y^2 = r^2$ and $dA = r\,dr\,d\theta$ with polar bounds:
+                        $$\begin{aligned} 0 &amp;\le r \le \sqrt{2} \\ 0 &amp;\le \theta \le 2\pi \end{aligned}$$
+                        $$\begin{aligned} V &amp;= \int_0^{2\pi} \int_0^{\sqrt{2}} (4 - 2r^2)r\,dr\,d\theta = \int_0^{2\pi} \int_0^{\sqrt{2}} (4r - 2r^3)\,dr\,d\theta \\ &amp;= \int_0^{2\pi} \left[2r^2 - \frac{r^4}{2}\right]_0^{\sqrt{2}} d\theta = \int_0^{2\pi} \left(2(2) - \frac{4}{2}\right) d\theta = \int_0^{2\pi} 2\,d\theta = 4\pi \end{aligned}$$
+                    </div>
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 235" role="img" aria-label="Cross-section y=0 of z=4-x^2 and z=x^2+2y^2 intersecting at x=+-sqrt(2), z=2, and xy-projection disk x^2+y^2&lt;=2">
+                            <defs>
+                                <marker id="v8-arrAx-5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            </defs>
+                            <line x1="320" y1="14" x2="320" y2="224" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                            <!-- Left Panel: y=0 cross-section -->
+                            <text x="165" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Cross-Section y = 0</text>
+                            <line x1="45" y1="195" x2="295" y2="195" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-5)"></line>
+                            <line x1="165" y1="212" x2="165" y2="34" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-5)"></line>
+                            <text x="290" y="210" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                            <text x="173" y="42" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                            <!-- Shaded lens -->
+                            <path d="M 94.3 119 Q 165 -33 235.7 119 Q 165 271 94.3 119 Z" fill="#0ea5e9" fill-opacity="0.16"></path>
+                            <!-- Upper curve z = 4 - x^2 -->
+                            <path d="M 65 195 Q 165 -109 265 195" fill="none" stroke="#0284c7" stroke-width="2.4"></path>
+                            <!-- Lower curve z = x^2 -->
+                            <path d="M 65 43 Q 165 347 265 43" fill="none" stroke="#d97706" stroke-width="2.4"></path>
+                            <!-- Intersection points -->
+                            <line x1="94.3" y1="119" x2="94.3" y2="195" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                            <line x1="235.7" y1="119" x2="235.7" y2="195" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4 3"></line>
+                            <circle cx="94.3" cy="119" r="4" fill="#dc2626"></circle>
+                            <circle cx="235.7" cy="119" r="4" fill="#dc2626"></circle>
+                            <text x="94" y="210" text-anchor="middle" fill="#16a34a" font-size="10.5" font-weight="700">-√2</text>
+                            <text x="236" y="210" text-anchor="middle" fill="#16a34a" font-size="10.5" font-weight="700">√2</text>
+                            <text x="172" y="114" fill="#dc2626" font-size="11" font-weight="700">z = 2</text>
+                            <text x="225" y="168" fill="#0284c7" font-size="11" font-weight="700">z = 4 - x²</text>
+                            <text x="58" y="88" fill="#d97706" font-size="11" font-weight="700">z = x²</text>
+                            <!-- Right Panel: xy-projection disk x^2 + y^2 <= 2 -->
+                            <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">xy-Shadow: x² + y² ≤ 2</text>
+                            <line x1="380" y1="126" x2="585" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-5)"></line>
+                            <line x1="480" y1="214" x2="480" y2="38" stroke="#64748b" stroke-width="1.6" marker-end="url(#v8-arrAx-5)"></line>
+                            <circle cx="480" cy="126" r="64" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="2.4"></circle>
+                            <line x1="480" y1="126" x2="525.3" y2="80.7" stroke="#dc2626" stroke-width="2"></line>
+                            <circle cx="480" cy="126" r="3" fill="currentColor"></circle>
+                            <text x="580" y="142" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                            <text x="488" y="46" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                            <text x="512" y="108" fill="#dc2626" font-size="11.5" font-weight="700">r = √2</text>
+                            <text x="548" y="140" fill="currentColor" font-size="10.5" font-weight="600">√2</text>
+                            <text x="480" y="208" text-anchor="middle" fill="#16a34a" font-size="11.5" font-weight="700">0 ≤ r ≤ √2, 0 ≤ θ ≤ 2π</text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">Upper roof $z = 4 - x^2$</span>
+                            <span class="n-lgi">Lower floor $z = x^2 + 2y^2$</span>
+                            <span class="n-lgi">Projected disk $x^2 + y^2 \le 2$</span>
+                        </figcaption>
+                        <p>Equating the upper cylinder and lower paraboloid gives a circular intersection rim of radius square root of two in the xy-plane, so polar coordinates evaluate the double integral effortlessly.</p>
+                    </figure>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> The disk $R$ has area $2\pi$, and the vertical height $h(r) = 4 - 2r^2$ decreases linearly in $r^2$ from $4$ at $r = 0$ to $0$ on $r^2 = 2$, so its average height over the disk is $2$:
+                        $$V = (\text{Area}) \times (\text{Avg Height}) = (2\pi)(2) = 4\pi$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = 4\pi$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q19 (cf. Textbook p. 1017, Ex. 4c)</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v8-ex-4">
+                    <div class="n-bt">Example 4: Rewriting $dz\,dy\,dx$ in the Order $dy\,dx\,dz$</div>
+                    <div class="n-problem">
+                        <p>If</p>
+                        $$\int_0^4 \int_0^{(4-x)/2} \int_0^{(12-3x-6y)/4} dz\,dy\,dx = \int_0^a \int_0^b \int_0^c dy\,dx\,dz,$$
+                        <p>find $a$, $b$, and $c$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Reconstruct the 3D solid $Q$ from the given bounds.</strong> Read the three inequalities directly from the left-hand side:
+                        $$\begin{aligned} 0 &amp;\le x \le 4 \\ 0 &amp;\le y \le \frac{4 - x}{2} \\ 0 &amp;\le z \le \frac{12 - 3x - 6y}{4} \end{aligned}$$
+                        <p>Clearing the denominator in the $z$-bound yields $4z \le 12 - 3x - 6y$, or $3x + 6y + 4z \le 12$, confirming $Q$ is the first-octant tetrahedron bounded by $x = 0$, $y = 0$, $z = 0$, and $3x + 6y + 4z = 12$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Find the innermost bound $c$ (for $dy$).</strong> Hold $x$ and $z$ fixed and solve $3x + 6y + 4z \le 12$ for $y$ (with $y \ge 0$):
+                        $$6y \le 12 - 4z - 3x \implies 0 \le y \le \frac{12 - 4z - 3x}{6}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Project onto the $xz$-plane for $b$ ($dx$) and $a$ ($dz$).</strong> Set $y = 0$ in $3x + 6y + 4z \le 12$ to get the $xz$-shadow triangle $3x + 4z \le 12$ ($x, z \ge 0$):
+                        $$\begin{aligned} 0 \le x &amp;\le \frac{12 - 4z}{3} \\ 0 \le z &amp;\le 3 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> The tetrahedron has intercepts $(4,0,0)$, $(0,2,0)$, and $(0,0,3)$, so its volume is $\tfrac{1}{6}(4)(2)(3) = 4$. Evaluating our new integral confirms the same value:
+                        $$\int_0^3 \int_0^{(12-4z)/3} \frac{12-4z-3x}{6}\,dx\,dz = \int_0^3 \frac{(12-4z)^2}{36}\,dz = \left[-\frac{(12-4z)^3}{432}\right]_0^3 = \frac{1728}{432} = 4$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\begin{aligned} a &amp;= 3 \\ b &amp;= \frac{12 - 4z}{3} \\ c &amp;= \frac{12 - 4z - 3x}{6} \end{aligned}$$
+                    </div>
+                    <span class="n-src">Textbook p. 1021, Ex. 27 &amp; KFUPM Final Term 241, Q17</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v8-ex-5">
+                    <div class="n-bt">Example 5: Mass and $\bar{x}$ of a Uniform Tetrahedron</div>
+                    <div class="n-problem">
+                        <p>Find the mass $m$ and the $x$-coordinate $\bar{x}$ of the center of mass of the solid region $Q$ bounded by $2x + 3y + 6z = 12$, $x = 0$, $y = 0$, and $z = 0$, given constant density $\rho(x, y, z) = k &gt; 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up the limits of integration for $Q$.</strong> In the first octant ($x, y, z \ge 0$), solve $2x + 3y + 6z = 12$ for $z$ and set $z = 0$ for the $xy$-shadow $2x + 3y \le 12$:
+                        $$\begin{aligned} 0 &amp;\le x \le 6 \\ 0 &amp;\le y \le \frac{12 - 2x}{3} \\ 0 &amp;\le z \le \frac{12 - 2x - 3y}{6} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute the mass $m = \iiint_Q k\,dV$.</strong>
+                        $$\begin{aligned} m &amp;= k\int_0^6 \int_0^{(12-2x)/3} \frac{12 - 2x - 3y}{6}\,dy\,dx \\ &amp;= \frac{k}{6}\int_0^6 \left[(12 - 2x)y - \frac{3}{2}y^2\right]_{y=0}^{y=(12-2x)/3} dx \\ &amp;= \frac{k}{6}\int_0^6 \left(\frac{(12-2x)^2}{3} - \frac{(12-2x)^2}{6}\right) dx = \frac{k}{36}\int_0^6 (12 - 2x)^2\,dx \\ &amp;= \frac{k}{36}\left[-\frac{(12 - 2x)^3}{6}\right]_0^6 = \frac{k}{216}(12^3) = \frac{1728}{216}k = 8k \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Compute $M_{yz} = \iiint_Q xk\,dV$ and $\bar{x}$.</strong> Because $x$ is constant during the inner $dz\,dy$ integrals, reuse the inner result from Step 2:
+                        $$\frac{k}{36}(12 - 2x)^2 = \frac{k}{9}(6 - x)^2$$
+                        $$\begin{aligned} M_{yz} &amp;= \frac{k}{9}\int_0^6 x(6 - x)^2\,dx = \frac{k}{9}\int_0^6 (36x - 12x^2 + x^3)\,dx \\ &amp;= \frac{k}{9}\left[18x^2 - 4x^3 + \frac{x^4}{4}\right]_0^6 = \frac{k}{9}(648 - 864 + 324) = \frac{108k}{9} = 12k \end{aligned}$$
+                        <p>Divide by $m = 8k$:</p>
+                        $$\bar{x} = \frac{M_{yz}}{m} = \frac{12k}{8k} = \frac{3}{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong> The tetrahedron has vertices $(0,0,0)$, $(6,0,0)$, $(0,4,0)$, and $(0,0,2)$, giving volume $V = \tfrac{1}{6}(6)(4)(2) = 8$ and $m = 8k$. For uniform density, the centroid is the average of the four vertices:
+                        $$\bar{x} = \frac{0 + 6 + 0 + 0}{4} = \frac{3}{2}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\begin{aligned} m &amp;= 8k \\ \bar{x} &amp;= \frac{3}{2} \end{aligned}$$
+                    </div>
+                    <span class="n-src">Textbook p. 1022, Ex. 37</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v8-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Follow the Spear &amp; Shadow rule for any of the 6 orders:</strong> The innermost differential ($dz$, $dy$, or $dx$) sets the two 3D surfaces; the outer two differentials dictate which 2D shadow ($xy$, $xz$, or $yz$) you draw and slice.</li>
+                    <li><strong>Equate two surfaces to find the shadow when $z \neq 0$:</strong> For a solid trapped between $z = g_1(x,y)$ and $z = g_2(x,y)$ (like paraboloid + sphere or cylinder), set $g_1 = g_2$ to get the exact projection curve.</li>
+                    <li><strong>Outermost bounds are always constants; watch negative signs on roots:</strong> When changing order of integration (such as rescuing $\sin(y^2)$ or $e^{y^2}$), sketch the solid and check the sign of every variable before taking a positive or negative square root.</li>
+                    <li><strong>Switch to polar coordinates after $dz$ whenever the $xy$-shadow is circular:</strong> Evaluating $dz$ first converts a 3D integral over a disk $x^2 + y^2 \le R^2$ into an easy 2D polar integral ($dA = r\,dr\,d\theta$).</li>
+                    <li><strong>Know your physical &amp; symmetry formulas:</strong> Volume sets $f = 1$; mass integrates $\rho$; $\bar{x} = M_{yz}/m$ uses $x\rho$ (while $\bar{y}, \bar{z}$ use $y\rho, z\rho$); average value divides by $V$; and odd integrands over symmetric solids vanish immediately.</li>
+                </ol>
+            </div>
+        </section>
+    </div>

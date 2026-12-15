@@ -1,0 +1,815 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;K8KdMncO71o&quot;,&quot;title&quot;:&quot;Play Lecture Here&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- PRIOR KNOWLEDGE -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I and II, the definite integral $\int_a^b f(x)\,dx$ arises as the limit of Riemann sums $\sum f(x_i)\,\Delta x_i$ and measures signed area, volume by cross sections $\int_a^b A(x)\,dx$, and average value:</p>
+            $$f_{\text{avg}} = \frac{1}{b - a}\int_a^b f(x)\,dx$$
+            <p>In Section 14.1, you learned how to evaluate iterated integrals over a 2D region $R$ by holding one variable fixed while integrating the other, slicing vertically ($dy\,dx$) or horizontally ($dx\,dy$).</p>
+            <p>Section 14.2 connects those iterated integrals to true 3D volume, symmetry shortcuts, order reversal on non-elementary integrands, and 2D average value.</p>
+        </div>
+        <!-- SECTION 1: DOUBLE INTEGRALS AND VOLUME UNDER/BETWEEN SURFACES -->
+        <section id="v6-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Double Integrals &amp; Volume Under or Between Surfaces</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Imagine building a 3D solid standing over a flat floor region $R$ in the $xy$-plane and capped by a roof surface $z = f(x, y) \ge 0$. Cover $R$ with a grid of tiny rectangles inside $R$ (an <em>inner partition</em> $\Delta$ whose norm $\|\Delta\|$ is the longest diagonal).</p>
+                <p>Above each rectangle of area $\Delta A_i$, erect a vertical rectangular prism of height $f(x_i, y_i)$ and volume $f(x_i, y_i)\,\Delta A_i$. Shrinking the grid ($\|\Delta\| \to 0$) turns the sum of prism volumes into the exact <strong>double integral</strong>.</p>
+                <p>When the solid sits between a ceiling $z_{\text{top}}$ and a floor $z_{\text{bottom}}$, each prism has height:</p>
+                $$\Delta z = z_{\text{top}} - z_{\text{bottom}}$$
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Larson computes the volume between two surfaces as (volume under upper surface) minus (volume under lower surface) and then combines the two double integrals. Dr. Alhumaidy’s notes write $\iint_R \Delta z\,dA$ directly, forming the height $\Delta z$ immediately after setting $z_1 = z_2$ to find the projection shadow $R$ in the $xy$-plane.
+                    <span class="n-src">Textbook p. 985, Example 5; Instructor Notes pp. 983, 988, Ex. 35 &amp; 39</span>
+                </div>
+                <!-- DIAGRAM 1: Volume between paraboloid z=4-x^2-y^2 and plane z=4-2x + shadow disk (x-1)^2+y^2=1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 270" role="img" aria-label="Cross-section at y=0 of z=4-x^2-y^2 above z=4-2x and its circular shadow (x-1)^2+y^2=1 in the xy-plane">
+                        <defs>
+                            <marker id="v6-arrAx1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v6-arrH1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#16a34a"></polygon></marker>
+                        </defs>
+                        <line x1="330" y1="16" x2="330" y2="254" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: y=0 slice showing z_top = 4-x^2 and z_bot = 4-2x -->
+                        <text x="175" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) Slice at y = 0: Δz = z<tspan dy="3" font-size="9">top</tspan><tspan dy="-3"> − z</tspan><tspan dy="3" font-size="9">bot</tspan><tspan dy="-3"></tspan></text>
+                        <line x1="65" y1="225" x2="295" y2="225" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx1)"></line>
+                        <line x1="95" y1="245" x2="95" y2="38" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx1)"></line>
+                        <text x="298" y="229" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="82" y="46" fill="#64748b" font-size="11.5" font-weight="700">z</text>
+                        <!-- Shaded region between z=4-x^2 and z=4-2x from x=0 to x=2 -->
+                        <polygon points="95,57 111,58.7 127,63.7 143,72.1 159,83.9 175,99 191,117.5 207,139.3 223,164.5 239,193.1 255,225 175,141 95,57" fill="#0ea5e9" fill-opacity="0.16"></polygon>
+                        <!-- Upper curve z = 4 - x^2 -->
+                        <polyline points="95,57 111,58.7 127,63.7 143,72.1 159,83.9 175,99 191,117.5 207,139.3 223,164.5 239,193.1 255,225" fill="none" stroke="#0284c7" stroke-width="2.6"></polyline>
+                        <!-- Lower line z = 4 - 2x -->
+                        <line x1="95" y1="57" x2="255" y2="225" stroke="#d97706" stroke-width="2.4"></line>
+                        <!-- Vertical column at x=1 -->
+                        <line x1="175" y1="225" x2="175" y2="141" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 3"></line>
+                        <line x1="175" y1="141" x2="175" y2="99" stroke="#16a34a" stroke-width="3.2"></line>
+                        <circle cx="95" cy="57" r="3.8" fill="#dc2626"></circle>
+                        <circle cx="255" cy="225" r="3.8" fill="#dc2626"></circle>
+                        <text x="175" y="241" text-anchor="middle" fill="#64748b" font-size="11">1</text>
+                        <text x="255" y="241" text-anchor="middle" fill="#64748b" font-size="11">2</text>
+                        <text x="82" y="61" text-anchor="end" fill="#64748b" font-size="11">4</text>
+                        <text x="195" y="84" fill="#0284c7" font-size="11.5" font-weight="700">z = 4 − x²</text>
+                        <text x="112" y="160" fill="#d97706" font-size="11.5" font-weight="700">z = 4 − 2x</text>
+                        <text x="182" y="124" fill="#16a34a" font-size="11.5" font-weight="700">Δz</text>
+                        <!-- Right Panel: Shadow R in xy-plane: (x-1)^2 + y^2 = 1 -->
+                        <text x="485" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) Shadow R: (x − 1)² + y² ≤ 1</text>
+                        <line x1="365" y1="140" x2="600" y2="140" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx1)"></line>
+                        <line x1="405" y1="242" x2="405" y2="42" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx1)"></line>
+                        <text x="604" y="144" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="412" y="50" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <!-- Circle center (1,0)->(475,140), radius 1->70px -->
+                        <circle cx="475" cy="140" r="70" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2.2"></circle>
+                        <rect x="491" y="73.2" width="10" height="133.6" fill="#2563eb" fill-opacity="0.28" stroke="#2563eb" stroke-width="1.4"></rect>
+                        <circle cx="475" cy="140" r="3.5" fill="#dc2626"></circle>
+                        <text x="478" y="155" fill="#dc2626" font-size="11" font-weight="700">(1, 0)</text>
+                        <text x="550" y="154" fill="#64748b" font-size="11">2</text>
+                        <text x="392" y="74" text-anchor="end" fill="#64748b" font-size="11">1</text>
+                        <text x="392" y="212" text-anchor="end" fill="#64748b" font-size="11">−1</text>
+                        <text x="506" y="74" fill="#2563eb" font-size="11" font-weight="700">y = √(2x − x²)</text>
+                        <text x="506" y="218" fill="#2563eb" font-size="11" font-weight="700">y = −√(2x − x²)</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Upper surface $z_{\text{top}} = 4 - x^2 - y^2$ &amp; shadow circle</span>
+                        <span class="n-lgi">Lower plane $z_{\text{bot}} = 4 - 2x$</span>
+                        <span class="n-lgi">Vertical column height $\Delta z = 2x - x^2 - y^2$</span>
+                        <span class="n-lgi">Representative slice $dy\,dx$ over $R$</span>
+                    </figcaption>
+                    <p>Equating the upper paraboloid height and the lower plane height projects the three-dimensional seam onto a shifted circular disk in the horizontal plane, and integrating the height difference over that shadow disk gives the exact enclosed volume.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Double Integral &amp; Volume Under One Surface</div>
+                    <p>If $f$ is defined on a closed, bounded region $R$ in the $xy$-plane, then the double integral of $f$ over $R$ is:</p>
+                    $$\iint_R f(x, y)\,dA = \lim_{\|\Delta\| \to 0} \sum_{i=1}^n f(x_i, y_i)\,\Delta A_i$$
+                    <p>The limit exists whenever $f$ is continuous on $R$ and $R$ is a finite union of nonoverlapping vertically or horizontally simple subregions. When $f(x, y) \ge 0$ on $R$, the volume under $z = f(x, y)$ above $R$ is:</p>
+                    $$V = \iint_R f(x, y)\,dA$$
+                    <span class="n-src">Textbook p. 980</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Volume Between Two Surfaces</div>
+                    <p>If $z_{\text{bottom}} \le z_{\text{top}}$ on a shadow region $R$, the volume enclosed between the two surfaces is:</p>
+                    $$V = \iint_R \big(z_{\text{top}}(x, y) - z_{\text{bottom}}(x, y)\big)\,dA$$
+                    <p>When $R$ is not explicitly given, set $z_{\text{top}} = z_{\text{bottom}}$ to find the boundary curve of $R$ in the $xy$-plane, then test an interior point of $R$ to confirm which surface lies on top.</p>
+                    <span class="n-src">Textbook p. 985, Example 5; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Volume Under a Plane Over a Rectangle</div>
+                    <div class="n-problem">
+                        <p>Find the volume of the solid under the given plane above the rectangle $0 \le x \le 4$ and $0 \le y \le 2$:</p>
+                        $$z = \frac{y}{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Verify nonnegativity and set up the double integral.</strong>
+                        <p>On $0 \le y \le 2$, the surface satisfies $z \ge 0$, so the volume is the double integral over $R = [0, 4] \times [0, 2]$:</p>
+                        $$V = \int_0^4 \int_0^2 \frac{y}{2}\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner $y$-integral and outer $x$-integral.</strong>
+                        $$\begin{aligned} V &amp;= \int_0^4 \left[\frac{y^2}{4}\right]_{y=0}^{y=2} dx \\ &amp;= \int_0^4 1\,dx \\ &amp;= 4 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify geometrically.</strong>
+                        <p>At every $x \in [0, 4]$, the cross section parallel to the $yz$-plane is a right triangle of base $2$ and height $1$, so its area is $1$ and the total prism volume is $1 \times 4 = 4$.</p>
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$V = 4$$</div>
+                    <span class="n-src">Textbook p. 987, Ex. 21; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Cross-Sectional Sweeping</div>
+                    <p>Holding $x$ fixed and integrating with respect to $y$ sweeps a vertical line across the slice to compute the cross-sectional area $A(x)$ parallel to the $yz$-plane:</p>
+                    $$A(x) = \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy$$
+                    <p>Integrating $A(x)$ from $x = a$ to $x = b$ then sweeps that cross section across the base to accumulate the full 3D volume:</p>
+                    $$V = \int_a^b A(x)\,dx$$
+                    <span class="n-src">Textbook p. 981</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>What is the volume of the solid below $z = 6 - 2y$ and above the rectangle $0 \le x \le 4$ and $0 \le y \le 2$ in the $xy$-plane?</p>
+                    <div class="n-opts">
+                        <div>(A) $16$</div>
+                        <div>(B) $24$</div>
+                        <div>(C) $32$</div>
+                        <div>(D) $8$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C) $32$.</strong> For $0 \le y \le 2$, we have $6 - 2y \ge 2 &gt; 0$, so integrating over the rectangle gives:</p>
+                            $$\int_0^4 \int_0^2 (6 - 2y)\,dy\,dx = \int_0^4 \Big[6y - y^2\Big]_0^2 dx = \int_0^4 (12 - 4)\,dx = 8(4) = 32$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 987, Ex. 22</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: FUBINI'S THEOREM & REVERSING THE ORDER OF INTEGRATION -->
+        <section id="v6-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Fubini’s Theorem &amp; Reversing the Order of Integration</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Unlike single integrals, where difficulty depends almost entirely on the integrand $f(x)$, a double integral’s difficulty depends heavily on <em>which direction you slice $R$</em>.</p>
+                <p>Sometimes slicing horizontally ($dx\,dy$) instead of vertically ($dy\,dx$) avoids splitting $R$ into two pieces. Other times the inner integral has no elementary antiderivative at all until you reverse the order of integration, such as $\int e^{-x^2}\,dx$, $\int e^{y^2}\,dy$, $\int \sin(y^2)\,dy$, or:</p>
+                $$\int \frac{1}{1 + x^4}\,dx$$
+                <!-- DIAGRAM 2: comparing dy dx vs dx dy on triangle (0,0),(1,0),(1,1) -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Comparing vertical slice dy dx versus horizontal slice dx dy on the triangle bounded by y=0, y=x, and x=1">
+                        <defs>
+                            <marker id="v6-arrAx2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                            <marker id="v6-arrSl2" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0, 6 2, 0 4" fill="#dc2626"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="16" x2="320" y2="232" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: Type I (dy dx) -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Order dy dx (Vertically Simple)</text>
+                        <line x1="65" y1="195" x2="265" y2="195" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx2)"></line>
+                        <line x1="90" y1="215" x2="90" y2="42" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx2)"></line>
+                        <polygon points="90,195 220,195 220,65" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2.2"></polygon>
+                        <rect x="162" y="117" width="12" height="78" fill="#2563eb" fill-opacity="0.28" stroke="#2563eb" stroke-width="1.6"></rect>
+                        <line x1="168" y1="188" x2="168" y2="124" stroke="#dc2626" stroke-width="1.8" marker-end="url(#v6-arrSl2)"></line>
+                        <text x="268" y="199" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="97" y="48" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="220" y="211" text-anchor="middle" fill="#64748b" font-size="11">(1, 0)</text>
+                        <text x="225" y="61" fill="#64748b" font-size="11">(1, 1)</text>
+                        <text x="128" y="122" fill="#0284c7" font-size="11.5" font-weight="700">y = x</text>
+                        <text x="160" y="229" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">0 ≤ x ≤ 1, 0 ≤ y ≤ x</text>
+                        <!-- Right Panel: Type II (dx dy) -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Order dx dy (Horizontally Simple)</text>
+                        <line x1="380" y1="195" x2="580" y2="195" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx2)"></line>
+                        <line x1="405" y1="215" x2="405" y2="42" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx2)"></line>
+                        <polygon points="405,195 535,195 535,65" fill="#f59e0b" fill-opacity="0.14" stroke="#d97706" stroke-width="2.2"></polygon>
+                        <rect x="463.5" y="130.5" width="71.5" height="12" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1.6"></rect>
+                        <line x1="470" y1="136.5" x2="528" y2="136.5" stroke="#dc2626" stroke-width="1.8" marker-end="url(#v6-arrSl2)"></line>
+                        <text x="583" y="199" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                        <text x="412" y="48" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                        <text x="535" y="211" text-anchor="middle" fill="#64748b" font-size="11">(1, 0)</text>
+                        <text x="540" y="61" fill="#64748b" font-size="11">(1, 1)</text>
+                        <text x="442" y="122" fill="#d97706" font-size="11.5" font-weight="700">x = y</text>
+                        <text x="480" y="229" text-anchor="middle" fill="#d97706" font-size="11.5" font-weight="700">0 ≤ y ≤ 1, y ≤ x ≤ 1</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Vertical slice $dy\,dx$: bottom $y=0$ to top $y=x$</span>
+                        <span class="n-lgi">Horizontal slice $dx\,dy$: left $x=y$ to right $x=1$</span>
+                        <span class="n-lgi">Inner integration sweep direction</span>
+                    </figcaption>
+                    <p>Both iterated integrals cover the exact same triangle, yet slicing vertically integrates the exponential integrand cleanly while slicing horizontally gets stuck on a non-elementary inner integral.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 14.2: Fubini’s Theorem</div>
+                    <p>Let $f$ be continuous on a plane region $R$.</p>
+                    <p>1. Vertically simple ($dy\,dx$): if $R$ is defined by $a \le x \le b$ and $g_1(x) \le y \le g_2(x)$, where $g_1$ and $g_2$ are continuous on $[a, b]$, then:</p>
+                    $$\iint_R f(x, y)\,dA = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx$$
+                    <p>2. Horizontally simple ($dx\,dy$): if $R$ is defined by $c \le y \le d$ and $h_1(y) \le x \le h_2(y)$, where $h_1$ and $h_2$ are continuous on $[c, d]$, then:</p>
+                    $$\iint_R f(x, y)\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$$
+                    <span class="n-src">Textbook p. 982, Theorem 14.2</span>
+                </div>
+                <p><strong>3-Step Reversal Recipe (Inside Any General Double Integral):</strong></p>
+                <ol>
+                    <li><strong>Read the inequalities</strong> from the limits: inner limits give the first variable between two curves; outer limits give the second variable between two constants.</li>
+                    <li><strong>Sketch $R$</strong> and find all corner intersections so you know the global minimum and maximum of both $x$ and $y$.</li>
+                    <li><strong>Re-slice in the perpendicular direction:</strong> place constant bounds on the outside and solve the boundary curves for the inner variable (left-to-right for $dx\,dy$, bottom-to-top for $dy\,dx$).</li>
+                </ol>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Reversing Order on a Non-Elementary Integral</div>
+                    <div class="n-problem">
+                        <p>Sketch the region of integration and evaluate the iterated integral:</p>
+                        $$\int_0^1 \int_{y/2}^{1/2} e^{-x^2}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Sketch $R$ and reverse the slicing direction.</strong>
+                        <p>Because $\int e^{-x^2}\,dx$ is non-elementary, we reverse the order. The given limits describe the triangle bounded by $y = 0$, $x = \tfrac{1}{2}$, and $y = 2x$ with vertices $(0, 0)$, $(\tfrac{1}{2}, 0)$, and $(\tfrac{1}{2}, 1)$:</p>
+                        $$0 \le y \le 1$$
+                        $$\frac{y}{2} \le x \le \frac{1}{2}$$
+                        <p>Slicing vertically ($dy\,dx$) gives constant bounds for $x$ and vertical curve bounds for $y$:</p>
+                        $$0 \le x \le \frac{1}{2}$$
+                        $$0 \le y \le 2x$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the reversed iterated integral.</strong>
+                        $$\begin{aligned} \int_0^{1/2} \int_0^{2x} e^{-x^2}\,dy\,dx &amp;= \int_0^{1/2} 2x e^{-x^2}\,dx \\ &amp;= \Big[-e^{-x^2}\Big]_0^{1/2} \\ &amp;= -e^{-1/4} - (-1) \\ &amp;= 1 - e^{-1/4} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the antiderivative and limits.</strong>
+                        <p>Differentiating $-e^{-x^2}$ with respect to $x$ returns $2xe^{-x^2}$, and at the corner $y = 1$ both descriptions agree on $x = \tfrac{1}{2}$.</p>
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$1 - e^{-1/4}$$</div>
+                    <span class="n-src">Textbook p. 988, Ex. 45; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Slicing the Same Region Two Ways</div>
+                    <p>Both iterated integrals accumulate the same signed volume (or continuous function mass) over the exact same 2D region $R$; only the slicing direction changes.</p>
+                    <p>When $f$ is continuous on $R$, Fubini’s Theorem (Theorem 14.2) guarantees that both orders yield the exact same value:</p>
+                    $$\int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx = \iint_R f(x, y)\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$$
+                    <span class="n-src">Textbook p. 982, Theorem 14.2</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>When you reverse the order of integration in the integral below, which iterated integral do you obtain?</p>
+                    $$\int_0^2 \int_{2x}^4 \sin(y^2)\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $$\int_0^4 \int_0^{y/2} \sin(y^2)\,dx\,dy$$</div>
+                        <div>(B) $$\int_0^4 \int_{y/2}^2 \sin(y^2)\,dx\,dy$$</div>
+                        <div>(C) $$\int_0^2 \int_0^{y/2} \sin(y^2)\,dx\,dy$$</div>
+                        <div>(D) $$\int_{2x}^4 \int_0^2 \sin(y^2)\,dx\,dy$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> The region $0 \le x \le 2$ and $2x \le y \le 4$ is the triangle with vertices $(0, 0)$, $(0, 4)$, and $(2, 4)$. Slicing horizontally gives $0 \le y \le 4$ and $x$ from $0$ to half of $y$, producing:</p>
+                            $$\int_0^4 \int_0^{y/2} \sin(y^2)\,dx\,dy = \int_0^4 \frac{y}{2}\sin(y^2)\,dy = \frac{1}{4}(1 - \cos 16)$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 988, Ex. 49</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: PROPERTIES, SYMMETRY & BOUNDING ESTIMATES -->
+        <section id="v6-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Properties of Double Integrals, Symmetry &amp; Bounds</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Before cranking through an iterated integral, check whether linearity, domain splitting, odd/even symmetry, or a quick upper/lower bound can solve or simplify the problem immediately.</p>
+                <p>On a region symmetric across an axis, every point $(x, y)$ has a mirror twin $(-x, y)$ or $(x, -y)$. If the integrand flips sign at those twins (odd symmetry), their contributions cancel to zero; if it stays identical (even symmetry), you can integrate over half the region and double the answer.</p>
+                <!-- DIAGRAM 3: Odd/even symmetry on disk x^2+y^2<=9 + Bounding rectangle mA <= int <= MA -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Left: Symmetric disk R showing mirror points (x,y) and (-x,y); Right: Bounding estimate m Area(R) &lt;= double integral &lt;= M Area(R)">
+                        <defs>
+                            <marker id="v6-arrAx3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <line x1="320" y1="16" x2="320" y2="232" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <!-- Left Panel: Symmetric Disk x^2+y^2 <= 9 -->
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) Symmetry on Disk x² + y² ≤ 9</text>
+                        <circle cx="160" cy="125" r="70" fill="#0ea5e9" fill-opacity="0.12" stroke="#0284c7" stroke-width="2"></circle>
+                        <line x1="72" y1="125" x2="252" y2="125" stroke="#64748b" stroke-width="1.4" marker-end="url(#v6-arrAx3)"></line>
+                        <line x1="160" y1="212" x2="160" y2="38" stroke="#64748b" stroke-width="1.4" marker-end="url(#v6-arrAx3)"></line>
+                        <line x1="122" y1="92" x2="198" y2="92" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                        <circle cx="198" cy="92" r="4.5" fill="#16a34a"></circle>
+                        <circle cx="122" cy="92" r="4.5" fill="#dc2626"></circle>
+                        <text x="204" y="88" fill="#16a34a" font-size="11.5" font-weight="700">(x, y)</text>
+                        <text x="72" y="88" fill="#dc2626" font-size="11.5" font-weight="700">(−x, y)</text>
+                        <text x="234" y="138" fill="#64748b" font-size="11">3</text>
+                        <text x="78" y="138" fill="#64748b" font-size="11">−3</text>
+                        <text x="160" y="218" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">Odd in x: cancels to 0 • Even in x: doubles</text>
+                        <!-- Right Panel: Bounding inequality mA <= int <= MA -->
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) Bounding Estimate: m A ≤ &amp;iint; f dA ≤ M A</text>
+                        <line x1="368" y1="190" x2="592" y2="190" stroke="#64748b" stroke-width="2"></line>
+                        <text x="480" y="207" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">Region R (Area = A)</text>
+                        <rect x="380" y="146" width="200" height="44" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3"></rect>
+                        <rect x="380" y="68" width="200" height="122" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3"></rect>
+                        <path d="M 380 120 Q 430 68 480 105 Q 530 146 580 92" fill="none" stroke="#2563eb" stroke-width="2.8"></path>
+                        <path d="M 380 120 Q 430 68 480 105 Q 530 146 580 92 L 580 190 L 380 190 Z" fill="#2563eb" fill-opacity="0.11"></path>
+                        <text x="372" y="73" text-anchor="end" fill="#d97706" font-size="11.5" font-weight="700">M</text>
+                        <text x="372" y="150" text-anchor="end" fill="#16a34a" font-size="11.5" font-weight="700">m</text>
+                        <text x="480" y="60" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">z = f(x, y)</text>
+                        <text x="480" y="226" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">If m ≤ f(x,y) ≤ M on R, then mA ≤ &amp;iint; f dA ≤ MA</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Symmetric domain $R$</span>
+                        <span class="n-lgi">Actual integral $\iint_R f(x,y)\,dA$</span>
+                        <span class="n-lgi">Lower bound $m\cdot\text{Area}(R)$</span>
+                        <span class="n-lgi">Upper bound $M\cdot\text{Area}(R)$</span>
+                    </figcaption>
+                    <p>Symmetry cancels odd terms over symmetric regions, while monotonicity sandwiches any double integral between the flat slabs defined by its minimum and maximum heights.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 14.1: Properties of Double Integrals</div>
+                    <p>Let $f$ and $g$ be continuous over a closed, bounded plane region $R$, and let $c$ be a constant.</p>
+                    <p>1. Constant multiple:</p>
+                    $$\iint_R c\,f(x, y)\,dA = c\iint_R f(x, y)\,dA$$
+                    <p>2. Sum and difference:</p>
+                    $$\iint_R \big[f(x, y) \pm g(x, y)\big]\,dA = \iint_R f(x, y)\,dA \pm \iint_R g(x, y)\,dA$$
+                    <p>3. Nonnegativity (if $f(x, y) \ge 0$ on $R$):</p>
+                    $$\iint_R f(x, y)\,dA \ge 0$$
+                    <p>4. Monotonicity / comparison (if $f(x, y) \ge g(x, y)$ on $R$):</p>
+                    $$\iint_R f(x, y)\,dA \ge \iint_R g(x, y)\,dA$$
+                    <p>5. Domain additivity (where $R = R_1 \cup R_2$ for nonoverlapping subregions $R_1$ and $R_2$):</p>
+                    $$\iint_R f(x, y)\,dA = \iint_{R_1} f(x, y)\,dA + \iint_{R_2} f(x, y)\,dA$$
+                    <span class="n-src">Textbook p. 980, Theorem 14.1</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Bounding Estimates &amp; Odd/Even Symmetry Rules</div>
+                    <p>For a constant function $k$ on $R$:</p>
+                    $$\iint_R k\,dA = k\cdot\text{Area}(R)$$
+                    <p>If $m \le f(x, y) \le M$ everywhere on $R$, then by monotonicity:</p>
+                    $$m\cdot\text{Area}(R) \le \iint_R f(x, y)\,dA \le M\cdot\text{Area}(R)$$
+                    <p>If $R$ is symmetric about the $y$-axis (so $(x, y) \in R \iff (-x, y) \in R$), then:</p>
+                    $$\iint_R f(x, y)\,dA = \begin{cases} 0 &amp; \text{if } f(-x, y) = -f(x, y) \text{ (odd in } x\text{)}, \\ 2\iint_{R_{x \ge 0}} f(x, y)\,dA &amp; \text{if } f(-x, y) = f(x, y) \text{ (even in } x\text{)}. \end{cases}$$
+                    <p>The exact same odd/even cancellation and doubling rule holds for symmetry about the $x$-axis ($y \mapsto -y$).</p>
+                    <span class="n-src">Textbook pp. 980, 987, 989, Ex. 11, 59, 65</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Zero Integral by Odd Symmetry on a Centered Disk</div>
+                    <div class="n-problem">
+                        <p>Evaluate the iterated integral:</p>
+                        $$\int_{-3}^{3} \int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}} (x + y)\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Identify the region $R$ and check symmetry.</strong>
+                        <p>The limits describe the centered disk $x^2 + y^2 \le 9$, which is symmetric across both the $y$-axis and the $x$-axis.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Split by linearity and apply odd symmetry.</strong>
+                        <p>By Theorem 14.1, split the integrand into two terms:</p>
+                        $$\iint_R (x + y)\,dA = \iint_R x\,dA + \iint_R y\,dA$$
+                        <p>Since $x$ is odd in $x$ and $y$ is odd in $y$ over the symmetric disk $R$, both integrals vanish immediately.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify by pairing mirror points.</strong>
+                        <p>Every point $(x, y) \in R$ cancels with $(-x, y) \in R$ for the $x$-term and with $(x, -y) \in R$ for the $y$-term, confirming the net signed volume is $0$.</p>
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$0$$</div>
+                    <span class="n-src">Textbook p. 987, Ex. 11</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Symmetry Cancellation &amp; Integral Bounds</div>
+                    <p>Domain additivity (Theorem 14.1) lets us split a symmetric region $R$ along an axis into $R_+ \cup R_-$. Substituting $u = -x$ flips the sign of an odd integrand so the two halves cancel exactly:</p>
+                    $$\iint_{R_-} f(x, y)\,dA = -\iint_{R_+} f(x, y)\,dA$$
+                    <p>For bounds, integrating the constant inequalities $m \le f(x, y) \le M$ using monotonicity from Theorem 14.1 produces:</p>
+                    $$m\cdot\text{Area}(R) \le \iint_R f(x, y)\,dA \le M\cdot\text{Area}(R)$$
+                    <span class="n-src">Textbook p. 980, Theorem 14.1</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>Using symmetry and Theorem 14.1, what is the value of the iterated integral below?</p>
+                    $$\int_{-2}^{2} \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (5 + x^3 y^2 - 2y)\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $0$</div>
+                        <div>(B) $10\pi$</div>
+                        <div>(C) $20\pi$</div>
+                        <div>(D) $40\pi$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C) $20\pi$.</strong> The domain is the disk $x^2 + y^2 \le 4$ of area $\pi(2)^2 = 4\pi$. Since $x^3 y^2$ is odd in $x$ and $-2y$ is odd in $y$, their integrals over the disk are $0$, leaving only the constant term:</p>
+                            $$\iint_R 5\,dA = 5\cdot\text{Area}(R) = 5(4\pi) = 20\pi$$
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: AVERAGE VALUE OF A FUNCTION OVER A REGION -->
+        <section id="v6-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Average Value of a Function Over a Region</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Imagine melting a sculpted ice block whose roof is $z = f(x, y)$ over a base mold $R$ of area $A$, and letting the water level out inside the exact same mold $R$ until the top is completely flat.</p>
+                <p>The volume $V = \iint_R f(x, y)\,dA$ has not changed, so the flat water level $f_{\text{avg}}$ satisfies:</p>
+                $$f_{\text{avg}} \cdot \text{Area}(R) = V$$
+                <p>Dividing volume by base area gives the <strong>average value</strong> of $f$ over $R$.</p>
+                <!-- DIAGRAM 4: Volume under z=f(x,y) equals flat block of height f_avg over same base R -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 220" role="img" aria-label="Geometric interpretation of average value: volume under z=f(x,y) equals volume of flat cylinder of height f_avg over the same base R">
+                        <defs>
+                            <marker id="v6-arrAx4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                        </defs>
+                        <!-- Left: Curved surface solid over base R -->
+                        <text x="155" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Solid Under z = f(x, y)</text>
+                        <polygon points="55,175 110,145 255,145 200,175" fill="#64748b" fill-opacity="0.18" stroke="#64748b" stroke-width="1.6"></polygon>
+                        <path d="M 55 175 L 55 102 Q 128 50 200 78 L 255 58 L 255 145 L 200 175 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2"></path>
+                        <path d="M 55 102 L 110 76 Q 182 38 255 58" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 3"></path>
+                        <line x1="200" y1="175" x2="200" y2="78" stroke="#0284c7" stroke-width="1.6"></line>
+                        <text x="155" y="198" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">Volume = &amp;iint;<tspan dy="3" font-size="8.5">R</tspan><tspan dy="-3"> f(x, y) dA</tspan></text>
+                        <!-- Equals sign -->
+                        <text x="320" y="128" text-anchor="middle" fill="currentColor" font-size="24" font-weight="700">=</text>
+                        <!-- Right: Flat-topped prism of height f_avg over same base R -->
+                        <text x="485" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Equal-Volume Flat Block</text>
+                        <polygon points="385,175 440,145 585,145 530,175" fill="#64748b" fill-opacity="0.18" stroke="#64748b" stroke-width="1.6"></polygon>
+                        <polygon points="385,175 385,105 530,105 530,175" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="2"></polygon>
+                        <polygon points="385,105 440,75 585,75 530,105" fill="#16a34a" fill-opacity="0.25" stroke="#16a34a" stroke-width="2"></polygon>
+                        <polygon points="530,105 585,75 585,145 530,175" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="2"></polygon>
+                        <line x1="370" y1="175" x2="370" y2="105" stroke="#d97706" stroke-width="2.2"></line>
+                        <line x1="365" y1="175" x2="375" y2="175" stroke="#d97706" stroke-width="2"></line>
+                        <line x1="365" y1="105" x2="375" y2="105" stroke="#d97706" stroke-width="2"></line>
+                        <text x="360" y="143" text-anchor="end" fill="#d97706" font-size="12" font-weight="700">f<tspan dy="3" font-size="8.5">avg</tspan><tspan dy="-3"></tspan></text>
+                        <text x="485" y="198" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">Volume = f<tspan dy="3" font-size="8.5">avg</tspan><tspan dy="-3"> · Area(R)</tspan></text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Original solid volume $\iint_R f(x,y)\,dA$</span>
+                        <span class="n-lgi">Leveled block over same base $R$</span>
+                        <span class="n-lgi">Constant height $f_{\text{avg}}$</span>
+                    </figcaption>
+                    <p>The average value of a function over a region equals the constant height of a flat-topped cylinder over the same base whose volume matches the volume under the surface.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Average Value of a Function Over a Region</div>
+                    <p>If $f$ is integrable over a plane region $R$ of positive area $A = \text{Area}(R) &gt; 0$, then the average value of $f$ over $R$ is:</p>
+                    $$f_{\text{avg}} = \frac{1}{\text{Area}(R)} \iint_R f(x, y)\,dA$$
+                    <p>Here the area of $R$ can be computed geometrically or as:</p>
+                    $$\text{Area}(R) = \iint_R 1\,dA$$
+                    <span class="n-src">Textbook p. 986; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Average Value Over a Triangle</div>
+                    <div class="n-problem">
+                        <p>Find the average value of the given function over the triangular region $R$ with vertices $(0, 0)$, $(1, 0)$, and $(1, 1)$:</p>
+                        $$f(x, y) = \frac{1}{x + y}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Compute $\text{Area}(R)$ and describe the triangle.</strong>
+                        <p>The triangle has base $1$ and height $1$, so $\text{Area}(R) = \tfrac{1}{2}$, and its bounds are $0 \le x \le 1$ and $0 \le y \le x$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the double integral over $R$.</strong>
+                        $$\begin{aligned} \iint_R \frac{1}{x + y}\,dA &amp;= \int_0^1 \int_0^x \frac{1}{x + y}\,dy\,dx \\ &amp;= \int_0^1 \Big[\ln(x + y)\Big]_{y=0}^{y=x}\,dx \\ &amp;= \int_0^1 \big(\ln(2x) - \ln x\big)\,dx \\ &amp;= \int_0^1 \ln 2\,dx = \ln 2 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Divide by $\text{Area}(R)$ and verify bounds.</strong>
+                        <p>Dividing by $A = \tfrac{1}{2}$ yields:</p>
+                        $$f_{\text{avg}} = \frac{\ln 2}{1/2} = 2\ln 2$$
+                        <p>Since $x + y \le 2$ on $R$, we have $f(x, y) \ge \tfrac{1}{2}$ everywhere on $R$, and indeed $2\ln 2 \approx 1.386 &gt; \tfrac{1}{2}$.</p>
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$f_{\text{avg}} = 2\ln 2$$</div>
+                    <span class="n-src">Textbook p. 988, Ex. 54; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Continuous Limit of Sample Means</div>
+                    <p>On a discrete grid of $N$ equal subsquares of area $\Delta A = A/N$, the arithmetic mean of the sample heights $f(x_i, y_i)$ rewrites as a Riemann sum divided by total area $A$:</p>
+                    $$\frac{1}{N}\sum_{i=1}^N f(x_i, y_i) = \frac{1}{N\,\Delta A}\sum_{i=1}^N f(x_i, y_i)\,\Delta A = \frac{1}{A}\sum_{i=1}^N f(x_i, y_i)\,\Delta A$$
+                    <p>Taking the limit as the partition norm $\|\Delta\| \to 0$ turns the discrete mean into the integral average:</p>
+                    $$\lim_{\|\Delta\| \to 0} \frac{1}{A}\sum_{i=1}^N f(x_i, y_i)\,\Delta A = \frac{1}{A}\iint_R f(x, y)\,dA$$
+                    <span class="n-src">Textbook p. 986</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>What is the average value of $f(x, y) = x^2 + y^2$ over the square with vertices $(0, 0)$, $(0, 2)$, $(2, 0)$, and $(2, 2)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $$\frac{10}{3}$$</div>
+                        <div>(B) $$\frac{8}{3}$$</div>
+                        <div>(C) $$\frac{16}{3}$$</div>
+                        <div>(D) $$\frac{32}{3}$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Here $R = [0, 2] \times [0, 2]$ has $\text{Area}(R) = 4$, so dividing the double integral by $4$ gives:</p>
+                            $$\begin{aligned} f_{\text{avg}} &amp;= \frac{1}{4}\int_0^2 \int_0^2 (x^2 + y^2)\,dy\,dx \\ &amp;= \frac{1}{4}\int_0^2 \left(2x^2 + \frac{8}{3}\right) dx \\ &amp;= \frac{1}{4}\left(\frac{16}{3} + \frac{16}{3}\right) = \frac{1}{4}\cdot\frac{32}{3} = \frac{8}{3} \end{aligned}$$
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 233, Q15; Textbook p. 988, Ex. 53</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v6-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 14.2 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Riemann Sum Definition &amp; Integrability Condition</div>
+                    <p>For $f$ defined on a closed, bounded plane region $R$:</p>
+                    $$\iint_R f(x, y)\,dA = \lim_{\|\Delta\| \to 0} \sum_{i=1}^n f(x_i, y_i)\,\Delta A_i$$
+                    <p><em>Condition:</em> Exists whenever $f$ is continuous on $R$ and $R$ is a finite union of nonoverlapping vertically or horizontally simple subregions.</p>
+                    <span class="n-src">Textbook p. 980</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Volume Under One Surface vs. Between Two Surfaces</div>
+                    <p>Volume under a single surface $z = f(x, y) \ge 0$ over $R$:</p>
+                    $$V = \iint_R f(x, y)\,dA$$
+                    <p>Volume enclosed between an upper surface $z_{\text{top}}$ and a lower surface $z_{\text{bottom}}$ over shadow $R$:</p>
+                    $$V = \iint_R \big(z_{\text{top}}(x, y) - z_{\text{bottom}}(x, y)\big)\,dA$$
+                    <p><em>Edge case:</em> “First octant” adds $x \ge 0$, $y \ge 0$, and $z \ge 0$ automatically; verify that $z \ge 0$ across all of $R$.</p>
+                    <span class="n-src">Textbook pp. 980, 985; Instructor Notes</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Fubini’s Theorem (Iterated Evaluation Orders)</div>
+                    <p>For continuous $f$ on a vertically simple region $R$ ($a \le x \le b$, $g_1(x) \le y \le g_2(x)$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx$$
+                    <p>For continuous $f$ on a horizontally simple region $R$ ($c \le y \le d$, $h_1(y) \le x \le h_2(y)$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$$
+                    <p><em>Edge case:</em> If a boundary changes formula midway, split $R = R_1 \cup R_2$ or switch to the order that keeps $R$ in one piece.</p>
+                    <span class="n-src">Textbook p. 982, Theorem 14.2</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Constant Integrals, Bounding Estimates &amp; Odd Symmetry</div>
+                    <p>For a constant height $k$ on $R$:</p>
+                    $$\iint_R k\,dA = k\cdot\text{Area}(R)$$
+                    <p>If $m \le f(x, y) \le M$ on $R$, then:</p>
+                    $$m\cdot\text{Area}(R) \le \iint_R f(x, y)\,dA \le M\cdot\text{Area}(R)$$
+                    <p><em>Odd symmetry condition:</em> $\iint_R f\,dA = 0$ holds ONLY if BOTH the region $R$ is symmetric across an axis AND $f$ changes sign across that same axis.</p>
+                    <span class="n-src">Textbook pp. 980, 989, Theorem 14.1, Ex. 59 &amp; 65</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Average Value Over a Plane Region</div>
+                    <p>Average value of an integrable function $f$ over a region $R$ with $\text{Area}(R) &gt; 0$:</p>
+                    $$f_{\text{avg}} = \frac{1}{\text{Area}(R)} \iint_R f(x, y)\,dA$$
+                    <p>Area of $R$:</p>
+                    $$\text{Area}(R) = \iint_R 1\,dA$$
+                    <span class="n-src">Textbook p. 986</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v6-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Blindly swapping limits when reversing integration order:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Rewriting $\int_0^1 \int_0^x f\,dy\,dx$ as $\int_0^x \int_0^1 f\,dx\,dy$ (leaves $x$ in the outer limit!).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Sketch $R$ first: outer limits are always constants ($0 \le y \le 1$) and inner limits depend only on the outer variable ($y \le x \le 1$).</div>
+                </div>
+                <p><strong>Trap 2 — Wrong shadow circle or upside-down subtraction $\Delta z$ between two surfaces:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Equating $4 - x^2 - y^2 = 4 - 2x$ to get $x^2 + y^2 = 4$, or writing $(4 - 2x) - (4 - x^2 - y^2)$ without testing a point.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Complete the square: $x^2 - 2x + y^2 = 0$ gives $(x - 1)^2 + y^2 = 1$. Testing $(1, 0)$ gives $3 &gt; 2$, so $\Delta z = 2x - x^2 - y^2$.</div>
+                </div>
+                <p><strong>Trap 3 — Forgetting to divide by $\text{Area}(R)$ (or using $b - a$) in Average Value:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Reporting $\iint_R f(x, y)\,dA$ directly as $f_{\text{avg}}$, or dividing by $4 - 0 = 4$ instead of triangle area $\tfrac{1}{2}(2)(4) = 4$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Always compute $A = \text{Area}(R)$ separately (e.g., $\tfrac{1}{2}bh$ for triangles, $a^2$ for squares) and divide by $A$: $$f_{\text{avg}} = \frac{1}{A}\iint_R f(x, y)\,dA$$</div>
+                </div>
+                <p><strong>Trap 4 — Claiming an odd integrand gives $0$ on a non-symmetric region:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Saying $\iint_R x\,dA = 0$ on the first-quadrant disk sector $x^2 + y^2 \le 25$ ($x, y \ge 0$) because $x$ is an odd function.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Odd symmetry requires $R$ itself to be symmetric across the $y$-axis ($(-x, y) \in R$ whenever $(x, y) \in R$). In Quadrant I, $x \ge 0$ always, so $\iint_R x\,dA &gt; 0$.</div>
+                </div>
+                <p><strong>Trap 5 — Forgetting the “first octant” walls ($x = 0$, $y = 0$, $z = 0$):</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Assuming $z = 4 - y^2$, $y = x$, $y = 1$ needs another wall along $x$, or integrating past $z = 0$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>“First octant” supplies $x \ge 0$, $y \ge 0$, and $z \ge 0$, closing the base triangle with $x = 0$ to vertices $(0,0)$, $(0,1)$, and $(1,1)$. <span class="n-src">KFUPM Final Term 242, Q16</span></div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v6-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v6-ex-1">
+                    <div class="n-bt">Example 1: Volume of a Tetrahedron in the First Octant</div>
+                    <div class="n-problem">
+                        <p>Use a double integral to find the volume of the solid in the first octant bounded by the coordinate planes and the plane:</p>
+                        $$2x + 3y + 4z = 12$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Solve for $z$ and find the base triangle $R$.</strong>
+                        <p>Solving $2x + 3y + 4z = 12$ for $z$ gives the ceiling surface:</p>
+                        $$z = \frac{12 - 2x - 3y}{4}$$
+                        <p>Setting $z = 0$ locates the trace $2x + 3y = 12$ in the $xy$-plane. Together with $x \ge 0$ and $y \ge 0$, the base $R$ is the triangle with vertices $(0, 0)$, $(6, 0)$, and $(0, 4)$:</p>
+                        $$0 \le x \le 6$$
+                        $$0 \le y \le \frac{12 - 2x}{3}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner $y$-integral.</strong>
+                        $$\begin{aligned} V &amp;= \int_0^6 \int_0^{(12-2x)/3} \frac{12 - 2x - 3y}{4}\,dy\,dx \\ &amp;= \frac{1}{4}\int_0^6 \left[(12 - 2x)y - \frac{3}{2}y^2\right]_{y=0}^{y=(12-2x)/3} dx \\ &amp;= \frac{1}{4}\int_0^6 \left[\frac{(12 - 2x)^2}{3} - \frac{3}{2}\cdot\frac{(12 - 2x)^2}{9}\right] dx \\ &amp;= \frac{1}{4}\int_0^6 \frac{(12 - 2x)^2}{6}\,dx \\ &amp;= \frac{1}{24}\int_0^6 4(6 - x)^2\,dx = \frac{1}{6}\int_0^6 (6 - x)^2\,dx \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the outer $x$-integral.</strong>
+                        $$\begin{aligned} V &amp;= \frac{1}{6}\left[-\frac{(6 - x)^3}{3}\right]_0^6 \\ &amp;= \frac{1}{18}\big(0 - (-6^3)\big) \\ &amp;= \frac{216}{18} = 12 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify geometrically.</strong>
+                        <p>The solid is a right tetrahedron with intercepts $a = 6$, $b = 4$, and $c = 3$, so its geometric volume matches:</p>
+                        $$V = \frac{1}{3}(\text{base area})(\text{height}) = \frac{1}{3}\left(\frac{1}{2}\cdot 6 \cdot 4\right)(3) = 12$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$V = 12$$</div>
+                    <span class="n-src">Textbook p. 987, Ex. 23; Instructor Notes</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v6-ex-2">
+                    <div class="n-bt">Example 2: Reversing Order to Eliminate a Non-Elementary Integral</div>
+                    <div class="n-problem">
+                        <p>Sketch the region of integration and evaluate the iterated integral:</p>
+                        $$\int_0^2 \int_{x^2/2}^{2} \sqrt{y}\cos y\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Read the region $R$ and reverse the order.</strong>
+                        <p>The given limits describe $0 \le x \le 2$ and $y$ from half of $x^2$ up to $2$:</p>
+                        $$\frac{x^2}{2} \le y \le 2$$
+                        <p>The parabola meets the horizontal line $y = 2$ at $x^2 = 4$, giving $x = 2$ (since $x \ge 0$). Because the inner $y$-integral is not elementary:</p>
+                        $$\int \sqrt{y}\cos y\,dy$$
+                        <p>We slice horizontally ($dx\,dy$) instead:</p>
+                        $$0 \le y \le 2$$
+                        $$0 \le x \le \sqrt{2y}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner $x$-integral.</strong>
+                        $$\int_0^2 \int_0^{\sqrt{2y}} \sqrt{y}\cos y\,dx\,dy = \int_0^2 \sqrt{y}\cos y\Big[x\Big]_{x=0}^{x=\sqrt{2y}}\,dy = \int_0^2 \sqrt{2}\,y\cos y\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Integrate by parts in $y$.</strong>
+                        <p>Let $u = y$ and $dv = \cos y\,dy$, so $du = dy$ and $v = \sin y$:</p>
+                        $$\begin{aligned} \sqrt{2}\int_0^2 y\cos y\,dy &amp;= \sqrt{2}\left(\Big[y\sin y\Big]_0^2 - \int_0^2 \sin y\,dy\right) \\ &amp;= \sqrt{2}\Big[y\sin y + \cos y\Big]_0^2 \\ &amp;= \sqrt{2}\big((2\sin 2 + \cos 2) - (0 + \cos 0)\big) \\ &amp;= \sqrt{2}\big(2\sin 2 + \cos 2 - 1\big) \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the antiderivative and corner bounds.</strong>
+                        <p>Differentiating $y\sin y + \cos y$ confirms the integrand, and at $y = 2$ the reversed upper bound gives $x^2 = 2(2) = 4$, so $x = 2$ matches the original outer upper limit:</p>
+                        $$\frac{d}{dy}(y\sin y + \cos y) = \sin y + y\cos y - \sin y = y\cos y$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$\sqrt{2}\big(2\sin 2 + \cos 2 - 1\big)$$</div>
+                    <span class="n-src">Textbook p. 988, Ex. 50; Instructor Notes</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v6-ex-3">
+                    <div class="n-bt">Example 3: Volume Bounded by a Paraboloid and a Tilted Plane</div>
+                    <div class="n-problem">
+                        <p>Set up an iterated double integral in the order $dy\,dx$ for the volume of the solid region bounded by the graphs of:</p>
+                        $$z = 4 - x^2 - y^2$$
+                        $$z = 4 - 2x$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find the projection $R$ by equating $z$-values.</strong>
+                        $$\begin{aligned} 4 - x^2 - y^2 &amp;= 4 - 2x \\ x^2 - 2x + y^2 &amp;= 0 \\ (x - 1)^2 + y^2 &amp;= 1 \end{aligned}$$
+                        <p>The shadow $R$ in the $xy$-plane is the disk of radius $1$ centered at $(1, 0)$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Determine $z_{\text{top}} - z_{\text{bottom}}$.</strong>
+                        <p>Test the center $(1, 0) \in R$: $z_{\text{paraboloid}}(1, 0) = 3$, whereas $z_{\text{plane}}(1, 0) = 2$. Since $3 &gt; 2$, the paraboloid lies above the plane everywhere on $R$:</p>
+                        $$\Delta z = z_{\text{top}} - z_{\text{bottom}} = (4 - x^2 - y^2) - (4 - 2x) = 2x - x^2 - y^2$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Write the $dy\,dx$ bounds over the disk $R$.</strong>
+                        <p>From $(x - 1)^2 + y^2 \le 1$, $x$ runs across the diameter $[0, 2]$, and for each $x \in [0, 2]$, $y$ runs between the lower and upper semicircles:</p>
+                        $$-\sqrt{1 - (x - 1)^2} \le y \le \sqrt{1 - (x - 1)^2}$$
+                        <p>Assembling the volume integral gives:</p>
+                        $$V = \int_0^2 \int_{-\sqrt{1 - (x - 1)^2}}^{\sqrt{1 - (x - 1)^2}} (2x - x^2 - y^2)\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify positivity of $\Delta z$ on $R$.</strong>
+                        <p>Completing the square on the integrand shows it is strictly positive on the interior of the disk and $0$ on the boundary points $(0, 0)$, $(2, 0)$, and $(1, \pm 1)$:</p>
+                        $$\Delta z = 2x - x^2 - y^2 = 1 - \big[(x - 1)^2 + y^2\big] \ge 0$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = \int_0^2 \int_{-\sqrt{1 - (x - 1)^2}}^{\sqrt{1 - (x - 1)^2}} (2x - x^2 - y^2)\,dy\,dx$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 251, Q16 &amp; 243, Q5; Textbook p. 988, Ex. 35</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v6-ex-4">
+                    <div class="n-bt">Example 4: Average Value of $4e^{y^2}$ Over a Triangle</div>
+                    <div class="n-problem">
+                        <p>Find the average value of $f(x, y) = 4e^{y^2}$ over the plane region $R$ bounded by the curves $y = 2x$, $y = 4$, and $x = 0$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Sketch $R$ and compute $\text{Area}(R)$.</strong>
+                        <p>The three lines intersect pairwise at $(0, 0)$, $(0, 4)$, and $(2, 4)$, forming a right triangle with horizontal leg $2$ (along $y = 4$) and vertical leg $4$ (along $x = 0$):</p>
+                        $$\text{Area}(R) = \frac{1}{2}(2)(4) = 4$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Choose $dx\,dy$ to avoid an elementary obstruction in $y$.</strong>
+                        <p>Since $e^{y^2}$ has no elementary $y$-antiderivative, slice horizontally with $0 \le y \le 4$ and $x$ from $0$ to half of $y$:</p>
+                        $$0 \le x \le \frac{y}{2}$$
+                        <p>Setting up the average value integral and evaluating the inner $x$-integral gives:</p>
+                        $$\begin{aligned} f_{\text{avg}} &amp;= \frac{1}{4}\int_0^4 \int_0^{y/2} 4e^{y^2}\,dx\,dy \\ &amp;= \int_0^4 \Big[x e^{y^2}\Big]_{x=0}^{x=y/2} dy \\ &amp;= \int_0^4 \frac{y}{2} e^{y^2}\,dy \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate by $u$-substitution.</strong>
+                        <p>Use $u = y^2$ with transformed limits $u(0) = 0$ and $u(4) = 16$:</p>
+                        $$du = 2y\,dy \implies \frac{y}{2}\,dy = \frac{1}{4}\,du$$
+                        <p>Integrating from $0$ to $16$ gives:</p>
+                        $$f_{\text{avg}} = \frac{1}{4}\int_0^{16} e^u\,du = \frac{1}{4}\Big[e^u\Big]_0^{16} = \frac{e^{16} - 1}{4}$$
+                    </div>
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 245" role="img" aria-label="Triangular region R bounded by x=0, y=4, and y=2x with vertices (0,0), (0,4), and (2,4) and a horizontal slice dx dy">
+                            <defs>
+                                <marker id="v6-arrAx5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                                <marker id="v6-arrSl5" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0, 6 2, 0 4" fill="#dc2626"></polygon></marker>
+                            </defs>
+                            <line x1="140" y1="205" x2="360" y2="205" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx5)"></line>
+                            <line x1="180" y1="225" x2="180" y2="24" stroke="#64748b" stroke-width="1.5" marker-end="url(#v6-arrAx5)"></line>
+                            <polygon points="180,205 180,45 260,45" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.2"></polygon>
+                            <rect x="180" y="104" width="48" height="10" fill="#d97706" fill-opacity="0.32" stroke="#d97706" stroke-width="1.6"></rect>
+                            <line x1="184" y1="109" x2="223" y2="109" stroke="#dc2626" stroke-width="1.8" marker-end="url(#v6-arrSl5)"></line>
+                            <circle cx="180" cy="205" r="3.5" fill="#dc2626"></circle>
+                            <circle cx="180" cy="45" r="3.5" fill="#dc2626"></circle>
+                            <circle cx="260" cy="45" r="3.5" fill="#dc2626"></circle>
+                            <text x="364" y="209" fill="#64748b" font-size="11.5" font-weight="700">x</text>
+                            <text x="188" y="30" fill="#64748b" font-size="11.5" font-weight="700">y</text>
+                            <text x="168" y="218" text-anchor="end" fill="#64748b" font-size="11">(0, 0)</text>
+                            <text x="172" y="49" text-anchor="end" fill="#64748b" font-size="11">(0, 4)</text>
+                            <text x="266" y="48" fill="#64748b" font-size="11">(2, 4)</text>
+                            <text x="242" y="138" fill="#0284c7" font-size="11.5" font-weight="700">y = 2x ⇔ x = y/2</text>
+                            <text x="220" y="37" text-anchor="middle" fill="#0284c7" font-size="11.5" font-weight="700">y = 4</text>
+                            <text x="415" y="78" fill="currentColor" font-size="12.5" font-weight="700">Horizontal Slice (dx dy):</text>
+                            <text x="415" y="102" fill="#d97706" font-size="12" font-weight="600">0 ≤ y ≤ 4, &nbsp; 0 ≤ x ≤ y/2</text>
+                            <text x="415" y="132" fill="currentColor" font-size="12" font-weight="600">Area(R) = (1/2)(2)(4) = 4</text>
+                            <text x="415" y="162" fill="#16a34a" font-size="12" font-weight="700">Inner x-integral: (y/2) e<tspan dy="-4" font-size="9">y²</tspan><tspan dy="4"></tspan></text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">Triangle $R$ bounded by $x=0$, $y=4$, $y=2x$</span>
+                            <span class="n-lgi">Horizontal slice $0 \le x \le y/2$</span>
+                            <span class="n-lgi">Triangle vertices &amp; sweep direction</span>
+                        </figcaption>
+                        <p>Drawn to true scale for a line of slope two: slicing horizontally produces the factor of half the vertical coordinate needed for the substitution in the outer integral.</p>
+                    </figure>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the antiderivative and bounding interval.</strong>
+                        <p>Differentiating confirms the outer integrand, and since $4 \le 4e^{y^2} \le 4e^{16}$ on $R$, the bounding property guarantees $4 \le f_{\text{avg}} \le 4e^{16}$:</p>
+                        $$\frac{d}{dy}\left(\frac{1}{4}e^{y^2}\right) = \frac{y}{2}e^{y^2}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$f_{\text{avg}} = \frac{e^{16} - 1}{4}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q16</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v6-ex-5">
+                    <div class="n-bt">Example 5: Finding an Unknown Square Side Length $a$ from $f_{\text{avg}}$</div>
+                    <div class="n-problem">
+                        <p>Let $f(x, y) = ax^2 + ay^2$, where $a &gt; 0$, over the square region:</p>
+                        $$R = \{(x, y) : 0 \le x \le a,\; 0 \le y \le a\}$$
+                        <p>If the average value of $f$ over $R$ is $18$, find $a$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up the average value formula on $R = [0, a]^2$.</strong>
+                        <p>The square $R$ has $\text{Area}(R) = a^2$, so:</p>
+                        $$f_{\text{avg}} = \frac{1}{a^2} \int_0^a \int_0^a (ax^2 + ay^2)\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the double integral in terms of $a$.</strong>
+                        <p>First integrate with respect to $x$, holding $y$ fixed:</p>
+                        $$\int_0^a (ax^2 + ay^2)\,dx = \left[\frac{a x^3}{3} + a x y^2\right]_{x=0}^{x=a} = \frac{a^4}{3} + a^2 y^2$$
+                        <p>Now integrate with respect to $y$:</p>
+                        $$\int_0^a \left(\frac{a^4}{3} + a^2 y^2\right) dy = \left[\frac{a^4}{3}y + \frac{a^2 y^3}{3}\right]_{y=0}^{y=a} = \frac{a^5}{3} + \frac{a^5}{3} = \frac{2a^5}{3}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Solve $f_{\text{avg}} = 18$ for $a &gt; 0$.</strong>
+                        $$\begin{aligned} f_{\text{avg}} &amp;= \frac{1}{a^2}\cdot\frac{2a^5}{3} = \frac{2}{3}a^3 = 18 \\ a^3 &amp;= 18\cdot\frac{3}{2} = 27 \\ a &amp;= 3 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify by substituting $a = 3$ back into $f$ and $R$.</strong>
+                        <p>With $a = 3$, $f(x, y) = 3x^2 + 3y^2$ on $[0, 3]\times[0, 3]$ ($\text{Area} = 9$), and the average value checks out to $18$:</p>
+                        $$\frac{1}{9}\int_0^3\int_0^3 (3x^2 + 3y^2)\,dx\,dy = \frac{1}{9}\int_0^3 (27 + 9y^2)\,dy = \frac{1}{9}\Big[27y + 3y^3\Big]_0^3 = \frac{162}{9} = 18$$
+                    </div>
+                    <div class="n-answer"><strong>Answer:</strong> $$a = 3$$</div>
+                    <span class="n-src">KFUPM Final Term 252, Q17</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v6-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Volume between two surfaces integrates $z_{\text{top}} - z_{\text{bottom}}$ over $R$:</strong> Equate $z_1 = z_2$ (completing the square if needed) to find the shadow $R$, and test an interior point of $R$ to confirm which surface is on top.</li>
+                    <li><strong>Always sketch $R$ before reversing the order of integration:</strong> Non-elementary inner integrals ($\int e^{-x^2}\,dx$, $\int e^{y^2}\,dy$, $\int \sin(y^2)\,dy$) become elementary once you swap $dy\,dx \leftrightarrow dx\,dy$ correctly from the picture.</li>
+                    <li><strong>Check odd/even symmetry and bounds before integrating:</strong> An odd integrand integrates to $0$ only if $R$ is symmetric across that axis; for bounds, $m \le f \le M$ guarantees the integral sits between $m\cdot\text{Area}(R)$ and $M\cdot\text{Area}(R)$.</li>
+                    <li><strong>Average value always divides by $\text{Area}(R)$:</strong> Compute $f_{\text{avg}}$ by dividing $\iint_R f(x, y)\,dA$ by $\text{Area}(R)$ — never forget the area denominator, and compute triangle or square areas carefully.</li>
+                    <li><strong>“First octant” supplies $x \ge 0$, $y \ge 0$, and $z \ge 0$:</strong> Use $x = 0$ and $y = 0$ as automatic boundary walls of $R$, and verify $z \ge 0$ across all of $R$.</li>
+                </ol>
+            </div>
+        </section>
+    </div>

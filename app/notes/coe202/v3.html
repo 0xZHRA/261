@@ -1,0 +1,822 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;w1cmCSgzyoM&quot;,&quot;title&quot;:&quot;L9: Canonical Forms, Minterms &amp; Maxterms&quot;,&quot;sum&quot;:&quot;L9: Canonical Forms, Minterms &amp; Maxterms — Minterms, maxterms, canonical sum-of-minterms and product-of-maxterms representations.Watch on YouTube ↗Full topic lecture (no chapter timestamp index provided).&quot;},{&quot;id&quot;:&quot;eiNIfxmXAys&quot;,&quot;title&quot;:&quot;L10: Truth Tables to SOP/POS &amp; 2-Level Gates&quot;,&quot;sum&quot;:&quot;L10: Truth Tables to SOP/POS &amp; 2-Level Gates — Converting between canonical forms, standard SOP/POS, and two-level gate circuits.Watch on YouTube ↗Full topic lecture (no chapter timestamp index provided).&quot;}]"></div>
+        <div class="n-box n-prior">
+            <h3>What You Already Know &amp; Why Canonical Forms Matter</h3>
+            <p>Until now, we always walked in one direction: someone handed us a Boolean expression like $F = x y' + z$, and we built its truth table. Real hardware design starts the opposite way: you translate a verbal problem into a truth table, and then you need a foolproof bridge from that truth table to logic gates and transistors.</p>
+            <p>Consider how many unique Boolean functions of 3 variables exist. A 3-variable truth table has $2^3 = 8$ rows, and each row can output either $0$ or $1$, giving $2^8 = 256$ unique truth tables (even though Boolean algebra lets you write infinitely many expressions such as $A = A \cdot A = A \cdot A \cdot A$).</p>
+            <p>Canonical forms give every single truth table one exact, standardized algebraic signature. Take your time through the rules below so every conversion feels automatic.</p>
+        </div>
+        <!-- ================================================================ -->
+        <!-- SECTION 1: MINTERMS & MAXTERMS                                   -->
+        <!-- ================================================================ -->
+        <section id="v3-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Minterms ($m_i$) &amp; Maxterms ($M_i$) — Why One Row Equals One Term</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Motivation: building a single-row detector.</strong> Suppose you want a tiny Boolean expression that equals $1$ on row 3 ($ABC = 011$) and $0$ on all other seven rows. Because an AND gate outputs $1$ only when every single input is $1$, we invert any variable whose row bit is $0$ ($A \to A'$) and keep plain any variable whose row bit is $1$ ($B, C$), giving $m_3 = A'BC$.</p>
+                <h4>Minterms ($m_i$): An AND Term With All $n$ Variables</h4>
+                <p>A <strong>minterm</strong> of $n$ variables is a product (AND) term in which <strong>every variable</strong> appears exactly once, either plain or complemented. For a 3-variable system ($A, B, C$), $ABC$ and $AB'C'$ are valid minterms, whereas $AB$ is <em>not</em> a minterm because $C$ is missing.</p>
+                <p>Each of the $2^n$ minterms is numbered $m_i$ by reading its row's binary pattern from left to right. In $F(A,B,C)$, the first variable $A$ is always the MSB (weight $4$) and the last variable $C$ is the LSB (weight $1$), with valid indices running from $0$ to $2^n - 1$ (so $m_8$ does not exist in 3 variables).</p>
+                <p>Let us trace Dr. Al-Suwaiyan's bit-by-bit check for $m_3 = A'BC$ ($3 = 011_2$) across all 8 rows. On rows 4 through 7 ($A=1$), $A'=0$ forces $m_3 = 0$; on rows 0 and 1 ($B=0$), $B=0$ forces $m_3 = 0$; on row 2 ($C=0$), $C=0$ forces $m_3 = 0$. Only row 3 ($ABC = 011$) makes $A'=1$, $B=1$, and $C=1$ simultaneously, so $m_3 = 1$ at row 3 and $0$ everywhere else.</p>
+                <h4>Maxterms ($M_i$): An OR Term With the Opposite Rule</h4>
+                <p>Now flip the goal: suppose you want a term that outputs <strong>$0$ on exactly one row</strong> and $1$ on the other seven rows. A <strong>maxterm</strong> of $n$ variables is a sum (OR) term in which all $n$ variables appear exactly once, written $M_i$ (capital $M$).</p>
+                <p>An OR gate outputs $0$ only when every input is $0$, so the priming rule reverses completely. Where the binary bit of index $i$ is $0$, write the variable <strong>plain</strong> ($x$); where the bit is $1$, write it <strong>complemented</strong> ($x'$).</p>
+                <p>Never make the classic mistake of multiplying literals inside a maxterm. Every minterm is an AND product ($0 \to x'$, $1 \to x$), while every maxterm is an OR sum ($0 \to x$, $1 \to x'$).</p>
+                <h4>Proving $M_i = m_i'$ by DeMorgan's Law</h4>
+                <p>Why does a maxterm always equal $0$ on the exact row where its matching minterm equals $1$? Apply DeMorgan's Law directly to $m_3 = A'BC$:</p>
+                $$m_3' = (A' B C)' = (A')' + B' + C' = A + B' + C' = M_3$$
+                <p>Complementing an AND product turns it into an OR sum and flips every prime on every variable. Because $M_i = m_i'$ holds for every index $i$, row $i$ forces $M_i = 1' = 0$ while every other row gives $M_i = 0' = 1$.</p>
+                <figure class="n-fig">
+                    <svg viewBox="0 0 680 260" role="img" aria-label="Comparison of minterm m3 as an AND row detector and maxterm M3 as an OR row killer connected by DeMorgan inversion">
+                        <defs>
+                            <marker id="v3-arr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"></path></marker>
+                        </defs>
+                        <!-- Left card: Minterm m3 -->
+                        <rect x="14" y="16" width="286" height="228" rx="12" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.8"></rect>
+                        <text x="157" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3b82f6">Minterm m3 = A' B C  (row 011)</text>
+                        <text x="157" y="58" text-anchor="middle" font-size="11.5" fill="currentColor">Rule: bit 0 -&gt; x' , bit 1 -&gt; x</text>
+                        <!-- AND gate -->
+                        <g font-family="ui-monospace, monospace" font-size="12" fill="currentColor">
+                            <text x="34" y="92">A=0 -&gt; A'=1</text>
+                            <text x="34" y="114">B=1 -&gt; B =1</text>
+                            <text x="34" y="136">C=1 -&gt; C =1</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="126" y1="88" x2="164" y2="88"></line>
+                            <line x1="126" y1="110" x2="164" y2="110"></line>
+                            <line x1="126" y1="132" x2="164" y2="132"></line>
+                            <line x1="216" y1="110" x2="244" y2="110"></line>
+                        </g>
+                        <path d="M164 80 h26 a30 30 0 0 1 0 60 h-26 z" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.2"></path>
+                        <text x="184" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">AND</text>
+                        <rect x="244" y="94" width="44" height="32" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.8"></rect>
+                        <text x="266" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">= 1</text>
+                        <text x="157" y="176" text-anchor="middle" font-size="11.5" fill="currentColor">Output is 1 ONLY on row 3 (011)</text>
+                        <text x="157" y="196" text-anchor="middle" font-size="11.5" fill="currentColor">All other 7 rows output 0</text>
+                        <text x="157" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b82f6">Row Detector</text>
+                        <!-- Center DeMorgan link -->
+                        <line x1="306" y1="110" x2="374" y2="110" stroke="#8b5cf6" stroke-width="2.2" marker-start="url(#v3-arr-1)" marker-end="url(#v3-arr-1)"></line>
+                        <rect x="304" y="64" width="72" height="34" rx="6" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="1.4"></rect>
+                        <text x="340" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8b5cf6">DeMorgan</text>
+                        <text x="340" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8b5cf6">M3 = m3'</text>
+                        <text x="340" y="132" text-anchor="middle" font-size="10.5" fill="currentColor">flip AND/OR</text>
+                        <text x="340" y="146" text-anchor="middle" font-size="10.5" fill="currentColor">&amp; all primes</text>
+                        <!-- Right card: Maxterm M3 -->
+                        <rect x="380" y="16" width="286" height="228" rx="12" fill="rgba(239,68,68,0.06)" stroke="#ef4444" stroke-width="1.8"></rect>
+                        <text x="523" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ef4444">Maxterm M3 = A + B' + C'  (row 011)</text>
+                        <text x="523" y="58" text-anchor="middle" font-size="11.5" fill="currentColor">Rule: bit 0 -&gt; x , bit 1 -&gt; x'</text>
+                        <g font-family="ui-monospace, monospace" font-size="12" fill="currentColor">
+                            <text x="394" y="92">A=0 -&gt; A =0</text>
+                            <text x="394" y="114">B=1 -&gt; B'=0</text>
+                            <text x="394" y="136">C=1 -&gt; C'=0</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.6" fill="none">
+                            <line x1="486" y1="88" x2="528" y2="88"></line>
+                            <line x1="486" y1="110" x2="532" y2="110"></line>
+                            <line x1="486" y1="132" x2="528" y2="132"></line>
+                            <line x1="590" y1="110" x2="612" y2="110"></line>
+                        </g>
+                        <path d="M522 80 q14 30 0 60 q44 0 68 -30 q-24 -30 -68 -30 z" fill="rgba(239,68,68,0.12)" stroke="#ef4444" stroke-width="2.2"></path>
+                        <text x="556" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">OR</text>
+                        <rect x="612" y="94" width="44" height="32" rx="6" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="1.8"></rect>
+                        <text x="634" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#ef4444">= 0</text>
+                        <text x="523" y="176" text-anchor="middle" font-size="11.5" fill="currentColor">Output is 0 ONLY on row 3 (011)</text>
+                        <text x="523" y="196" text-anchor="middle" font-size="11.5" fill="currentColor">All other 7 rows output 1</text>
+                        <text x="523" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">Row Zero-Trap</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Minterm AND detector (1 on row 3)</span>
+                        <span class="n-lgi">Maxterm OR trap (0 on row 3)</span>
+                        <span class="n-lgi">DeMorgan duality linking the two</span>
+                    </figcaption>
+                    <p>Minterm m3 activates only when row three sets all inputs of its AND gate to one, while maxterm M3 drops to zero only when row three sets all inputs of its OR gate to zero.</p>
+                </figure>
+                <p>The complete 3-variable table below lists every row index $0$ through $7$ alongside its minterm and maxterm. Keep this side-by-side pattern in front of you while practicing.</p>
+                <div class="n-tbl">
+                    <table>
+                        <thead>
+                            <tr><th>Row $i$</th><th>$A$</th><th>$B$</th><th>$C$</th><th>Minterm $m_i$ ($= 1$ only on row $i$)</th><th>Maxterm $M_i = m_i'$ ($= 0$ only on row $i$)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>$m_0 = A'B'C'$</td><td>$M_0 = A + B + C$</td></tr>
+                            <tr><td><strong>1</strong></td><td>0</td><td>0</td><td>1</td><td>$m_1 = A'B'C$</td><td>$M_1 = A + B + C'$</td></tr>
+                            <tr><td><strong>2</strong></td><td>0</td><td>1</td><td>0</td><td>$m_2 = A'BC'$</td><td>$M_2 = A + B' + C$</td></tr>
+                            <tr><td><strong>3</strong></td><td>0</td><td>1</td><td>1</td><td>$m_3 = A'BC$</td><td>$M_3 = A + B' + C'$</td></tr>
+                            <tr><td><strong>4</strong></td><td>1</td><td>0</td><td>0</td><td>$m_4 = AB'C'$</td><td>$M_4 = A' + B + C$</td></tr>
+                            <tr><td><strong>5</strong></td><td>1</td><td>0</td><td>1</td><td>$m_5 = AB'C$</td><td>$M_5 = A' + B + C'$</td></tr>
+                            <tr><td><strong>6</strong></td><td>1</td><td>1</td><td>0</td><td>$m_6 = ABC'$</td><td>$M_6 = A' + B' + C$</td></tr>
+                            <tr><td><strong>7</strong></td><td>1</td><td>1</td><td>1</td><td>$m_7 = ABC$</td><td>$M_7 = A' + B' + C'$</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definition: Minterm and Maxterm Coding Rules</div>
+                    <p>Given $n$ ordered variables and row index $i \in \{0, 1, \dots, 2^n - 1\}$ in $n$-bit binary:</p>
+                    $$\begin{aligned}
+                    m_i &amp;= \text{AND of all } n \text{ variables (bit } 0 \to x',\;\text{bit } 1 \to x) \\
+                    M_i &amp;= \text{OR of all } n \text{ variables (bit } 0 \to x,\;\text{bit } 1 \to x') \\
+                    M_i &amp;= m_i' \quad \text{and} \quad m_i = M_i'
+                    \end{aligned}$$
+                    <span class="n-src">Syllabus Week 3 • Lecture L9 (Minterms &amp; Maxterms)</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why Are the Priming Rules Opposite for Minterms and Maxterms?</div>
+                    <p>An AND gate has only one way to output $1$: every single input must equal $1$. So if a variable's value in row $i$ is $0$, you must invert it ($x'$) to turn that $0$ into a $1$.</p>
+                    <p>An OR gate has only one way to output $0$: every single input must equal $0$. So if a variable's value in row $i$ is $1$, you must invert it ($x'$) to pull that $1$ down to a $0$.</p>
+                </div>
+                <div class="n-box n-example" id="v3-ex-1">
+                    <div class="n-bt">Example 1: Index to Algebraic Term &amp; Variable-Order Check</div>
+                    <div class="n-problem">Assume ordered variables $(A, B, C)$: (a) write $m_2$, $m_6$, and $M_5$ algebraically, (b) prove $M_6 = m_6'$ by DeMorgan's Law, (c) identify the index of $W X' Y Z'$ in $F(W,X,Y,Z)$, and (d) explain whether $m_8$ exists in $F(A,B,C)$.</div>
+                    <div class="n-step"><strong>Step 1: Convert indices 2, 6, and 5 to 3-bit binary.</strong> We have $2 = 010_2$, $6 = 110_2$, and $5 = 101_2$ with $A$ as MSB and $C$ as LSB.</div>
+                    <div class="n-step"><strong>Step 2: Apply minterm vs. maxterm priming rules.</strong> For minterms ($0 \to x'$, $1 \to x$), $010_2 \to m_2 = A'BC'$ and $110_2 \to m_6 = ABC'$. For maxterm $M_5$ ($101_2$, opposite rule $0 \to x$, $1 \to x'$), we sum the literals: $M_5 = A' + B + C'$.</div>
+                    <div class="n-step"><strong>Step 3: Prove $M_6 = m_6'$ via DeMorgan's Law.</strong>
+                    $$m_6' = (A B C')' = A' + B' + (C')' = A' + B' + C = M_6$$</div>
+                    <div class="n-step"><strong>Step 4: Find the 4-variable index and check $m_8$.</strong> In $W X' Y Z'$, plain literals get $1$ and primed literals get $0$, giving $1010_2 = 8 + 2 = 10$, so it is $m_{10}$. Finally, a 3-variable system has only $2^3 = 8$ rows ($m_0$ to $m_7$), so $m_8$ ($1000_2$) is invalid without a 4th variable.</div>
+                    <div class="n-answer"><strong>Answer:</strong> (a) $m_2 = A'BC'$, $m_6 = ABC'$, $M_5 = A' + B + C'$; (b) $M_6 = A' + B' + C = m_6'$; (c) $m_{10}$; (d) $m_8$ does not exist for 3 variables.</div>
+                    <span class="n-src">Syllabus Week 3 • Lecture L9 (Minterm &amp; Maxterm Numbering)</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>For ordered variables $F(W, X, Y, Z)$, which algebraic expression represents maxterm $M_{11}$?</p>
+                    <div class="n-opts">
+                        <div>(A) $W X' Y Z$</div>
+                        <div>(B) $W' + X + Y' + Z'$</div>
+                        <div>(C) $W + X' + Y + Z$</div>
+                        <div>(D) $W' X Y' Z'$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> In 4-bit binary, $11 = 1011_2$, so a maxterm sums all literals and complements every $1$-bit ($W, Y, Z$) to yield $W' + X + Y' + Z'$. Choice (A) is minterm $m_{11}$, and choice (D) wrongly multiplies instead of summing.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- SECTION 2: CANONICAL SOM, POM, CONVERSIONS & SET OPERATIONS      -->
+        <!-- ================================================================ -->
+        <section id="v3-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Canonical Sum of Minterms (SOM), Product of Maxterms (POM) &amp; Set Operations</h2>
+            </div>
+            <div class="n-body">
+                <p>Now that each row has its own personal minterm and maxterm, building a formula for <em>any</em> truth table takes zero guesswork. You simply collect either the rows where $F = 1$ or the rows where $F = 0$.</p>
+                <h4>Sum of Minterms (SOM): ORing the $1$-Rows</h4>
+                <p>To write a function $F$ in <strong>Canonical Sum of Minterms (SOM)</strong>, take the minterm of every row where $F = 1$ and OR them together. As Dr. Al-Suwaiyan clarifies in lecture, calling it a "sum" is traditional Boolean shorthand — it is logical ORing, never binary arithmetic addition!</p>
+                <p>Take Lecture L9's function $G(A,B,C)$ that equals $1$ at rows $0$, $2$, and $5$ and $0$ elsewhere. Always note whether an exam asks for <strong>sigma shorthand</strong> or <strong>algebraic SOM</strong>:</p>
+                $$\begin{aligned}
+                \text{Sigma notation:}\quad G(A,B,C) &amp;= \sum m(0, 2, 5) \\
+                \text{Algebraic SOM:}\quad G(A,B,C) &amp;= A'B'C' + A'BC' + AB'C
+                \end{aligned}$$
+                <p>If a question specifically asks for algebraic canonical form and you only write $\sum m(0,2,5)$, you will lose marks because $\sum m(\dots)$ just lists the row indices without writing out the gates.</p>
+                <h4>Product of Maxterms (POM): ANDing the $0$-Rows</h4>
+                <p>To build the mirror-image <strong>Canonical Product of Maxterms (POM)</strong>, collect the maxterm of every row where $F = 0$ and AND them together. Each $M_i$ stamps a $0$ onto row $i$ (since $0 \cdot 1 = 0$) while leaving every other row at $1$ (since $1 \cdot 1 = 1$).</p>
+                <p>Using the same $G(A,B,C)$ whose $0$-rows are $1, 3, 4, 6, 7$, the two POM notations are:</p>
+                $$\begin{aligned}
+                \text{Pi notation:}\quad G(A,B,C) &amp;= \prod M(1, 3, 4, 6, 7) \\
+                \text{Algebraic POM:}\quad G(A,B,C) &amp;= (A+B+C')(A+B'+C')(A'+B+C)(A'+B'+C)(A'+B'+C')
+                \end{aligned}$$
+                <h4>Converting SOM ↔ POM and Finding $F'$ by DeMorgan's Law</h4>
+                <p>Suppose you know $G(A,B,C) = \sum m(1, 3, 4)$ (which equals $m_1 + m_3 + m_4$) and want $G'$ and $G$ in $\prod M$ form. Complementing both sides with DeMorgan's Law immediately proves the shortcut:</p>
+                $$G' = (m_1 + m_3 + m_4)' = m_1' \cdot m_3' \cdot m_4' = M_1 \cdot M_3 \cdot M_4 = \prod M(1, 3, 4)$$
+                <p>Notice what just happened: taking $G'$ kept the <strong>exact same index set</strong> $\{1, 3, 4\}$ and flipped $\sum m \to \prod M$. Since $G$ itself is $0$ everywhere $G'$ is $1$ (the leftover rows $\{0, 2, 5, 6, 7\}$), we obtain the full four-way compass:</p>
+                <ul>
+                    <li><strong>Same function ($F \leftrightarrow F$):</strong> Swap $\sum m \leftrightarrow \prod M$ <strong>AND</strong> replace the index set $S$ with its complement $\overline{S}$.</li>
+                    <li><strong>Complement function ($F \to F'$):</strong> Either swap $\sum m \leftrightarrow \prod M$ with the <em>same</em> set $S$, OR keep the same operator ($\sum m$ or $\prod M$) and take $\overline{S}$ — <strong>never do both</strong>!</li>
+                </ul>
+                <figure class="n-fig">
+                    <svg viewBox="0 0 680 250" role="img" aria-label="Canonical conversion compass between F and F-complement and truth-table index universe split">
+                        <defs>
+                            <marker id="v3-arr-2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"></path></marker>
+                            <marker id="v3-arr-2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"></path></marker>
+                        </defs>
+                        <!-- Left: Universe strip -->
+                        <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Index Universe {0..7} for G = Sum m(1,3,4)</text>
+                        <g font-family="ui-monospace, monospace" font-size="12.5" text-anchor="middle" fill="currentColor">
+                            <rect x="20" y="42" width="32" height="32" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="1.6"></rect><text x="36" y="63">0</text>
+                            <rect x="56" y="42" width="32" height="32" rx="6" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"></rect><text x="72" y="63" font-weight="700">1</text>
+                            <rect x="92" y="42" width="32" height="32" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="1.6"></rect><text x="108" y="63">2</text>
+                            <rect x="128" y="42" width="32" height="32" rx="6" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"></rect><text x="144" y="63" font-weight="700">3</text>
+                            <rect x="164" y="42" width="32" height="32" rx="6" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"></rect><text x="180" y="63" font-weight="700">4</text>
+                            <rect x="200" y="42" width="32" height="32" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="1.6"></rect><text x="216" y="63">5</text>
+                            <rect x="236" y="42" width="32" height="32" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="1.6"></rect><text x="252" y="63">6</text>
+                            <rect x="272" y="42" width="32" height="32" rx="6" fill="rgba(239,68,68,0.14)" stroke="#ef4444" stroke-width="1.6"></rect><text x="288" y="63">7</text>
+                        </g>
+                        <text x="160" y="96" text-anchor="middle" font-size="11.5" fill="#10b981" font-weight="700">S = {1, 3, 4}  (1-rows of G, 0-rows of G')</text>
+                        <text x="160" y="114" text-anchor="middle" font-size="11.5" fill="#ef4444" font-weight="700">S-bar = {0, 2, 5, 6, 7}  (0-rows of G, 1-rows of G')</text>
+                        <!-- Set ops cheat card bottom left -->
+                        <rect x="20" y="132" width="284" height="102" rx="10" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.6"></rect>
+                        <text x="162" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">Boolean Ops on Same-Form Lists</text>
+                        <g font-size="11.5" fill="currentColor">
+                            <text x="34" y="176">F . G in Sum m  -&gt;  INTERSECTION (common 1s)</text>
+                            <text x="34" y="194">F + G in Sum m  -&gt;  UNION (all 1s)</text>
+                            <text x="34" y="212">F . G in Prod M -&gt;  UNION (all 0s!)</text>
+                            <text x="34" y="228">F + G in Prod M -&gt;  INTERSECTION (common 0s)</text>
+                        </g>
+                        <!-- Right: 4-corner compass -->
+                        <rect x="336" y="24" width="144" height="54" rx="10" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.8"></rect>
+                        <text x="408" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">G = Sum m(S)</text>
+                        <text x="408" y="65" text-anchor="middle" font-size="11" fill="currentColor">{1, 3, 4}</text>
+                        <rect x="524" y="24" width="144" height="54" rx="10" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.8"></rect>
+                        <text x="596" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">G = Prod M(S-bar)</text>
+                        <text x="596" y="65" text-anchor="middle" font-size="11" fill="currentColor">{0, 2, 5, 6, 7}</text>
+                        <rect x="336" y="172" width="144" height="54" rx="10" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="1.8"></rect>
+                        <text x="408" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">G' = Prod M(S)</text>
+                        <text x="408" y="213" text-anchor="middle" font-size="11" fill="currentColor">{1, 3, 4}</text>
+                        <rect x="524" y="172" width="144" height="54" rx="10" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="1.8"></rect>
+                        <text x="596" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">G' = Sum m(S-bar)</text>
+                        <text x="596" y="213" text-anchor="middle" font-size="11" fill="currentColor">{0, 2, 5, 6, 7}</text>
+                        <!-- Arrows -->
+                        <line x1="484" y1="51" x2="520" y2="51" stroke="#3b82f6" stroke-width="2" marker-start="url(#v3-arr-2b)" marker-end="url(#v3-arr-2b)"></line>
+                        <text x="502" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b82f6">swap form + set</text>
+                        <line x1="484" y1="199" x2="520" y2="199" stroke="#3b82f6" stroke-width="2" marker-start="url(#v3-arr-2b)" marker-end="url(#v3-arr-2b)"></line>
+                        <text x="502" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b82f6">swap form + set</text>
+                        <line x1="408" y1="82" x2="408" y2="168" stroke="#ef4444" stroke-width="2" marker-start="url(#v3-arr-2r)" marker-end="url(#v3-arr-2r)"></line>
+                        <rect x="352" y="114" width="112" height="22" rx="5" fill="var(--bg-card, #ffffff)" stroke="#ef4444" stroke-width="1"></rect>
+                        <text x="408" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">DeMorgan: swap form</text>
+                        <line x1="596" y1="82" x2="596" y2="168" stroke="#ef4444" stroke-width="2" marker-start="url(#v3-arr-2r)" marker-end="url(#v3-arr-2r)"></line>
+                        <rect x="540" y="114" width="112" height="22" rx="5" fill="var(--bg-card, #ffffff)" stroke="#ef4444" stroke-width="1"></rect>
+                        <text x="596" y="129" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ef4444">keep form, flip S</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Original function G</span>
+                        <span class="n-lgi">Complement G-prime</span>
+                        <span class="n-lgi">Same-function SOM-POM swap &amp; set rules</span>
+                    </figcaption>
+                    <p>Every truth table partitions its indices into one-rows and zero-rows, so flipping between sum of minterms and product of maxterms or taking a complement follows a predictable four-corner map.</p>
+                </figure>
+                <h4>Operations on Canonical Forms: ANDing &amp; ORing Two Functions (L10)</h4>
+                <p>Suppose two functions $F$ and $G$ share the same ordered variables, and you want $F \cdot G$ or $F + G$ directly in canonical form without rebuilding a truth table. First make sure both $F$ and $G$ are written in the <strong>same canonical form</strong> ($\sum m$ with $\sum m$, or $\prod M$ with $\prod M$).</p>
+                <p>When both are in $\sum m$, $F \cdot G$ is $1$ only on rows where <em>both</em> $F$ and $G$ equal $1$, so you take the <strong>intersection ($\cap$)</strong> of their index sets. Meanwhile, $F + G$ is $1$ wherever <em>either</em> function equals $1$, so you take the <strong>union ($\cup$)</strong> of their index sets.</p>
+                <p>When both are in $\prod M$, the logic flips because maxterms track the <strong>$0$-rows</strong>! ANDing two $\prod M$ functions produces a $0$ wherever <em>either</em> function has a $0$ (<strong>union</strong> of zero-indices), while ORing two $\prod M$ functions produces a $0$ only where <em>both</em> functions have a $0$ (<strong>intersection</strong> of zero-indices).</p>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why Does ANDing Two Product-of-Maxterms Lists Take the UNION Instead of the Intersection?</div>
+                    <p>Remember what the numbers inside $\prod M(\dots)$ actually mean: they are the rows where the function equals <strong>$0$</strong>! Whenever $F = 0$ on row 2, $F \cdot G = 0 \cdot G = 0$ regardless of what $G$ outputs on row 2.</p>
+                    <p>Because ANY zero from $F$ or ANY zero from $G$ forces $F \cdot G$ to zero, the zeros of $F \cdot G$ are the <strong>union</strong> of $F$'s zeros and $G$'s zeros. Conversely, $F + G$ equals $0$ only when both $F$ and $G$ are $0$ on the exact same row, giving the <strong>intersection</strong> of their maxterm indices.</p>
+                </div>
+                <div class="n-box n-example" id="v3-ex-2">
+                    <div class="n-bt">Example 2: Mixed-Form Canonical Operations (L10 Exam Style)</div>
+                    <div class="n-problem">Let $F(A,B,C) = \sum m(0, 1, 3, 5)$ and $G(A,B,C) = \prod M(1, 2, 3, 4)$. Find: (a) $F$ in $\prod M$ and $F'$ in $\sum m$, (b) $F \cdot G$ in $\prod M$, and (c) $F + G'$ in $\sum m$.</div>
+                    <div class="n-step"><strong>Step 1: Find the complement set of $F$ inside $\{0,1,2,3,4,5,6,7\}$.</strong> The indices missing from $\{0, 1, 3, 5\}$ are $\{2, 4, 6, 7\}$.
+                    $$\begin{aligned}
+                    F &amp;= \prod M(2, 4, 6, 7) \\
+                    F' &amp;= \sum m(2, 4, 6, 7)
+                    \end{aligned}$$</div>
+                    <div class="n-step"><strong>Step 2: Put both $F$ and $G$ into $\prod M$ to compute $F \cdot G$.</strong> We already have $F = \prod M(2, 4, 6, 7)$ and $G = \prod M(1, 2, 3, 4)$. Because ANDing $\prod M$ lists takes the union of zero-rows:
+                    $$F \cdot G = \prod M(\{2,4,6,7\} \cup \{1,2,3,4\}) = \prod M(1, 2, 3, 4, 6, 7)$$</div>
+                    <div class="n-step"><strong>Step 3: Express $G'$ in $\sum m$ to compute $F + G'$.</strong> Since $G = \prod M(1, 2, 3, 4)$, DeMorgan flips $\prod M \to \sum m$ with the same index set: $G' = \sum m(1, 2, 3, 4)$. ORing two $\sum m$ lists takes the union of one-rows:
+                    $$F + G' = \sum m(\{0,1,3,5\} \cup \{1,2,3,4\}) = \sum m(0, 1, 2, 3, 4, 5)$$</div>
+                    <div class="n-answer"><strong>Answer:</strong> (a) $F = \prod M(2,4,6,7)$, $F' = \sum m(2,4,6,7)$; (b) $F \cdot G = \prod M(1,2,3,4,6,7)$; (c) $F + G' = \sum m(0,1,2,3,4,5)$.</div>
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (Operations on Canonical Forms)</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>If $F(A,B,C) = \prod M(0, 2, 5, 7)$, which expression is equal to the complement $F'$?</p>
+                    <div class="n-opts">
+                        <div>(A) $\sum m(1, 3, 4, 6)$</div>
+                        <div>(B) $\prod M(0, 2, 5, 7)$</div>
+                        <div>(C) $\sum m(0, 2, 5, 7)$</div>
+                        <div>(D) $\prod M(2, 4, 6, 7)$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C).</strong> Wherever $F$ is $0$ (rows $0, 2, 5, 7$), $F'$ is $1$, so $F' = \sum m(0, 2, 5, 7)$. (Choice A is $F$ itself written as a sum of minterms — the classic double-flip mistake!)</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- SECTION 3: EXPANDING ALGEBRAIC EXPRESSIONS TO CANONICAL FORM     -->
+        <!-- ================================================================ -->
+        <section id="v3-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Expanding Any Algebraic Expression Into Canonical Form</h2>
+            </div>
+            <div class="n-body">
+                <p>Exam questions rarely hand you a completed truth table. Instead, they give you a compact expression like $F(A,B,C) = A'B + AC'$ or $H(A,B,C) = (A+B)(A'+C)$ and ask for its canonical $\sum m$ or $\prod M$ list. Let us learn both the full algebraic proof and Dr. Al-Suwaiyan's fast binary-dash shortcut.</p>
+                <h4>Method 1A: Algebraic Expansion for SOP → SOM (Multiply by $x + x'$)</h4>
+                <p>Whenever a product term is missing variable $x$, multiply that term by $1 = (x + x')$ and distribute. Because each missing variable doubles the number of generated terms, a product missing $k$ variables expands into $2^k$ minterms!</p>
+                <p>If the same minterm appears from two different product terms, use Boolean idempotence ($m_i + m_i = m_i$) so every index appears only once in the final list.</p>
+                <h4>Method 1B: Algebraic Expansion for POS → POM (Add $x \cdot x'$)</h4>
+                <p>Whenever a sum term in POS is missing variable $x$, add $0 = (x \cdot x')$ inside the bracket and apply the second distributive law $Y + xx' = (Y + x)(Y + x')$. For example, expanding $(A + B')$ into 3-variable $(A,B,C)$ maxterms proceeds cleanly:</p>
+                $$A + B' = (A + B') + C C' = (A + B' + C)(A + B' + C') = M_2 \cdot M_3$$
+                <h4>Method 2: Dr. Al-Suwaiyan's Binary Dash (`-`) Shortcut (L10)</h4>
+                <p>When a problem asks for index notation ($\sum m$ or $\prod M$), the binary-dash method reaches the exact same result in seconds. Represent each literal in the given variable order and place a dash (`-`) in every missing variable's slot:</p>
+                <ul>
+                    <li><strong>Product term → minterms:</strong> plain $x \to \texttt{1}$, primed $x' \to \texttt{0}$, missing $\to \texttt{-}$. Expand each dash into both `0` and `1`, then take the set union across all terms.</li>
+                    <li><strong>Sum term → maxterms:</strong> plain $x \to \texttt{0}$, primed $x' \to \texttt{1}$, missing $\to \texttt{-}$. Expand each dash into both `0` and `1`, then take the set union of zero-indices.</li>
+                </ul>
+                <p>What if the given expression has nested parentheses, like $F = A'(B + C')$? First multiply it out into SOP ($A'B + A'C'$) or factor into POS before applying either method.</p>
+                <figure class="n-fig">
+                    <svg viewBox="0 0 680 235" role="img" aria-label="Binary dash branching diagram expanding F equals A plus B-bar C into minterms 1, 4, 5, 6, 7 with duplicate 5 merged">
+                        <defs>
+                            <marker id="v3-arr-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"></path></marker>
+                            <marker id="v3-arr-3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"></path></marker>
+                        </defs>
+                        <text x="340" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Dash Shortcut for F(A,B,C) = A + B'C</text>
+                        <!-- Top branch: Term A = 1-- -->
+                        <rect x="20" y="42" width="110" height="44" rx="8" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="1.8"></rect>
+                        <text x="75" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3b82f6">Term A</text>
+                        <text x="75" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="currentColor">1 - - (2 dashes)</text>
+                        <g stroke="#3b82f6" stroke-width="1.6" fill="none" marker-end="url(#v3-arr-3)">
+                            <line x1="132" y1="54" x2="196" y2="44"></line>
+                            <line x1="132" y1="61" x2="196" y2="58"></line>
+                            <line x1="132" y1="68" x2="196" y2="72"></line>
+                            <line x1="132" y1="75" x2="196" y2="86"></line>
+                        </g>
+                        <g font-family="ui-monospace, monospace" font-size="11.5" fill="currentColor">
+                            <text x="204" y="46">100 -&gt; m4</text>
+                            <text x="204" y="61">101 -&gt; m5  (shared!)</text>
+                            <text x="204" y="76">110 -&gt; m6</text>
+                            <text x="204" y="91">111 -&gt; m7</text>
+                        </g>
+                        <!-- Bottom branch: Term B'C = -01 -->
+                        <rect x="20" y="122" width="110" height="44" rx="8" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.8"></rect>
+                        <text x="75" y="141" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">Term B'C</text>
+                        <text x="75" y="158" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="currentColor">- 0 1 (1 dash)</text>
+                        <g stroke="#f59e0b" stroke-width="1.6" fill="none" marker-end="url(#v3-arr-3a)">
+                            <line x1="132" y1="138" x2="196" y2="132"></line>
+                            <line x1="132" y1="150" x2="196" y2="156"></line>
+                        </g>
+                        <g font-family="ui-monospace, monospace" font-size="11.5" fill="currentColor">
+                            <text x="204" y="136">001 -&gt; m1</text>
+                            <text x="204" y="160">101 -&gt; m5  (shared!)</text>
+                        </g>
+                        <!-- Right side: Row coverage strip 0..7 -->
+                        <rect x="366" y="40" width="294" height="176" rx="12" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.8"></rect>
+                        <text x="513" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#10b981">Union of Covered Rows (0..7)</text>
+                        <g font-family="ui-monospace, monospace" font-size="12" text-anchor="middle" fill="currentColor">
+                            <text x="415" y="90">0</text><text x="443" y="90">1</text><text x="471" y="90">2</text><text x="499" y="90">3</text>
+                            <text x="527" y="90">4</text><text x="555" y="90">5</text><text x="583" y="90">6</text><text x="611" y="90">7</text>
+                            <text x="386" y="116" font-weight="700" fill="#3b82f6">A</text>
+                            <rect x="515" y="100" width="24" height="20" rx="4" fill="#3b82f6" opacity="0.85"></rect>
+                            <rect x="543" y="100" width="24" height="20" rx="4" fill="#3b82f6" opacity="0.85"></rect>
+                            <rect x="571" y="100" width="24" height="20" rx="4" fill="#3b82f6" opacity="0.85"></rect>
+                            <rect x="599" y="100" width="24" height="20" rx="4" fill="#3b82f6" opacity="0.85"></rect>
+                            <text x="386" y="144" font-weight="700" fill="#d97706">B'C</text>
+                            <rect x="431" y="128" width="24" height="20" rx="4" fill="#f59e0b" opacity="0.85"></rect>
+                            <rect x="543" y="128" width="24" height="20" rx="4" fill="#f59e0b" opacity="0.85"></rect>
+                            <text x="386" y="174" font-weight="700" fill="#10b981">F</text>
+                            <rect x="431" y="158" width="24" height="20" rx="4" fill="#10b981"></rect>
+                            <rect x="515" y="158" width="24" height="20" rx="4" fill="#10b981"></rect>
+                            <rect x="543" y="158" width="24" height="20" rx="4" fill="#10b981"></rect>
+                            <rect x="571" y="158" width="24" height="20" rx="4" fill="#10b981"></rect>
+                            <rect x="599" y="158" width="24" height="20" rx="4" fill="#10b981"></rect>
+                        </g>
+                        <text x="513" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">F = Sum m(1, 4, 5, 6, 7) = Prod M(0, 2, 3)</text>
+                        <!-- Bottom note -->
+                        <text x="176" y="206" text-anchor="middle" font-size="11" fill="currentColor">k missing variables =&gt; 2^k minterms; list m5 once!</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Rows covered by A (4 minterms)</span>
+                        <span class="n-lgi">Rows covered by B-bar C (2 minterms)</span>
+                        <span class="n-lgi">Set union of minterms (duplicate m5 merged)</span>
+                    </figcaption>
+                    <p>Each missing variable acts like a binary wildcard that branches into zero and one, doubling the number of rows covered by that term while overlaps merge cleanly in the union.</p>
+                </figure>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why Does Each Missing Variable Double the Number of Rows?</div>
+                    <p>When a product term leaves out variable $B$, that product does not care whether $B = 0$ or $B = 1$. Both halves of the truth table satisfy the remaining literals, so missing $1$ variable covers $2^1 = 2$ rows and missing $2$ variables covers $2^2 = 4$ rows.</p>
+                    <p>Algebraically, multiplying by $(B + B') = 1$ simply splits the compact term into its $B = 1$ slice and its $B = 0$ slice.</p>
+                </div>
+                <div class="n-box n-example" id="v3-ex-3">
+                    <div class="n-bt">Example 3: Expanding SOP &amp; POS (Algebraically and via Dash Shortcut)</div>
+                    <div class="n-problem">Express (a) $F(A,B,C) = A'B + AC'$ in $\sum m$ and $\prod M$, and (b) $H(A,B,C) = (A+B)(A'+C)$ in $\prod M$ and $\sum m$.</div>
+                    <div class="n-step"><strong>Step 1: Expand $F = A'B + AC'$ algebraically.</strong> Multiply each term by $(x + x')$ for its missing literal:
+                    $$\begin{aligned}
+                    A'B &amp;= A'B(C + C') = A'BC + A'BC' = m_3 + m_2 \\
+                    AC' &amp;= A(B + B')C' = ABC' + AB'C' = m_6 + m_4
+                    \end{aligned}$$</div>
+                    <div class="n-step"><strong>Step 2: Verify part (a) with the minterm dash rule.</strong> $A'B$ encodes as <code>01-</code> ($010, 011 \implies \{2, 3\}$) and $AC'$ encodes as <code>1-0</code> ($100, 110 \implies \{4, 6\}$). Taking the union gives $F = \sum m(2, 3, 4, 6)$, which is $\prod M(0, 1, 5, 7)$.</div>
+                    <div class="n-step"><strong>Step 3: Expand $H = (A+B)(A'+C)$ algebraically into maxterms.</strong> Add $x x'$ inside each bracket and apply $Y + x x' = (Y+x)(Y+x')$:
+                    $$\begin{aligned}
+                    A + B &amp;= A + B + C C' = (A+B+C)(A+B+C') = M_0 \cdot M_1 \\
+                    A' + C &amp;= A' + C + B B' = (A'+B+C)(A'+B'+C) = M_4 \cdot M_6
+                    \end{aligned}$$</div>
+                    <div class="n-step"><strong>Step 4: Verify part (b) with the maxterm dash rule.</strong> Using the opposite bit rule ($0 \to x$, $1 \to x'$), $(A+B)$ gives <code>00-</code> ($\{0, 1\}$) and $(A'+C)$ gives <code>1-0</code> ($\{4, 6\}$). Thus $H = \prod M(0, 1, 4, 6)$, or $\sum m(2, 3, 5, 7)$ (check row 5, $101$: $(1+0)(0+1) = 1$).</div>
+                    <div class="n-answer"><strong>Answer:</strong> (a) $F = \sum m(2,3,4,6)$ and $\prod M(0,1,5,7)$; (b) $H = \prod M(0,1,4,6)$ and $\sum m(2,3,5,7)$.</div>
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (Exam Expansion Drill)</span>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- SECTION 4: CANONICAL VS. STANDARD FORMS (SOP & POS)              -->
+        <!-- ================================================================ -->
+        <section id="v3-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Canonical vs. Standard Forms (SOP &amp; POS)</h2>
+            </div>
+            <div class="n-body">
+                <p>Canonical forms are wonderful because every truth table has a unique $\sum m$ and $\prod M$, yet they are huge in hardware! By dropping unnecessary variables from terms, we step up to the much more general <strong>standard forms</strong>.</p>
+                <h4>Product Terms vs. Minterms &amp; Sum Terms vs. Maxterms</h4>
+                <p>A <strong>product term</strong> is the AND of <em>one or more</em> literals (such as $A$, $AB$, or $A'BC'$), without requiring all $n$ variables. A minterm is simply the special case of a product term where every variable shows up.</p>
+                <p>Likewise, a <strong>sum term</strong> is the OR of <em>one or more</em> literals (such as $B'$, $A + C$, or $A' + B + C'$), and a maxterm is the special case containing all $n$ variables. Consequently, <strong>every canonical form is a standard form, but most standard forms are not canonical</strong>.</p>
+                <ul>
+                    <li><strong>Standard Sum of Products (SOP):</strong> An OR (sum) of product terms, such as $F = A + B'C + AB'D$.</li>
+                    <li><strong>Standard Product of Sums (POS):</strong> An AND (product) of sum terms, such as $F = (A + B')(A + C)(B' + D')$.</li>
+                </ul>
+                <h4>Classifying Expressions: SOP, POS, Fringe Cases &amp; Multilevel</h4>
+                <p>Walk carefully through Dr. Al-Suwaiyan's Lecture L10 classification drill below. Pay close attention to single-literal terms and nested brackets!</p>
+                <div class="n-tbl">
+                    <table>
+                        <thead>
+                            <tr><th>Expression</th><th>Classification</th><th>Why?</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>$AB + CD$</td><td><strong>Standard SOP</strong></td><td>Two product terms ($AB$ and $CD$) ORed together.</td></tr>
+                            <tr><td>$(A+B)(C+D)$</td><td><strong>Standard POS</strong></td><td>Two sum terms ($A+B$ and $C+D$) ANDed together.</td></tr>
+                            <tr><td>$AB + C(D+E)$</td><td><strong>NOT Standard</strong></td><td>Second term $C(D+E)$ is a product containing a nested sum (3 levels!).</td></tr>
+                            <tr><td>$A + CD$</td><td><strong>Standard SOP</strong></td><td>A single literal $A$ counts as a valid 1-literal product term.</td></tr>
+                            <tr><td>$A(B+C)$</td><td><strong>Standard POS</strong></td><td>A single literal $A$ counts as a valid 1-literal sum term.</td></tr>
+                            <tr><td>$A + B$ or $ABC$</td><td><strong>Fringe (Both!)</strong></td><td>$A+B$ is one 2-literal sum term (POS) AND a sum of two 1-literal products (SOP); $ABC$ is similarly both!</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h4>Converting Standard SOP ↔ Standard POS Algebraically (Without Minterms)</h4>
+                <p>What if an exam gives you a Standard SOP expression like $G = AB + C'D$ and asks you to convert it into <strong>Standard POS</strong> algebraically? Do <em>not</em> expand it into 16-row canonical maxterms $\prod M$ unless canonical form is requested!</p>
+                <p>Instead, Dr. Al-Suwaiyan shows two crisp algebraic paths. Method A uses the <strong>second distributive law</strong> $X + YZ = (X + Y)(X + Z)$ repeatedly; Method B takes the <strong>dual</strong> $G^D$, distributes using ordinary algebra, and takes the dual back! (Check Example 6 below for the full step-by-step trace of both paths.)</p>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why Can a Single Literal Like $A$ Count as Both a Product Term and a Sum Term?</div>
+                    <p>Technically, AND and OR require at least two inputs, so ending or summing one variable looks strange at first glance. By convention, a single literal $A$ is allowed as a 1-literal term ($A \cdot 1$ in SOP or $A + 0$ in POS) because it wires straight into the output gate with zero extra Level-1 hardware.</p>
+                    <p>Recognizing single literals saves you from falsely rejecting clean expressions like $A + CD$ or $A(B + C)$ on classification questions.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>Which of the following Boolean expressions is <strong>NOT</strong> in any standard form (neither Standard SOP nor Standard POS)?</p>
+                    <div class="n-opts">
+                        <div>(A) $A + B'CD$</div>
+                        <div>(B) $A'(B + C)(D' + E)$</div>
+                        <div>(C) $AB + C'(D + E)$</div>
+                        <div>(D) $A' + B + C'$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C).</strong> In $AB + C'(D + E)$, the outer structure is a sum, yet the piece $C'(D + E)$ nests a sum inside a product, creating a 3-level non-standard circuit. Choices (A) and (D) are Standard SOP (and (D) is also a fringe POS), while (B) is Standard POS.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- SECTION 5: TWO-LEVEL GATE IMPLEMENTATION & TIMING DEPTH          -->
+        <!-- ================================================================ -->
+        <section id="v3-sec-5" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §5</span>
+                <h2>5. Two-Level Gate Implementation (AND-OR vs. OR-AND), Cost &amp; Timing Depth</h2>
+            </div>
+            <div class="n-body">
+                <p>Every Standard SOP and Standard POS expression translates directly into a physical logic schematic containing <strong>at most two layers of gates</strong> from input to output (assuming complemented inputs like $A'$ are already available).</p>
+                <h4>AND-OR Circuits (From SOP/SOM) vs. OR-AND Circuits (From POS/POM)</h4>
+                <p>For an <strong>SOP (or SOM)</strong> expression, Level 1 consists of one AND gate for every product term with two or more literals, and Level 2 is a single OR gate combining all terms. Any 1-literal term (like $A$ in $F = A + B'C$) skips Level 1 and wires straight into the Level-2 OR gate.</p>
+                <p>For a <strong>POS (or POM)</strong> expression, the two levels swap roles: Level 1 has one OR gate per multi-literal sum term, and Level 2 is a single AND gate combining them. Meanwhile, if a schematic shows <strong>3 or more gate levels</strong> (such as $AB + C(D+E)$), you know immediately that the expression is <em>not</em> in standard form.</p>
+                <figure class="n-fig">
+                    <svg viewBox="0 0 680 245" role="img" aria-label="Side by side comparison of two-level AND-OR, two-level OR-AND, and three-level non-standard circuits">
+                        <!-- Panel 1: 2-Level AND-OR -->
+                        <rect x="10" y="14" width="210" height="218" rx="10" fill="rgba(59,130,246,0.05)" stroke="#3b82f6" stroke-width="1.6"></rect>
+                        <text x="115" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">2-Level AND-OR (SOP)</text>
+                        <text x="115" y="50" text-anchor="middle" font-size="11" fill="currentColor">F = A'B + AC'</text>
+                        <g fill="none" stroke="#3b82f6" stroke-width="2">
+                            <path d="M56 72 h20 a16 16 0 0 1 0 32 h-20 z"></path>
+                            <path d="M56 138 h20 a16 16 0 0 1 0 32 h-20 z"></path>
+                        </g>
+                        <path d="M136 98 q12 22 0 44 q32 0 48 -22 q-16 -22 -48 -22 z" fill="none" stroke="#10b981" stroke-width="2"></path>
+                        <g stroke="currentColor" stroke-width="1.4" fill="none">
+                            <line x1="34" y1="80" x2="56" y2="80"></line><line x1="34" y1="96" x2="56" y2="96"></line>
+                            <line x1="34" y1="146" x2="56" y2="146"></line><line x1="34" y1="162" x2="56" y2="162"></line>
+                            <polyline points="92,88 114,88 114,110 140,110"></polyline>
+                            <polyline points="92,154 114,154 114,130 140,130"></polyline>
+                            <line x1="184" y1="120" x2="206" y2="120"></line>
+                        </g>
+                        <g font-size="10.5" fill="currentColor">
+                            <text x="18" y="84">A'</text><text x="18" y="100">B</text>
+                            <text x="18" y="150">A</text><text x="18" y="166">C'</text>
+                            <text x="200" y="112" font-weight="700">F</text>
+                            <text x="74" y="196" text-anchor="middle" fill="#3b82f6">Lvl 1</text>
+                            <text x="160" y="196" text-anchor="middle" fill="#10b981">Lvl 2</text>
+                            <text x="115" y="218" text-anchor="middle" font-weight="700">Max depth = 2 levels</text>
+                        </g>
+                        <!-- Panel 2: 2-Level OR-AND -->
+                        <rect x="235" y="14" width="210" height="218" rx="10" fill="rgba(16,185,129,0.05)" stroke="#10b981" stroke-width="1.6"></rect>
+                        <text x="340" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">2-Level OR-AND (POS)</text>
+                        <text x="340" y="50" text-anchor="middle" font-size="11" fill="currentColor">F = (A+B)(A'+C')</text>
+                        <g fill="none" stroke="#10b981" stroke-width="2">
+                            <path d="M280 72 q10 16 0 32 q26 0 40 -16 q-14 -16 -40 -16 z"></path>
+                            <path d="M280 138 q10 16 0 32 q26 0 40 -16 q-14 -16 -40 -16 z"></path>
+                        </g>
+                        <path d="M364 98 h22 a22 22 0 0 1 0 44 h-22 z" fill="none" stroke="#3b82f6" stroke-width="2"></path>
+                        <g stroke="currentColor" stroke-width="1.4" fill="none">
+                            <line x1="258" y1="80" x2="283" y2="80"></line><line x1="258" y1="96" x2="283" y2="96"></line>
+                            <line x1="258" y1="146" x2="283" y2="146"></line><line x1="258" y1="162" x2="283" y2="162"></line>
+                            <polyline points="320,88 342,88 342,110 364,110"></polyline>
+                            <polyline points="320,154 342,154 342,130 364,130"></polyline>
+                            <line x1="408" y1="120" x2="430" y2="120"></line>
+                        </g>
+                        <g font-size="10.5" fill="currentColor">
+                            <text x="244" y="84">A</text><text x="244" y="100">B</text>
+                            <text x="242" y="150">A'</text><text x="242" y="166">C'</text>
+                            <text x="424" y="112" font-weight="700">F</text>
+                            <text x="300" y="196" text-anchor="middle" fill="#10b981">Lvl 1</text>
+                            <text x="384" y="196" text-anchor="middle" fill="#3b82f6">Lvl 2</text>
+                            <text x="340" y="218" text-anchor="middle" font-weight="700">Max depth = 2 levels</text>
+                        </g>
+                        <!-- Panel 3: 3-Level Non-Standard -->
+                        <rect x="460" y="14" width="210" height="218" rx="10" fill="rgba(239,68,68,0.06)" stroke="#ef4444" stroke-width="1.6"></rect>
+                        <text x="565" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">3-Level Non-Standard</text>
+                        <text x="565" y="50" text-anchor="middle" font-size="11" fill="currentColor">F = AB + C(D+E)</text>
+                        <!-- Lvl 1 OR for D+E -->
+                        <path d="M490 132 q8 13 0 26 q22 0 34 -13 q-12 -13 -34 -13 z" fill="none" stroke="#ef4444" stroke-width="2"></path>
+                        <!-- Lvl 2 AND for AB and C(D+E) -->
+                        <path d="M542 68 h16 a13 13 0 0 1 0 26 h-16 z" fill="none" stroke="#3b82f6" stroke-width="2"></path>
+                        <path d="M542 124 h16 a13 13 0 0 1 0 26 h-16 z" fill="none" stroke="#ef4444" stroke-width="2"></path>
+                        <!-- Lvl 3 OR -->
+                        <path d="M598 90 q10 20 0 40 q28 0 42 -20 q-14 -20 -42 -20 z" fill="none" stroke="#ef4444" stroke-width="2"></path>
+                        <g stroke="currentColor" stroke-width="1.4" fill="none">
+                            <line x1="474" y1="74" x2="542" y2="74"></line><line x1="474" y1="88" x2="542" y2="88"></line>
+                            <line x1="474" y1="138" x2="492" y2="138"></line><line x1="474" y1="152" x2="492" y2="152"></line>
+                            <polyline points="474,118 530,118 530,131 542,131"></polyline>
+                            <line x1="524" y1="145" x2="542" y2="145"></line>
+                            <polyline points="571,81 586,81 586,102 602,102"></polyline>
+                            <polyline points="571,137 586,137 586,118 602,118"></polyline>
+                            <line x1="640" y1="110" x2="658" y2="110"></line>
+                        </g>
+                        <g font-size="10" fill="currentColor">
+                            <text x="466" y="77">A</text><text x="466" y="91">B</text>
+                            <text x="466" y="121">C</text><text x="466" y="141">D</text><text x="466" y="155">E</text>
+                            <text x="652" y="102" font-weight="700">F</text>
+                            <text x="506" y="196" text-anchor="middle" fill="#ef4444">L1</text>
+                            <text x="556" y="196" text-anchor="middle" fill="#ef4444">L2</text>
+                            <text x="618" y="196" text-anchor="middle" fill="#ef4444">L3</text>
+                            <text x="565" y="218" text-anchor="middle" font-weight="700" fill="#ef4444">Slowest path = 3 levels</text>
+                        </g>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">AND gate stage</span>
+                        <span class="n-lgi">OR gate stage</span>
+                        <span class="n-lgi">Three-level non-standard path</span>
+                    </figcaption>
+                    <p>Both standard forms reach the output in at most two gate levels, whereas nested parentheses create a deeper multilevel circuit with extra propagation delay.</p>
+                </figure>
+                <h4>Gate Cost, Total Gate Inputs &amp; Bypassing Level 1</h4>
+                <p>Engineers judge a two-level circuit by two cost numbers: the <strong>gate count</strong> and the <strong>total gate inputs</strong> (every wire entering every gate). Notice how huge the savings are when you simplify a canonical SOM into a standard SOP like $F = A + B'C$!</p>
+                <figure class="n-fig">
+                    <svg viewBox="0 0 680 235" role="img" aria-label="Hardware cost comparison between canonical sum of minterms with 6 gates and 20 inputs versus simplified standard SOP with 2 gates and 4 inputs">
+                        <!-- Left: Canonical SOM -->
+                        <rect x="12" y="14" width="320" height="206" rx="10" fill="rgba(239,68,68,0.05)" stroke="#ef4444" stroke-width="1.6"></rect>
+                        <text x="172" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">Canonical SOM: Sum m(1, 4, 5, 6, 7)</text>
+                        <g fill="none" stroke="#3b82f6" stroke-width="1.8">
+                            <path d="M90 48 h18 a12 12 0 0 1 0 24 h-18 z"></path>
+                            <path d="M90 80 h18 a12 12 0 0 1 0 24 h-18 z"></path>
+                            <path d="M90 112 h18 a12 12 0 0 1 0 24 h-18 z"></path>
+                            <path d="M90 144 h18 a12 12 0 0 1 0 24 h-18 z"></path>
+                            <path d="M90 176 h18 a12 12 0 0 1 0 24 h-18 z"></path>
+                        </g>
+                        <g font-family="ui-monospace, monospace" font-size="10.5" fill="currentColor">
+                            <text x="22" y="64">A'B'C (3)</text>
+                            <text x="22" y="96">AB'C' (3)</text>
+                            <text x="22" y="128">AB'C  (3)</text>
+                            <text x="22" y="160">ABC'  (3)</text>
+                            <text x="22" y="192">ABC   (3)</text>
+                        </g>
+                        <path d="M196 90 q14 34 0 68 q42 0 64 -34 q-22 -34 -64 -34 z" fill="none" stroke="#ef4444" stroke-width="2"></path>
+                        <g stroke="currentColor" stroke-width="1.3" fill="none">
+                            <polyline points="120,60 154,60 154,102 200,102"></polyline>
+                            <polyline points="120,92 146,92 146,113 202,113"></polyline>
+                            <line x1="120" y1="124" x2="203" y2="124"></line>
+                            <polyline points="120,156 146,156 146,135 202,135"></polyline>
+                            <polyline points="120,188 154,188 154,146 200,146"></polyline>
+                            <line x1="260" y1="124" x2="288" y2="124"></line>
+                        </g>
+                        <text x="294" y="128" font-size="12" font-weight="700" fill="currentColor">F</text>
+                        <text x="260" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">6 gates</text>
+                        <text x="260" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#ef4444">5(3)+5 = 20 inputs</text>
+                        <!-- Right: Simplified Standard SOP -->
+                        <rect x="348" y="14" width="320" height="206" rx="10" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-width="1.8"></rect>
+                        <text x="508" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">Simplified Standard SOP: F = A + B'C</text>
+                        <!-- Single literal A bypasses Level 1! -->
+                        <text x="372" y="84" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f59e0b">A (1 literal)</text>
+                        <polyline points="462,80 518,80 518,110 546,110" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 3"></polyline>
+                        <text x="488" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">bypasses Level 1</text>
+                        <!-- B'C AND gate -->
+                        <path d="M446 130 h22 a18 18 0 0 1 0 36 h-22 z" fill="none" stroke="#3b82f6" stroke-width="2"></path>
+                        <g font-family="ui-monospace, monospace" font-size="12" fill="currentColor">
+                            <text x="392" y="144">B'</text>
+                            <text x="392" y="164">C</text>
+                        </g>
+                        <g stroke="currentColor" stroke-width="1.5" fill="none">
+                            <line x1="414" y1="140" x2="446" y2="140"></line>
+                            <line x1="414" y1="160" x2="446" y2="160"></line>
+                            <polyline points="486,148 518,148 518,132 546,132"></polyline>
+                            <line x1="604" y1="121" x2="634" y2="121"></line>
+                        </g>
+                        <!-- 2-input OR -->
+                        <path d="M540 98 q13 23 0 46 q38 0 64 -23 q-26 -23 -64 -23 z" fill="none" stroke="#10b981" stroke-width="2.2"></path>
+                        <text x="642" y="125" font-size="12" font-weight="700" fill="currentColor">F</text>
+                        <text x="508" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Only 2 gates, 2 + 2 = 4 inputs!</text>
+                        <text x="508" y="206" text-anchor="middle" font-size="11" fill="currentColor">Same exact truth table, 80% fewer gate inputs</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Expensive canonical SOM (all 5 minterms)</span>
+                        <span class="n-lgi">Simplified Standard SOP</span>
+                        <span class="n-lgi">Single-literal bypass wire (zero Level-1 gates)</span>
+                    </figcaption>
+                    <p>Simplifying canonical sum of minterms into standard sum of products slashes hardware cost from twenty gate inputs down to four, while single-literal terms bypass the first gate layer completely.</p>
+                </figure>
+                <h4>Why Two-Level Circuits Minimize Delay Depth</h4>
+                <p>Real transistors inside every logic gate take a small but non-zero time (a few nanoseconds) to switch. Every extra level a signal passes through adds another gate delay onto the total settling time.</p>
+                <p>By restricting every path to just <strong>2 gate levels</strong> (AND-OR or OR-AND, or 3 levels if primary input inverters are needed), standard two-level circuits achieve the minimum possible gate depth. In Chapter 4, we will measure exact nanosecond delays along these paths and find the slowest <em>critical path</em>.</p>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why Do We Check Both Gate Count and Total Gate Inputs?</div>
+                    <p>In physical chips, a 5-input gate takes more transistors and switches slower than a 2-input gate. Counting <strong>total gate inputs</strong> captures both the size of each gate and the wiring fan-in needed to build the circuit.</p>
+                    <p>Because SOP and POS can have wildly different gate-input costs for the exact same truth table, designers always check both forms before choosing which circuit to fabricate.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>Assume complemented inputs (like $D'$) are available. How many gates and total gate inputs does the two-level AND-OR circuit for $F = A + BC + D'E$ require?</p>
+                    <div class="n-opts">
+                        <div>(A) 4 gates, 8 inputs</div>
+                        <div>(B) 3 gates, 7 inputs</div>
+                        <div>(C) 3 gates, 6 inputs</div>
+                        <div>(D) 2 gates, 5 inputs</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Single literal $A$ needs no AND gate; $BC$ and $D'E$ need two 2-input ANDs; and all three terms feed one 3-input OR. That gives $2 + 1 = 3$ gates and $2 + 2 + 3 = 7$ gate inputs.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- INTERACTIVE LAB                                                  -->
+        <!-- ================================================================ -->
+        <section id="v3-lab" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Interactive Lab</span>
+                <h2>Try It: Canonical Form Builder</h2>
+            </div>
+            <div class="n-body">
+                <p>Click the output cells of the truth table to set rows 1, 4, 5, 6, and 7 to $1$ (representing $F = A + B'C$). The builder will generate the Sum of Minterms, the Product of Maxterms, and the corresponding algebraic expressions live.</p>
+                <p>Now try toggling row 2 to $1$ and watch one index automatically move from $\prod M$ into $\sum m$.</p>
+                <div class="coe-widget-card n-widget" data-widget="canonical-builder" data-title="Truth Table to Canonical SOM / POM Builder"></div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- MASTER FORMULAS                                                  -->
+        <!-- ================================================================ -->
+        <section id="v3-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section Ch03 Master Formulas</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Canonical Forms, Conversions &amp; Complements</div>
+                    <p>Let $S$ be the set of $1$-rows of $F$, and let $\overline{S}$ be the remaining $0$-rows inside $\{0, \dots, 2^n - 1\}$:</p>
+                    $$\begin{aligned}
+                    F &amp;= \sum m(S) \iff F = \prod M(\overline{S}) \\
+                    F' &amp;= \sum m(\overline{S}) \iff F' = \prod M(S)
+                    \end{aligned}$$
+                    <p>Every maxterm is the exact DeMorgan complement of its matching minterm: $M_i = m_i'$.</p>
+                    <span class="n-src">Syllabus Week 3 • Lecture L9 (Canonical Conversions)</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Boolean Operations on Canonical Index Sets</div>
+                    <p>For two functions $F$ and $G$ written in the <em>same</em> variable order and same canonical form:</p>
+                    $$\begin{aligned}
+                    \text{In SOM } (\sum m): \quad F \cdot G &amp;= \sum m(S_F \cap S_G), \qquad F + G = \sum m(S_F \cup S_G) \\
+                    \text{In POM } (\prod M): \quad F \cdot G &amp;= \prod M(Z_F \cup Z_G), \qquad F + G = \prod M(Z_F \cap Z_G)
+                    \end{aligned}$$
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (Canonical Set Operations)</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Term Expansion &amp; Two-Level Gate-Input Cost</div>
+                    <p>For a product term missing $k$ variables, multiply by $(x + x') = 1$ for each missing variable ($2^k$ minterms). For a sum term missing $k$ variables, add $x x' = 0$ and distribute using $Y + x x' = (Y + x)(Y + x')$ ($2^k$ maxterms).</p>
+                    $$\text{Total gate inputs (SOP/POS, } \bar{x} \text{ free)} = \sum_{\text{gates with } \ge 2 \text{ literals}} (\text{literals in term}) \;+\; (\text{number of terms})$$
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (Expansion &amp; 2-Level Cost)</span>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- EXAM TRAPS                                                       -->
+        <!-- ================================================================ -->
+        <section id="v3-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Writing maxterm $M_5$ as $A + B' + C$ (minterm priming) or $A' B C'$ (multiplying literals).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>For $5 = 101_2$, maxterm priming flips ($0 \to x, 1 \to x'$) and ORs all literals: $M_5 = A' + B + C'$.</div>
+                </div>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Given $F(A,B) = \sum m(1,3)$, writing $F' = \prod M(0,2)$ (flipping both symbol and set!).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>$F' = \sum m(0,2) = \prod M(1,3)$: swap either the form OR the index set, never both.</div>
+                </div>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Reading $F(A,B,C)$ with $C$ as the MSB, or writing $m_8$ in a 3-variable problem.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>The first variable listed in $F(A,B,C)$ is the MSB; valid indices run $0$ through $2^n - 1$ only.</div>
+                </div>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Intersecting index sets when ANDing two $\prod M$ expressions.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>ANDing $\prod M$ takes the <strong>union</strong> of zero-indices; ORing $\prod M$ takes the <strong>intersection</strong>.</div>
+                </div>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Giving $\sum m(\dots)$ when algebraic canonical form is asked, or giving $\prod M$ when Standard POS is asked.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Read the prompt carefully: algebraic means $A'BC + \dots$; Standard POS uses distribution or Dual-of-Dual.</div>
+                </div>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Calling $AB + C(D+E)$ Standard SOP, or saying $A + CD$ is not SOP because $A$ has one literal.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>$AB + C(D+E)$ is 3-level non-standard; single literal $A$ is a valid 1-literal term in Standard SOP.</div>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- WORKED EXAMPLES                                                  -->
+        <!-- ================================================================ -->
+        <section id="v3-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Basics to Exam Level</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-example" id="v3-ex-4">
+                    <div class="n-bt">Example 4: Four-Variable SOP Expansion &amp; Complement</div>
+                    <div class="n-problem">Express $F(A,B,C,D) = BD' + A'C'D + ABCD$ in canonical $\sum m$, canonical $\prod M$, and find $F'$ in $\sum m$.</div>
+                    <div class="n-step"><strong>Step 1: Expand $BD'$ (2 missing variables: $A, C$).</strong> Pattern $\texttt{-1-0}$ expands into $2^2 = 4$ binary rows: $0100 (4)$, $0110 (6)$, $1100 (12)$, and $1110 (14)$.</div>
+                    <div class="n-step"><strong>Step 2: Expand $A'C'D$ (1 missing variable: $B$) and $ABCD$ (0 missing).</strong> Pattern $\texttt{0-01}$ expands to $0001 (1)$ and $0101 (5)$; pattern $\texttt{1111}$ is $15$.</div>
+                    <div class="n-step"><strong>Step 3: Take the union for $\sum m$ and leftover indices out of $0..15$ for $\prod M$ and $F'$.</strong>
+                    $$\begin{aligned}
+                    F &amp;= \sum m(1, 4, 5, 6, 12, 14, 15) \\
+                    F &amp;= \prod M(0, 2, 3, 7, 8, 9, 10, 11, 13) \\
+                    F' &amp;= \sum m(0, 2, 3, 7, 8, 9, 10, 11, 13)
+                    \end{aligned}$$</div>
+                    <div class="n-answer"><strong>Answer:</strong> $F = \sum m(1,4,5,6,12,14,15)$ or $\prod M(0,2,3,7,8,9,10,11,13)$, and $F' = \sum m(0,2,3,7,8,9,10,11,13)$.</div>
+                    <span class="n-src">Practice problem (Major 1 • 4-Variable Style)</span>
+                </div>
+                <div class="n-box n-example" id="v3-ex-5">
+                    <div class="n-bt">Example 5: Redundant Terms, Algebraic POM &amp; Canonical Operations (L10 Exam Question)</div>
+                    <div class="n-problem">Given $G(X,Y,Z) = X'Y + XZ + YZ$ and $H(X,Y,Z) = \prod M(0, 1, 3, 4, 6)$: (a) find $G$ in $\sum m$, (b) write $G$ in <strong>algebraic</strong> Product of Maxterms, and (c) find $G \cdot H'$ in $\sum m$.</div>
+                    <div class="n-step"><strong>Step 1: Expand every product term of $G$ using the dash rule.</strong> $X'Y \to \texttt{01-} \to \{2, 3\}$; $XZ \to \texttt{1-1} \to \{5, 7\}$; $YZ \to \texttt{-11} \to \{3, 7\}$. Notice $YZ$ is redundant by Consensus and adds no new indices, so $G = \sum m(2, 3, 5, 7)$.</div>
+                    <div class="n-step"><strong>Step 2: Find the algebraic POM of $G$.</strong> The missing zero-rows are $\{0, 1, 4, 6\}$, giving $G = \prod M(0, 1, 4, 6)$. Writing each maxterm with $0 \to x$ and $1 \to x'$ yields:
+                    $$G = (X+Y+Z)(X+Y+Z')(X'+Y+Z)(X'+Y'+Z)$$</div>
+                    <div class="n-step"><strong>Step 3: Express $H'$ in $\sum m$ and intersect with $G$.</strong> Complementing $H = \prod M(0, 1, 3, 4, 6)$ converts $\prod M \to \sum m$ with the same indices: $H' = \sum m(0, 1, 3, 4, 6)$. Intersecting $\{2, 3, 5, 7\} \cap \{0, 1, 3, 4, 6\}$ leaves only row $3$.</div>
+                    <div class="n-answer"><strong>Answer:</strong> (a) $G = \sum m(2, 3, 5, 7)$; (b) $G = (X+Y+Z)(X+Y+Z')(X'+Y+Z)(X'+Y'+Z)$; (c) $G \cdot H' = \sum m(3)$.</div>
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (Old Exam Problem Walkthrough)</span>
+                </div>
+                <div class="n-box n-example" id="v3-ex-6">
+                    <div class="n-bt">Example 6: Standard SOP → Standard POS Directly &amp; Cost Comparison (L10)</div>
+                    <div class="n-problem">Convert $G = AB + C'D$ into <strong>Standard POS</strong> (not canonical POM) using both the second distributive law and the Dual-of-Dual shortcut. Then compare the gate and gate-input count of SOP vs. POS (assuming complemented inputs are available).</div>
+                    <div class="n-step"><strong>Step 1: Method A (Second Distributive Law $X + YZ = (X+Y)(X+Z)$).</strong>
+                    $$G = AB + C'D = (AB + C')(AB + D) = (A+C')(B+C')(A+D)(B+D)$$</div>
+                    <div class="n-step"><strong>Step 2: Method B (Dual-of-Dual Shortcut).</strong> Take the dual $G^D = (A+B)(C'+D)$, expand using ordinary algebra to get $AC' + AD + BC' + BD$, and take the dual back:
+                    $$G = (G^D)^D = (A+C')(A+D)(B+C')(B+D)$$</div>
+                    <div class="n-step"><strong>Step 3: Compare two-level hardware cost (complemented inputs free).</strong> Standard SOP ($AB + C'D$) uses two 2-input ANDs plus one 2-input OR: $3$ gates and $2 + 2 + 2 = 6$ gate inputs. Standard POS uses four 2-input ORs plus one 4-input AND: $5$ gates and $2+2+2+2+4 = 12$ gate inputs.</div>
+                    <div class="n-answer"><strong>Answer:</strong> $G = (A+C')(A+D)(B+C')(B+D)$; Standard SOP is twice as cheap ($3$ gates, $6$ inputs vs. $5$ gates, $12$ inputs).</div>
+                    <span class="n-src">Syllabus Week 3 • Lecture L10 (SOP to Standard POS)</span>
+                </div>
+                <div class="n-box n-example" id="v3-ex-7">
+                    <div class="n-bt">Example 7: Canonical vs. Standard Hardware Cost (With &amp; Without Free Inverters)</div>
+                    <div class="n-problem">For $F(A,B,C) = \sum m(1, 4, 5, 6, 7)$, compare the gate count, total gate inputs, and gate depth of: (a) Canonical SOM, (b) simplified Standard SOP $F = A + B'C$, and (c) Standard POS $F = (A + B')(A + C)$, both with complemented inputs free and when only uncomplemented inputs $(A,B,C)$ are supplied.</div>
+                    <div class="n-step"><strong>Step 1: Canonical SOM (5 minterms of 3 literals each).</strong> Needs five 3-input ANDs and one 5-input OR: $6$ gates and $5(3) + 5 = 20$ inputs (2 levels if $\bar{x}$ is free; with 3 primary NOT gates for $A', B', C'$, $9$ gates, $23$ inputs, 3 levels).</div>
+                    <div class="n-step"><strong>Step 2: Simplified Standard SOP ($A + B'C$).</strong> Because $A$ is a single literal, it wires straight to the 2-input OR while $B'C$ needs one 2-input AND: $2$ gates, $2 + 2 = 4$ inputs, and 2 levels. If $B'$ requires an inverter, add 1 NOT gate ($3$ gates, $5$ inputs, 3 levels).</div>
+                    <div class="n-step"><strong>Step 3: Standard POS $(A + B')(A + C)$.</strong> Verify equivalence by distributing: $(A+B')(A+C) = A + B'C$. This uses two 2-input ORs feeding one 2-input AND: $3$ gates, $2 + 2 + 2 = 6$ inputs, and 2 levels (or $4$ gates, $7$ inputs, 3 levels with 1 inverter for $B'$).</div>
+                    <div class="n-answer"><strong>Answer:</strong> Standard SOP $A + B'C$ wins in both scenarios ($2$ gates / $4$ inputs with free complements; $3$ gates / $5$ inputs with inverters).</div>
+                    <span class="n-src">Practice problem (Major 1 • Two-Level Cost Comparison)</span>
+                </div>
+            </div>
+        </section>
+        <!-- ================================================================ -->
+        <!-- ONE-SCREEN SUMMARY                                               -->
+        <!-- ================================================================ -->
+        <section id="v3-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Opposite Coding Rules:</strong> Minterm $m_i$ is an AND product where $0 \to x'$ and $1 \to x$ (equals $1$ only on row $i$); maxterm $M_i = m_i'$ is an OR sum where $0 \to x$ and $1 \to x'$ (equals $0$ only on row $i$).</li>
+                    <li><strong>Four-Way Conversion Compass:</strong> Same function swaps $\sum m \leftrightarrow \prod M$ AND complements the index set ($S \leftrightarrow \overline{S}$); taking $F'$ flips EITHER the symbol OR the index set, never both.</li>
+                    <li><strong>Canonical Set Operations Flip for $\prod M$:</strong> Convert both functions to the same form first; in $\sum m$, AND = intersection and OR = union, whereas in $\prod M$, AND = union and OR = intersection.</li>
+                    <li><strong>Dash Expansion &amp; Standard Forms:</strong> Each missing variable doubles the expanded terms ($2^k$); Canonical $\subset$ Standard SOP/POS, and any nested parentheses like $AB + C(D+E)$ create a 3-level non-standard circuit.</li>
+                    <li><strong>Two-Level Hardware &amp; Cost:</strong> SOP builds AND-OR and POS builds OR-AND (both at most 2 gate levels deep when complements are free); single-literal terms bypass Level 1 completely to save gates and inputs.</li>
+                </ol>
+            </div>
+        </section>
+    </div>

@@ -1,0 +1,40 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Node Labeling (tracing every connected wire with the same letter before reducing), Resistor Series/Parallel intuition, and DC steady state ($L \to$ short, $C \to$ open).
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> <strong>Inductors</strong> behave JUST like resistors ($L_{\text{series}} = L_1 + L_2$, $L_{\text{parallel}} = \frac{L_1 L_2}{L_1 + L_2}$). <strong>Capacitors</strong> are the EXACT OPPOSITE ($C_{\text{parallel}} = C_1 + C_2$ adds up because plates add area; $C_{\text{series}} = \frac{C_1 C_2}{C_1 + C_2}$ shrinks)! And once a DC circuit has sat untouched for a long time, replace EVERY inductor with a solid wire (<strong>Short</strong>) and EVERY capacitor with an empty gap (<strong>Open</strong>) — now it turns into an easy Ch. 2–3 DC resistive problem!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$L_{\text{series}} = L_1 + L_2 + \dots, \qquad \frac{1}{L_{\text{parallel}}} = \frac{1}{L_1} + \frac{1}{L_2} + \dots$$</div><div class="n-box n-formula">$$C_{\text{parallel}} = C_1 + C_2 + \dots, \qquad \frac{1}{C_{\text{series}}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots$$</div><div class="n-box n-formula">$$\text{DC Steady State: } L \longrightarrow \text{Short Wire }(v_L = 0),\qquad C \longrightarrow \text{Open Gap }(i_C = 0)$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Node-Labeling Trick (Works on Every Bridge!):</strong><br>
+When a capacitor/inductor diagram looks twisted (like M2 222 Q8 or Q9 or M2 201 Q5):<br>
+<strong>Step 1 (Pick colored letters for EVERY distinct wire):</strong> Start at terminal $a$ and trace EVERY wire connected directly to $a$ with zero components in between—label ALL those dots <strong>$A$</strong>! Do the same from $b$ (label <strong>$B$</strong>), then label internal islands <strong>$M$</strong>, <strong>$N$</strong>.<br>
+<strong>Step 2 (Delete any shorted element):</strong> If ANY capacitor or inductor has <strong>$A$ on BOTH sides</strong> (or $N_1$ on both sides, like top-left $12\text{ mH}$ in M2 222 Q9!), cross it out—it carries zero voltage/inductance!<br>
+<strong>Step 3 (Group elements sharing the SAME pair of letters):</strong> In M2 222 Q8 (`m2_222_q8.png`), two $C$'s touch $(A, M) \implies C+C = 2C$; three $C$'s touch $(M, B) \implies 3C$; and one $C$ touches $(A, B)$ directly! Now series $(2C \text{ and } 3C) = \frac{2\cdot 3}{2+3}C = \frac{6}{5}C$, plus $C$ in parallel across $(A, B) = \frac{6}{5}C + C = \mathbf{\frac{11}{5}C}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/m2_222_q8.png" alt="Section 6.3 diagram" loading="lazy">
+                            <figcaption>M2 222 Q8: Labeling nodes $A$, $M$, and $B$ collapses a 6-capacitor spiderweb into pure series/parallel in 20 seconds.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Label Nodes FIRST ($A, B, C, \dots$):</strong> Never guess whether elements are series or parallel by eye—label wires!</li><li><strong>Step 2 — Check Balance / Symmetry:</strong> In a 5-element diamond bridge ($C_1, C_2, C_{\text{mid}}, C_3, C_4$), if $C_1/C_2 = C_3/C_4$ (e.g. all equal, $C/C = C/C$), zero voltage drops across the center bridge, so simply erase the middle crossbar!</li><li><strong>Step 3 — Pre-Charged $v_{ab}$ in Capacitor Networks (T252 Q2):</strong> After reducing $C_{\text{eq}}$, walk ANY path from $b$ to $a$ summing signed initial capacitor voltages ($+$ to $-$)—just remember capacitors in parallel MUST share the same initial voltage or you track series loops by KVL!</li><li><strong>Step 4 — DC Steady-State Energy Questions:</strong> Replace $L \to$ short and $C \to$ open, solve DC node voltages $v_C$ across open capacitor gaps and DC currents $i_L$ through shorted inductor wires, then plug into $\frac{1}{2}Cv_C^2$ or $\frac{1}{2}Li_L^2$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Reversing $C$ and $L$ Rules Under Exam Pressure:</strong> Say out loud before calculating: <em>'Inductors add in SERIES; Capacitors add in PARALLEL.'</em></div><div class="n-box n-trap"><strong>Shorted Bridge Arm (M2 222 Q9!):</strong> Look carefully for vertical/diagonal shorting wires bypassing a corner of a diamond!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> DC steady state ($L \to$ short, $C \to$ open) is practiced inside every Term 261 HW4 problem (P1–P4)! Standalone $C_{\text{eq}}/L_{\text{eq}}$ bridges &amp; shorted-arm reductions are the remaining 20%.
+                        </div>
+                    </div>
+                </div>
+            

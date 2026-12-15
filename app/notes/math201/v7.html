@@ -1,0 +1,931 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;uIoG_kOCtX8&quot;,&quot;title&quot;:&quot;Play Lecture Here&quot;,&quot;sum&quot;:&quot;&quot;}]"></div>
+        <!-- B1. WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>Earlier in polar geometry, you linked rectangular and polar coordinates via the four fundamental conversion equations:</p>
+            <p>Coordinate definitions:</p>
+            $$x = r\cos\theta$$
+            $$y = r\sin\theta$$
+            <p>Radius and angle relations:</p>
+            $$r^2 = x^2 + y^2$$
+            $$\tan\theta = \frac{y}{x}$$
+            <p>You also learned how to compute the area inside a polar curve $r = g(\theta)$ using Theorem 10.13, and how to evaluate double integrals over rectangular slices.</p>
+            <p>When a region $R$ is a disk, annulus, cardioid, or sector — or when the integrand features $x^2 + y^2$ — Cartesian slices trap you in messy square roots. Switching to polar sectors turns curved circular boundaries into constant limits.</p>
+            <div class="n-box n-formula">
+                <div class="n-bt">Theorem 10.13: Area in Polar Coordinates</div>
+                <p>If $g$ is continuous and nonnegative on the interval $[\alpha, \beta]$ with $0 &lt; \beta - \alpha \le 2\pi$, then the area $A$ of the region bounded by the graph of $r = g(\theta)$ between the radial lines $\theta = \alpha$ and $\theta = \beta$ is given by:</p>
+                $$A = \frac{1}{2}\int_{\alpha}^{\beta} [g(\theta)]^2\,d\theta = \frac{1}{2}\int_{\alpha}^{\beta} r^2\,d\theta$$
+                <span class="n-src">Textbook Section 10.5, Theorem 10.13</span>
+            </div>
+        </div>
+        <!-- SECTION 1: POLAR SECTORS & AREA ELEMENT -->
+        <section id="v7-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Polar Sectors &amp; Why $dA = r\,dr\,d\theta$</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Instead of covering a circular region $R$ with little Cartesian squares of area $\Delta x\,\Delta y$, imagine laying down a spiderweb grid of concentric circles (radii $r_1, r_2, \dots$) and radial rays (angles $\theta_1, \theta_2, \dots$). Each tiny wedge $R_i$ in this grid is a <strong>polar sector</strong>.</p>
+                <p>Notice that two wedges with the exact same $\Delta r_i$ and $\Delta\theta_i$ do <em>not</em> have the same area. A wedge far from the origin has a much longer circular arc $r_i \Delta\theta_i$ than one hugging the origin, so the area stretches proportionally to the radius $r_i$.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> The textbook motivates the factor $r$ geometrically via the polar sector area (deferring the formal Jacobian determinant to Section 14.8):
+                    $$\Delta A_i = r_i\,\Delta r_i\,\Delta\theta_i$$
+                    $$\frac{\partial(x,y)}{\partial(r,\theta)} = r$$
+                    Dr. Alhumaidy’s notes always write regions directly in explicit set-builder form beside the sketch and treat the extra $r$ in $dA = r\,dr\,d\theta$ as the mandatory first check before integrating:
+                    $$R = \big\{(r, \theta) : r_1 \le r \le r_2,\; \theta_1 \le \theta \le \theta_2\big\}$$
+                    <span class="n-src">Textbook pp. 990–991 &amp; Instructor Notes</span>
+                </div>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 280" role="img" aria-label="Polar sector Ri of area r_i delta r_i delta theta_i mapping to rectangle Si in the r-theta plane">
+                        <defs>
+                            <marker id="v7-arrAx1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v7-arrMap1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                        </defs>
+                        <line x1="60" y1="235" x2="295" y2="235" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx1)"></line>
+                        <line x1="75" y1="252" x2="75" y2="28" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx1)"></line>
+                        <path d="M 188.9 219.0 A 115.0 115.0 0 0 0 114.3 126.9" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <path d="M 258.2 209.3 A 185.0 185.0 0 0 0 138.3 61.2" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <line x1="75" y1="235" x2="274.3" y2="154.5" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></line>
+                        <line x1="75" y1="235" x2="207.4" y2="65.6" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></line>
+                        <path d="M 181.6 191.9 L 246.5 165.7 A 185.0 185.0 0 0 0 188.9 89.2 L 145.8 144.4 A 115.0 115.0 0 0 1 181.6 191.9 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2.4"></path>
+                        <path d="M 141.8 208.0 A 72 72 0 0 0 119.3 178.3" fill="none" stroke="#d97706" stroke-width="2"></path>
+                        <circle cx="194.8" cy="144.7" r="4.2" fill="#dc2626"></circle>
+                        <text x="298" y="239" fill="#64748b" font-size="12" font-weight="700">0</text>
+                        <text x="82" y="34" fill="#64748b" font-size="12" font-weight="700">π/2</text>
+                        <text x="186.2" y="131.3" fill="#0284c7" font-size="13.5" font-weight="700"><tspan>R</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                        <text x="201.8" y="158.7" fill="#dc2626" font-size="11.5" font-weight="700"><tspan>(r</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3">, θ</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3">)</tspan></text>
+                        <text x="150" y="196" fill="#d97706" font-size="12" font-weight="700"><tspan>Δθ</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                        <text x="219.9" y="196.2" fill="#0284c7" font-size="12" font-weight="700"><tspan>Δr</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                        <text x="165.6" y="207.9" fill="currentColor" font-size="11.5" font-weight="600"><tspan>r</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="240.5" y="181.7" fill="currentColor" font-size="11.5" font-weight="600"><tspan>r</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="278.3" y="158.5" fill="#64748b" font-size="11.5" font-weight="600"><tspan>θ</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="201.4" y="59.6" fill="#64748b" font-size="11.5" font-weight="600"><tspan>θ</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="165" y="266" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700"><tspan>ΔA</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> = r</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> Δr</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> Δθ</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                        <line x1="312" y1="142" x2="380" y2="142" stroke="#2563eb" stroke-width="2.4" marker-end="url(#v7-arrMap1)"></line>
+                        <text x="346" y="130" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">Jacobian r</text>
+                        <text x="346" y="160" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">dA = r dr dθ</text>
+                        <line x1="400" y1="235" x2="612" y2="235" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx1)"></line>
+                        <line x1="418" y1="252" x2="418" y2="35" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx1)"></line>
+                        <line x1="478" y1="235" x2="478" y2="55" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 4"></line>
+                        <line x1="548" y1="235" x2="548" y2="55" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 4"></line>
+                        <line x1="418" y1="175" x2="590" y2="175" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 4"></line>
+                        <line x1="418" y1="110" x2="590" y2="110" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 4"></line>
+                        <rect x="478" y="110" width="70" height="65" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="2.2"></rect>
+                        <circle cx="513" cy="142.5" r="4" fill="#dc2626"></circle>
+                        <text x="615" y="239" fill="#64748b" font-size="12" font-weight="700">r</text>
+                        <text x="424" y="42" fill="#64748b" font-size="12" font-weight="700">θ</text>
+                        <text x="478" y="249" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600"><tspan>r</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="548" y="249" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600"><tspan>r</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="403" y="179" text-anchor="end" fill="currentColor" font-size="11.5" font-weight="600"><tspan>θ</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="403" y="114" text-anchor="end" fill="currentColor" font-size="11.5" font-weight="600"><tspan>θ</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="524" y="132" fill="#16a34a" font-size="13" font-weight="700"><tspan>S</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                        <text x="513" y="266" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700"><tspan>rθ-plane: Δr</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"> Δθ</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3"></tspan></text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Polar sector $R_i$ in the $xy$-plane</span>
+                        <span class="n-lgi">Corresponding rectangle $S_i$ in the $r\theta$-plane</span>
+                        <span class="n-lgi">Average sample point $(r_i, \theta_i)$</span>
+                    </figcaption>
+                    <p>A rectangle in the r-theta plane maps to a polar sector in the xy-plane whose area is scaled by the average radius, supplying the extra radial factor in the area element.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 14.3: Change of Variables to Polar Form</div>
+                    <p>Let $R$ be a plane region consisting of all points $(x, y) = (r\cos\theta, r\sin\theta)$ satisfying the bounds:</p>
+                    $$0 \le g_1(\theta) \le r \le g_2(\theta)$$
+                    $$\alpha \le \theta \le \beta \quad (0 \le \beta - \alpha \le 2\pi)$$
+                    <p>If $g_1$ and $g_2$ are continuous on $[\alpha, \beta]$ and $f$ is continuous on $R$, then:</p>
+                    $$\iint_R f(x, y)\,dA = \int_{\alpha}^{\beta} \int_{g_1(\theta)}^{g_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta$$
+                    <span class="n-src">Textbook p. 992, Theorem 14.3</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Quarter-Annulus in Polar Coordinates</div>
+                    <div class="n-problem">
+                        Evaluate $\displaystyle\iint_R (x^2 + y^2)\,dA$, where $R$ is the first-quadrant quarter-annulus defined by:
+                        $$1 \le x^2 + y^2 \le 9,\quad x \ge 0,\quad y \ge 0$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Describe the region and integrand in polar coordinates.</strong>
+                        The circular bounds $1 \le r^2 \le 9$ (with $r \ge 0$) give $1 \le r \le 3$, and the first quadrant corresponds to $0 \le \theta \le \tfrac{\pi}{2}$:
+                        $$R = \left\{(r, \theta) : 1 \le r \le 3,\; 0 \le \theta \le \frac{\pi}{2}\right\}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Apply Theorem 14.3 with $x^2 + y^2 = r^2$ and $dA = r\,dr\,d\theta$.</strong>
+                        Since the limits are constant and the integrand separates, integrate $r$ and $\theta$ independently:
+                        $$\begin{aligned}
+                        \iint_R (x^2 + y^2)\,dA &amp;= \int_{0}^{\pi/2} \int_{1}^{3} r^2 \cdot r\,dr\,d\theta \\
+                        &amp;= \left(\int_{0}^{\pi/2} d\theta\right)\left(\int_{1}^{3} r^3\,dr\right) \\
+                        &amp;= \frac{\pi}{2}\left[\frac{r^4}{4}\right]_{1}^{3} \\
+                        &amp;= \frac{\pi}{2} \cdot \frac{81 - 1}{4} = 10\pi
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the magnitude via area bounds.</strong>
+                        The quarter-annulus has area $\tfrac{1}{4}\pi(3^2 - 1^2) = 2\pi$, and on $R$ the integrand satisfies $1 \le r^2 \le 9$, so the integral must lie between $2\pi$ and $18\pi$:
+                        $$2\pi &lt; 10\pi &lt; 18\pi$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\iint_R (x^2 + y^2)\,dA = 10\pi$$
+                    </div>
+                    <span class="n-src">Adapted from Textbook p. 990, Example 1b</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Area of a Polar Sector</div>
+                    <p>The exact area of the polar sector between radii $r_1, r_2$ and angles $\theta_1, \theta_2$ is the difference of two circular sectors:</p>
+                    $$\begin{aligned}
+                    \Delta A_i &amp;= \frac{1}{2}r_2^2\Delta\theta_i - \frac{1}{2}r_1^2\Delta\theta_i \\
+                    &amp;= \frac{r_2 + r_1}{2}(r_2 - r_1)\Delta\theta_i \\
+                    &amp;= r_i\,\Delta r_i\,\Delta\theta_i
+                    \end{aligned}$$
+                    <p>Here $r_i = \tfrac{1}{2}(r_1 + r_2)$ is the average radius. Summing the sector contributions gives a Riemann sum over the $r\theta$-rectangle $S$ for the integrand $f(r\cos\theta, r\sin\theta)\,r$:</p>
+                    $$\sum_{i=1}^{n} f(r_i\cos\theta_i, r_i\sin\theta_i)\,r_i\,\Delta r_i\,\Delta\theta_i$$
+                    <span class="n-src">Textbook p. 997, Exercise 68</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Let $R$ be the first-quadrant quarter-annulus $1 \le x^2 + y^2 \le 4$ with $x \ge 0$ and $y \ge 0$. Which iterated integral equals the double integral below?</p>
+                    $$\iint_R \sqrt{x^2 + y^2}\,dA$$
+                    <div class="n-opts">
+                        <div>(A) $$\int_{0}^{\pi/2}\int_{1}^{2} r\,dr\,d\theta$$</div>
+                        <div>(B) $$\int_{0}^{\pi/2}\int_{1}^{2} r^2\,dr\,d\theta$$</div>
+                        <div>(C) $$\int_{0}^{\pi/2}\int_{1}^{4} r^2\,dr\,d\theta$$</div>
+                        <div>(D) $$\int_{0}^{\pi}\int_{1}^{2} r^2\,dr\,d\theta$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Since $x^2 + y^2 = r^2$ and $r \ge 0$, the integrand simplifies to $r$, and multiplying by $dA = r\,dr\,d\theta$ yields $r \cdot r = r^2$.</p>
+                            <p>Also $1 \le r^2 \le 4$ gives $1 \le r \le 2$, and the first quadrant corresponds to $0 \le \theta \le \tfrac{\pi}{2}$.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: r-SIMPLE VS theta-SIMPLE REGIONS -->
+        <section id="v7-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. $r$-Simple vs. $\theta$-Simple Regions via Radial Ray Sweep</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Just as rectangular regions split into vertically simple ($dy\,dx$) and horizontally simple ($dx\,dy$) types, polar regions split into <strong>$r$-simple</strong> and <strong>$\theta$-simple</strong> regions.</p>
+                <p>To set up an $r$-simple region, stand at the origin and fire a radial ray outward at an arbitrary angle $\theta$: the curve where the ray <em>enters</em> $R$ is $r_{\text{in}} = g_1(\theta)$ and the curve where it <em>exits</em> $R$ is $r_{\text{out}} = g_2(\theta)$, while you sweep the ray from $\theta = \alpha$ to $\theta = \beta$.</p>
+                <p>If a radial ray would exit through two different curves (such as a spiral plus a circle), switch to a <strong>$\theta$-simple</strong> slice: fix a radius $r \in [r_1, r_2]$ and sweep an arc counterclockwise from $\theta = h_1(r)$ to $\theta = h_2(r)$.</p>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 275" role="img" aria-label="Comparison of an r-simple region using a radial ray sweep and a theta-simple spiral region using an angular arc sweep">
+                        <defs>
+                            <marker id="v7-arrAx2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v7-arrRed2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#dc2626"></polygon>
+                            </marker>
+                            <marker id="v7-arrGrn2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <line x1="320" y1="14" x2="320" y2="262" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <text x="160" y="26" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">(a) r-Simple Region (dr dθ)</text>
+                        <line x1="40" y1="225" x2="295" y2="225" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx2)"></line>
+                        <line x1="55" y1="242" x2="55" y2="38" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx2)"></line>
+                        <polygon points="225.0,169.8 223.5,164.2 221.8,158.7 219.8,153.3 217.6,148.0 215.1,142.8 212.4,137.7 209.5,132.8 206.4,127.9 203.0,123.3 199.5,118.7 195.7,114.4 191.8,110.2 187.7,106.2 183.5,102.4 179.0,98.8 174.5,95.4 169.8,92.2 165.0,89.2 160.1,86.4 155.1,83.8 150.0,81.5 144.9,79.3 139.7,77.4 134.4,75.7 98.2,143.8 101.2,144.4 104.2,145.3 107.1,146.3 109.9,147.5 112.6,149.0 115.2,150.6 117.7,152.4 120.1,154.4 122.2,156.6 124.3,158.9 126.1,161.3 127.8,163.9 129.3,166.6 130.6,169.4 131.7,172.3 132.6,175.3 133.3,178.3 133.8,181.3 134.2,184.4 134.3,187.4 134.4,190.5 134.2,193.5 134.0,196.5 133.6,199.5" fill="#0ea5e9" fill-opacity="0.16" stroke="#0284c7" stroke-width="2.2"></polygon>
+                        <line x1="55" y1="225" x2="254.7" y2="160.1" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"></line>
+                        <line x1="55" y1="225" x2="153.6" y2="39.6" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"></line>
+                        <line x1="55" y1="225" x2="208.7" y2="96.1" stroke="#dc2626" stroke-width="2.4" marker-end="url(#v7-arrRed2)"></line>
+                        <circle cx="127.8" cy="163.9" r="4" fill="#dc2626"></circle>
+                        <circle cx="191.8" cy="110.2" r="4" fill="#dc2626"></circle>
+                        <text x="292" y="239" fill="#64748b" font-size="11.5" font-weight="700">0</text>
+                        <text x="61" y="45" fill="#64748b" font-size="11.5" font-weight="700">π/2</text>
+                        <text x="246.7" y="152.1" fill="#64748b" font-size="11.5" font-weight="600">θ = α</text>
+                        <text x="149.6" y="33.6" fill="#64748b" font-size="11.5" font-weight="600">θ = β</text>
+                        <text x="105.8" y="149.9" fill="#0284c7" font-size="11.5" font-weight="700"><tspan>g</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(θ)</tspan></text>
+                        <text x="183.8" y="98.2" fill="#0284c7" font-size="11.5" font-weight="700"><tspan>g</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">(θ)</tspan></text>
+                        <text x="160" y="258" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600"><tspan>g</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3">(θ) ≤ r ≤ g</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">(θ),  α ≤ θ ≤ β</tspan></text>
+                        <text x="480" y="26" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">(b) θ-Simple Region (dθ dr)</text>
+                        <line x1="360" y1="225" x2="615" y2="225" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx2)"></line>
+                        <line x1="375" y1="242" x2="375" y2="38" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx2)"></line>
+                        <path d="M 460.0 225 A 85.0 85.0 0 0 0 386.8 140.8" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <path d="M 545.0 225 A 170.0 170.0 0 0 0 419.0 60.8" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <polyline points="555.2,138.9 551.6,139.0 547.9,139.1 544.2,139.2 540.6,139.3 536.9,139.5 533.1,139.6 529.4,139.7 525.7,139.9 521.9,140.0 518.2,140.2 514.4,140.3 510.6,140.5 506.7,140.7 502.9,140.9 499.0,141.1 495.2,141.4 491.3,141.6 487.3,141.9 483.4,142.2 479.4,142.5 475.4,142.8 471.3,143.2 467.2,143.6 463.1,144.0 459.0,144.4 454.8,144.9 450.5,145.4 446.3,146.0 441.9,146.7 437.6,147.3 433.1,148.1 428.6,149.0 424.1,149.9 419.4,150.9 414.7,152.1 410.0,153.4 405.1,154.8 400.2,156.4 395.2,158.3" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 4"></polyline>
+                        <line x1="375" y1="225" x2="548.2" y2="125.0" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 3"></line>
+                        <line x1="375" y1="225" x2="462.5" y2="73.4" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 3"></line>
+                        <path d="M 460.0 225.0 L 545.0 225.0 A 170.0 170.0 0 0 0 522.2 140.0 L 518.2 140.2 L 514.2 140.4 L 510.2 140.5 L 506.1 140.8 L 502.0 141.0 L 497.9 141.2 L 493.8 141.5 L 489.6 141.7 L 485.4 142.0 L 481.2 142.3 L 477.0 142.7 L 472.7 143.0 L 468.3 143.4 L 464.0 143.9 L 459.6 144.3 L 455.1 144.9 L 450.6 145.4 L 446.1 146.0 L 441.5 146.7 L 436.8 147.5 L 432.1 148.3 L 427.3 149.2 L 422.4 150.2 L 417.5 151.4 A 85.0 85.0 0 0 1 460.0 225.0 Z" fill="#f59e0b" fill-opacity="0.18" stroke="#d97706" stroke-width="2.2"></path>
+                        <path d="M 502.4 220.6 A 127.5 127.5 0 0 0 472.7 143.0" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#v7-arrGrn2)"></path>
+                        <circle cx="502.4" cy="220.6" r="3.8" fill="#16a34a"></circle>
+                        <circle cx="472.7" cy="143.0" r="3.8" fill="#16a34a"></circle>
+                        <text x="612" y="239" fill="#64748b" font-size="11.5" font-weight="700">0</text>
+                        <text x="381" y="45" fill="#64748b" font-size="11.5" font-weight="700">π/2</text>
+                        <text x="460.0" y="239" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">1</text>
+                        <text x="545.0" y="239" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">2</text>
+                        <text x="552.2" y="129.0" fill="#64748b" font-size="11" font-weight="600">π/6</text>
+                        <text x="458.5" y="68.4" fill="#64748b" font-size="11" font-weight="600">π/3</text>
+                        <text x="486" y="106" fill="#d97706" font-size="11.5" font-weight="700">r = π/(3θ)</text>
+                        <text x="480" y="258" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">1 ≤ r ≤ 2,  0 ≤ θ ≤ π/(3r)</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Radial ray sweep ($r$-simple)</span>
+                        <span class="n-lgi">Circular arc sweep ($\theta$-simple)</span>
+                        <span class="n-lgi">Spiral boundary $r\theta = \tfrac{\pi}{3}$</span>
+                    </figcaption>
+                    <p>For r-simple regions, integrate the radius first along a radial ray between the entry and exit curves; for theta-simple regions, integrate the angle first along a circular arc.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">$r$-Simple and $\theta$-Simple Polar Iterated Integrals</div>
+                    <p><strong>$r$-Simple Order ($dr\,d\theta$):</strong> Fixed angle bounds $\alpha \le \theta \le \beta$ and radial bounds from $g_1(\theta)$ to $g_2(\theta)$ ($0 \le g_1(\theta) \le r$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_{\alpha}^{\beta} \int_{g_1(\theta)}^{g_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta$$
+                    <p><strong>$\theta$-Simple Order ($d\theta\,dr$):</strong> Fixed radius bounds $r_1 \le r \le r_2$ and angular bounds from $h_1(r)$ to $h_2(r)$ ($0 \le h_1(r) \le \theta$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_{r_1}^{r_2} \int_{h_1(r)}^{h_2(r)} f(r\cos\theta, r\sin\theta)\,r\,d\theta\,dr$$
+                    <span class="n-src">Textbook pp. 992, 994</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Integrating Respecting $\theta$ First on a Spiral Region</div>
+                    <div class="n-problem">
+                        Find the area of the region $R$ bounded above by the spiral and below by the polar axis $\theta = 0$, between $r = 1$ and $r = 2$:
+                        $$r = \frac{\pi}{3\theta}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Solve for $\theta$ in terms of $r$ to set up $\theta$-simple bounds.</strong>
+                        Inverting the spiral equation gives $\theta$ as a function of $r$, yielding clean bounds on $1 \le r \le 2$:
+                        $$\theta = \frac{\pi}{3r}, \quad 0 \le \theta \le \frac{\pi}{3r}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Integrate $d\theta\,dr$ with $dA = r\,d\theta\,dr$.</strong>
+                        Integrating $\theta$ first cancels the factor $r$ immediately:
+                        $$\begin{aligned}
+                        A &amp;= \int_{1}^{2} \int_{0}^{\pi/(3r)} r\,d\theta\,dr \\
+                        &amp;= \int_{1}^{2} \Big[r\theta\Big]_{0}^{\pi/(3r)} dr \\
+                        &amp;= \int_{1}^{2} r\left(\frac{\pi}{3r}\right) dr \\
+                        &amp;= \int_{1}^{2} \frac{\pi}{3}\,dr = \left[\frac{\pi r}{3}\right]_{1}^{2} = \frac{\pi}{3}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify by bounding with two annular sectors.</strong>
+                        On $1 \le r \le 2$, the upper angle satisfies:
+                        $$\frac{\pi}{6} \le \frac{\pi}{3r} \le \frac{\pi}{3}$$
+                        <p>Thus $R$ contains the $\tfrac{\pi}{6}$-sector of the annulus and lies inside the $\tfrac{\pi}{3}$-sector, so the area lies between $\tfrac{\pi}{4}$ and $\tfrac{\pi}{2}$:</p>
+                        $$A_{\min} = \frac{1}{2}(2^2 - 1^2)\frac{\pi}{6} = \frac{\pi}{4} &lt; \frac{\pi}{3} &lt; \frac{\pi}{2}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$A = \frac{\pi}{3}$$
+                    </div>
+                    <span class="n-src">Textbook p. 994, Example 5</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Avoiding Split Exit Curves</div>
+                    <p>Look at Diagram 2(b) above: if you tried $dr\,d\theta$ on this spiral region, a radial ray would exit at $r = 2$ for $0 \le \theta \le \pi/6$ and exit at the spiral for $\pi/6 \le \theta \le \pi/3$, forcing two separate integrals.</p>
+                    <p>Instead, circular arcs of constant radius $r \in [1, 2]$ enter cleanly at $\theta = 0$ and exit at the spiral in a single integral:</p>
+                    $$0 \le \theta \le \frac{\pi}{3r}$$
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>Let $R$ be the first-quadrant region bounded by $r = 1$, $r = 3$, $\theta = 0$, and the spiral $r\theta = 1$. Which setup evaluates $\iint_R dA$ as a <em>single</em> iterated integral?</p>
+                    <div class="n-opts">
+                        <div>(A) $$\int_{0}^{1}\int_{1}^{3} r\,dr\,d\theta$$</div>
+                        <div>(B) $$\int_{1}^{3}\int_{0}^{1/r} r\,d\theta\,dr$$</div>
+                        <div>(C) $$\int_{0}^{1/3}\int_{1}^{3} r\,dr\,d\theta$$</div>
+                        <div>(D) $$\int_{1}^{3}\int_{0}^{1/r} d\theta\,dr$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Solving $r\theta = 1$ for $\theta$ gives the upper angle bound $\theta = 1/r$ on $1 \le r \le 3$, making $R$ $\theta$-simple.</p>
+                            <p>Do not forget the factor $r$ in $dA = r\,d\theta\,dr$, which eliminates choice (D).</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: SHIFTED CIRCLES, ROSES, CARDIOIDS & LINES -->
+        <section id="v7-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Shifted Circles ($r = 2a\cos\theta$, $r = 2a\sin\theta$), Roses, Cardioids &amp; Lines ($x = c$)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Circles centered away from the origin — like $(x - a)^2 + y^2 = a^2$ or $x^2 + (y - a)^2 = a^2$ — still pass through $(0,0)$, so a radial ray starting at the origin enters at $r = 0$ and exits on the circle.</p>
+                <p>The critical exam skill is matching the <strong>exact $\theta$-interval</strong> where $r(\theta) \ge 0$ so you trace the curve <em>once</em> without entering negative-$r$ territory.</p>
+                <p>Similarly, vertical lines $x = c$ convert via $r = c\sec\theta$, while roses $r = a\cos(n\theta)$ or $r = a\sin(n\theta)$ require finding consecutive angles where $r = 0$ to isolate a single petal.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Dr. Alhumaidy’s notes mark shifted circles and rose curves as “important” and emphasize three exam habits:
+                    <ol>
+                        <li>Complete the square on expressions like $x^2 + y^2 = 2ax$ to spot $(x - a)^2 + y^2 = a^2$, which converts to $r = 2a\cos\theta$.</li>
+                        <li>Build a quick $(\theta, r)$ table to trace one petal and verify $r \ge 0$ rather than guessing limits.</li>
+                        <li>Check whether an inner boundary vanishes before the outer boundary ends (e.g., inside $r = 1+\cos\theta$ and outside $r = 3\cos\theta$, the circle hits $r = 0$ at $\theta = \tfrac{\pi}{2}$ while the cardioid continues to $\theta = \pi$, splitting the integral at $\tfrac{\pi}{2}$).</li>
+                    </ol>
+                    <span class="n-src">Textbook pp. 995–996 &amp; Instructor Notes</span>
+                </div>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 245" role="img" aria-label="Polar graphs of shifted circle r = 2 cos theta with line x = 1.5, shifted circle r = 4 sin theta, and rose r = 2 sin 3 theta">
+                        <defs>
+                            <marker id="v7-arrAx3" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+                                <polygon points="0 0, 6 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v7-arrB3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#0284c7"></polygon>
+                            </marker>
+                            <marker id="v7-arrP3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#7c3aed"></polygon>
+                            </marker>
+                        </defs>
+                        <line x1="213" y1="12" x2="213" y2="232" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <line x1="426" y1="12" x2="426" y2="232" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <text x="106" y="26" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">(a) r = 2 cos θ &amp; x = c</text>
+                        <line x1="25" y1="130" x2="195" y2="130" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <line x1="52" y1="205" x2="52" y2="45" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <circle cx="107.0" cy="130" r="55.0" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2.2"></circle>
+                        <line x1="134.5" y1="52" x2="134.5" y2="202" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"></line>
+                        <line x1="52" y1="130" x2="134.5" y2="82.4" stroke="#0284c7" stroke-width="2.2" marker-end="url(#v7-arrB3)"></line>
+                        <circle cx="107.0" cy="130" r="3" fill="#0284c7"></circle>
+                        <text x="107.0" y="143" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600">(1,0)</text>
+                        <text x="170.0" y="143" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600">2</text>
+                        <text x="115" y="64" fill="#0284c7" font-size="11" font-weight="700">r = 2 cos θ</text>
+                        <text x="142" y="196" fill="#d97706" font-size="10.5" font-weight="700">x = c</text>
+                        <text x="106" y="226" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">-π/2 ≤ θ ≤ π/2</text>
+                        <text x="320" y="26" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">(b) r = 4 sin θ</text>
+                        <line x1="238" y1="185" x2="405" y2="185" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <line x1="320" y1="205" x2="320" y2="42" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <circle cx="320" cy="129.0" r="56.0" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="2.2"></circle>
+                        <line x1="320" y1="185" x2="372.6" y2="109.8" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#v7-arrP3)"></line>
+                        <circle cx="320" cy="129.0" r="3" fill="#7c3aed"></circle>
+                        <text x="336" y="133.0" fill="currentColor" font-size="10.5" font-weight="600">(0,2)</text>
+                        <text x="330" y="68.0" fill="currentColor" font-size="10.5" font-weight="600">4</text>
+                        <text x="355" y="72" fill="#7c3aed" font-size="11" font-weight="700">r = 4 sin θ</text>
+                        <text x="320" y="226" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">0 ≤ θ ≤ π</text>
+                        <text x="533" y="26" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">(c) r = 2 sin 3θ</text>
+                        <line x1="445" y1="130" x2="622" y2="130" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <line x1="533" y1="208" x2="533" y2="42" stroke="#64748b" stroke-width="1.3" marker-end="url(#v7-arrAx3)"></line>
+                        <polygon points="533.0,130.0 536.8,129.9 540.5,129.7 544.2,129.4 547.9,129.0 551.6,128.4 555.1,127.7 558.6,126.9 562.0,125.9 565.3,124.9 568.5,123.7 571.5,122.5 574.4,121.2 577.1,119.8 579.7,118.3 582.2,116.8 584.4,115.3 586.5,113.6 588.4,112.0 590.1,110.3 591.6,108.7 592.9,107.0 594.0,105.4 594.9,103.7 595.6,102.1 596.0,100.6 596.3,99.1 596.4,97.7 596.2,96.4 595.9,95.1 595.4,94.0 594.6,93.0 593.7,92.1 592.6,91.3 591.4,90.6 590.0,90.1 588.4,89.8 586.7,89.5 584.8,89.5 582.9,89.6 580.8,89.9 578.6,90.4 576.3,91.0 573.9,91.8 571.5,92.8 569.0,94.0 566.5,95.3 563.9,96.9 561.3,98.5 558.7,100.4 556.1,102.4 553.6,104.6 551.0,106.9 548.5,109.4 546.1,112.0 543.7,114.7 541.4,117.6 539.1,120.6 537.0,123.6 534.9,126.8 533.0,130.0 531.2,133.3 529.5,136.6 527.9,140.0 526.4,143.5 525.1,146.9 524.0,150.3 522.9,153.8 522.0,157.2 521.3,160.5 520.7,163.8 520.2,167.1 519.9,170.2 519.8,173.3 519.7,176.3 519.8,179.2 520.1,181.9 520.4,184.5 520.9,187.0 521.5,189.3 522.2,191.4 523.0,193.4 523.8,195.1 524.8,196.7 525.8,198.1 526.9,199.3 528.1,200.3 529.3,201.0 530.5,201.6 531.7,201.9 533.0,202.0 534.3,201.9 535.5,201.6 536.7,201.0 537.9,200.3 539.1,199.3 540.2,198.1 541.2,196.7 542.2,195.1 543.0,193.4 543.8,191.4 544.5,189.3 545.1,187.0 545.6,184.5 545.9,181.9 546.2,179.2 546.3,176.3 546.2,173.3 546.1,170.2 545.8,167.1 545.3,163.8 544.7,160.5 544.0,157.2 543.1,153.8 542.0,150.3 540.9,146.9 539.6,143.5 538.1,140.0 536.5,136.6 534.8,133.3 533.0,130.0 531.1,126.8 529.0,123.6 526.9,120.6 524.6,117.6 522.3,114.7 519.9,112.0 517.5,109.4 515.0,106.9 512.4,104.6 509.9,102.4 507.3,100.4 504.7,98.5 502.1,96.9 499.5,95.3 497.0,94.0 494.5,92.8 492.1,91.8 489.7,91.0 487.4,90.4 485.2,89.9 483.1,89.6 481.2,89.5 479.3,89.5 477.6,89.8 476.0,90.1 474.6,90.6 473.4,91.3 472.3,92.1 471.4,93.0 470.6,94.0 470.1,95.1 469.8,96.4 469.6,97.7 469.7,99.1 470.0,100.6 470.4,102.1 471.1,103.7 472.0,105.4 473.1,107.0 474.4,108.7 475.9,110.3 477.6,112.0 479.5,113.6 481.6,115.3 483.8,116.8 486.3,118.3 488.9,119.8 491.6,121.2 494.5,122.5 497.5,123.7 500.7,124.9 504.0,125.9 507.4,126.9 510.9,127.7 514.4,128.4 518.1,129.0 521.8,129.4 525.5,129.7 529.2,129.9 533.0,130.0" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"></polygon>
+                        <polygon points="533.0,130.0 538.6,129.9 544.2,129.4 549.8,128.7 555.1,127.7 560.3,126.4 565.3,124.9 570.0,123.1 574.4,121.2 578.5,119.1 582.2,116.8 585.5,114.5 588.4,112.0 590.9,109.5 592.9,107.0 594.5,104.5 595.6,102.1 596.2,99.9 596.4,97.7 596.1,95.8 595.4,94.0 594.2,92.5 592.6,91.3 590.7,90.3 588.4,89.8 585.8,89.5 582.9,89.6 579.7,90.1 576.3,91.0 572.7,92.3 569.0,94.0 565.2,96.1 561.3,98.5 557.4,101.4 553.6,104.6 549.8,108.1 546.1,112.0 542.5,116.1 539.1,120.6 536.0,125.2 533.0,130.0" fill="#16a34a" fill-opacity="0.22" stroke="#16a34a" stroke-width="2.2"></polygon>
+                        <line x1="533" y1="130" x2="579.0" y2="50.3" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></line>
+                        <text x="583.0" y="53.3" fill="#16a34a" font-size="10.5" font-weight="700">θ = π/3</text>
+                        <text x="574" y="88" fill="#16a34a" font-size="11" font-weight="700">1 petal</text>
+                        <text x="533" y="226" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">0 ≤ θ ≤ π/3 (3 petals)</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Horizontal shifted circle $r = 2a\cos\theta$</span>
+                        <span class="n-lgi">Vertical shifted circle $r = 2a\sin\theta$</span>
+                        <span class="n-lgi">Single petal of rose $r = 2\sin 3\theta$</span>
+                    </figcaption>
+                    <p>Shifted circles passing through the origin require half-plane angular intervals so the radius stays nonnegative, while odd-petal roses trace a single petal between consecutive zeros of the radius.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Standard Polar Curves, Shifted Circles, and Line Bounds</div>
+                    <ul>
+                        <li><strong>Horizontal shifted circle</strong> $(x - a)^2 + y^2 = a^2$ ($a &gt; 0$): $r = 2a\cos\theta$ on $-\pi/2 \le \theta \le \pi/2$ (upper half: $0 \le \theta \le \pi/2$).</li>
+                        <li><strong>Vertical shifted circle</strong> $x^2 + (y - a)^2 = a^2$ ($a &gt; 0$): $r = 2a\sin\theta$ on $0 \le \theta \le \pi$ (first-quadrant half: $0 \le \theta \le \pi/2$).</li>
+                        <li><strong>Vertical / horizontal lines:</strong> $x = c$ converts to $r = c\sec\theta$, and $y = c$ converts to $r = c\csc\theta$.</li>
+                        <li><strong>Cardioids</strong> $r = a \pm a\cos\theta$ or $r = a \pm a\sin\theta$: $0 \le r \le r(\theta)$ with $0 \le \theta \le 2\pi$ (always $r \ge 0$; for example, $r = 1 + \cos\theta$ has area $\tfrac{3\pi}{2}$).</li>
+                        <li><strong>Rose curves</strong> $r = a\cos(n\theta)$ or $r = a\sin(n\theta)$: $n$ petals if $n$ is odd; $2n$ petals if $n$ is even. Find one petal by solving $r(\theta) = 0$ for two adjacent roots where $r(\theta) \ge 0$.</li>
+                    </ul>
+                    <span class="n-src">Textbook pp. 994–996 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Total Area of a Three-Petal Rose</div>
+                    <div class="n-problem">
+                        Find the total area enclosed by the 3-petal rose:
+                        $$r = 3\cos 3\theta$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find the angular bounds for one petal.</strong>
+                        Set $r = 0$ to locate the tangent rays framing the right-hand petal where $\cos 3\theta \ge 0$:
+                        $$3\cos 3\theta = 0 \implies 3\theta = \pm\frac{\pi}{2} \implies \theta = \pm\frac{\pi}{6}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Integrate over one petal and multiply by 3.</strong>
+                        By symmetry across the three identical petals:
+                        $$\begin{aligned}
+                        A &amp;= 3\int_{-\pi/6}^{\pi/6}\int_{0}^{3\cos 3\theta} r\,dr\,d\theta \\
+                        &amp;= 3\int_{-\pi/6}^{\pi/6} \frac{9\cos^2 3\theta}{2}\,d\theta \\
+                        &amp;= \frac{27}{4}\int_{-\pi/6}^{\pi/6} (1 + \cos 6\theta)\,d\theta \\
+                        &amp;= \frac{27}{4}\left[\theta + \frac{1}{6}\sin 6\theta\right]_{-\pi/6}^{\pi/6} = \frac{27}{4}\cdot\frac{\pi}{3} = \frac{9\pi}{4}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify against the circumscribed disk.</strong>
+                        The rose sits inside the disk $r \le 3$ of area $\pi(3^2) = 9\pi$, and an odd-petal rose $r = a\cos(n\theta)$ covers one-quarter of its circumscribed disk:
+                        $$\frac{1}{4}(9\pi) = \frac{9\pi}{4}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$A = \frac{9\pi}{4}$$
+                    </div>
+                    <span class="n-src">Textbook p. 994, Example 4</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Enforcing Nonnegative Radius</div>
+                    <p>Expanding $(x - a)^2 + y^2 = a^2$ gives $x^2 + y^2 = 2ax$, which simplifies in polar form to $r = 2a\cos\theta$.</p>
+                    <p>Because Theorem 14.3 enforces $r \ge 0$, we must restrict $\theta$ so that $\cos\theta \ge 0$:</p>
+                    $$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$$
+                    <p>Integrating over $0 \le \theta \le 2\pi$ instead would include Quadrants II and III where $\cos\theta &lt; 0$, re-tracing the circle with negative $r$ and doubling the integral.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>Which polar bounds describe the upper semicircular disk given below?</p>
+                    $$0 \le x \le 2$$
+                    $$0 \le y \le \sqrt{2x - x^2}$$
+                    <div class="n-opts">
+                        <div>(A) $0 \le \theta \le \pi$, $0 \le r \le 2\cos\theta$</div>
+                        <div>(B) $0 \le \theta \le \tfrac{\pi}{2}$, $0 \le r \le 2\cos\theta$</div>
+                        <div>(C) $-\pi/2 \le \theta \le \pi/2$, $0 \le r \le 2\cos\theta$</div>
+                        <div>(D) $0 \le \theta \le \tfrac{\pi}{2}$, $0 \le r \le 2\sin\theta$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B).</strong> Squaring the upper boundary gives $(x - 1)^2 + y^2 = 1$ with $y \ge 0$, which is the upper half of $r = 2\cos\theta$.</p>
+                            <p>Because this upper half lies entirely in Quadrant I ($x \ge 0, y \ge 0$), the angle runs over $0 \le \theta \le \tfrac{\pi}{2}$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 995, Exercises 6 &amp; 23</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: CONVERTING CARTESIAN INTEGRALS & VOLUMES TO POLAR -->
+        <section id="v7-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Converting Cartesian Integrals &amp; Volumes to Polar Coordinates</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Two signals tell you to abandon rectangular $(x, y)$ coordinates and switch to polar: circular boundaries in the limits of integration, and radial expressions such as $x^2 + y^2$ or $e^{-(x^2+y^2)}$ in the integrand.</p>
+                <p>Common circular boundary radicals include:</p>
+                $$\sqrt{a^2 - x^2}$$
+                $$\sqrt{a^2 - y^2}$$
+                $$\sqrt{2ax - x^2}$$
+                <p>Even better, a sum of two awkward Cartesian integrals over adjacent triangles and circular caps often glues together into a single circular sector in polar coordinates.</p>
+                <!-- DIAGRAM 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 250" role="img" aria-label="Two Cartesian subregions R1 and R2 combining into one polar sector, and a left half-disk with theta from pi/2 to 3pi/2">
+                        <defs>
+                            <marker id="v7-arrAx4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                <polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon>
+                            </marker>
+                            <marker id="v7-arrPur4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#7c3aed"></polygon>
+                            </marker>
+                        </defs>
+                        <line x1="320" y1="12" x2="320" y2="238" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <text x="160" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700"><tspan>(a) Merging R</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> + R</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> (Final 243 Q6)</tspan></text>
+                        <line x1="35" y1="205" x2="290" y2="205" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx4)"></line>
+                        <line x1="55" y1="225" x2="55" y2="38" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx4)"></line>
+                        <path d="M 224.7 205.0 A 169.7 169.7 0 0 0 90.3 39.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <polygon points="55.0,205.0 175.0,205.0 175.0,85.0" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2"></polygon>
+                        <path d="M 175.0 205.0 L 224.7 205.0 A 169.7 169.7 0 0 0 175.0 85.0 Z" fill="#f59e0b" fill-opacity="0.20" stroke="#d97706" stroke-width="2"></path>
+                        <line x1="175.0" y1="205.0" x2="175.0" y2="85.0" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"></line>
+                        <circle cx="175.0" cy="85.0" r="4" fill="#dc2626"></circle>
+                        <text x="135" y="178" fill="#0284c7" font-size="13" font-weight="700"><tspan>R</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"></tspan></text>
+                        <text x="192" y="178" fill="#d97706" font-size="13" font-weight="700"><tspan>R</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"></tspan></text>
+                        <text x="175.0" y="219" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">2</text>
+                        <text x="230.7" y="219" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">2√2</text>
+                        <text x="108" y="96" fill="#0284c7" font-size="11" font-weight="700">y = x (θ = π/4)</text>
+                        <text x="180" y="75" fill="#dc2626" font-size="11" font-weight="700">(2, 2)</text>
+                        <text x="208" y="114" fill="#d97706" font-size="11" font-weight="700">x² + y² = 8</text>
+                        <text x="160" y="238" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">0 ≤ θ ≤ π/4,  0 ≤ r ≤ 2√2</text>
+                        <text x="480" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) Left Half-Disk x ≤ 0 (Final 253 Q17)</text>
+                        <line x1="395" y1="130" x2="620" y2="130" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx4)"></line>
+                        <line x1="515" y1="226" x2="515" y2="34" stroke="#64748b" stroke-width="1.5" marker-end="url(#v7-arrAx4)"></line>
+                        <circle cx="515" cy="130" r="84.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+                        <path d="M 515 46.0 A 84.0 84.0 0 0 0 515 214.0 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="2.2"></path>
+                        <path d="M 510.6 80.2 A 50 50 0 0 0 510.6 179.8" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#v7-arrPur4)"></path>
+                        <line x1="515" y1="130" x2="450.7" y2="184.0" stroke="#dc2626" stroke-width="2"></line>
+                        <text x="530" y="42" fill="#7c3aed" font-size="11.5" font-weight="700">θ = π/2</text>
+                        <text x="526" y="220" fill="#7c3aed" font-size="11.5" font-weight="700">θ = 3π/2</text>
+                        <text x="412" y="122" fill="#7c3aed" font-size="11.5" font-weight="700">θ = π</text>
+                        <text x="462" y="176" fill="#dc2626" font-size="11" font-weight="700">r = 2</text>
+                        <text x="480" y="238" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">π/2 ≤ θ ≤ 3π/2,  0 ≤ r ≤ 2</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Triangle $R_1$ ($0 \le y \le x$)</span>
+                        <span class="n-lgi">Circular wedge $R_2$ below $x^2 + y^2 = 8$</span>
+                        <span class="n-lgi">Left half-disk ($x \le 0$)</span>
+                    </figcaption>
+                    <p>Always sketch the Cartesian limits first: adjacent triangular and circular pieces can merge into a single sector, while a left half-disk spans from one-half pi to three-halves pi.</p>
+                </figure>
+                <p><strong>4-Step Conversion Protocol:</strong></p>
+                <ol>
+                    <li><strong>Decode the limits:</strong> Sketch the bounding curves ($y \ge 0$ under $x^2 + y^2 = a^2$ is the <em>upper</em> semicircle; $x \ge 0$ is the <em>right</em> semicircle; $y = x$ is $\theta = \pi/4$ in Quadrant I).</li>
+                    <li><strong>Read polar bounds:</strong> Use a radial ray sweep to find $g_1(\theta) \le r \le g_2(\theta)$ and $\alpha \le \theta \le \beta$ (remember: $x \ge 0$ gives $-\pi/2 \le \theta \le \pi/2$; $x \le 0$ gives $\pi/2 \le \theta \le 3\pi/2$).</li>
+                    <li><strong>Transform integrand &amp; $dA$:</strong> Replace $x = r\cos\theta$, $y = r\sin\theta$, $x^2 + y^2 = r^2$, and $dx\,dy$ or $dy\,dx$ by $r\,dr\,d\theta$.</li>
+                    <li><strong>For Volumes:</strong> If a solid lies between $z = z_{\text{bottom}}(x, y)$ and $z = z_{\text{top}}(x, y)$ over a base $R$, convert both the height and $R$ to polar:
+                        $$V = \iint_R \big(z_{\text{top}} - z_{\text{bottom}}\big)\,dA$$
+                    </li>
+                </ol>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Volume Inside a Hemisphere and Outside a Cylinder</div>
+                    <div class="n-problem">
+                        Find the volume inside the upper hemisphere $z \ge 0$ and outside the cylinder $x^2 + y^2 = 1$, where the hemisphere surface is:
+                        $$z = \sqrt{16 - x^2 - y^2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Identify the annular base $R$ and polar height.</strong>
+                        The hemisphere meets $z = 0$ at $x^2 + y^2 = 16$ ($r = 4$). Outside $x^2 + y^2 = 1$ ($r = 1$), the base $R$ is the annulus $1 \le r \le 4$ with $0 \le \theta \le 2\pi$, and the height is:
+                        $$z = \sqrt{16 - r^2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Set up and evaluate the polar volume integral using $u = 16 - r^2$.</strong>
+                        Since $du = -2r\,dr$, the extra factor $r$ in $dA = r\,dr\,d\theta$ gives an immediate antiderivative:
+                        $$\begin{aligned}
+                        V &amp;= \int_{0}^{2\pi}\int_{1}^{4} \sqrt{16 - r^2}\,r\,dr\,d\theta \\
+                        &amp;= 2\pi\left[-\frac{1}{3}(16 - r^2)^{3/2}\right]_{1}^{4} \\
+                        &amp;= \frac{2\pi}{3}\big(0 - (-15^{3/2})\big) = 10\sqrt{15}\pi
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify against the full hemisphere volume.</strong>
+                        The entire hemisphere of radius $4$ has volume $\tfrac{128}{3}\pi \approx 134.04$. Removing the central cylindrical core leaves slightly less volume, matching the calculated value:
+                        $$10\sqrt{15}\pi \approx 121.67 &lt; \frac{128\pi}{3}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$V = 10\sqrt{15}\pi$$
+                    </div>
+                    <span class="n-src">Textbook p. 996, Exercise 38 &amp; Instructor Notes</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Jacobian Factor Unlocks $u$-Substitution</div>
+                    <p>Notice how the Jacobian factor $r$ in $r\,dr\,d\theta$ is the exact derivative piece needed for $u$-substitution on $u = a^2 - r^2$ or $u = -r^2$ in Gaussian integrals:</p>
+                    $$\int \sqrt{a^2 - r^2}\,r\,dr = -\frac{1}{2}\int u^{1/2}\,du$$
+                    <p>Without that factor $r$, integrating the radical alone would require trigonometric substitution.</p>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>Which polar iterated integral equals the Cartesian integral below?</p>
+                    $$\int_{-4}^{4} \int_{0}^{\sqrt{16 - x^2}} \cos(x^2 + y^2)\,dy\,dx$$
+                    <div class="n-opts">
+                        <div>(A) $$\int_{0}^{\pi} \int_{-4}^{4} r\cos(r^2)\,dr\,d\theta$$</div>
+                        <div>(B) $$\int_{0}^{2\pi} \int_{0}^{4} r\cos(r^2)\,dr\,d\theta$$</div>
+                        <div>(C) $$\int_{0}^{\pi} \int_{0}^{4} r\cos(r^2)\,dr\,d\theta$$</div>
+                        <div>(D) $$\int_{0}^{\pi} \int_{0}^{4} \cos(r^2)\,dr\,d\theta$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (C).</strong> Because $-4 \le x \le 4$ and $y$ runs from $0$ to the upper semicircle of $x^2 + y^2 = 16$, $R$ is the upper half-disk of radius $4$.</p>
+                            <p>The upper half-disk spans $0 \le \theta \le \pi$ with nonnegative radius $0 \le r \le 4$ (never $-4$), and $dA = r\,dr\,d\theta$ rules out (D).</p>
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 232, Q23</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v7-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 14.3 Formula Reference &amp; Standard Regions</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Core Laws, Bounds &amp; Required Conditions</div>
+                    <p><strong>Coordinate Links &amp; Area Element:</strong></p>
+                    <p>Rectangular-to-polar relations:</p>
+                    $$x = r\cos\theta$$
+                    $$y = r\sin\theta$$
+                    $$r^2 = x^2 + y^2$$
+                    $$\tan\theta = \frac{y}{x}$$
+                    <p>Polar differential area element:</p>
+                    $$dA = r\,dr\,d\theta$$
+                    <p><strong>$r$-Simple vs. $\theta$-Simple Polar Integrals:</strong></p>
+                    <p>For $r$-simple regions ($\alpha \le \theta \le \beta$ with $0 \le \beta - \alpha \le 2\pi$ and $0 \le g_1(\theta) \le r$ up to $g_2(\theta)$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_{\alpha}^{\beta} \int_{g_1(\theta)}^{g_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta$$
+                    <p>For $\theta$-simple regions ($0 \le h_1(r) \le \theta \le h_2(r)$ on $r_1 \le r \le r_2$):</p>
+                    $$\iint_R f(x, y)\,dA = \int_{r_1}^{r_2} \int_{h_1(r)}^{h_2(r)} f(r\cos\theta, r\sin\theta)\,r\,d\theta\,dr$$
+                    <p><strong>Area &amp; Volume via Polar Double Integrals:</strong></p>
+                    <p>Area of a region $R$ (reduces to Theorem 10.13 when $g_1(\theta) = 0$):</p>
+                    $$A = \iint_R 1\,dA = \int_{\alpha}^{\beta} \int_{g_1(\theta)}^{g_2(\theta)} r\,dr\,d\theta$$
+                    <p>Volume between two surfaces $z_{\text{bottom}}(x, y)$ and $z_{\text{top}}(x, y)$ over $R$:</p>
+                    $$V = \iint_R \big(z_{\text{top}} - z_{\text{bottom}}\big)\,dA$$
+                    <p><strong>Essential Half-Plane &amp; Shifted-Circle $\theta$-Intervals ($r \ge 0$):</strong></p>
+                    <ul>
+                        <li>Disk $x^2+y^2 \le a^2$: $0 \le r \le a$, $0 \le \theta \le 2\pi$.</li>
+                        <li>Upper half-disk ($y \ge 0$): $0 \le \theta \le \pi$.</li>
+                        <li>Right half-disk ($x \ge 0$): $-\pi/2 \le \theta \le \pi/2$.</li>
+                        <li>Left half-disk ($x \le 0$): $\pi/2 \le \theta \le 3\pi/2$.</li>
+                        <li>Shifted circle $(x-a)^2 + y^2 = a^2$: $r = 2a\cos\theta$, $-\pi/2 \le \theta \le \pi/2$ (upper half: $0 \le \theta \le \pi/2$).</li>
+                        <li>Shifted circle $x^2 + (y-a)^2 = a^2$: $r = 2a\sin\theta$, $0 \le \theta \le \pi$ (right half: $0 \le \theta \le \pi/2$).</li>
+                        <li>Vertical line $x = c$ converts to $r = c\sec\theta$; horizontal line $y = c$ converts to $r = c\csc\theta$.</li>
+                    </ul>
+                    <p><strong>Half-Angle Identities &amp; Separability Shortcut:</strong></p>
+                    <p>Cosine squared reduction:</p>
+                    $$\cos^2(k\theta) = \frac{1 + \cos(2k\theta)}{2}$$
+                    <p>Sine squared reduction:</p>
+                    $$\sin^2(k\theta) = \frac{1 - \cos(2k\theta)}{2}$$
+                    <p>If all four limits are constants and the integrand factors as $h(r)k(\theta)$, the double integral separates into a product:</p>
+                    $$\int_{\alpha}^{\beta} \int_{a}^{b} h(r)k(\theta)\,dr\,d\theta = \left(\int_{a}^{b} h(r)\,dr\right)\left(\int_{\alpha}^{\beta} k(\theta)\,d\theta\right)$$
+                    <span class="n-src">Textbook pp. 990–994 &amp; Instructor Notes</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v7-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Dropping the polar factor $r$ in $dA = r\,dr\,d\theta$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Writing:
+                        $$\iint_R \sqrt{x^2 + y^2}\,dA = \int_{\alpha}^{\beta} \int_{g_1}^{g_2} r\,dr\,d\theta$$
+                    </div>
+                    <div class="n-right"><span class="n-tl">Right</span>The integrand itself equals $r$, and $dA = r\,dr\,d\theta$, so the combined integrand is $r \cdot r = r^2$:
+                        $$\iint_R \sqrt{x^2 + y^2}\,dA = \int_{\alpha}^{\beta} \int_{g_1}^{g_2} r^2\,dr\,d\theta$$
+                    </div>
+                </div>
+                <p><strong>Trap 2 — Using $0 \le \theta \le 2\pi$ on a shifted circle $r = 2a\cos\theta$ or $r = 2a\sin\theta$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Setting $0 \le \theta \le 2\pi$ for $r = 2\cos\theta$ or $r = 4\sin\theta$ (double-counts the area or makes $r &lt; 0$).</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Keep $r \ge 0$: use $-\pi/2 \le \theta \le \pi/2$ for $r = 2a\cos\theta$, and $0 \le \theta \le \pi$ for $r = 2a\sin\theta$.</div>
+                </div>
+                <p><strong>Trap 3 — Writing negative lower limits for $r$ or confusing a line $x = c$ with a circle:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Using $-4 \le r \le 4$ for the upper half-disk of radius $4$, or writing $x = 3 \implies r = 3$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Radius is always $r \ge 0$ ($0 \le r \le 4$ for the half-disk), while a vertical line $x = c$ converts to $r = c\sec\theta$.</div>
+                </div>
+                <p><strong>Trap 4 — Mixing up $\theta$-intervals for half-disks and $y = x$ sectors:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Using $0 \le \theta \le \pi$ for $x \le 0$ (that is $y \ge 0$), or using $0 \le \theta \le \pi/4$ for $0 \le x \le y$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>$x \le 0$ is $\pi/2 \le \theta \le 3\pi/2$; $x \ge 0$ is $-\pi/2 \le \theta \le \pi/2$; $0 \le y \le x$ is $0 \le \theta \le \pi/4$; $0 \le x \le y$ is $\pi/4 \le \theta \le \pi/2$.</div>
+                </div>
+                <p><strong>Trap 5 — Missing an angular split when the inner curve hits $r = 0$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>For the region inside $r = 1+\cos\theta$ and outside $r = 3\cos\theta$, integrating without splitting at $\tfrac{\pi}{2}$:
+                        $$2\int_{\pi/3}^{\pi} \int_{3\cos\theta}^{1+\cos\theta} r\,dr\,d\theta$$
+                    </div>
+                    <div class="n-right"><span class="n-tl">Right</span>Since $3\cos\theta$ hits $0$ at $\theta = \tfrac{\pi}{2}$, split the integral at $\tfrac{\pi}{2}$:
+                        $$2\left[\int_{\pi/3}^{\pi/2}\int_{3\cos\theta}^{1+\cos\theta} r\,dr\,d\theta + \int_{\pi/2}^{\pi}\int_{0}^{1+\cos\theta} r\,dr\,d\theta\right]$$
+                    </div>
+                </div>
+                <span class="n-src">Textbook p. 996, Exercise 50 &amp; Instructor Notes</span>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v7-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v7-ex-1">
+                    <div class="n-bt">Example 1: Evaluating a Double Integral Over an Annulus</div>
+                    <div class="n-problem">
+                        Let $R$ be the annular region lying between the two circles $x^2 + y^2 = 1$ and $x^2 + y^2 = 5$. Evaluate:
+                        $$\iint_R (x^2 + y)\,dA$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set up polar bounds and transform the integrand.</strong>
+                        The concentric circles give $1 \le r^2 \le 5$ around $0 \le \theta \le 2\pi$, with $x = r\cos\theta$, $y = r\sin\theta$, and $dA = r\,dr\,d\theta$:
+                        $$1 \le r \le \sqrt{5}$$
+                        $$\begin{aligned}
+                        \iint_R (x^2 + y)\,dA &amp;= \int_{0}^{2\pi} \int_{1}^{\sqrt{5}} (r^2\cos^2\theta + r\sin\theta)\,r\,dr\,d\theta \\
+                        &amp;= \int_{0}^{2\pi} \int_{1}^{\sqrt{5}} (r^3\cos^2\theta + r^2\sin\theta)\,dr\,d\theta
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the inner $r$-integral.</strong>
+                        Integrate term by term with respect to $r$:
+                        $$\begin{aligned}
+                        \int_{1}^{\sqrt{5}} (r^3\cos^2\theta + r^2\sin\theta)\,dr &amp;= \left[\frac{r^4}{4}\cos^2\theta + \frac{r^3}{3}\sin\theta\right]_{1}^{\sqrt{5}} \\
+                        &amp;= \left(\frac{25}{4} - \frac{1}{4}\right)\cos^2\theta + \left(\frac{5\sqrt{5} - 1}{3}\right)\sin\theta \\
+                        &amp;= 6\cos^2\theta + \frac{5\sqrt{5} - 1}{3}\sin\theta
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Apply the half-angle identity and integrate with respect to $\theta$.</strong>
+                        Replace $6\cos^2\theta$ with $3 + 3\cos 2\theta$ and integrate over $[0, 2\pi]$:
+                        $$\begin{aligned}
+                        \int_{0}^{2\pi} \left(3 + 3\cos 2\theta + \frac{5\sqrt{5} - 1}{3}\sin\theta\right) d\theta &amp;= \left[3\theta + \frac{3}{2}\sin 2\theta - \frac{5\sqrt{5} - 1}{3}\cos\theta\right]_{0}^{2\pi} \\
+                        &amp;= \left(6\pi + 0 - \frac{5\sqrt{5} - 1}{3}\right) - \left(0 + 0 - \frac{5\sqrt{5} - 1}{3}\right) \\
+                        &amp;= 6\pi
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify using symmetry.</strong>
+                        By symmetry across the $x$-axis, $\iint_R y\,dA = 0$, and by rotational symmetry:
+                        $$\iint_R x^2\,dA = \frac{1}{2}\iint_R (x^2 + y^2)\,dA = \frac{1}{2}(2\pi)\int_{1}^{\sqrt{5}} r^3\,dr = \pi\left[\frac{r^4}{4}\right]_{1}^{\sqrt{5}} = 6\pi$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\iint_R (x^2 + y)\,dA = 6\pi$$
+                    </div>
+                    <span class="n-src">Textbook p. 992, Example 2 &amp; Instructor Notes</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v7-ex-2">
+                    <div class="n-bt">Example 2: Converting a Shifted-Circle Boundary to $r = 2\cos\theta$</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral by converting to polar coordinates:
+                        $$\int_{0}^{2} \int_{0}^{\sqrt{2x - x^2}} xy\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Complete the square to identify the shifted circle.</strong>
+                        The bounds are $0 \le x \le 2$ and $y$ runs from $0$ up to the upper circular boundary:
+                        $$0 \le y \le \sqrt{2x - x^2}$$
+                        <p>Squaring this upper boundary (with $y \ge 0$) reveals the upper half of a circle of radius $1$ centered at $(1, 0)$:</p>
+                        $$x^2 - 2x + y^2 = 0 \implies (x - 1)^2 + y^2 = 1$$
+                        <p>In polar coordinates, $x^2 + y^2 = 2x$ becomes $r = 2\cos\theta$, and since $R$ lies entirely in Quadrant I ($x \ge 0, y \ge 0$), a radial ray sweeps $0 \le \theta \le \pi/2$ with $0 \le r \le 2\cos\theta$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Transform the integral and evaluate $r$ first.</strong>
+                        Substitute $x = r\cos\theta$, $y = r\sin\theta$, and $dy\,dx = r\,dr\,d\theta$:
+                        $$\begin{aligned}
+                        \int_{0}^{2} \int_{0}^{\sqrt{2x - x^2}} xy\,dy\,dx &amp;= \int_{0}^{\pi/2} \int_{0}^{2\cos\theta} (r\cos\theta)(r\sin\theta)\,r\,dr\,d\theta \\
+                        &amp;= \int_{0}^{\pi/2} \cos\theta\sin\theta \left[\frac{r^4}{4}\right]_{0}^{2\cos\theta} d\theta \\
+                        &amp;= \int_{0}^{\pi/2} \cos\theta\sin\theta \cdot \frac{16\cos^4\theta}{4}\,d\theta \\
+                        &amp;= 4\int_{0}^{\pi/2} \cos^5\theta\,\sin\theta\,d\theta
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate the $\theta$-integral via $u = \cos\theta$.</strong>
+                        With $du = -\sin\theta\,d\theta$, $\theta: 0 \to \tfrac{\pi}{2}$ maps to $u: 1 \to 0$:
+                        $$4\int_{1}^{0} u^5(-du) = 4\int_{0}^{1} u^5\,du = 4\left[\frac{u^6}{6}\right]_{0}^{1} = \frac{2}{3}$$
+                    </div>
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 230" role="img" aria-label="Upper semicircle of (x-1)^2 + y^2 = 1 showing r = 2 cos theta and radial sweep from 0 to pi/2">
+                            <defs>
+                                <marker id="v7-arrAx5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                                <marker id="v7-arrR5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#dc2626"></polygon></marker>
+                            </defs>
+                            <line x1="120" y1="185" x2="500" y2="185" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx5)"></line>
+                            <line x1="170" y1="215" x2="170" y2="25" stroke="#64748b" stroke-width="1.6" marker-end="url(#v7-arrAx5)"></line>
+                            <circle cx="305.0" cy="185" r="135.0" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+                            <path d="M 170 185 A 135.0 135.0 0 0 1 440.0 185 Z" fill="#0ea5e9" fill-opacity="0.18" stroke="#0284c7" stroke-width="2.4"></path>
+                            <line x1="170" y1="185" x2="372.5" y2="68.1" stroke="#dc2626" stroke-width="2.4" marker-end="url(#v7-arrR5)"></line>
+                            <circle cx="305.0" cy="185" r="4" fill="#0284c7"></circle>
+                            <circle cx="372.5" cy="68.1" r="4" fill="#dc2626"></circle>
+                            <text x="158" y="201" fill="currentColor" font-size="11.5" font-weight="600">0</text>
+                            <text x="305.0" y="201" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">1</text>
+                            <text x="440.0" y="201" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">2</text>
+                            <text x="506" y="189" fill="#64748b" font-size="12" font-weight="700">x</text>
+                            <text x="178" y="34" fill="#64748b" font-size="12" font-weight="700">y</text>
+                            <text x="315" y="42" fill="#0284c7" font-size="12.5" font-weight="700">y = √(2x − x²) ⇔ r = 2 cos θ</text>
+                            <text x="275" y="138" fill="#dc2626" font-size="11.5" font-weight="700">0 ≤ r ≤ 2 cos θ</text>
+                            <text x="455" y="102" fill="currentColor" font-size="11.5" font-weight="600">0 ≤ θ ≤ π/2</text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">Upper semicircle $(x-1)^2 + y^2 = 1$, $y \ge 0$</span>
+                            <span class="n-lgi">Radial ray entering at $r=0$ and exiting at $r = 2\cos\theta$</span>
+                        </figcaption>
+                        <p>Exact scale plot of the upper semicircle centered at (1, 0) with radius 1: a radial ray in the first quadrant enters at the origin and exits along the circle.</p>
+                    </figure>
+                    <div class="n-step">
+                        <strong>Step 4: Verify directly in Cartesian coordinates.</strong>
+                        Evaluating the inner $y$-integral first gives the same result:
+                        $$\int_{0}^{2} x \left[\frac{y^2}{2}\right]_{0}^{\sqrt{2x-x^2}} dx = \frac{1}{2}\int_{0}^{2} (2x^2 - x^3)\,dx = \frac{1}{2}\left[\frac{2x^3}{3} - \frac{x^4}{4}\right]_{0}^{2} = \frac{2}{3}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\int_{0}^{2} \int_{0}^{\sqrt{2x - x^2}} xy\,dy\,dx = \frac{2}{3}$$
+                    </div>
+                    <span class="n-src">Textbook p. 995, Exercise 23 &amp; Instructor Notes</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v7-ex-3">
+                    <div class="n-bt">Example 3: Left Half-Disk Gaussian Integral</div>
+                    <div class="n-problem">
+                        Let $R$ be the left half-disk described below, and evaluate the double integral:
+                        $$R = \big\{(x, y) : x^2 + y^2 \le 4,\; x \le 0\big\}$$
+                        $$\iint_R e^{-(x^2 + y^2)/2}\,dA$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Convert the region $R$ to polar coordinates.</strong>
+                        The disk $x^2 + y^2 \le 4$ gives $0 \le r \le 2$, while $x \le 0$ restricts $\theta$ to Quadrants II and III (from the positive $y$-axis to the negative $y$-axis):
+                        $$R = \left\{(r, \theta) : 0 \le r \le 2,\; \frac{\pi}{2} \le \theta \le \frac{3\pi}{2}\right\}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Rewrite the integrand and separate the variables.</strong>
+                        Substitute $x^2 + y^2 = r^2$ and $dA = r\,dr\,d\theta$, then factor the constant-limit integral:
+                        $$\begin{aligned}
+                        \iint_R e^{-(x^2 + y^2)/2}\,dA &amp;= \int_{\pi/2}^{3\pi/2} \int_{0}^{2} r e^{-r^2/2}\,dr\,d\theta \\
+                        &amp;= \left(\int_{\pi/2}^{3\pi/2} d\theta\right)\left(\int_{0}^{2} r e^{-r^2/2}\,dr\right)
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Evaluate using $u = -r^2/2$.</strong>
+                        Since $du = -r\,dr$, integrating $r$ from $0$ to $2$ and multiplying by the angular span $\pi$ gives:
+                        $$\begin{aligned}
+                        \left(\frac{3\pi}{2} - \frac{\pi}{2}\right)\left[-e^{-r^2/2}\right]_{0}^{2} &amp;= \pi\big(-e^{-2} - (-1)\big) \\
+                        &amp;= (1 - e^{-2})\pi
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify bounds using area and integrand extrema.</strong>
+                        The half-disk has area $\tfrac{1}{2}\pi(2^2) = 2\pi$, and on $R$ the integrand satisfies $e^{-2} \le e^{-r^2/2} \le 1$, so the value must lie between $2\pi e^{-2} \approx 0.85$ and $2\pi \approx 6.28$:
+                        $$2\pi e^{-2} &lt; (1 - e^{-2})\pi \approx 2.72 &lt; 2\pi$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\iint_R e^{-(x^2 + y^2)/2}\,dA = (1 - e^{-2})\pi$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q17</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v7-ex-4">
+                    <div class="n-bt">Example 4: Converting a $dx\,dy$ Sector Bounded by $x = y$</div>
+                    <div class="n-problem">
+                        Evaluate the iterated integral:
+                        $$\int_{0}^{3/\sqrt{2}} \int_{y}^{\sqrt{9 - y^2}} \sqrt{x^2 + y^2}\,dx\,dy$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Decode the $dx\,dy$ bounds into polar limits.</strong>
+                        Horizontal slices run from the line $x = y$ ($\theta = \pi/4$) on the left to the circle $x^2 + y^2 = 9$ ($r = 3$) on the right, meeting in Quadrant I at the intersection point above $y = 0$ ($\theta = 0$):
+                        $$x = y = \frac{3}{\sqrt{2}}$$
+                        <p>Angular bounds:</p>
+                        $$0 \le \theta \le \frac{\pi}{4}$$
+                        <p>Radial bounds:</p>
+                        $$0 \le r \le 3$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Substitute the polar integrand and area element $dx\,dy = r\,dr\,d\theta$.</strong>
+                        Since $r \ge 0$, the radial integrand simplifies directly and factors over the constant limits:
+                        $$\sqrt{x^2 + y^2} = r$$
+                        $$\int_{0}^{3/\sqrt{2}} \int_{y}^{\sqrt{9 - y^2}} \sqrt{x^2 + y^2}\,dx\,dy = \int_{0}^{\pi/4} \int_{0}^{3} r \cdot r\,dr\,d\theta = \left(\int_{0}^{\pi/4} d\theta\right)\left(\int_{0}^{3} r^2\,dr\right)$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Compute the final value.</strong>
+                        Evaluate both single integrals:
+                        $$\frac{\pi}{4} \cdot \left[\frac{r^3}{3}\right]_{0}^{3} = \frac{\pi}{4} \cdot \frac{27}{3} = \frac{9\pi}{4}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify using sector area and average radius.</strong>
+                        The $\tfrac{\pi}{4}$-sector of radius $3$ has area $\tfrac{1}{8}\pi(3^2) = \tfrac{9\pi}{8}$, and the average radial distance on a disk or sector of radius $R$ is $\bar{r} = \tfrac{2}{3}R = 2$:
+                        $$\text{Area} \times \bar{r} = \frac{9\pi}{8} \cdot 2 = \frac{9\pi}{4}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\int_{0}^{3/\sqrt{2}} \int_{y}^{\sqrt{9 - y^2}} \sqrt{x^2 + y^2}\,dx\,dy = \frac{9\pi}{4}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 251, Q18</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v7-ex-5">
+                    <div class="n-bt">Example 5: Gluing Two Cartesian Regions Into One Polar Sector</div>
+                    <div class="n-problem">
+                        Write the sum of the two iterated integrals as a single polar iterated integral and evaluate:
+                        $$\int_{0}^{2} \int_{0}^{x} \sqrt{x^2 + y^2}\,dy\,dx + \int_{2}^{2\sqrt{2}} \int_{0}^{\sqrt{8 - x^2}} \sqrt{x^2 + y^2}\,dy\,dx$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Identify $R_1$ and $R_2$ and check their seam at $x = 2$.</strong>
+                        Region $R_1$ ($0 \le x \le 2$, $0 \le y \le x$) is the triangle below $y = x$ up to $x = 2$, while $R_2$ is bounded above by the circle $x^2 + y^2 = 8$:
+                        $$2 \le x \le 2\sqrt{2},\quad 0 \le y \le \sqrt{8 - x^2}$$
+                        <p>As shown in Diagram 4(a), the ray $y = x$ intersects $x^2 + y^2 = 8$ at $2x^2 = 8$, which gives $(2, 2)$ right on the seam $x = 2$, merging $R_1 \cup R_2$ into one sector of radius $R_{\max}$ over $0 \le \theta \le \pi/4$:</p>
+                        $$R_{\max} = \sqrt{8} = 2\sqrt{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Collapse into one polar integral and evaluate.</strong>
+                        Replacing the radical with $r$ and setting $dA = r\,dr\,d\theta$ merges both integrals into one:
+                        $$\begin{aligned}
+                        I &amp;= \int_{0}^{\pi/4} \int_{0}^{2\sqrt{2}} r \cdot r\,dr\,d\theta \\
+                        &amp;= \left(\int_{0}^{\pi/4} d\theta\right)\left(\int_{0}^{2\sqrt{2}} r^2\,dr\right) \\
+                        &amp;= \frac{\pi}{4} \cdot \left[\frac{r^3}{3}\right]_{0}^{2\sqrt{2}} \\
+                        &amp;= \frac{\pi}{4} \cdot \frac{16\sqrt{2}}{3} = \frac{4\sqrt{2}\pi}{3}
+                        \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify with the sector formula $\tfrac{\pi}{12}R_{\max}^3$.</strong>
+                        Substituting the outer radius into the $\pi/4$-sector integral checked in Example 4 confirms the value:
+                        $$\frac{\pi}{12}(2\sqrt{2})^3 = \frac{\pi}{12}(16\sqrt{2}) = \frac{4\sqrt{2}\pi}{3}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\int_{0}^{\pi/4}\int_{0}^{2\sqrt{2}} r^2\,dr\,d\theta = \frac{4\sqrt{2}\pi}{3}$$
+                    </div>
+                    <span class="n-src">KFUPM Final Term 243, Q6 &amp; Textbook p. 995, Exercise 27</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v7-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Never forget the polar factor $r$ in $dA = r\,dr\,d\theta$:</strong> Every Cartesian area element $dx\,dy$ or $dy\,dx$ becomes $r\,dr\,d\theta$ with $r \ge 0$, so integrating a radial integrand gives $r^2$:
+                        $$\iint_R \sqrt{x^2 + y^2}\,dA = \iint_R r^2\,dr\,d\theta$$
+                    </li>
+                    <li><strong>Sketch first and fire a radial ray from $(0,0)$:</strong> Entry curve is $g_1(\theta)$ and exit curve is $g_2(\theta)$; if a ray hits two different exit curves (or the boundary is $r\theta = c$), switch to $\theta$-simple order $r\,d\theta\,dr$.</li>
+                    <li><strong>Lock in shifted-circle and half-plane $\theta$-bounds:</strong> Use $-\pi/2 \le \theta \le \pi/2$ for $r = 2a\cos\theta$, use $0 \le \theta \le \pi$ for $r = 2a\sin\theta$, and use $\pi/2 \le \theta \le 3\pi/2$ for the left half-disk ($x \le 0$).</li>
+                    <li><strong>Handle roses and overlapping boundaries with a $(\theta, r)$ table:</strong> Solve $r(\theta) = 0$ for one petal of a rose, and split the $\theta$-integral whenever an inner boundary (like $r = 3\cos\theta$) reaches $r = 0$ before the outer curve ends.</li>
+                    <li><strong>Separate constant-limit integrals and merge split Cartesian sectors:</strong> When limits are constant and the integrand factors as $h(r)k(\theta)$, evaluate the product of the two 1D integrals, and check whether adjacent Cartesian integrals (triangle + circular arc) combine into one clean sector:
+                        $$\int_{\alpha}^{\beta}\int_{a}^{b} h(r)k(\theta)\,dr\,d\theta = \left(\int_{a}^{b} h(r)\,dr\right)\left(\int_{\alpha}^{\beta} k(\theta)\,d\theta\right)$$
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </div>

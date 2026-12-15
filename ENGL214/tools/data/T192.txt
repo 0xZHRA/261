@@ -1,0 +1,411 @@
+Q: The defining feature of a cover letter is that it is written to…
+A. accompany an email.
+B. make a special request.
+C. ask for an interview.
+D. provide references.
+KEY: C
+
+Q: In job hunting, which of the following is an example of networking?
+A. joining a professional organization such as Linkedin
+B. doing a web search of the company you want to work for
+C. making electronic versions of your résumé and portfolio
+D. emailing a former teacher to ask him to be your referee
+KEY: A
+
+Q: Unlike the readers of your report, the audience for your oral presentation…
+A. has a longer attention span.
+B. has more time to digest what you say.
+C. can always go back to review what you said.
+D. is more easily distracted, for example, by interruptions or chairs being moved.
+KEY: D
+
+Q: What do company memos, emails and IMs have in common? They tend to be…
+A. long and detailed, but informal.
+B. formal and focused on daily business activities.
+C. informal, but professional in style.
+D. short, but deal with important company matters.
+KEY: C
+
+Q: Which of the following phrases does NOT need editing because of repetition?
+A. rectangular in shape
+B. surrounded on all sides
+C. round and smooth
+D. empty vacuum
+KEY: C
+
+Q: What is wrong with the address below?
+[Passage]
+Mr. Abdullah Al-Qahtani,
+PO Box 3354,
+KFUPM,
+Dhahran 31261.
+A. The dateline is missing.
+B. End-line punctuation should not be used.
+C. Titles (Mr., Dr., etc.) are used only in the salutation.
+D. The town and postcode should be on line 3.
+KEY: B
+
+Q: Which of the following is TRUE of writing professional emails?
+A. The subject line is of little importance.
+B. The body should not be written in all capitals.
+C. One long paragraph is easier to read.
+D. Different fonts and coloured text can aid the reader.
+KEY: B
+
+Q: Logical organization, clarity, visual appeal, accessibility, and functionality all belong to…
+A. positive design
+B. typography
+C. page layout
+D. good balance
+KEY: C
+
+Q: Which of the following does NOT break the rules of email netiquette in professional communication?
+A. including text-message abbreviations
+B. responding to an email as soon as it is received
+C. using emoticons (such as smiley faces)
+D. sending the same email many times to the same recipient
+KEY: B
+
+Q: According to the ENGL 214 textbook, the salutation for a business letter…
+A. is of little importance.
+B. should use To Whom It May Concern.
+C. is best avoided; begin a letter with a friendly greeting like "Hello".
+D. should begin with Dear, followed by a title and the recipient's last name.
+KEY: D
+
+Q: Which of the following is the most appropriate title for a Finance student's ENGL 214 report?
+A. A Comparison of Two Investment Strategies in the Dubai Property Market
+B. What Are the Best Investment Opportunities in Dubai?
+C. Buying Property in Dubai
+D. Megatall Structures
+KEY: A
+
+Q: Which of the following should NOT appear in your application letter's first paragraph?
+A. the reason why you are writing
+B. your most important job qualification
+C. how you learnt about the job vacancy
+D. your availability for an interview
+KEY: D
+
+Q: An applicant's career portfolio does NOT include…
+A. extra copies of the résumé.
+B. links to the social network sites they belong to.
+C. contact information of their referees.
+D. a copy of a long report they wrote for a university course.
+KEY: A
+
+Q: Which of the following is the most suitable salutation in a formal business letter addressed to the company manager, Jack Bond?
+A. Dear Sir,
+B. Dear Jack:
+C. Dear company manager,
+D. Dear Mr. Bond:
+KEY: D
+
+Q: Which of the following must appear on the cover page of a 214 report?
+A. submission date and page number
+B. author's details and date of submission
+C. report title and informative abstract
+D. semester theme and university logo
+KEY: B
+
+Q: What is the best paraphrase for the sentence below?
+[Passage]
+The concept of global warming is unknown to over 25% of the world's people.
+A. Almost one third of the world knows little about global warming.
+B. Climate change is an idea that three-quarters of the world know a lot about.
+C. More than a quarter of the global population is ignorant of global warming.
+D. The greenhouse effect is a new idea for a quarter of the world.
+KEY: C
+
+Q: In the report writing process, you should follow four initial steps:
+[Passage]
+1. Make a rough plan.
+2. Analyse your audience.
+3. Find sources.
+4. Establish your purpose.
+Place these in the correct order:
+A. 4, 2, 1, 3
+B. 3, 2, 1, 4
+C. 2, 4, 1, 3
+D. 1, 4, 2, 3
+KEY: A
+
+Q: According to the ENGL 214 textbook, which of the following date lines is CORRECT for a formal business letter?
+A. 11/06/2008
+B. 6th Nov. 2008
+C. 2008, 6 November
+D. November 6, 2008
+KEY: D
+
+Q: Which of the following statements about social networking sites is WRONG?
+A. Employers can use these sites to screen job applicants.
+B. Unsuitable content on these sites can spoil a job seeker's application.
+C. These sites can help job seekers enhance their professional image.
+D. Employers do not want applicants to engage in social networking.
+KEY: D
+
+Q: Making your report on "water usage in desert environments" relevant to Saudi Arabia is a way of…
+A. widening the focus of your report.
+B. narrowing your topic.
+C. generalising your topic area.
+D. identifying your audience.
+KEY: B
+
+Q: The use of strong, angry, and critical language in an email is known as…
+A. phishing.
+B. flaming.
+C. spamming.
+D. trolling.
+KEY: B
+
+Q: A report's table of contents does NOT serve as ________ the material which follows.
+A. a plan of
+B. an abstract of
+C. a reference page for
+D. a navigation tool for
+KEY: B
+
+Q: In your résumé, you should mention…
+A. the time and date of an interview.
+B. your work location preferences.
+C. any relevant skills.
+D. your salary expectations.
+KEY: C
+
+Q: Which of the following is NOT a primary source?
+A. an Arab News article you have read
+B. an interview you have arranged
+C. a survey you have devised
+D. a site visit you have conducted
+KEY: A
+
+Q: Which of the following is NOT a special consideration when preparing a talk to be given to an INTERNATIONAL audience?
+A. rehearsing your presentation
+B. researching your audience's culture
+C. being careful with humour
+D. using visuals with universally understood icons
+KEY: A
+
+Q: Which part of the following APA reference of a printed magazine article is NOT accurate?
+[Passage]
+H. Al-Awami. (2018, August). The never-ending building boom in China. China Today, 23, 44-48.
+A. the date
+B. the author
+C. the publication
+D. the article title
+KEY: B
+
+Q: Which of the following must be cited?
+A. common-knowledge formulas
+B. well-known proverbs and sayings
+C. a quote from a well-known professor
+D. readily available geographical data
+KEY: C
+
+Q: Your research should include all of the following except…
+A. researching relevant databases.
+B. identifying useful websites.
+C. designing your document.
+D. reading current periodicals.
+KEY: C
+
+Q: Which of the following email addresses would be unsuitable as a résumé contact?
+A. s201014520@kfupm.edu.sa
+B. ymalyami@gmail.com
+C. moh.ghamdi25@hotmail.com
+D. supermanali@yahoo.com
+KEY: D
+
+Q: You have paraphrased information from page 309 of a book with the following APA reference. Which is the preferred in-text citation?
+[Passage]
+Sear, F. (2013). Roman Architecture (3rd ed.). Ithaca, New York: Cornell University Press.
+A. (Sear, 2013, p. 309)
+B. (Sear, F. 2013, p. 309)
+C. (Sear, 2013)
+D. (Roman Architecture, p. 309)
+KEY: A
+
+Q: In a résumé, a job applicant's experience is arranged…
+A. starting with their first job.
+B. in alphabetical order.
+C. starting with their most important job.
+D. starting with their latest job.
+KEY: D
+
+Q: Which of the following is good advice on giving an oral presentation?
+A. Let PowerPoint do the talking.
+B. Read it from notecards.
+C. Just get through it using YouTube clips.
+D. Plan it and prepare notes.
+KEY: D
+
+Q: You used the Summon Search engine in your research and found the following article.
+[Passage]
+China goes up in 'megatall' league. (2012, October 1). Irish Times. Retrieved from
+http://search.proquest.com/docview/1081350304?accountid=27795
+It is clear from the reference that the work is…
+A. written by a corporate author.
+B. a printed source.
+C. an online book.
+D. written by an unknown author.
+KEY: D
+
+Q: Which of the following belongs to the "front matter" of a report?
+A. introduction
+B. list of illustrations
+C. in-text citations
+D. reference list
+KEY: B
+
+Q: Any visual in your report should primarily be…
+A. entertaining
+B. decorative
+C. informative
+D. up-to-date
+KEY: C
+
+Q: In a formal business letter, the second address is usually known as the…
+A. header's address.
+B. inside address.
+C. letterhead address.
+D. customer's address.
+KEY: B
+
+Q: Which of the following is NOT a good hook for an oral presentation?
+A. a question
+B. a short quotation
+C. an interesting statistic
+D. a plan of your talk
+KEY: D
+
+Q: In APA referencing, when both a URL and a DOI are available, which should be used in the reference?
+A. Only the DOI
+B. Only the URL
+C. Both the URL and the DOI
+D. Neither. Write "Retrieved from" plus the article title.
+KEY: A
+
+Q: In writing a letter, you can show the "you attitude" by __________.
+A. clearly stating your own personal needs and wishes
+B. looking at matters from the reader's point of view
+C. including a high number of "you" and "your" words
+D. effectively persuading the reader to do what you want
+KEY: B
+
+Q: You conducted an interview with Dr Yasser Tawfiq in the Department of Mechanical Engineering on February 20th earlier this year. How will you write your in-text APA citation?
+A. (Y. Tawfiq, personal communication, February 20, 2020)
+B. (Yasser Tawfiq, personal communication, Feb 20, 2020)
+C. (Tawfiq, personal interview, February 20, 2020)
+D. (Y. Tawfiq, interview, February 20, 2020)
+KEY: A
+
+Q: According to the ENGL 214 textbook, which of the following is NOT a frequently used business letter format?
+A. Semi-Block
+B. Full-Block
+C. Modified-Block
+D. Reverse-Block
+KEY: D
+
+Q: To insert words into a quotation, writers use________.
+A. square brackets
+B. ellipses
+C. parentheses
+D. the word 'sic'
+KEY: A
+
+Q: Who would be the most suitable person to use as a reference in your résumé?
+A. a community leader
+B. a friend
+C. a former employer
+D. one of your professors
+KEY: C
+
+Q: Which kind of business communication is considered the most formal?
+A. instant message
+B. letter
+C. email
+D. blog post
+KEY: B
+
+Q: Which of the following is NOT important when evaluating a source?
+A. the date of publication
+B. the author's competence
+C. objectivity and bias
+D. the author's nationality
+KEY: D
+
+Q: Proofread the following sentences. Choose the one which needs correcting.
+A. The technical staff were asked to lock their offices.
+B. If petroleum prices continue to fall, fracking will be uneconomical.
+C. The test results were bad, they couldn't be published.
+D. Passengers whose seats were at the rear were asked to board first.
+KEY: C
+
+Q: Which sentence is correct?
+A. The boys toys were laying on the floor.
+B. The boy's toys were laying on the floor.
+C. The boys' toy's were laying on the floor.
+D. The boy's toys' were laying on the floor.
+KEY: B
+
+Q: Which of the following is an example of a run-on sentence (i.e., contains a grammar error)?
+A. He was very friendly, so everyone liked him immediately.
+B. It is important to eat well, however, exercise and sleep are also important.
+C. Ahmed completed his tasks and left.
+D. Mr. Smith, along with all of the other managers, took his place at the table.
+KEY: B
+
+Q: Choose the best word to fill in the gap.
+[Passage]
+Many people have lost their jobs due to the pandemic. __________, they have less food to put on their tables.
+A. However
+B. Nevertheless
+C. Although
+D. Consequently
+KEY: D
+
+Q: Which of the following is a sentence fragment (i.e., incomplete sentence)?
+A. They are nice.
+B. Because of the bad weather, the event was cancelled.
+C. He sat down.
+D. Going to Jeddah for the weekend.
+KEY: D
+
+Q: Which of the following sentences is written correctly?
+A. Looking for someone, the department store with experience is to sell clothes.
+B. The department store is looking for someone with experience to sell clothes.
+C. The department store is looking for someone to sell clothes with experience.
+D. Looking for someone, the department store is with experience to sell clothes.
+KEY: B
+
+Q: Which sentence below is NOT correct?
+A. This mean the most to him.
+B. The pool at the local gym is not open.
+C. The government is investing more in infrastructure.
+D. The game is delayed.
+KEY: A
+
+Q: Choose the best word to fill in the gap.
+[Passage]
+________ he went home, he gave all the documents to his assistant.
+A. During
+B. Before
+C. Later
+D. Finally
+KEY: B
+
+Q: The legislation neither resolves the financial crisis nor ______ consumers.
+A. is helping
+B. helps
+C. has helped
+D. help
+KEY: B
+
+Q: Read the following sentence and select the correct answer to fill the gap.
+[Passage]
+The building was missing one of ______ doors and windows.
+A. its
+B. it is
+C. its'
+D. it's
+KEY: A

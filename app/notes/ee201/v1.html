@@ -1,0 +1,42 @@
+
+                <div class="n-head">
+                    <div>
+                        <span class="n-kick">MCQ + Core Concept</span>
+                    </div>
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Ohm's Law ($V = I R$), Series/Parallel Resistor Reduction, and Source Combination (adding series batteries or parallel current arrows).
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Suppose a circuit looks messy with 3 loops and 4 nodes. Source transformation lets you <strong>swap any real voltage source</strong> ($V_s$ in series with $R$) into a <strong>real current source</strong> ($I_s$ in parallel with the <em>exact same</em> $R$)—and vice versa—so neighboring series or parallel resistors can merge like dominoes! Think of swapping between pushing voltage with a series pipe vs. pumping current next to a bypass pipe: outside terminals $a$-$b$ feel the exact same voltage and current.
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$I_s = \frac{V_s}{R}\quad (\text{current arrow points toward the }+\text{ terminal of }V_s)$$</div><div class="n-box n-formula">$$V_s = I_s R\quad (+\text{ terminal sits where the }I_s\text{ arrow points})$$</div><div class="n-box n-formula">$$\text{Parallel }R_p\text{ across ideal }V_s\text{ or Series }R_s\text{ with ideal }I_s \implies \text{REDUNDANT for rest of circuit!}$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Step-by-Step Zero-Skip Example:</strong> Find $i_o$ in a circuit where a $12\text{ V}$ source ($+$ on top) is in series with $4\,\Omega$, connected at node $A$ to a downward-pointing $3\text{ A}$ branch? No—let's trace a $12\,\Omega$ vertical resistor at node $A$, feeding a $6\,\Omega$ series resistor to a vertical $3\,\Omega$ load carrying $i_o\downarrow$.<br>
+<strong>Step 1 (Spot a $V$-source in series with $R$):</strong> Look at $12\text{ V}$ ($+$ top) in series with $4\,\Omega$. That matches the rule! Compute $I_s = \frac{V_s}{R} = \frac{12}{4} = 3\text{ A}$. Because $+$ was on top, draw the $3\text{ A}$ arrow pointing <strong>UP</strong> in parallel with the <strong>same</strong> $4\,\Omega$.<br>
+<strong>Step 2 (Merge parallel resistors now touching the same two nodes):</strong> Now $4\,\Omega$ sits side-by-side in parallel with $12\,\Omega$ between node $A$ and ground! Combine them:
+$$R_p = \frac{4 \times 12}{4 + 12} = \frac{48}{16} = 3\,\Omega.$$
+<strong>Step 3 (Transform back to Voltage so we can add the series $6\,\Omega$):</strong> Convert $3\text{ A}\uparrow \parallel 3\,\Omega$ back into a voltage source: $V_s' = I_s R_p = 3 \times 3 = 9\text{ V}$ ($+$ on top because the arrow pointed UP) in series with $3\,\Omega$.<br>
+<strong>Step 4 (Combine series resistors &amp; solve one single loop!):</strong> Now $3\,\Omega$ (new source resistor) + $6\,\Omega$ (wire to load) + $3\,\Omega$ (load) all form ONE simple loop ($R_{\text{total}} = 3 + 6 + 3 = 12\,\Omega$). By Ohm's Law:
+$$i_o = \frac{9\text{ V}}{12\,\Omega} = \mathbf{0.75\text{ A}}.$$</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex4_8.png" alt="Section 4.9 diagram" loading="lazy">
+                            <figcaption>Textbook Example 4.8: Peel outer voltage/current sources inward ($V_s \text{ series } R \leftrightarrow I_s \parallel R$) toward the single target branch.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Check Target &amp; Controlling Variable Safety:</strong> Look at what the question asks for ($v_x, i_o$) AND whether there is a diamond dependent source controlled by $v_x$ or $i_x$. NEVER absorb or transform away the resistor holding $v_x$, $i_x$, or your target variable!</li><li><strong>Step 2 — Convert Outer Ends Inward:</strong> Find a circle/diamond voltage source directly in <strong>series</strong> with one resistor $R$, OR a current source directly in <strong>parallel</strong> with one resistor $R$. Flip it using $V = I R$, keeping $R$ unchanged.</li><li><strong>Step 3 — Watch Arrow / $+$ Polarity Like a Hawk:</strong> If $+$ of a voltage source is on top (or right), the transformed current arrow points UP (or right). If a battery is flipped upside down ($+$ on bottom), your current arrow MUST point DOWN!</li><li><strong>Step 4 — Merge Adjacent Elements:</strong> Parallel current sources add/subtract (same direction adds, opposite subtracts) and parallel resistors shrink with $\frac{R_1 R_2}{R_1+R_2}$; series voltage sources add/subtract and series resistors add $R_1+R_2$. Repeat until 1 loop remains!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Redundant Resistor Shortcut (Exam Favorite!):</strong> Any resistor wired directly in <em>parallel</em> across an ideal voltage source $V_s$ does NOT change node voltages anywhere else (because $V_s$ locks that node at $V_s$ volts!). Similarly, any resistor in <em>series</em> with an ideal current source $I_s$ does NOT change current entering the node ($I_s$ forces $I_s$ through!). Drop them when solving external nodes!</div><div class="n-box n-trap"><strong>Dependent Source Rule:</strong> You CAN transform a dependent source ($k v_x$ in series with $R$ $\leftrightarrow$ $\frac{k v_x}{R}$ in parallel with $R$), AS LONG AS $v_x$ itself sits somewhere else untouched!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Not a standalone problem in Term 261 HW3/HW4 (remaining 20% speed-up tool that simplifies messy loops before Nodal/Thévenin)
+                        </div>
+                    </div>
+                </div>
+            

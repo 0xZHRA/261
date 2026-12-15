@@ -1,0 +1,45 @@
+
+                <div class="n-head">
+                    <div class="n-box n-prereq">
+                        <strong>Prerequisite Toolkit Link:</strong> Uses: Everything in Section 7.3–7.4 repeated end-to-end, carefully shifting the exponent to $e^{-(t - t_1)/\tau_2}$ at each switch click $t_1$!
+                    </div>
+                </div>
+                <div class="n-body">
+                    <div>
+                        <div class="n-box n-intuition">
+                            <strong>Zero-to-Ready Intuition:</strong> Sequential switching simply glues <strong>two (or three) regular Chapter 7 problems back-to-back</strong>! You solve Interval 1 ($0 \le t \le t_1$) normally using Section 7.3–7.4. Then at the exact moment Switch 2 clicks ($t = t_1$), you <strong>plug $t = t_1$ into Interval 1's formula</strong> to freeze the capacitor voltage $v_C(t_1^-)$ or inductor current $i_L(t_1^-)$. Because state variables NEVER jump, $v_C(t_1^+) = v_C(t_1^-)$ becomes your starting value for Interval 2 ($t \ge t_1$), using the NEW $R_{Th,2}$, NEW $\tau_2$, NEW $x(\infty_2)$, and shifted exponent $(t - t_1)$!
+                        </div>
+                        <h4>Core Formulas &amp; Sign Rules</h4>
+                        <div class="n-box n-formula">$$\text{Stage 1 }(0 \le t \le t_1):\quad x_1(t) = x(\infty_1) + \bigl[x(0^+) - x(\infty_1)\bigr]\,e^{-t/\tau_1}$$</div><div class="n-box n-formula">$$\text{Continuity Hand-Off:}\quad v_C(t_1^+) = v_C(t_1^-),\qquad i_L(t_1^+) = i_L(t_1^-)$$</div><div class="n-box n-formula">$$\text{Stage 2 }(t \ge t_1):\quad x_2(t) = x(\infty_2) + \bigl[x(t_1^+) - x(\infty_2)\bigr]\,e^{-(t - t_1)/\tau_2}$$</div><div class="n-box n-formula">$$\text{Check At Click: } x_2(t_1) = x(\infty_2) + [x(t_1) - x(\infty_2)]\underbrace{e^0}_{1} = x(t_1)\ \checkmark$$</div>
+                        <h4>Full Zero-Skip Worked Example (Every Step &amp; Sign Shown)</h4>
+                        <div class="n-box n-intuition">
+<strong>Full Zero-Skip Sequential RC Walkthrough (Filling the Biggest HW4 Gap!):</strong><br>
+Suppose a $3\,\mu\text{F}$ capacitor starts at $v_C(0^-) = 20\text{ V}$. At $t=0$, Switch 1 connects $30\text{ V}$ ($-$ on top, $+$ on bottom!) via $10\text{ k}\Omega$ across a $2\text{ mA}\uparrow \parallel 10\text{ k}\Omega$ node; at $t = 10\text{ ms}$, Switch 2 connects $+15\text{ V}$ via $5\text{ k}\Omega$ (like T253 M2 P4!).<br>
+<strong>Stage 1 ($0 \le t &lt; 10\text{ ms}$):</strong><br>
+• Starting value: $v_C(0^+) = 20\text{ V}$.<br>
+• $R_{Th,1} = 10\text{ k} \parallel 10\text{ k} = 5\text{ k}\Omega \implies \tau_1 = (5\text{ k})(3\,\mu) = \mathbf{15\text{ ms}}$.<br>
+• Final value (open $C$): Norton currents sum: $I_N = +2\text{ mA} - \frac{30\text{ V}}{10\text{ k}} = -1\text{ mA} \implies v_C(\infty_1) = (-1\text{ mA})(5\text{ k}) = \mathbf{-5\text{ V}}$.<br>
+• Plug into universal formula: $v_C(t) = -5 + (20 - (-5))e^{-t/15\text{ms}} = \mathbf{-5 + 25e^{-t/15\text{ms}}\text{ V}}$.<br>
+<strong>Hand-Off at $t_1 = 10\text{ ms}$ (DO NOT ASSUME STEADY STATE!):</strong><br>
+Plug $t = 10\text{ ms}$ into Stage 1: $v_C(10\text{ ms}^-) = -5 + 25e^{-10/15} = -5 + 25(0.5134) = \mathbf{+7.835\text{ V}} = v_C(10\text{ ms}^+)$.<br>
+<strong>Stage 2 ($t \ge 10\text{ ms}$):</strong><br>
+• New $R_{Th,2} = 5\text{ k} \parallel 5\text{ k} = 2.5\text{ k}\Omega \implies \tau_2 = (2.5\text{ k})(3\,\mu) = \mathbf{7.5\text{ ms}}$.<br>
+• New $I_{N,2} = -1\text{ mA} + \frac{15\text{ V}}{5\text{ k}} = +2\text{ mA} \implies v_C(\infty_2) = (2\text{ mA})(2.5\text{ k}) = \mathbf{+5\text{ V}}$.<br>
+• Shift exponent by $(t - 10\text{ ms})$: $v_C(t) = 5 + (7.835 - 5)e^{-(t - 0.01)/7.5\text{ms}} = \mathbf{5 + 2.835e^{-(t - 0.01)/7.5\text{ms}}\text{ V}}$!</div>
+                        <h4>Visual Schematic &amp; Textbook Walkthrough</h4>
+                        <figure class="n-fig">
+                            <img src="EE201/figures/tb_ex7_11.png" alt="Section 7.5 diagram" loading="lazy">
+                            <figcaption>Textbook Example 7.11: Solve $0 \le t \le 35\text{ ms}$, freeze $i_L(35\text{ ms}) = 1.48\text{ A}$, then start Stage 2 with shifted $e^{-60(t - 0.035)}$.</figcaption>
+                        </figure>
+                        <h4>Step-by-Step Solution Blueprint</h4>
+                        <ol>
+                            <li><strong>Step 1 — Map the Timeline Clearly:</strong> Draw 3 mini-circuits on your scrap paper labeled $t &lt; 0$, $0 \le t &lt; t_1$, and $t \ge t_1$ (showing ONLY the switches that are CLOSED in each interval!).</li><li><strong>Step 2 — Check If Interval 1 Reached Steady State ($t_1 \ge 5\tau_1$):</strong> Always compute $x_1(t_1)$ numerically! If $t_1 \ge 5\tau_1$ (so $e^{-t_1/\tau_1} &lt; 0.007$), steady state is nearly reached; otherwise (like Term 261 HW4 P5 or T253 P4 where $t_1 = 5\text{ ms} &lt; 5\tau_1$), carry the exact exponential evaluation!</li><li><strong>Step 3 — Watch Floating Open-Circuit Capacitor Holds (TB P7.80!):</strong> If an intermediate switch isolates $C$ with NO connected resistors, $i_C = 0 \implies v_C(t)$ stays <strong>CONSTANT</strong> horizontally across that whole interval!</li><li><strong>Step 4 — Pulse Sources (TB P7.83!):</strong> A square/biphasic pulse stepping $+10\text{ V} \to -10\text{ V} \to 0\text{ V}$ is just sequential switching where $v_s$ changes instead of a mechanical switch—solve each flat pulse segment with $(t - t_k)$!</li>
+                        </ol>
+                        <h4>Common Exam Traps &amp; Sign Killers</h4>
+                        <div class="n-box n-trap"><strong>Missing Time-Shift $(t - t_1)$:</strong> Writing $e^{-t/\tau_2}$ instead of $e^{-(t - t_1)/\tau_2}$ gives completely wrong initial value at $t = t_1$! Always test your Stage 2 equation by plugging $t = t_1$ into your exponent to confirm it becomes $e^0 = 1$!</div><div class="n-box n-trap"><strong>Pre- vs. Post-Switch Resistor/Inductor Voltage Jumps (TB P7.75!):</strong> $i_L$ stays continuous at $t_1$, but $v_L$ and $v_R$ CAN jump at $t_1^+$ because $R_{\text{eq}}$ changes abruptly!</div><div class="n-box n-trap"><strong>Official T241 M2 P5 Typo:</strong> That PDF misprinted <code>For -∞ &lt; t &lt; 0</code> over its Stage 3 ($t &gt; 4\text{ s}$) solution—always check physical time bounds!</div>
+                        <div class="n-box n-note">
+                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Core 80% Blueprint = Term 261 HW4 P5 (Make-before-break RL sequential with $10i_L$ dependent source)! Remaining 20% Gap: Sequential RC switching, 3-position/floating-C hold (P7.80), multi-interval energy &amp; pulse response (P7.83).
+                        </div>
+                    </div>
+                </div>
+            

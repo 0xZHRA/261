@@ -1,0 +1,771 @@
+
+    <header>
+    </header>
+    <div>
+        <!-- LECTURE VIDEO BLOCK -->
+        <div class="n-video" data-v="[{&quot;id&quot;:&quot;YOlukI-Ppqk&quot;,&quot;title&quot;:&quot;13.7 Tangent Planes &amp; Normal Lines&quot;,&quot;sum&quot;:&quot;13.7 Tangent Planes &amp; Normal Lines (19:46) — Covers tangent plane &amp; normal line equations using $\\nabla F$, tangent lines to surface intersection curves, and parallel tangent planes.Watch on YouTube ↗Jump to Timestamp:00:05 Tangent plane &amp; normal line formulas ($\\nabla F$) → §104:35 Worked example: $y = x^2 - z^2$ at $(4, 7, 3)$ → §106:50 Tangent line to intersection of two surfaces ($\\nabla F_1 \\times \\nabla F_2$) → §212:50 Point where tangent plane is parallel to $x + 2y + 3z = 1$ → §4&quot;},{&quot;id&quot;:&quot;xHQ92gdPVTI&quot;,&quot;title&quot;:&quot;13.7 Bonus Revision&quot;,&quot;sum&quot;:&quot;13.7 Bonus Revision (15:12) — Extra solved revision problems on tangent planes, normal lines, and gradients.Watch on YouTube ↗Full topic lecture by Eng. Anas Abu Zahra (video has no chapter/caption index for timestamps).&quot;}]"></div>
+        <!-- WHAT YOU ALREADY KNOW -->
+        <div class="n-box n-prior">
+            <h3>What You Already Know</h3>
+            <p>In Calculus I, a differentiable curve $y = f(x)$ has tangent line $y - y_0 = f'(x_0)(x - x_0)$ built from a single slope $f'(x_0)$. In 3D space, any plane through $P_0(x_0, y_0, z_0)$ with normal vector $\mathbf{n} = \langle A, B, C \rangle$ satisfies:</p>
+            $$A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$$
+            <p>Similarly, any line through $P_0$ in direction $\mathbf{v}$ uses $\mathbf{v}$ as its direction numbers, and the 2D gradient $\nabla f(x_0, y_0)$ is always orthogonal to the level curve $f(x, y) = k$. Section 13.7 lifts that exact orthogonality idea one dimension higher into 3D space.</p>
+        </div>
+        <!-- SECTION 1: LEVEL SURFACES, TANGENT PLANES & NORMAL LINES -->
+        <section id="v1-sec-1" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §1</span>
+                <h2>1. Tangent Plane &amp; Normal Line via $\nabla F(x_0, y_0, z_0)$</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Imagine resting a rigid flat pane of glass against a smooth billiard ball at a point $P_0(x_0, y_0, z_0)$, while driving a straight pin through $P_0$ perpendicular to that glass pane. The flat glass is the <strong>tangent plane</strong>, and the perpendicular line of impact is the <strong>normal line</strong>.</p>
+                <p>Writing a surface in general 3-variable level-surface form $F(x, y, z) = 0$ puts $x$, $y$, and $z$ on equal footing. Its 3D gradient $\nabla F(P_0)$ supplies that perpendicular direction vector in one step.</p>
+                <div class="n-box n-warn">
+                    <strong>Note (Instructor Notes vs. Book):</strong> Larson writes gradients with unit vectors $\mathbf{i}, \mathbf{j}, \mathbf{k}$, whereas Dr. Alhumaidy’s notes use component brackets:
+                    $$\nabla F(x_0, y_0, z_0) = \langle F_x(P_0), F_y(P_0), F_z(P_0) \rangle \neq \langle 0, 0, 0 \rangle$$
+                    <p>For explicit surfaces $z = f(x, y)$, Dr. Alhumaidy recommends memorizing the direct solved-$z$ form rather than leaving $-(z - z_0)$ on the left:</p>
+                    $$z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$$
+                    <span class="n-src">Textbook p. 934; Instructor Notes pp. 932, 934</span>
+                </div>
+                <!-- DIAGRAM 1 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 310" role="img" aria-label="Tangent plane and normal vector to a level surface F(x,y,z)=0 at P0">
+                        <defs>
+                            <marker id="v1-arrowBlue1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v1-arrowOrange1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#ea580c"></polygon>
+                            </marker>
+                            <marker id="v1-arrowGreen1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <path d="M 85 255 Q 320 95 555 245 Q 320 295 85 255 Z" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2"></path>
+                        <path d="M 155 225 Q 320 140 485 220" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                        <path d="M 170 232 Q 250 182 320 172 Q 395 164 470 212" fill="none" stroke="#16a34a" stroke-width="2.2"></path>
+                        <path d="M 255 248 Q 290 198 320 172 Q 350 148 390 144" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3"></path>
+                        <polygon points="180,192 315,126 460,152 325,218" fill="#f59e0b" fill-opacity="0.14" stroke="#d97706" stroke-width="2"></polygon>
+                        <line x1="320" y1="278" x2="320" y2="172" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4"></line>
+                        <line x1="320" y1="172" x2="320" y2="48" stroke="#2563eb" stroke-width="3" marker-end="url(#v1-arrowBlue1)"></line>
+                        <line x1="320" y1="172" x2="412" y2="155" stroke="#ea580c" stroke-width="2.4" marker-end="url(#v1-arrowOrange1)"></line>
+                        <line x1="320" y1="172" x2="255" y2="193" stroke="#16a34a" stroke-width="2.2" marker-end="url(#v1-arrowGreen1)"></line>
+                        <polyline points="320,156 334,153.5 334,169.5" fill="none" stroke="#2563eb" stroke-width="1.6"></polyline>
+                        <polyline points="320,158 308,162 308,176" fill="none" stroke="#2563eb" stroke-width="1.6"></polyline>
+                        <circle cx="320" cy="172" r="5" fill="#dc2626"></circle>
+                        <text x="334" y="64" fill="currentColor" font-size="13.5" font-weight="700">∇F(P₀) = normal n</text>
+                        <text x="328" y="274" fill="#64748b" font-size="12" font-weight="600">Normal line</text>
+                        <text x="334" y="191" fill="currentColor" font-size="13" font-weight="700">P₀(x₀, y₀, z₀)</text>
+                        <text x="416" y="152" fill="#ea580c" font-size="12.5" font-weight="700">r₁′(t₀)</text>
+                        <text x="218" y="206" fill="#16a34a" font-size="12.5" font-weight="700">r₂′(t₀)</text>
+                        <text x="190" y="168" fill="#d97706" font-size="12.5" font-weight="700">Tangent Plane</text>
+                        <text x="115" y="264" fill="#0284c7" font-size="12.5" font-weight="700">Surface S: F(x, y, z) = 0</text>
+                        <text x="456" y="228" fill="#16a34a" font-size="11.5" font-weight="600">Curve C on S</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Level surface $F(x,y,z)=0$</span>
+                        <span class="n-lgi">Tangent plane through $P_0$</span>
+                        <span class="n-lgi">Normal vector $\nabla F(P_0)$ &amp; normal line</span>
+                        <span class="n-lgi">Tangent vectors $\mathbf{r}'(t_0)$ in the plane</span>
+                    </figcaption>
+                    <p>The surface gradient at the point of tangency makes a 90-degree angle with every curve tangent vector lying in the tangent plane.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.13: Equation of Tangent Plane</div>
+                    <p>If $F$ is differentiable at $P_0(x_0, y_0, z_0)$ with $\nabla F(P_0) \neq \mathbf{0}$, then an equation of the tangent plane to the surface given by $F(x, y, z) = 0$ at $(x_0, y_0, z_0)$ is:</p>
+                    $$F_x(x_0, y_0, z_0)(x - x_0) + F_y(x_0, y_0, z_0)(y - y_0) + F_z(x_0, y_0, z_0)(z - z_0) = 0$$
+                    <span class="n-src">Textbook p. 932, Theorem 13.13</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Definitions: Tangent Plane, Normal Line &amp; Explicit Form</div>
+                    <p>Let $F$ be differentiable at $P_0(x_0, y_0, z_0)$ on the surface $F(x, y, z) = 0$ with $\nabla F(P_0) \neq \mathbf{0}$. The <strong>tangent plane</strong> at $P_0$ is the plane through $P_0$ normal to $\nabla F(P_0)$, and the <strong>normal line</strong> at $P_0$ is the line through $P_0$ in the direction of $\nabla F(P_0)$.</p>
+                    <p>Symmetric equations of the normal line (provided $F_x(P_0), F_y(P_0), F_z(P_0) \neq 0$):</p>
+                    $$\frac{x - x_0}{F_x(P_0)} = \frac{y - y_0}{F_y(P_0)} = \frac{z - z_0}{F_z(P_0)}$$
+                    <p>Special explicit case $z = f(x, y)$: setting $F(x, y, z) = f(x, y) - z = 0$ gives the normal vector:</p>
+                    $$\nabla F(P_0) = \langle f_x(x_0, y_0), f_y(x_0, y_0), -1 \rangle$$
+                    <p>This produces the solved explicit tangent plane equation:</p>
+                    $$z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$$
+                    <span class="n-src">Textbook pp. 932–934; Instructor Notes p. 934</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Tangent Plane and Normal Line to a Sphere</div>
+                    <div class="n-problem">
+                        Find an equation of the tangent plane and symmetric equations of the normal line to the sphere at $P_0(1, 2, 2)$:
+                        $$x^2 + y^2 + z^2 = 9$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Rewrite as $F(x, y, z) = 0$ and compute $\nabla F$.</strong>
+                        Move $9$ to the left to define $F(x, y, z) = x^2 + y^2 + z^2 - 9 = 0$, and differentiate:
+                        $$\nabla F(x, y, z) = \langle 2x, 2y, 2z \rangle$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate the gradient at $P_0(1, 2, 2)$.</strong>
+                        Substituting $(1, 2, 2)$ gives a normal vector parallel to $\mathbf{n} = \langle 1, 2, 2 \rangle$:
+                        $$\nabla F(1, 2, 2) = \langle 2, 4, 4 \rangle = 2\langle 1, 2, 2 \rangle$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Write the tangent plane and normal line.</strong>
+                        Using $\mathbf{n} = \langle 1, 2, 2 \rangle$ at $(1, 2, 2)$ gives the tangent plane:
+                        $$\begin{aligned} 1(x - 1) + 2(y - 2) + 2(z - 2) &amp;= 0 \\ x + 2y + 2z &amp;= 9 \end{aligned}$$
+                        <p>Symmetric equations of the normal line are:</p>
+                        $$\frac{x - 1}{1} = \frac{y - 2}{2} = \frac{z - 2}{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify at $P_0(1, 2, 2)$.</strong>
+                        Both $1^2 + 2^2 + 2^2 = 9$ and $1 + 2(2) + 2(2) = 9$ hold, and substituting $(1, 2, 2)$ into the normal line yields $0 = 0 = 0$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> Tangent plane $x + 2y + 2z = 9$ and symmetric normal line:
+                        $$\frac{x - 1}{1} = \frac{y - 2}{2} = \frac{z - 2}{2}$$
+                    </div>
+                    <span class="n-src">Textbook p. 937, Ex. 18</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Chain Rule Proof of Gradient Orthogonality</div>
+                    <p>Let a differentiable curve on the surface $S$ passing through $P_0 = \mathbf{r}(t_0)$ be parametrized by:</p>
+                    $$\mathbf{r}(t) = \langle x(t), y(t), z(t) \rangle$$
+                    <p>Because every point of the curve lies on $S$, we have $F(x(t), y(t), z(t)) = 0$ for all $t$. Differentiating both sides by the Chain Rule and evaluating at $t = t_0$ produces:</p>
+                    $$\begin{aligned} \frac{d}{dt}\big[F(\mathbf{r}(t))\big] &amp;= F_x x'(t) + F_y y'(t) + F_z z'(t) = 0 \\ \nabla F(P_0) \cdot \mathbf{r}'(t_0) &amp;= 0 \end{aligned}$$
+                    <p>Thus $\nabla F(P_0)$ is orthogonal to the tangent vector of every curve on $S$ through $P_0$, so all tangent lines to $S$ at $P_0$ lie in the single plane normal to $\nabla F(P_0)$.</p>
+                    <span class="n-src">Textbook p. 932</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Theorem 13.14: Gradient Is Normal to Level Surfaces</div>
+                    <p>If $F$ is differentiable at $(x_0, y_0, z_0)$ and</p>
+                    $$\nabla F(x_0, y_0, z_0) \neq \mathbf{0}$$
+                    <p>then $\nabla F(x_0, y_0, z_0)$ is normal to the level surface through $(x_0, y_0, z_0)$.</p>
+                    <p>Compare the dimensions: $\nabla f(x, y)$ is a vector in the $xy$-plane normal to level curves, whereas $\nabla F(x, y, z)$ is a vector in 3D space normal to level surfaces.</p>
+                    <span class="n-src">Textbook p. 936, Theorem 13.14</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 1</div>
+                    <p>Which vector is normal to the surface $z = x^2 - 3y$ at the point $P_0(2, 1, 1)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $\langle 4, -3, 1 \rangle$</div>
+                        <div>(B) $\langle 4, -3, -1 \rangle$</div>
+                        <div>(C) $\langle 4, -3, 0 \rangle$</div>
+                        <div>(D) $\langle 2, -3, -1 \rangle$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B) $\langle 4, -3, -1 \rangle$.</strong> Move $z$ to the same side to write $F(x, y, z) = x^2 - 3y - z = 0$, then compute the gradient at $P_0(2, 1, 1)$:</p>
+                            $$\begin{aligned} \nabla F(x, y, z) &amp;= \langle 2x, -3, -1 \rangle \\ \nabla F(2, 1, 1) &amp;= \langle 4, -3, -1 \rangle \end{aligned}$$
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2: TANGENT LINE TO SURFACE INTERSECTION CURVE -->
+        <section id="v1-sec-2" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §2</span>
+                <h2>2. Tangent Line to the Intersection Curve of Two Surfaces</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> When two smooth surfaces $F(x, y, z) = 0$ and $G(x, y, z) = 0$ slice through each other, their seam forms a 3D space curve $C$. At any shared point $P_0$ on $C$, the tangent line to $C$ is the intersection of the two tangent planes, so its direction vector $\mathbf{v}$ must be perpendicular to both $\nabla F(P_0)$ and $\nabla G(P_0)$.</p>
+                <!-- DIAGRAM 2 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 270" role="img" aria-label="Intersection of two tangent planes with direction vector v = grad F cross grad G">
+                        <defs>
+                            <marker id="v1-arrowBlue2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v1-arrowPurple2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#7c3aed"></polygon>
+                            </marker>
+                            <marker id="v1-arrowGreen2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#16a34a"></polygon>
+                            </marker>
+                        </defs>
+                        <polygon points="120,210 250,150 475,180 345,240" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="2"></polygon>
+                        <polygon points="215,92 435,120 405,232 185,204" fill="#a855f7" fill-opacity="0.13" stroke="#7c3aed" stroke-width="2"></polygon>
+                        <line x1="150" y1="158" x2="500" y2="205" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4"></line>
+                        <line x1="315" y1="180" x2="435" y2="196" stroke="#16a34a" stroke-width="3.2" marker-end="url(#v1-arrowGreen2)"></line>
+                        <line x1="315" y1="180" x2="315" y2="55" stroke="#2563eb" stroke-width="3" marker-end="url(#v1-arrowBlue2)"></line>
+                        <line x1="315" y1="180" x2="215" y2="95" stroke="#7c3aed" stroke-width="3" marker-end="url(#v1-arrowPurple2)"></line>
+                        <polyline points="315,166 329,168 329,182" fill="none" stroke="#2563eb" stroke-width="1.5"></polyline>
+                        <polyline points="304,170 318,172 329,182" fill="none" stroke="#7c3aed" stroke-width="1.4"></polyline>
+                        <circle cx="315" cy="180" r="5" fill="#dc2626"></circle>
+                        <text x="326" y="70" fill="#2563eb" font-size="13" font-weight="700">∇F(P₀)</text>
+                        <text x="152" y="88" fill="#7c3aed" font-size="13" font-weight="700">∇G(P₀)</text>
+                        <text x="372" y="218" fill="#16a34a" font-size="13" font-weight="700">v = ∇F(P₀) × ∇G(P₀)</text>
+                        <text x="292" y="203" fill="currentColor" font-size="12.5" font-weight="700">P₀</text>
+                        <text x="128" y="226" fill="#0284c7" font-size="11.5" font-weight="600">Tangent Plane to F = 0</text>
+                        <text x="392" y="106" fill="#7c3aed" font-size="11.5" font-weight="600">Tangent Plane to G = 0</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">$\nabla F(P_0)$ normal to $F=0$</span>
+                        <span class="n-lgi">$\nabla G(P_0)$ normal to $G=0$</span>
+                        <span class="n-lgi">Cross product $\mathbf{v} = \nabla F \times \nabla G$</span>
+                    </figcaption>
+                    <p>Because the intersection curve lies on both surfaces simultaneously, its tangent direction vector is orthogonal to both surface gradients, matching their cross product.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Formula: Tangent Line to an Intersection Curve</div>
+                    <p>If the cross product direction vector is nonzero:</p>
+                    $$\mathbf{v} = \nabla F(P_0) \times \nabla G(P_0) = \langle a, b, c \rangle \neq \langle 0, 0, 0 \rangle$$
+                    <p>then parametric equations of the tangent line to the intersection curve at $P_0(x_0, y_0, z_0)$ are:</p>
+                    $$\begin{aligned} x &amp;= x_0 + at \\ y &amp;= y_0 + bt \\ z &amp;= z_0 + ct \end{aligned}$$
+                    <span class="n-src">Textbook p. 935; Instructor Notes p. 937</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Tangent Line to an Intersection Curve</div>
+                    <div class="n-problem">
+                        Find parametric equations for the tangent line to the curve of intersection of the ellipsoid and the paraboloid at $(0, 1, 3)$:
+                        $$x^2 + 2y^2 + 2z^2 = 20$$
+                        $$x^2 + y^2 + z = 4$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Define $F = 0$ and $G = 0$ and evaluate both gradients at $(0, 1, 3)$.</strong>
+                        Set $F(x, y, z) = x^2 + 2y^2 + 2z^2 - 20$ and $G(x, y, z) = x^2 + y^2 + z - 4$:
+                        $$\begin{aligned} \nabla F(x, y, z) &amp;= \langle 2x, 4y, 4z \rangle \implies \nabla F(0, 1, 3) = \langle 0, 4, 12 \rangle \\ \nabla G(x, y, z) &amp;= \langle 2x, 2y, 1 \rangle \implies \nabla G(0, 1, 3) = \langle 0, 2, 1 \rangle \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute the cross product $\nabla F \times \nabla G$ at $(0, 1, 3)$.</strong>
+                        $$\mathbf{v} = \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ 0 &amp; 4 &amp; 12 \\ 0 &amp; 2 &amp; 1 \end{vmatrix} = \langle 4(1) - 12(2),\; 0,\; 0 \rangle = \langle -20, 0, 0 \rangle$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Write the parametric tangent line.</strong>
+                        Dividing $\langle -20, 0, 0 \rangle$ by $-20$ gives simplified direction numbers $1, 0, 0$ through $(0, 1, 3)$:
+                        $$\begin{aligned} x &amp;= t \\ y &amp;= 1 \\ z &amp;= 3 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify point membership and orthogonality.</strong>
+                        At $(0, 1, 3)$, $0 + 2(1) + 2(9) = 20$ and $0 + 1 + 3 = 4$, and both dot products vanish:
+                        $$\begin{aligned} \langle 1, 0, 0 \rangle \cdot \langle 0, 4, 12 \rangle &amp;= 0 \\ \langle 1, 0, 0 \rangle \cdot \langle 0, 2, 1 \rangle &amp;= 0 \end{aligned}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> Parametric equations of the tangent line:
+                        $$\begin{aligned} x &amp;= t \\ y &amp;= 1 \\ z &amp;= 3 \end{aligned}$$
+                    </div>
+                    <span class="n-src">Textbook p. 935, Example 5</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Orthogonal to Both Surface Normals</div>
+                    <p>Any curve $C$ shared by $F = 0$ and $G = 0$ has its tangent vector $\mathbf{v}$ at $P_0$ lying inside both tangent planes simultaneously. This forces both dot products to vanish:</p>
+                    $$\begin{aligned} \mathbf{v} \cdot \nabla F(P_0) &amp;= 0 \\ \mathbf{v} \cdot \nabla G(P_0) &amp;= 0 \end{aligned}$$
+                    <p>Because the cross product $\nabla F(P_0) \times \nabla G(P_0)$ is orthogonal to both $\nabla F(P_0)$ and $\nabla G(P_0)$, it gives the exact direction of the intersection tangent line.</p>
+                    <span class="n-src">Textbook p. 935</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 2</div>
+                    <p>Which vector is parallel to the tangent line to the intersection curve of $x^2 + y^2 = 2$ and $z = x$ at $(1, 1, 1)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $\langle 1, 1, 1 \rangle$</div>
+                        <div>(B) $\langle 1, -1, 1 \rangle$</div>
+                        <div>(C) $\langle 1, -1, 0 \rangle$</div>
+                        <div>(D) $\langle 2, 2, -1 \rangle$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B) $\langle 1, -1, 1 \rangle$.</strong> Using $F = x^2 + y^2 - 2$ and $G = x - z$, compute both gradients at $(1, 1, 1)$:</p>
+                            $$\begin{aligned} \nabla F(1, 1, 1) &amp;= \langle 2, 2, 0 \rangle \\ \nabla G(1, 1, 1) &amp;= \langle 1, 0, -1 \rangle \end{aligned}$$
+                            <p>Their cross product simplifies to:</p>
+                            $$\nabla F(1, 1, 1) \times \nabla G(1, 1, 1) = \langle -2, 2, -2 \rangle = -2\langle 1, -1, 1 \rangle$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 937, Ex. 27</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3: ANGLE OF INCLINATION OF A TANGENT PLANE -->
+        <section id="v1-sec-3" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §3</span>
+                <h2>3. Angle of Inclination of a Tangent Plane</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> The <strong>angle of inclination</strong> $\theta$ ($0 \le \theta \le \tfrac{\pi}{2}$) of a tangent plane is the acute tilt angle between the tangent plane and the horizontal $xy$-plane. Imagine resting a flat board on the floor and tilting it up by $\theta$: a perpendicular pole attached to the board tilts away from the vertical vector $\mathbf{k} = \langle 0, 0, 1 \rangle$ by that exact same angle $\theta$.</p>
+                <!-- DIAGRAM 3 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 270" role="img" aria-label="Angle of inclination theta = 35.3 degrees between tilted tangent plane and xy-plane equals angle between n and k">
+                        <defs>
+                            <marker id="v1-arrowBlue3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#2563eb"></polygon>
+                            </marker>
+                            <marker id="v1-arrowDark3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                                <polygon points="0 0, 9 3.5, 0 7" fill="#0d9488"></polygon>
+                            </marker>
+                        </defs>
+                        <line x1="110" y1="220" x2="540" y2="220" stroke="#64748b" stroke-width="2"></line>
+                        <line x1="390" y1="220" x2="128" y2="35" stroke="#d97706" stroke-width="3"></line>
+                        <line x1="185" y1="149.3" x2="430" y2="149.3" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4"></line>
+                        <line x1="290" y1="149.3" x2="290" y2="46" stroke="#0d9488" stroke-width="2.8" marker-end="url(#v1-arrowDark3)"></line>
+                        <line x1="290" y1="149.3" x2="349.5" y2="65.2" stroke="#2563eb" stroke-width="3" marker-end="url(#v1-arrowBlue3)"></line>
+                        <polyline points="299,136 312,145.3 303,158.3" fill="none" stroke="#2563eb" stroke-width="1.5"></polyline>
+                        <path d="M 334 220 A 56 56 0 0 1 344.3 187.7" fill="none" stroke="#dc2626" stroke-width="2.2"></path>
+                        <path d="M 290 105.3 A 44 44 0 0 1 315.4 113.4" fill="none" stroke="#dc2626" stroke-width="2.2"></path>
+                        <circle cx="290" cy="149.3" r="4.5" fill="#dc2626"></circle>
+                        <text x="310" y="198" fill="#dc2626" font-size="13" font-weight="700">θ ≈ 35.3°</text>
+                        <text x="296" y="96" fill="#dc2626" font-size="13" font-weight="700">θ ≈ 35.3°</text>
+                        <text x="242" y="54" fill="#0d9488" font-size="13" font-weight="700">k = ⟨0, 0, 1⟩</text>
+                        <text x="357" y="72" fill="#2563eb" font-size="13" font-weight="700">n = ∇F(2, 2, 1)</text>
+                        <text x="120" y="78" fill="#d97706" font-size="12.5" font-weight="700">Tangent Plane</text>
+                        <text x="435" y="212" fill="#64748b" font-size="12.5" font-weight="600">xy-plane (horizontal)</text>
+                        <text x="275" y="170" fill="currentColor" font-size="12" font-weight="700">P₀</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Tangent plane tilted by $\theta$</span>
+                        <span class="n-lgi">Vertical normal $\mathbf{k} = \langle 0,0,1\rangle$</span>
+                        <span class="n-lgi">Surface normal $\mathbf{n} = \nabla F(P_0)$</span>
+                        <span class="n-lgi">Equal acute angles $\theta \approx 35.3^\circ$</span>
+                    </figcaption>
+                    <p>Side cross-section drawn to exact scale for an angle of inclination of about 35.3 degrees: tilting the tangent plane away from the horizontal xy-plane tilts its normal vector away from the vertical unit vector k by the same angle.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Formulas: Angle of Inclination of a Plane</div>
+                    <p>Because $\mathbf{k} = \langle 0, 0, 1 \rangle$ has length $\|\mathbf{k}\| = 1$, the acute angle $\theta$ ($0 \le \theta \le \tfrac{\pi}{2}$) between a plane with normal $\mathbf{n} = \nabla F(P_0)$ and the $xy$-plane satisfies:</p>
+                    $$\cos\theta = \frac{|\mathbf{n} \cdot \mathbf{k}|}{\|\mathbf{n}\|\,\|\mathbf{k}\|} = \frac{|F_z(P_0)|}{\sqrt{F_x(P_0)^2 + F_y(P_0)^2 + F_z(P_0)^2}}$$
+                    <p>For an explicit surface $z = f(x, y)$ at $(x_0, y_0, z_0)$, setting $F(x, y, z) = f(x, y) - z$ gives $|F_z(P_0)| = 1$, so the formula simplifies to:</p>
+                    $$\cos\theta = \frac{1}{\sqrt{[f_x(x_0, y_0)]^2 + [f_y(x_0, y_0)]^2 + 1}}$$
+                    <span class="n-src">Textbook pp. 935–936</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Angle of Inclination of an Ellipsoid Tangent Plane</div>
+                    <div class="n-problem">
+                        Find the angle of inclination of the tangent plane to the ellipsoid at $(2, 2, 1)$:
+                        $$\frac{x^2}{12} + \frac{y^2}{12} + \frac{z^2}{3} = 1$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Define $F(x, y, z) = 0$ and compute $\nabla F(2, 2, 1)$.</strong>
+                        Let $F(x, y, z)$ be the level function:
+                        $$F(x, y, z) = \frac{x^2}{12} + \frac{y^2}{12} + \frac{z^2}{3} - 1$$
+                        <p>Taking partial derivatives and evaluating at $(2, 2, 1)$ yields:</p>
+                        $$\begin{aligned} \nabla F(x, y, z) &amp;= \left\langle \frac{x}{6},\; \frac{y}{6},\; \frac{2z}{3} \right\rangle \\ \nabla F(2, 2, 1) &amp;= \left\langle \frac{1}{3},\; \frac{1}{3},\; \frac{2}{3} \right\rangle \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Apply the angle of inclination formula.</strong>
+                        Compute $\cos\theta$ using $\mathbf{n} = \nabla F(2, 2, 1)$:
+                        $$\cos\theta = \frac{|2/3|}{\sqrt{(1/3)^2 + (1/3)^2 + (2/3)^2}} = \frac{2/3}{\sqrt{6}/3} = \sqrt{\frac{2}{3}}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Solve for $\theta$ and verify bounds.</strong>
+                        Taking the inverse cosine gives:
+                        $$\theta = \arccos\sqrt{\frac{2}{3}} \approx 35.3^\circ$$
+                        <p>Since $0 &lt; \cos\theta &lt; 1$, the angle $\theta$ is strictly acute in $[0, \tfrac{\pi}{2}]$, matching the diagram above.</p>
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$\theta = \arccos\sqrt{\frac{2}{3}} \approx 35.3^\circ$$
+                    </div>
+                    <span class="n-src">Textbook p. 936, Example 6</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Dihedral Angle Between Plane Normals</div>
+                    <p>The acute dihedral angle between two intersecting planes equals the acute angle between their normal vectors. Here the tangent plane has normal $\mathbf{n} = \nabla F(P_0)$ and the horizontal $xy$-plane has unit normal $\mathbf{k} = \langle 0, 0, 1 \rangle$.</p>
+                    <p>Taking the absolute value guarantees $\cos\theta \ge 0$, keeping $\theta$ in $[0, \tfrac{\pi}{2}]$ regardless of whether $\nabla F$ points upward or downward:</p>
+                    $$|\mathbf{n} \cdot \mathbf{k}| = |F_z(P_0)|$$
+                    <span class="n-src">Textbook p. 935</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 3</div>
+                    <p>What is the angle of inclination $\theta$ of the tangent plane to $x^2 - y^2 + z = 0$ at $(1, 2, 3)$?</p>
+                    <div class="n-opts">
+                        <div>(A) $$\arccos\left(\frac{1}{\sqrt{21}}\right)$$</div>
+                        <div>(B) $$\arcsin\left(\frac{1}{\sqrt{21}}\right)$$</div>
+                        <div>(C) $$\arccos\left(\frac{4}{\sqrt{21}}\right)$$</div>
+                        <div>(D) $$0$$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (A).</strong> Let $F(x, y, z) = x^2 - y^2 + z$, then evaluate the gradient and its magnitude at $(1, 2, 3)$:</p>
+                            $$\begin{aligned} \nabla F(1, 2, 3) &amp;= \langle 2, -4, 1 \rangle \\ \|\nabla F(1, 2, 3)\| &amp;= \sqrt{2^2 + (-4)^2 + 1^2} = \sqrt{21} \end{aligned}$$
+                            <p>Thus:</p>
+                            $$\cos\theta = \frac{|1|}{\sqrt{21}} \implies \theta = \arccos\left(\frac{1}{\sqrt{21}}\right)$$
+                        </div>
+                    </details>
+                    <span class="n-src">Textbook p. 937, Ex. 35</span>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4: HORIZONTAL, PARALLEL, TANGENT & PERPENDICULAR SURFACES -->
+        <section id="v1-sec-4" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Core Concept • §4</span>
+                <h2>4. Locating Horizontal, Parallel, or Perpendicular Tangent Planes</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Intuition:</strong> Instead of being handed $P_0$ directly, exam problems frequently ask you to find the unknown point $(a, b, c)$ on a surface where its tangent plane satisfies a geometric condition. Every such condition — horizontal, parallel to a given plane, or perpendicular to a line or another surface — translates directly into an algebraic equation on $\nabla F(x, y, z)$.</p>
+                <!-- DIAGRAM 4 -->
+                <figure class="n-fig">
+                    <svg viewBox="0 0 640 215" role="img" aria-label="Three tangent plane conditions: horizontal, parallel, and perpendicular">
+                        <defs>
+                            <marker id="v1-arrB4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#2563eb"></polygon></marker>
+                            <marker id="v1-arrT4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#0d9488"></polygon></marker>
+                            <marker id="v1-arrP4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#7c3aed"></polygon></marker>
+                        </defs>
+                        <line x1="213" y1="14" x2="213" y2="200" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <line x1="426" y1="14" x2="426" y2="200" stroke="var(--border-subtle, #d4d4d8)" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <text x="106" y="28" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(a) Horizontal Plane</text>
+                        <path d="M 40 165 Q 106 85 172 165" fill="#0ea5e9" fill-opacity="0.15" stroke="#0284c7" stroke-width="2"></path>
+                        <line x1="45" y1="125" x2="167" y2="125" stroke="#d97706" stroke-width="2.5"></line>
+                        <line x1="106" y1="125" x2="106" y2="62" stroke="#2563eb" stroke-width="2.6" marker-end="url(#v1-arrB4)"></line>
+                        <circle cx="106" cy="125" r="4" fill="#dc2626"></circle>
+                        <text x="114" y="75" fill="#2563eb" font-size="11.5" font-weight="700">∇F ∥ k</text>
+                        <text x="106" y="192" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600"><tspan>f</tspan><tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> = 0, f</tspan><tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> = 0</tspan></text>
+                        <text x="320" y="28" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(b) Parallel Plane</text>
+                        <line x1="248" y1="138" x2="368" y2="88" stroke="#d97706" stroke-width="2.5"></line>
+                        <line x1="258" y1="178" x2="378" y2="128" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="5 3"></line>
+                        <line x1="308" y1="113" x2="284" y2="55" stroke="#2563eb" stroke-width="2.6" marker-end="url(#v1-arrB4)"></line>
+                        <line x1="335" y1="146" x2="318" y2="105" stroke="#0d9488" stroke-width="2.4" marker-end="url(#v1-arrT4)"></line>
+                        <circle cx="308" cy="113" r="4" fill="#dc2626"></circle>
+                        <text x="292" y="62" fill="#2563eb" font-size="11" font-weight="700">∇F</text>
+                        <text x="342" y="114" fill="#0d9488" font-size="11" font-weight="700">n</text>
+                        <text x="320" y="192" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">∇F(P₀) = α n</text>
+                        <text x="533" y="28" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">(c) Perpendicular Planes</text>
+                        <line x1="468" y1="150" x2="585" y2="150" stroke="#d97706" stroke-width="2.5"></line>
+                        <line x1="526" y1="70" x2="526" y2="176" stroke="#7c3aed" stroke-width="2.5"></line>
+                        <line x1="526" y1="150" x2="526" y2="86" stroke="#2563eb" stroke-width="2.6" marker-end="url(#v1-arrB4)"></line>
+                        <line x1="526" y1="150" x2="585" y2="150" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#v1-arrP4)"></line>
+                        <polyline points="526,136 540,136 540,150" fill="none" stroke="#dc2626" stroke-width="1.6"></polyline>
+                        <circle cx="526" cy="150" r="4" fill="#dc2626"></circle>
+                        <text x="534" y="96" fill="#2563eb" font-size="11" font-weight="700">∇F</text>
+                        <text x="562" y="138" fill="#7c3aed" font-size="11" font-weight="700">∇G</text>
+                        <text x="533" y="192" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600">∇F · ∇G = 0</text>
+                    </svg>
+                    <figcaption class="n-legend">
+                        <span class="n-lgi">Surface gradient $\nabla F(P_0)$</span>
+                        <span class="n-lgi">Target plane normal $\mathbf{n}$</span>
+                        <span class="n-lgi">Second surface gradient $\nabla G(P_0)$</span>
+                    </figcaption>
+                    <p>Every geometric condition on tangent planes translates into an algebraic condition on the surface gradient, followed by substituting back into the surface equation.</p>
+                </figure>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Conditions: Horizontal, Parallel, Tangent &amp; Perpendicular Planes</div>
+                    <p><strong>1. Horizontal tangent plane on $z = f(x, y)$:</strong> Set $f_x(x, y) = 0$ and $f_y(x, y) = 0$, solve for $(x_0, y_0)$, and substitute back into $z = f(x_0, y_0)$ to find $z_0$.</p>
+                    <p><strong>2. Tangent plane parallel to $Ax + By + Cz = D$ (or perpendicular to a line with direction $\mathbf{v}$):</strong> Solve $\nabla F(P_0) = \alpha\,\mathbf{n}$ for $(x_0, y_0, z_0)$ in terms of $\alpha \neq 0$, then plug into the surface equation to find $\alpha$.</p>
+                    <p><strong>3. Tangent or perpendicular surfaces at $P_0$:</strong> First verify $P_0$ lies on both surfaces; then the surfaces are tangent if $\nabla F(P_0) \parallel \nabla G(P_0)$, and perpendicular if $\nabla F(P_0) \cdot \nabla G(P_0) = 0$.</p>
+                    <span class="n-src">Textbook pp. 937–938; Instructor Notes pp. 937–938</span>
+                </div>
+                <div class="n-box n-example">
+                    <div class="n-bt">Example: Finding a Horizontal Tangent Plane</div>
+                    <div class="n-problem">
+                        Find the point on the surface where the tangent plane is horizontal:
+                        $$z = 3 - x^2 - y^2 + 6y$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set both partial derivatives equal to zero.</strong>
+                        Compute $f_x$ and $f_y$ and equate each to $0$:
+                        $$\begin{aligned} f_x &amp;= -2x = 0 \implies x = 0 \\ f_y &amp;= -2y + 6 = 0 \implies y = 3 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Substitute $(x, y) = (0, 3)$ back into $z$.</strong>
+                        $$z = 3 - 0^2 - 3^2 + 6(3) = 3 - 9 + 18 = 12$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the normal vector at $(0, 3, 12)$.</strong>
+                        At $(0, 3)$, $f_x(0, 3) = 0$ and $f_y(0, 3) = 0$, so the tangent plane is $z = 12$, which is horizontal.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> $(0, 3, 12)$
+                    </div>
+                    <span class="n-src">Textbook p. 937, Ex. 37; Instructor Notes p. 937</span>
+                </div>
+                <div class="n-box n-why">
+                    <div class="n-bt">Why It Works: Gradient Proportionality and Scalar $\alpha$</div>
+                    <p>Two planes are parallel if and only if their normal vectors are parallel, meaning one is a nonzero scalar multiple $\alpha$ of the other. Setting $\nabla F(a, b, c) = \mathbf{n}$ without $\alpha$ artificially forces $\alpha = 1$ and misses the true point on the surface.</p>
+                    <p>Including $\alpha$ generates three equations in four unknowns ($a, b, c, \alpha$), and the surface equation $F(a, b, c) = 0$ supplies the fourth equation needed to pin down $\alpha$.</p>
+                    <span class="n-src">Instructor Notes p. 938</span>
+                </div>
+                <div class="n-box n-qc">
+                    <div class="n-bt">Quick Check 4</div>
+                    <p>If $(a, b, c)$ with $a &lt; 0$ is the point on $4x^2 + 2y^2 - z^2 = 100$ where the tangent plane is parallel to the $yz$-plane ($x = 0$), what is $a^2 + b^2 + c^2$?</p>
+                    <div class="n-opts">
+                        <div>(A) $16$</div>
+                        <div>(B) $25$</div>
+                        <div>(C) $100$</div>
+                        <div>(D) $225$</div>
+                    </div>
+                    <details class="n-reveal">
+                        <summary>Check Answer &amp; Reason</summary>
+                        <div class="n-qca">
+                            <p><strong>Answer: (B) $25$.</strong> The $yz$-plane has normal $\langle 1, 0, 0 \rangle$, so parallel normals require:</p>
+                            $$\nabla F(a, b, c) = \langle 8a, 4b, -2c \rangle = \alpha\langle 1, 0, 0 \rangle$$
+                            <p>This gives $b = 0$ and $c = 0$. Substituting into the surface gives $4a^2 = 100 \implies a = -5$ (since $a &lt; 0$), so $(-5)^2 + 0 + 0 = 25$.</p>
+                        </div>
+                    </details>
+                    <span class="n-src">KFUPM Final Term 251, Q9</span>
+                </div>
+            </div>
+        </section>
+        <!-- MASTER FORMULAS -->
+        <section id="v1-formulas" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Master Formulas</span>
+                <h2>Section 13.7 Formula Reference &amp; Edge Cases</h2>
+            </div>
+            <div class="n-body">
+                <div class="n-box n-formula">
+                    <div class="n-bt">Tangent Planes &amp; Normal Lines (Summary)</div>
+                    <p>Assume $F$ is differentiable at $P_0(x_0, y_0, z_0)$ and $\nabla F(P_0) \neq \mathbf{0}$.</p>
+                    <p>Level surface $F(x, y, z) = 0$ tangent plane:</p>
+                    $$F_x(P_0)(x - x_0) + F_y(P_0)(y - y_0) + F_z(P_0)(z - z_0) = 0$$
+                    <p>Explicit surface $z = f(x, y)$ tangent plane:</p>
+                    $$z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$$
+                    <p>Parametric equations of the normal line at $P_0$:</p>
+                    $$\begin{aligned} x &amp;= x_0 + F_x(P_0)t \\ y &amp;= y_0 + F_y(P_0)t \\ z &amp;= z_0 + F_z(P_0)t \end{aligned}$$
+                    <p>Symmetric equations of the normal line (when $F_x(P_0), F_y(P_0), F_z(P_0) \neq 0$):</p>
+                    $$\frac{x - x_0}{F_x(P_0)} = \frac{y - y_0}{F_y(P_0)} = \frac{z - z_0}{F_z(P_0)}$$
+                    <p>Edge case: if any component vanishes (say $F_x(P_0) = 0$), write $x = x_0$ separately and keep the symmetric fraction form only for nonzero components:</p>
+                    $$x = x_0, \quad \frac{y - y_0}{F_y(P_0)} = \frac{z - z_0}{F_z(P_0)}$$
+                    <span class="n-src">Textbook pp. 932–934; Instructor Notes p. 934</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Intersection Curves &amp; Angle of Inclination</div>
+                    <p>Tangent line to the intersection curve of $F(x, y, z) = 0$ and $G(x, y, z) = 0$ at $P_0$ uses direction $\mathbf{v} = \nabla F \times \nabla G$ evaluated at $P_0$ (requiring $\mathbf{v} \neq \mathbf{0}$).</p>
+                    <p>Angle of inclination $\theta \in [0, \tfrac{\pi}{2}]$ for an implicit surface $F(x, y, z) = 0$:</p>
+                    $$\cos\theta = \frac{|F_z(P_0)|}{\|\nabla F(P_0)\|}$$
+                    <p>Angle of inclination $\theta \in [0, \tfrac{\pi}{2}]$ for an explicit surface $z = f(x, y)$:</p>
+                    $$\cos\theta = \frac{1}{\sqrt{[f_x(x_0, y_0)]^2 + [f_y(x_0, y_0)]^2 + 1}}$$
+                    <p>Edge cases: a horizontal tangent plane has $\theta = 0$, whereas a vertical tangent plane ($F_z(P_0) = 0$) has $\theta = \tfrac{\pi}{2}$.</p>
+                    <span class="n-src">Textbook pp. 935–936</span>
+                </div>
+                <div class="n-box n-formula">
+                    <div class="n-bt">Quadric Surface &amp; Cone Tangent Shortcuts</div>
+                    <p>At any point $(x_0, y_0, z_0)$ on an ellipsoid or hyperboloid of one sheet, replace squares by products:</p>
+                    $$\frac{x^2}{a^2} + \frac{y^2}{b^2} \pm \frac{z^2}{c^2} = 1 \implies \frac{x_0 x}{a^2} + \frac{y_0 y}{b^2} \pm \frac{z_0 z}{c^2} = 1$$
+                    <p>Any tangent plane to the cone $z^2 = a^2 x^2 + b^2 y^2$ (away from the vertex) passes through the origin $(0, 0, 0)$.</p>
+                    <span class="n-src">Textbook pp. 938–939, Ex. 57–59; Instructor Notes p. 939</span>
+                </div>
+            </div>
+        </section>
+        <!-- EXAM TRAPS -->
+        <section id="v1-traps" class="n-sec">
+            <div class="n-head">
+                <span class="n-kick">Exam Traps</span>
+                <h2>5 Classic Mistakes (WRONG vs. RIGHT)</h2>
+            </div>
+            <div class="n-body">
+                <p><strong>Trap 1 — Wrong sign on $z$ when converting $z = f(x, y)$ to $F(x, y, z) = 0$:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Using $+1$ as the third component for $z = x^2 + y^2$: $$\nabla F = \langle f_x, f_y, +1 \rangle$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Move everything to one side first so $F = f(x, y) - z = 0$, giving: $$\nabla F = \langle f_x, f_y, -1 \rangle$$</div>
+                </div>
+                <p><strong>Trap 2 — Leaving variables $(x, y, z)$ inside the normal coefficients:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Writing a quadratic expression instead of a linear plane: $$2x(x - 1) + 4y(y - 2) + 6z(z - 1) = 0$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Evaluate $F_x, F_y, F_z$ at $(x_0, y_0, z_0)$ first to get <em>numbers</em> before writing the plane.</div>
+                </div>
+                <p><strong>Trap 3 — Ignoring the fixed coefficient or constant in KFUPM MCQs:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Getting $4x - 4y + 2z + 2 = 0$ and reading $(a, b, c) = (4, -4, 2)$ when the prompt specifies $ax + by + cz + 1 = 0$.</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Divide the entire equation by $2$ first to match $+1$: $2x - 2y + z + 1 = 0$, so $(a, b, c) = (2, -2, 1)$.</div>
+                </div>
+                <p><strong>Trap 4 — Forgetting scalar $\alpha$ in parallel-plane problems or dividing by zero in symmetric equations:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Setting $\nabla F(a, b, c) = \mathbf{n}$ without a scalar $\alpha$, or writing a zero denominator: $$\frac{z - 3}{0}$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>Always solve $\nabla F(a, b, c) = \alpha\,\mathbf{n}$, and separate any zero-component coordinate: $$z = 3, \quad \frac{x - x_0}{a} = \frac{y - y_0}{b}$$</div>
+                </div>
+                <p><strong>Trap 5 — Using $\sin\theta$ or forgetting absolute value in angle of inclination:</strong></p>
+                <div class="n-tgrid">
+                    <div class="n-wrong"><span class="n-tl">Wrong</span>Using sine or leaving a negative dot product from $F_z = -1$: $$\sin\theta = \frac{F_z}{\|\nabla F\|}$$</div>
+                    <div class="n-right"><span class="n-tl">Right</span>The acute angle between two planes uses cosine and absolute value so $0 \le \theta \le \tfrac{\pi}{2}$: $$\cos\theta = \frac{|F_z(P_0)|}{\|\nabla F(P_0)\|} \ge 0$$</div>
+                </div>
+            </div>
+        </section>
+        <!-- WORKED EXAMPLES -->
+        <section id="v1-examples" class="n-sec n-box n-example">
+            <div class="n-head n-bt">
+                <span class="n-kick">Worked Examples</span>
+                <h2>From Textbook Basics to KFUPM Final Level</h2>
+            </div>
+            <div class="n-body">
+                <!-- EX 1 -->
+                <div class="n-box n-example" id="v1-ex-1">
+                    <div class="n-bt">Example 1: Tangent Plane &amp; Normal Line to a Hyperboloid</div>
+                    <div class="n-problem">
+                        Find an equation of the tangent plane and symmetric equations of the normal line to the hyperboloid at $P_0(1, -1, 4)$:
+                        $$z^2 - 2x^2 - 2y^2 = 12$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Define $F(x, y, z) = 0$ and compute $\nabla F$.</strong>
+                        Move $12$ to the left-hand side and differentiate with respect to $x$, $y$, and $z$:
+                        $$\begin{aligned} F(x, y, z) &amp;= z^2 - 2x^2 - 2y^2 - 12 = 0 \\ \nabla F(x, y, z) &amp;= \langle -4x,\; -4y,\; 2z \rangle \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Evaluate $\nabla F$ at $P_0(1, -1, 4)$.</strong>
+                        Plug $(1, -1, 4)$ into the gradient to obtain the numerical normal vector:
+                        $$\nabla F(1, -1, 4) = \langle -4(1),\; -4(-1),\; 2(4) \rangle = \langle -4,\; 4,\; 8 \rangle = 4\langle -1,\; 1,\; 2 \rangle$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Write the tangent plane and symmetric normal line equations.</strong>
+                        Using $\langle -4, 4, 8 \rangle$ at $(1, -1, 4)$ gives the tangent plane:
+                        $$\begin{aligned} -4(x - 1) + 4(y + 1) + 8(z - 4) &amp;= 0 \\ -4x + 4 + 4y + 4 + 8z - 32 &amp;= 0 \\ -4x + 4y + 8z - 24 &amp;= 0 \\ x - y - 2z + 6 &amp;= 0 \end{aligned}$$
+                        <p>Using simplified direction $\langle -1, 1, 2 \rangle$ gives the symmetric normal line:</p>
+                        $$\frac{x - 1}{-1} = \frac{y + 1}{1} = \frac{z - 4}{2}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong>
+                        Both equations contain $P_0(1, -1, 4)$: the surface gives $4^2 - 2(1)^2 - 2(-1)^2 = 12$, and the plane gives $1 - (-1) - 2(4) + 6 = 0$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> Tangent plane $x - y - 2z + 6 = 0$ and symmetric normal line:
+                        $$\frac{x - 1}{-1} = \frac{y + 1}{1} = \frac{z - 4}{2}$$
+                    </div>
+                    <span class="n-src">Textbook p. 933, Example 2; Instructor Notes p. 933</span>
+                </div>
+                <!-- EX 2 -->
+                <div class="n-box n-example" id="v1-ex-2">
+                    <div class="n-bt">Example 2: Matching Standard Form $ax + by + cz + 1 = 0$</div>
+                    <div class="n-problem">
+                        If $ax + by + cz + 1 = 0$ is an equation for the tangent plane to the surface $z = (x - y)^2$ at the point $(1, 2, 1)$, find $a + b + c$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Compute the partial derivatives at $(1, 2)$.</strong>
+                        For $f(x, y) = (x - y)^2$, find $f_x$ and $f_y$ and evaluate at $(1, 2)$:
+                        $$\begin{aligned} f_x(x, y) &amp;= 2(x - y) \implies f_x(1, 2) = 2(1 - 2) = -2 \\ f_y(x, y) &amp;= -2(x - y) \implies f_y(1, 2) = -2(1 - 2) = 2 \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Assemble the explicit tangent plane and match the $+1$ constant.</strong>
+                        Substitute $f(1, 2) = 1$, $f_x(1, 2) = -2$, and $f_y(1, 2) = 2$ into the explicit tangent plane formula:
+                        $$\begin{aligned} z &amp;= 1 - 2(x - 1) + 2(y - 2) \\ z &amp;= 1 - 2x + 2 + 2y - 4 \\ z &amp;= -2x + 2y - 1 \\ 2x - 2y + z + 1 &amp;= 0 \end{aligned}$$
+                        <p>Comparing directly with $ax + by + cz + 1 = 0$ gives $a = 2$, $b = -2$, and $c = 1$, so $a + b + c = 2 - 2 + 1 = 1$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the result.</strong>
+                        Point $(1, 2, 1)$ satisfies $2(1) - 2(2) + 1 + 1 = 0$, and the normal vector matches $-\nabla(f - z)$ at $(1, 2, 1)$:
+                        $$-\nabla(f - z)|_{(1, 2, 1)} = -\langle -2, 2, -1 \rangle = \langle 2, -2, 1 \rangle$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> $a + b + c = 1$ (from $2x - 2y + z + 1 = 0$).
+                    </div>
+                    <span class="n-src">KFUPM Final Term 253, Q11</span>
+                </div>
+                <!-- EX 3 -->
+                <div class="n-box n-example" id="v1-ex-3">
+                    <div class="n-bt">Example 3: Tangent Line Where a Sphere Meets a Plane</div>
+                    <div class="n-problem">
+                        Find parametric equations for the tangent line to the curve of intersection of the sphere and the plane at $P_0(3, 1, 2)$:
+                        $$x^2 + y^2 + z^2 = 14$$
+                        $$x - y - z = 0$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Find both gradients at $P_0(3, 1, 2)$.</strong>
+                        Write $F(x, y, z) = x^2 + y^2 + z^2 - 14$ and $G(x, y, z) = x - y - z$:
+                        $$\begin{aligned} \nabla F(x, y, z) &amp;= \langle 2x, 2y, 2z \rangle \implies \nabla F(3, 1, 2) = \langle 6, 2, 4 \rangle \\ \nabla G(x, y, z) &amp;= \langle 1, -1, -1 \rangle \implies \nabla G(3, 1, 2) = \langle 1, -1, -1 \rangle \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Compute the cross product $\nabla F(P_0) \times \nabla G(P_0)$.</strong>
+                        $$\begin{aligned} \nabla F \times \nabla G &amp;= \begin{vmatrix} \mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\ 6 &amp; 2 &amp; 4 \\ 1 &amp; -1 &amp; -1 \end{vmatrix} \\ &amp;= \big(2(-1) - 4(-1)\big)\mathbf{i} - \big(6(-1) - 4(1)\big)\mathbf{j} + \big(6(-1) - 2(1)\big)\mathbf{k} \\ &amp;= \langle 2,\; 10,\; -8 \rangle = 2\langle 1,\; 5,\; -4 \rangle \end{aligned}$$
+                        <p>Using the simplified direction vector $\langle 1, 5, -4 \rangle$ through $(3, 1, 2)$ gives the parametric tangent line.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify orthogonality and point membership.</strong>
+                        At $(3, 1, 2)$, $3^2 + 1^2 + 2^2 = 14$ and $3 - 1 - 2 = 0$, while both dot products vanish:
+                        $$\begin{aligned} \langle 1, 5, -4 \rangle \cdot \langle 6, 2, 4 \rangle &amp;= 6 + 10 - 16 = 0 \\ \langle 1, 5, -4 \rangle \cdot \langle 1, -1, -1 \rangle &amp;= 1 - 5 + 4 = 0 \end{aligned}$$
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> Parametric equations ($-\infty &lt; t &lt; \infty$):
+                        $$\begin{aligned} x &amp;= 3 + t \\ y &amp;= 1 + 5t \\ z &amp;= 2 - 4t \end{aligned}$$
+                    </div>
+                    <span class="n-src">Textbook p. 937, Ex. 31; Instructor Notes p. 937</span>
+                </div>
+                <!-- EX 4 -->
+                <div class="n-box n-example" id="v1-ex-4">
+                    <div class="n-bt">Example 4: Coupled System for a Horizontal Tangent Plane</div>
+                    <div class="n-problem">
+                        Find the point $(x_0, y_0, z_0)$ on the surface at which the tangent plane is horizontal:
+                        $$z = 4x^2 + 4xy - 2y^2 + 8x - 5y - 4$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Set $z_x = 0$ and $z_y = 0$ simultaneously.</strong>
+                        $$\begin{cases} z_x = 8x + 4y + 8 = 0 &amp; (1) \\ z_y = 4x - 4y - 5 = 0 &amp; (2) \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Solve the linear system for $x_0$ and $y_0$.</strong>
+                        Add equations $(1)$ and $(2)$ directly to eliminate $y$:
+                        $$\begin{aligned} (8x + 4y + 8) + (4x - 4y - 5) &amp;= 0 \\ 12x + 3 &amp;= 0 \\ x_0 &amp;= -\frac{1}{4} \end{aligned}$$
+                        <p>Substitute $x_0 = -\tfrac{1}{4}$ into $(1)$ to solve for $y_0$:</p>
+                        $$\begin{aligned} 8\left(-\frac{1}{4}\right) + 4y + 8 &amp;= 0 \\ 4y + 6 &amp;= 0 \\ y_0 &amp;= -\frac{3}{2} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Substitute $(x_0, y_0)$ back into $z$ to find $z_0$.</strong>
+                        $$\begin{aligned} z_0 &amp;= 4\left(\frac{1}{16}\right) + 4\left(-\frac{1}{4}\right)\left(-\frac{3}{2}\right) - 2\left(\frac{9}{4}\right) + 8\left(-\frac{1}{4}\right) - 5\left(-\frac{3}{2}\right) - 4 \\ &amp;= \frac{1}{4} + \frac{3}{2} - \frac{9}{2} - 2 + \frac{15}{2} - 4 \\ &amp;= \frac{1}{4} + \frac{9}{2} - 6 = -\frac{5}{4} \end{aligned}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 4: Verify the result.</strong>
+                        Checking both partial derivatives at $(-\tfrac{1}{4}, -\tfrac{3}{2})$ confirms $z_x = -2 - 6 + 8 = 0$ and $z_y = -1 + 6 - 5 = 0$.
+                    </div>
+                    <div class="n-answer">
+                        <strong>Answer:</strong>
+                        $$P_0\left(-\frac{1}{4},\; -\frac{3}{2},\; -\frac{5}{4}\right)$$
+                    </div>
+                    <span class="n-src">Textbook p. 937, Ex. 40; Instructor Notes p. 937; KFUPM Final Term 241, Q5</span>
+                </div>
+                <!-- EX 5 -->
+                <div class="n-box n-example" id="v1-ex-5">
+                    <div class="n-bt">Example 5: Finding $(a, b, c)$ with $a &lt; 0$ Using $\nabla F = \alpha\,\mathbf{n}$</div>
+                    <div class="n-problem">
+                        If $(a, b, c)$ with $a &lt; 0$ is the point on the hyperboloid $x^2 + 4y^2 - z^2 = -4$ where the tangent plane is parallel to the plane $2x - 4y + 3z = 1$, find $a + b + c$.
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 1: Equate $\nabla F(a, b, c) = \alpha\,\mathbf{n}$.</strong>
+                        With $F(x, y, z) = x^2 + 4y^2 - z^2 + 4$ and target normal $\mathbf{n} = \langle 2, -4, 3 \rangle$, equate $\nabla F(a, b, c) = \alpha\,\mathbf{n}$ for some scalar $\alpha \neq 0$:
+                        $$\langle 2a, 8b, -2c \rangle = \alpha\langle 2, -4, 3 \rangle$$
+                        $$\begin{cases} 2a = 2\alpha \implies a = \alpha \\ 8b = -4\alpha \implies b = -\dfrac{\alpha}{2} \\ -2c = 3\alpha \implies c = -\dfrac{3\alpha}{2} \end{cases}$$
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 2: Substitute into the surface equation and enforce $a &lt; 0$.</strong>
+                        $$\begin{aligned} \alpha^2 + 4\left(-\frac{\alpha}{2}\right)^2 - \left(-\frac{3\alpha}{2}\right)^2 &amp;= -4 \\ \alpha^2 + \alpha^2 - \frac{9}{4}\alpha^2 &amp;= -4 \\ -\frac{1}{4}\alpha^2 &amp;= -4 \\ \alpha^2 &amp;= 16 \implies \alpha = \pm 4 \end{aligned}$$
+                        <p>Because $a = \alpha$ and $a &lt; 0$, choose $\alpha = -4$, giving $a = -4$, $b = 2$, $c = 6$, and $a + b + c = 4$.</p>
+                    </div>
+                    <div class="n-step">
+                        <strong>Step 3: Verify the point and gradient alignment.</strong>
+                        Plug $(-4, 2, 6)$ into the surface equation and gradient:
+                        $$\begin{aligned} (-4)^2 + 4(2)^2 - 6^2 &amp;= 16 + 16 - 36 = -4 \\ \nabla F(-4, 2, 6) &amp;= \langle -8, 16, -12 \rangle = -4\langle 2, -4, 3 \rangle \end{aligned}$$
+                    </div>
+                    <figure class="n-fig">
+                        <svg viewBox="0 0 640 280" role="img" aria-label="Cross-section y=2 of z^2 - x^2 = 20 showing point (-4, 6) with tangent line 2x + 3z = 10">
+                            <defs>
+                                <marker id="v1-arrAx5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#64748b"></polygon></marker>
+                                <marker id="v1-arrN5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb"></polygon></marker>
+                            </defs>
+                            <line x1="120" y1="145" x2="520" y2="145" stroke="#64748b" stroke-width="1.5" marker-end="url(#v1-arrAx5)"></line>
+                            <line x1="320" y1="268" x2="320" y2="16" stroke="#64748b" stroke-width="1.5" marker-end="url(#v1-arrAx5)"></line>
+                            <polyline points="216.0,25.9 222.5,31.5 229.0,37.0 235.5,42.4 242.0,47.7 248.5,52.8 255.0,57.8 261.5,62.5 268.0,67.0 274.5,71.2 281.0,75.0 287.5,78.4 294.0,81.3 300.5,83.7 307.0,85.4 313.5,86.5 320.0,86.9 326.5,86.5 333.0,85.4 339.5,83.7 346.0,81.3 352.5,78.4 359.0,75.0 365.5,71.2 372.0,67.0 378.5,62.5 385.0,57.8 391.5,52.8 398.0,47.7 404.5,42.4 411.0,37.0 417.5,31.5 424.0,25.9" fill="none" stroke="#0284c7" stroke-width="2.6"></polyline>
+                            <polyline points="216.0,264.1 222.5,258.5 229.0,253.0 235.5,247.6 242.0,242.3 248.5,237.2 255.0,232.2 261.5,227.5 268.0,223.0 274.5,218.8 281.0,215.0 287.5,211.6 294.0,208.7 300.5,206.3 307.0,204.6 313.5,203.5 320.0,203.1 326.5,203.5 333.0,204.6 339.5,206.3 346.0,208.7 352.5,211.6 359.0,215.0 365.5,218.8 372.0,223.0 378.5,227.5 385.0,232.2 391.5,237.2 398.0,242.3 404.5,247.6 411.0,253.0 417.5,258.5 424.0,264.1" fill="none" stroke="#0284c7" stroke-width="2.6"></polyline>
+                            <line x1="209.5" y1="28" x2="424" y2="171" stroke="#d97706" stroke-width="2.5"></line>
+                            <line x1="268" y1="67" x2="237.5" y2="112.8" stroke="#2563eb" stroke-width="2.8" marker-end="url(#v1-arrN5)"></line>
+                            <polyline points="278,73.7 271.3,83.7 261.3,77" fill="none" stroke="#2563eb" stroke-width="1.5"></polyline>
+                            <circle cx="268" cy="67" r="5" fill="#dc2626"></circle>
+                            <text x="506" y="138" fill="#64748b" font-size="12" font-weight="700">x</text>
+                            <text x="328" y="26" fill="#64748b" font-size="12" font-weight="700">z (slice y = 2)</text>
+                            <text x="278" y="61" fill="#dc2626" font-size="12.5" font-weight="700">(-4, 2, 6): a &lt; 0</text>
+                            <text x="355" y="122" fill="#d97706" font-size="12" font-weight="700">2x + 3z = 10 (slope -2/3)</text>
+                            <text x="115" y="114" fill="#2563eb" font-size="12" font-weight="700">∇F = ⟨-8, 16, -12⟩</text>
+                            <text x="415" y="45" fill="#0284c7" font-size="12" font-weight="700">z² - x² = 20</text>
+                        </svg>
+                        <figcaption class="n-legend">
+                            <span class="n-lgi">$y=2$ cross-section $z^2 - x^2 = 20$</span>
+                            <span class="n-lgi">Exact tangent $2x + 3z = 10$ at $x=-4, z=6$</span>
+                            <span class="n-lgi">Gradient $\langle -8, 16, -12 \rangle$ parallel to $\langle 2, -4, 3 \rangle$</span>
+                        </figcaption>
+                        <p>Cross-section at y equals 2 showing the negative-x point (-4, 2, 6) on the upper hyperbola branch, where the tangent line has an exact slope of negative two-thirds matching the target plane.</p>
+                    </figure>
+                    <div class="n-answer">
+                        <strong>Answer:</strong> $(a, b, c) = (-4, 2, 6)$, so $a + b + c = 4$.
+                    </div>
+                    <span class="n-src">KFUPM Final Term 242, Q9</span>
+                </div>
+            </div>
+        </section>
+        <!-- SUMMARY: THE 5 THINGS TO KNOW FOR THE EXAM -->
+        <section id="v1-summary" class="n-sec n-box n-formula">
+            <div class="n-head n-bt">
+                <span class="n-kick">One-Screen Summary</span>
+                <h2>The 5 Things to Know for the Exam</h2>
+            </div>
+            <div class="n-body">
+                <ol>
+                    <li><strong>Move all terms to one side ($F(x, y, z) = 0$) before taking $\nabla F$:</strong> The normal to $z = f(x, y)$ at $(x_0, y_0, z_0)$ is $\langle f_x, f_y, -1 \rangle$ — never $+1$ — and you must plug in $(x_0, y_0, z_0)$ so your plane equation has numerical coefficients.</li>
+                    <li><strong>Match the exact constant or coefficient requested:</strong> If a KFUPM question gives $ax + by + cz + 1 = 0$, rescale your entire tangent plane equation until the constant term matches $+1$ before summing $a, b, c$.</li>
+                    <li><strong>Surface intersection tangent line = cross product of both gradients:</strong> Write both surfaces as $F=0$ and $G=0$, evaluate at $P_0$, and take $\mathbf{v} = \nabla F \times \nabla G$ (scaling out common factors is always legal).</li>
+                    <li><strong>Angle of inclination $\theta \in [0, \tfrac{\pi}{2}]$ uses $\cos\theta$ and $|F_z|$:</strong> Check $F_z = 0$ (vertical wall, $\theta = \tfrac{\pi}{2}$) and $F_x = F_y = 0$ (horizontal plane, $\theta = 0$), and compute: $$\cos\theta = \frac{|F_z(P_0)|}{\|\nabla F(P_0)\|}$$</li>
+                    <li><strong>Finding an unknown point $(a, b, c)$ for horizontal, parallel, or perpendicular planes:</strong> Solve $\nabla F = \alpha\,\mathbf{n}$ (never omit $\alpha$), plug into the surface equation to find $\alpha$, and apply any sign constraint ($a &lt; 0$ or $a &gt; 0$).</li>
+                </ol>
+            </div>
+        </section>
+    </div>

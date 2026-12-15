@@ -1,0 +1,50 @@
+APA-1|D|A|In-text citations use only the surname: Abbott (1990). Initials, full names and reference-style inversion are wrong.
+APA-2|D|A|In-text citations give only the year (2002), even if the reference has a full date.
+APA-3|A|A|A narrative citation puts the author names in the sentence: O'Neill and Cameron (2022, p. 17) define.... The others are parenthetical.
+APA-4|C|A|A parenthetical citation puts author and date inside parentheses: (Mahmood &amp; Hampson, 2022, para. 38).
+APA-5|B|A|Narrative citations use "and": Albright and Gazdar (2018, para. 2). A uses &amp; in a narrative, C uses "and" inside parentheses, and D wraps narrative names in parentheses with no year.
+APA-6|D|A|Page, paragraph or timestamp numbers are required for quotations but only encouraged for paraphrases. So they are not required for paraphrases from any source type.
+APA-7|B|A|A range of paragraphs uses "paras." with an en dash: (2014, paras. 17–18), with no comma after the name and lowercase "paras.".
+APA-8|A|A|Lowercase "p." followed by a space: (Watts, 1994, p. 689).
+APA-9|B|A|A page range takes "pp." with a space: (Tingle, 2019, pp. 201–202).
+APA-10|D|A|Audiovisual sources take a timestamp: Lowry (2021, 11:59).
+APA-11|C|A|"et al." has a period after "al" and a comma before the year, and there is no comma after the surname: (Lees et al., 2022, para. 19).
+APA-12|C|A|With no author, cite the first words of the title, italic because the title is italic in the reference: (<i>Whales</i>, 2019). Never "N.A.", and the website is not the author.
+APA-13|B|A|No date: (n.d.), lowercase with no space.
+APA-14|D|A|(Hetfield &amp; Ulrich, n.d.) is correct. A needs a space before "(", B needs a space after "p.", and C needs a comma before the year.
+APA-15|C|A|APA 7: use et al. for three or more authors, every time, including the first citation.
+APA-16|A|A|Martin et al. (2022) is correct. B and D omit the period in "al.", and C lists two names before et al.
+APA-17|B|A|An abbreviation can only be used alone once it is widely known or has been defined. Using (DFA, 2023) without defining it first is not acceptable.
+APA-18|A|A|A secondary citation names the original author and year, then "as cited in" + the source you read: (Dickinson, 1984, as cited in Anselmo, 1992).
+APA-19|A|A|The reference list is alphabetical by the first author's surname (or organization or title).
+APA-20|C|A|Within one reference, keep the authors in the order printed in the source.
+APA-21|A|A|Titles of works (articles, books, reports, videos) are in sentence case. Publication and publisher names keep their own capitalization.
+APA-22|B|A|Periodical and publisher names (e.g., <i>Financial Times</i>) are in title case. Work titles are in sentence case.
+APA-23|A|A|Newspaper article: the title is in sentence case (keeping proper nouns like Stephen Diehl) and not italic, and the italic newspaper name is in title case. B and C use title case for the article, C writes "Financial times", and D writes "diehl".
+APA-24|A|A|Stand-alone works (web pages, books, reports, videos) have italic titles. Parts of a larger work (articles) do not.
+APA-25|B|A|When the work is part of a periodical or series (newspaper, magazine, journal, podcast), the container name is italicized.
+APA-26|A|A|Jacobin is a magazine: full date, plain article title in sentence case, then the italic magazine name and URL. B and D italicize the article title, and C drops the month and day.
+APA-27|D|A|In a journal reference, the journal title and volume number are italic. The issue number and pages are not.
+APA-28|D|A|<i>Big Data &amp; Society, 8</i>(1): the journal name and volume are italic, and the issue is not. A leaves the volume plain, B italicizes the article title, and C italicizes the issue.
+APA-29|B|A|Full dates are used for frequently published sources (newspapers, magazines, web pages). Books, journals and reports take only the year.
+APA-30|A|A|Format: (2023, February 19): year, comma, full month name and a plain number.
+APA-31|D|A|A web page with a full date: (2022, March 23). The page title is italic, followed by the site name and URL.
+APA-32|A|A|Al Jazeera, BBC, Bloomberg and CNN are news websites without a print newspaper, so APA treats their stories as web pages.
+APA-33|C|A|The Economist, Nature, New Scientist and The New Yorker are magazines in the quiz's grouping. Nature is peer reviewed, but it is grouped with weekly magazines here.
+APA-34|D|A|The Financial Times, The Guardian, The Wall Street Journal and The Washington Post are newspapers.
+APA-35|C|A|A report number and an issuing government agency identify a report.
+APA-36|D|A|Authors, year, article title, journal name, volume(issue), pages and DOI make an academic journal article.
+APA-37|A|A|Sky News is a news website (no print newspaper), so the story is cited as a web page.
+APA-38|C|A|Wired is a magazine, so this is a magazine article.
+APA-39|B|A|An italic title with a publisher (Verso) and a year only: a book.
+APA-40|D|A|DOIs are assigned mainly to academic journal articles (and some books).
+APA-41|D|A|APA 7 presents DOIs as https://doi.org/xxxxx.
+APA-42|C|A|Replace the publisher URL with the DOI in the standard https://doi.org/ form.
+APA-43|D|A|APA 7 lists up to 20 authors in a reference.
+APA-44|C|A|Use "&amp;" before the last author, a space between initials ("S. R."), and all authors (up to 20), not "et al.".
+APA-45|A|A|With no author, the title moves to the author position: Title. (Date). Publication. Location.
+APA-46|B|A|For a newspaper article with no author, the title goes first, then the date, the italic newspaper and the URL.
+APA-47|D|A|No date: (n.d.).
+APA-48|C|A|Retrieval dates are only for pages designed to change over time (e.g., live indices, dictionaries).
+APA-49|D|A|Correct form: Author. (Date). <i>Title</i> [Video]. YouTube. URL, with a period after the author, the full italic title and a period after [Video].
+APA-50|C|A|APA reference lists use a hanging indent (first line flush left, later lines indented 0.5 in.), and the quiz entries were not formatted that way.

@@ -1,0 +1,223 @@
+Q: Making your report on "water usage in desert environments" relevant to Saudi Arabia is a way to ...
+ID: T261-1
+A. widen the focus of your report.
+B. narrow your topic.
+C. generalize your topic area.
+D. identify your audience.
+KEY: B
+
+Q: Which of the following titles would be acceptable for an English 214 problem-solution report?
+ID: T261-2
+A. An Analysis of Heat Pump Technologies in Norway, Finland, and Sweden
+B. Improving Water Efficiency in Saudi Arabia Through Smart Technologies and Automation
+C. Using Robots to Improve Patient Care in Hospitals
+D. Reducing Plastic Waste at Red Sea Resorts Using Biodegradable Packaging
+KEY: D
+
+Q: Which of the following is the best example of a parameter statement?
+ID: T261-3
+A. This report focuses on food waste in restaurants in Riyadh and does not consider waste in homes or supermarkets.
+B. This report aims to recommend ways to reduce food waste in Saudi restaurants.
+C. Food waste is a growing problem that affects both the economy and the environment.
+D. This report is intended for educated readers with an interest in sustainability.
+KEY: A
+
+Q: An "educated lay reader" is someone who ...
+ID: T261-4
+A. has specific knowledge of secondary, but not primary, research methods.
+B. has a university-level education but lacks expert subject knowledge.
+C. is qualified to postgraduate level in either sciences or humanities.
+D. understands all subjects in considerable depth, but only as a reader.
+KEY: B
+
+Q: Which of the following is the best recommendation for a problem-solution report?
+ID: T261-5
+A. Unsold food should be donated to charities to reduce food waste.
+B. The Ministry of Environment, Water and Agriculture should require restaurants to donate unsold food to charities.
+C. The Ministry of Environment, Water and Agriculture should take action to reduce food waste in restaurants.
+D. The Ministry of Environment, Water and Agriculture should require restaurants to donate unsold food to charities to reduce food waste.
+KEY: D
+
+Q: Which of the following is an example of primary research?
+ID: T261-6
+A. interviewing an engineer about energy use
+B. reading a government report on energy use
+C. searching an academic database for articles on energy use
+D. reviewing statistics published by a research institute
+KEY: A
+
+Q: A student is writing a report on how to reduce water waste in Saudi households. She finds a 2025 article by a respected hydrologist in an academic journal. The article explains in detail how agricultural irrigation systems in California have reduced water use on large farms. In which area of TRAAP is this most likely to be a problem?
+ID: T261-7
+A. timeliness
+B. relevance
+C. authority
+D. purpose
+KEY: B
+
+Q: A source was written by two authors, Sara Al-Rashid and Ahmed Hassan, and was published in 2024. Which narrative citation is correct?
+ID: T261-8
+A. Al-Rashid &amp; Hassan (2024) claim that...
+B. (Al-Rashid &amp; Hassan 2024) claim that...
+C. Al-Rashid and Hassan (2024) claim that...
+D. S. Al-Rashid and A. Hassan (2024) claim that...
+KEY: C
+
+Q: You have paraphrased information from page 214 of a book with the following APA reference. Which is the correct parenthetical citation?
+ID: T261-9
+[Passage]
+Al-Mansour, K. (2023). *Sport and society in the Gulf* (2nd ed.). Gulf University Press.
+A. (Al-Mansour, 2023, p. 214)
+B. (Al-Mansour, K. 2023, p. 214)
+C. (Al-Mansour, 2023, p214)
+D. (Sport and Society in the Gulf, 2023, p. 214)
+KEY: A
+
+Q: To insert words into a direct quotation, writers use ...
+ID: T261-10
+A. ellipses
+B. square brackets
+C. parentheses
+D. the word "sic"
+KEY: B
+
+Q: The APA reference below is for which kind of source?
+ID: T261-11
+[Passage]
+Letza, S. R., Smallman, C., &amp; Sun, X. (2024). Reframing privatization: Deconstructing the myth of efficiency. *Policy Sciences*, *37*(2), Article e002112. https://doi.org/10.1023/b:olic.0000048530.30139.24
+A. a university textbook
+B. a government report
+C. a newspaper article
+D. an academic journal article
+KEY: D
+
+Q: You conducted an interview with Dr. Yasser Tawfiq in the Department of Mechanical Engineering on February 20th earlier this year. How will you write your in-text APA citation?
+ID: T261-12
+A. (Yasser Tawfiq, personal communication, Feb 20, 2026)
+B. (Tawfiq, personal interview, February 20, 2026)
+C. (Y. Tawfiq, personal communication, February 20, 2026)
+D. (Y. Tawfiq, interview, February 20, 2026)
+KEY: C
+
+Q: Look at the table below. Which part is formatted incorrectly?
+ID: T261-13
+[Passage]
+[A] Tab. 1
+[B] *Weekly Sports Participation Among University Students by Region, 2025*
+Region | Male (%) | Female (%)
+Central | 62 | 48
+Eastern | 58 | 44
+Western | 55 | 41
+[C] *Note.* [D] From Al-Ghamdi (2025, p. 19).
+A. [A] Tab. 1
+B. [B] the table title
+C. [C] Note.
+D. [D] From Al-Ghamdi (2025, p. 19).
+KEY: A
+
+Q: Read the paragraph (questions 14-20). Which of the following is the most appropriate revision of the topic sentence (Sentence 1)?
+ID: T261-14
+GROUP: T261-LEB
+A. Another major challenge in Lebanon's waste management is that very few households recycle, which leads to overuse of landfills.
+B. Recycling rates in Lebanon remain very low because people are not aware of the benefits of recycling.
+C. Another major challenge in Lebanon's waste management is that households have little incentive to separate their recyclables from other waste.
+D. Another major challenge in Lebanon's waste management is that households are not given separate bins for recyclables or charged according to the amount of waste they produce.
+KEY: C
+
+Q: Which of the following sentences weakens the unity of the paragraph most?
+ID: T261-15
+GROUP: T261-LEB
+A. Sentence 2
+B. Sentence 4
+C. Sentence 5
+D. Sentence 6
+KEY: B
+
+Q: Which pronoun in the paragraph has an unclear reference?
+ID: T261-16
+GROUP: T261-LEB
+A. "This" in Sentence 3
+B. "which" in Sentence 4
+C. "this" in Sentence 5
+D. "they" in Sentence 6
+KEY: C
+
+Q: The student has found the following evidence, which could support the claim in Sentence 5. Which is the most appropriate paraphrase to complete the sentence?
+ID: T261-17
+GROUP: T261-LEB
+[Passage]
+"In 2022, 31 of the 38 countries in the study provided households with separate bins for recyclable materials, whereas Lebanon was one of only a few that did not (Lindqvist, 2023, p. 14)."
+*A study of 38 countries by Lindqvist (2023, p. 14) found that...*
+A. every country except Lebanon gave households recycling bins in 2022.
+B. most countries made recycling compulsory for households in 2022, but Lebanon did not.
+C. over 90% of the countries gave households recycling bins in 2022, but Lebanon did not.
+D. most countries gave households recycling bins in 2022, but a few, including Lebanon, did not.
+KEY: D
+
+Q: Which of the following is an example of redundancy in Sentence 6?
+ID: T261-18
+GROUP: T261-LEB
+A. collection fees
+B. standardized and uniform
+C. not based on
+D. volume of trash
+KEY: B
+
+Q: Which phrase in Sentence 7 is too informal for an academic report?
+ID: T261-19
+GROUP: T261-LEB
+A. As a result
+B. little incentive
+C. bother separating
+D. disposed of
+KEY: C
+
+Q: Identify the type of language mistake made in Sentence 8.
+ID: T261-20
+GROUP: T261-LEB
+[Passage]
+*Mixing recyclable materials with regular trash make the process of recycling at management plants more costly and time-consuming.*
+A. punctuation
+B. run-on sentence
+C. sentence fragment
+D. subject-verb agreement
+KEY: D
+
+Q: In a letter of application, you should include ...
+ID: T261-21
+A. a request for an interview and your availability for it.
+B. an inspirational quote.
+C. the contact details of your referees.
+D. your salary expectations.
+KEY: A
+
+Q: Which of the following email addresses would be the most appropriate to include in a résumé?
+ID: T261-22
+A. 1917c4_mb@icloud.com
+B. always.ready.never.prepared@outlook.com
+C. bts_hyperfan@gmail.com
+D. z.almarzouq2@yahoo.com
+KEY: D
+
+Q: Which of the following is the least useful to include in the "skills" section of a résumé?
+ID: T261-23
+A. Databases: Oracle, Microsoft SQL Server
+B. Python (advanced)
+C. Team player (excellent)
+D. Turkish language (upper-intermediate)
+KEY: C
+
+Q: If a job posting requires candidates to have "supervised employees," which of the following would be the most appropriate bullet point descriptor in a résumé?
+ID: T261-24
+A. Supervised a small team of retail employees, including monitoring daily sales performance, resulting in a 12% increase in monthly sales
+B. I supervised a small team of retail employees, including monitoring daily sales performance.
+C. Worked with a small team of retail employees, including monitoring daily sales performance, resulting in a 12% increase in monthly sales
+D. Responsible for supervising the retail department and monitoring daily sales
+KEY: A
+
+Q: When using PowerPoint for presentations, it is NOT recommended to ...
+ID: T261-25
+A. choose a contrasting background color.
+B. limit the number of bullet points per slide.
+C. use a consistent font type and size on every slide.
+D. write in full sentences.
+KEY: D
