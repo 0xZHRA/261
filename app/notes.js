@@ -78,17 +78,10 @@
         var sec = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
         return sec > 0 ? sec : 0;
     }
-    function ytAppLink(id, title, env) {
+    function ytAppLink(id, title) {
         if (!/^[\w-]{11}$/.test(id || '')) return null;
         var sec = ytStartSec(title);
-        var webUrl = 'https://www.youtube.com/watch?v=' + id + (sec ? '&t=' + sec + 's' : '');
-        if (env && env.platform === 'android') {
-            return {
-                href: 'intent://www.youtube.com/watch?v=' + id + (sec ? '&t=' + sec + 's' : '') + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end',
-                blank: false
-            };
-        }
-        return { href: webUrl, blank: true };
+        return 'https://www.youtube.com/watch?v=' + id + (sec ? '&t=' + sec + 's' : '');
     }
     function videoPoster(box, v) {
         var st = box && box.querySelector('.nv-stage');
@@ -113,18 +106,13 @@
         if (vs.length === 1 && v.title) box.querySelector('.nv-title').textContent = v.title;
         var a = box.querySelector('[data-yt-open]');
         if (a) {
-            var link = ytAppLink(v.id, v.title, ytEnv());
-            if (link) {
+            var href = ytAppLink(v.id, v.title);
+            if (href) {
                 a.hidden = false;
-                a.href = link.href;
-                if (link.blank) {
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                } else {
-                    a.removeAttribute('target');
-                    a.removeAttribute('rel');
-                }
-                a.setAttribute('aria-label', 'Open ' + (v.title || 'lecture video') + ' in YouTube app');
+                a.href = href;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.setAttribute('aria-label', 'Open ' + (v.title || 'lecture video') + ' in YouTube');
             } else {
                 a.hidden = true;
                 a.removeAttribute('href');
