@@ -78,7 +78,7 @@
             return {
                 id: q.id, n: String(q.number),
                 src: m2 ? (pt ? 'Major 2 practice test ' + q.term.slice(2) : 'Term ' + q.term + ' Major 2') : 'Term ' + q.term + ' Final',
-                srcKey: m2 ? 'M2-' + q.term : 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
+                srcKey: m2 ? 'M2-' + q.term : 'T' + q.term, srcGroup: m2 ? 'Major 2 exams' : 'Final exams', sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
                 topicKey: ch, topicTitle: MATH_CH[ch] || 'Chapter ' + ch, tag: q.topic && q.topic !== MATH_SECS[q.section] ? q.topic : '',
                 html: q.question, ctx: '', ctxTitle: '', group: '', choices: choices, answer: letter(q.correct_answer), format: choices.length ? 'mcq' : 'written',
                 keyText: '', solution: q.solution || '', explanation: '', order: +q.number || 0, tags: []
@@ -197,7 +197,7 @@
                 tmap[q.topicKey].n++;
                 if (!secMap[q.sec]) { secMap[q.sec] = { key: q.sec, label: q.secLabel || q.sec, title: q.secTitle, topic: q.topicKey, n: 0 }; tmap[q.topicKey].secs.push(secMap[q.sec]); }
                 secMap[q.sec].n++;
-                if (!smap[q.srcKey]) { smap[q.srcKey] = { key: q.srcKey, label: q.src, n: 0 }; srcs.push(smap[q.srcKey]); }
+                if (!smap[q.srcKey]) { smap[q.srcKey] = { key: q.srcKey, label: q.src, group: q.srcGroup || '', n: 0 }; srcs.push(smap[q.srcKey]); }
                 smap[q.srcKey].n++;
                 (q.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; });
             });
@@ -207,6 +207,10 @@
             topics.forEach(function (t) { t.secs.sort(function (a, b) { return cmp(a.label, b.label); }); });
             if (c.id === 'MATH201' || c.id === 'COE202') srcs.sort(function (a, b) { return cmp(b.key, a.key); });
             c.topics = topics; c.secs = secMap; c.srcs = srcs;
+            /* papers grouped by exam (Final exams, Major 2 exams ...) when the course labels them */
+            var sg = {}; c.srcGroups = [];
+            srcs.forEach(function (x) { if (!x.group) return; if (!sg[x.group]) { sg[x.group] = { key: x.group, title: x.group, srcs: [], n: 0 }; c.srcGroups.push(sg[x.group]); } sg[x.group].srcs.push(x); sg[x.group].n += x.n; });
+            if (c.srcGroups.length < 2) c.srcGroups = null;
             c.tagList = Object.keys(tags).map(function (t) { return { key: t, n: tags[t] }; });
             /* default order: by topic, then section, then exam order */
             var tIdx = {}; topics.forEach(function (t, i) { tIdx[t.key] = i; t.secs.forEach(function (s, j) { s.ord = i * 1000 + j; }); });

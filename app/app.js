@@ -499,6 +499,7 @@
             function count() {
                 return filterList(c, S, { secs: tmp.secs, srcs: tmp.srcs, tags: tmp.tags, status: p.status, q: p.q }).length;
             }
+            function srcBtn(s) { return '<button type="button" class="tog" data-src="' + esc(s.key) + '" aria-pressed="' + has(tmp.srcs, s.key) + '">' + esc(s.label) + '<span class="n">' + s.n + '</span></button>'; }
             function drawF() {
                 var allSec = Object.keys(c.secs);
                 fb.innerHTML = '<div class="psec"><div class="lbl"><span>Order</span></div><div class="wrap-tog"><button type="button" class="tog" data-order="0" aria-pressed="' + !tmp.shuffle + '">Original order</button><button type="button" class="tog" data-order="1" aria-pressed="' + !!tmp.shuffle + '">' + I('shuffle') + 'Shuffled</button></div></div>' +
@@ -509,8 +510,12 @@
                         return '<div class="topic-row"><button type="button" class="topic" data-topic="' + esc(t.key) + '" aria-pressed="' + (on === t.secs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(t.title) + ' <span class="n">' + t.n + '</span></button><div class="wrap-tog">' +
                             t.secs.map(function (s) { return '<button type="button" class="tog" data-sec="' + esc(s.key) + '" aria-pressed="' + has(tmp.secs, s.key) + '"><b style="font-family:var(--f-mono);font-size:11.5px">' + esc(s.label) + '</b>' + esc(s.title) + '<span class="n">' + s.n + '</span></button>'; }).join('') + '</div></div>';
                     }).join('') + '</div>' +
-                    (c.srcs.length > 1 ? '<div class="psec"><div class="lbl"><span>Sources</span><button type="button" data-all="srcs">' + (tmp.srcs ? 'Select all' : 'Clear') + '</button></div><div class="wrap-tog">' +
-                        c.srcs.map(function (s) { return '<button type="button" class="tog" data-src="' + esc(s.key) + '" aria-pressed="' + has(tmp.srcs, s.key) + '">' + esc(s.label) + '<span class="n">' + s.n + '</span></button>'; }).join('') + '</div></div>' : '') +
+                    (c.srcs.length > 1 ? '<div class="psec"><div class="lbl"><span>Sources</span><button type="button" data-all="srcs">' + (tmp.srcs ? 'Select all' : 'Clear') + '</button></div>' +
+                        (c.srcGroups ? c.srcGroups.map(function (g) {
+                            var on = g.srcs.filter(function (s) { return has(tmp.srcs, s.key); }).length;
+                            return '<div class="topic-row"><button type="button" class="topic" data-sgroup="' + esc(g.key) + '" aria-pressed="' + (on === g.srcs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(g.title) + ' <span class="n">' + g.n + '</span></button><div class="wrap-tog">' +
+                                g.srcs.map(srcBtn).join('') + '</div></div>';
+                        }).join('') : '<div class="wrap-tog">' + c.srcs.map(srcBtn).join('') + '</div>') + '</div>' : '') +
                     (c.tagList.length ? '<div class="psec"><div class="lbl"><span>Focus sets</span></div><div class="wrap-tog">' + c.tagList.map(function (t) { return '<button type="button" class="tog" data-tag="' + esc(t.key) + '" aria-pressed="' + !!(tmp.tags && tmp.tags.indexOf(t.key) >= 0) + '">' + esc(t.key) + '<span class="n">' + t.n + '</span></button>'; }).join('') + '</div></div>' : '');
                 L.querySelector('[data-apply]').textContent = 'Show ' + count() + ' questions';
                 void allSec;
@@ -528,6 +533,12 @@
                 else if (b.dataset.sec) tog('secs', b.dataset.sec, allSecs);
                 else if (b.dataset.src) tog('srcs', b.dataset.src, allSrc);
                 else if (b.dataset.tag) { var t = tmp.tags ? tmp.tags.slice() : [], j = t.indexOf(b.dataset.tag); if (j >= 0) t.splice(j, 1); else t.push(b.dataset.tag); tmp.tags = t.length ? t : null; }
+                else if (b.dataset.sgroup) {
+                    var gp = c.srcGroups.filter(function (x) { return x.key === b.dataset.sgroup; })[0], gk = gp.srcs.map(function (s) { return s.key; });
+                    var cs = tmp.srcs ? tmp.srcs.slice() : allSrc.slice(), gOn = gk.every(function (k) { return cs.indexOf(k) >= 0; });
+                    cs = cs.filter(function (k) { return gk.indexOf(k) < 0; }); if (!gOn) cs = cs.concat(gk);
+                    tmp.srcs = cs.length === allSrc.length ? null : cs;
+                }
                 else if (b.dataset.topic) {
                     var tp = c.topics.filter(function (x) { return x.key === b.dataset.topic; })[0], keys = tp.secs.map(function (s) { return s.key; });
                     var cur = tmp.secs ? tmp.secs.slice() : allSecs.slice(), allOn = keys.every(function (k) { return cur.indexOf(k) >= 0; });
