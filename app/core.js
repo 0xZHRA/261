@@ -1,8 +1,8 @@
 /* =====================================================================
    Term 261 · core.js
-   Shared runtime: preferences and themes, progress store (compatible
-   with the classic pages' storage keys and cloud sync), router, layers,
-   command palette, keyboard shortcuts and maths typesetting.
+   Shared runtime: preferences and themes, progress store (one copy per
+   browser), optional accounts with live sync (backend/), backups, router,
+   layers, command palette, keyboard shortcuts and maths typesetting.
    ===================================================================== */
 (function () {
     'use strict';
@@ -164,7 +164,7 @@
     A.prefsTs = function () { return +A.lsGet(PREF_TS_KEY, 0) || 0; };
     A.savePrefs = function () {
         A.lsSet(PREF_KEY, A.prefs); A.lsSet(PREF_TS_KEY, Date.now()); A.applyPrefs();
-        Object.keys(A.stores || {}).forEach(function (id) { var S = A.stores[id]; if (S && S.schedule) S.schedule(); });
+        if (A.sync) A.sync.pushPrefs();
     };
     /* the appearance that travels between devices (the sidebar state stays per device) */
     A.syncedPrefs = function () { var o = JSON.parse(JSON.stringify(A.prefs)); delete o.rail; return o; };
@@ -206,58 +206,77 @@
     A.off = function (n, f) { if (bus[n]) bus[n] = bus[n].filter(function (x) { return x !== f; }); };
     A.emit = function (n, d) { (bus[n] || []).slice().forEach(function (f) { try { f(d); } catch (e) { console.error(e); } }); };
 
-    /* ---------------- profile and access ---------------- */
-    var PROFILES = ['pass', 'pine', 'full'];
-    var AUTH_KEYS = ['term261_shared_auth', 'coe202_portal_device_auth', 'math201_device_auth', 'ee201_device_auth'];
-    A.profile = function () {
-        try {
-            for (var i = 0; i < AUTH_KEYS.length; i++) {
-                var v = (localStorage.getItem(AUTH_KEYS[i]) || '').trim().toLowerCase();
-                if (PROFILES.indexOf(v) >= 0) return v;
-            }
-        } catch (e) {}
-        return '';
-    };
-    A.hasAccess = function () { return !!A.profile(); };
-    A.signIn = function (code) {
-        var v = String(code || '').trim().toLowerCase();
-        if (PROFILES.indexOf(v) < 0) return false;
-        AUTH_KEYS.forEach(function (k) { try { localStorage.setItem(k, v); } catch (e) {} });
-        A.stores = {};
-        A.emit('profile');
-        return true;
-    };
-    A.signOut = function () { AUTH_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); A.stores = {}; A.emit('profile'); };
-
-    /* ---------------- progress store (per course, per profile) ----------------
-       Same keys and record shape as the classic pages, so answers, saved
-       questions and cloud sync carry over in both directions. */
-    var KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
+    /* ---------------- accounts (optional) ----------------
+       The whole site is open to everyone with the link, no code needed, and
+       progress is kept in this browser. An optional temporary account keeps
+       it in step live across devices; see backend/ for the server. */
+    var ACCT_KEY = 't261_account', NOTE_KEY = 't261_acct_note', NS = 'local';
+    var LOCALHOST = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname || '');
+    var API = (function () {
+        var m = /[?&]api=([^&#]+)/.exec(location.search);
+        return (m && LOCALHOST ? decodeURIComponent(m[1]) : 'https://api.term261.workers.dev').replace(/\/+$/, '');
+    })();
+    A.API = API;
+    A.account = function () { var a = A.lsGet(ACCT_KEY, null); return a && a.token ? a : null; };
+    function setAccount(a) { if (a) A.lsSet(ACCT_KEY, a); else try { localStorage.removeItem(ACCT_KEY); } catch (e) {} A.emit('account'); }
+    A.profile = function () { var a = A.account(); return a ? a.username : ''; };
+    A.hasAccess = function () { return true; };
     function cloudOn() {
-        if (!A.hasAccess()) return false;   /* locked device: never read or write anyone's cloud progress */
-        var h = (location.hostname || '').toLowerCase();
+        if (!A.account()) return false;
         if (location.protocol !== 'https:' && location.protocol !== 'http:') return false;
-        if ((h === 'localhost' || h === '127.0.0.1' || h === '[::1]') && location.search.indexOf('cloudSync=1') < 0) return false;
+        if (LOCALHOST && !/[?&](cloudSync=1|api=)/.test(location.search)) return false;
         return true;
     }
+    A.cloudOn = cloudOn;
+    var tsOf = function (r) { return +(r && (r.timestamp || r.ts)) || 0; };
+
+    /* the access-code profiles of earlier versions, kept only to carry their progress over once */
+    var AUTH_KEYS = ['term261_shared_auth', 'coe202_portal_device_auth', 'math201_device_auth', 'ee201_device_auth'];
+    var OLD = (function () {
+        try { for (var i = 0; i < AUTH_KEYS.length; i++) { var v = (localStorage.getItem(AUTH_KEYS[i]) || '').trim().toLowerCase(); if (v === 'pass' || v === 'pine') return v; } } catch (e) {}
+        return '';
+    })();
+    var KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
+    function seedLocal(course) {
+        var k = course.keys;
+        try { if (localStorage.getItem(k.progress + NS) !== null) return; } catch (e) { return; }
+        var prog = {}, saved = [], meta = { del: {}, bk: {}, resetAt: 0 }, mocks = [], seen = {};
+        [OLD, 'guest'].forEach(function (p) {
+            if (!p) return;
+            var pr = A.lsGet(k.progress + p, null) || {}, m = A.lsGet('t261_syncmeta_' + course.id + '_' + p, null) || {};
+            Object.keys(pr).forEach(function (q) { if (!prog[q] || tsOf(pr[q]) > tsOf(prog[q])) prog[q] = pr[q]; });
+            (A.lsGet(k.bookmarks + p, []) || []).forEach(function (q) { if (saved.indexOf(q) < 0) saved.push(q); });
+            Object.keys(m.del || {}).forEach(function (q) { meta.del[q] = Math.max(meta.del[q] || 0, +m.del[q] || 0); });
+            Object.keys(m.bk || {}).forEach(function (q) { var v = m.bk[q]; if (Array.isArray(v) && (!meta.bk[q] || v[1] > meta.bk[q][1])) meta.bk[q] = v; });
+            meta.resetAt = Math.max(meta.resetAt, +m.resetAt || 0);
+            (A.lsGet('t261_mocks_' + course.id + '_' + p, []) || []).forEach(function (x) { if (x && !seen[x.id]) { seen[x.id] = 1; mocks.push(x); } });
+            var run = A.lsGet('t261_mockrun_' + course.id + '_' + p, null);
+            if (run && !A.lsGet('t261_mockrun_' + course.id + '_' + NS, null)) A.lsSet('t261_mockrun_' + course.id + '_' + NS, run);
+        });
+        Object.keys(prog).forEach(function (q) { var t = tsOf(prog[q]); if (t <= meta.resetAt || t <= (meta.del[q] || 0)) delete prog[q]; });
+        mocks.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        A.lsSet(k.bookmarks + NS, saved); A.lsSet('t261_syncmeta_' + course.id + '_' + NS, meta);
+        A.lsSet('t261_mocks_' + course.id + '_' + NS, mocks.slice(0, 40));
+        A.lsSet(k.progress + NS, prog);
+    }
+
+    /* ---------------- progress store (one per course, kept in this browser) ---------------- */
     A.stores = {};
     A.store = function (course) {
-        /* no key entered on this device: a private local-only guest store, never the PASS profile */
-        var prof = A.profile() || 'guest';
-        var id = course.id + ':' + prof;
+        var id = course.id + ':' + NS;
         if (A.stores[id]) return A.stores[id];
-        var k = course.keys;
+        seedLocal(course);
+        var k = course.keys, docKey = course.id.toLowerCase();
         var S = {
-            course: course, prof: prof,
-            progress: A.lsGet(k.progress + prof, {}) || {},
-            saved: new Set(A.lsGet(k.bookmarks + prof, []) || []),
-            mocks: A.lsGet('t261_mocks_' + course.id + '_' + prof, []) || [],
-            meta: (function (m) { m = m || {}; return { del: m.del || {}, bk: m.bk || {}, resetAt: +m.resetAt || 0 }; })(A.lsGet('t261_syncmeta_' + course.id + '_' + prof, null)),
-            status: cloudOn() ? 'local' : 'local only'
+            course: course, prof: NS, docKey: docKey,
+            progress: A.lsGet(k.progress + NS, {}) || {},
+            saved: new Set(A.lsGet(k.bookmarks + NS, []) || []),
+            mocks: A.lsGet('t261_mocks_' + course.id + '_' + NS, []) || [],
+            meta: (function (m) { m = m || {}; return { del: m.del || {}, bk: m.bk || {}, resetAt: +m.resetAt || 0 }; })(A.lsGet('t261_syncmeta_' + course.id + '_' + NS, null)),
+            status: cloudOn() ? 'syncing' : 'this device', lastPush: 0, full: true
         };
-        if (prof === 'full' && !Object.keys(S.progress).length && course.questions) {
-            course.questions.forEach(function (q) { if (q.answer) S.progress[q.id] = { selected: q.answer, correct: true, timestamp: Date.now() }; });
-        }
+        /* every saved question carries a dated entry, so saving and unsaving sync both ways */
+        S.saved.forEach(function (q) { if (!S.meta.bk[q]) S.meta.bk[q] = [1, 1]; });
         /* re-check MCQ answers against the current key, so a corrected key also fixes old attempts */
         S.rec = function (qid) {
             var r = S.progress[qid]; if (!r) return null;
@@ -288,40 +307,41 @@
             S.meta.bk[qid] = [on ? 1 : 0, Date.now()];
             S.persist(); return on;
         };
-        S.addMock = function (m) { S.mocks.unshift(m); S.mocks = S.mocks.slice(0, 40); A.lsSet('t261_mocks_' + course.id + '_' + prof, S.mocks); };
+        S.addMock = function (m) { S.mocks.unshift(m); S.mocks = S.mocks.slice(0, 40); A.lsSet('t261_mocks_' + course.id + '_' + NS, S.mocks); S.newMocks = S.newMocks || {}; S.newMocks[m.id] = 1; };
         S.persist = function (noSync) {
-            A.lsSet(k.progress + prof, S.progress);
-            A.lsSet(k.bookmarks + prof, Array.from(S.saved));
-            A.lsSet('t261_syncmeta_' + course.id + '_' + prof, S.meta);
+            A.lsSet(k.progress + NS, S.progress);
+            A.lsSet(k.bookmarks + NS, Array.from(S.saved));
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            A.lsSet('t261_mocks_' + course.id + '_' + NS, S.mocks);
             A.emit('progress', course.id);
             if (!noSync) S.schedule();
         };
-        var timer = 0, inFlight = false, again = false;
-        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 300); };
         S.setStatus = function (s) { S.status = s; A.emit('sync', S); };
-        S.merge = function (data) {
+        /* Folds another copy in, newest record wins. A partial copy (a live change
+           from another device) is only applied; a full copy is also compared, and
+           anything newer here is sent back. Returns true when this copy changed. */
+        S.merge = function (data, partial) {
             if (!data || typeof data !== 'object') return false;
             var ch = false, ahead = false, M = S.meta;
-            var ts = function (r) { return +(r && (r.timestamp || r.ts)) || 0; };
             var cm = (data.meta && typeof data.meta === 'object') ? data.meta : {};
             var cDel = cm.del || {}, cBk = cm.bk || {}, cReset = +cm.resetAt || 0;
             var cProg = (data.progress && typeof data.progress === 'object') ? data.progress : {};
             if (cReset > M.resetAt) {
                 M.resetAt = cReset;
-                Object.keys(S.progress).forEach(function (q) { if (ts(S.progress[q]) <= cReset) { delete S.progress[q]; ch = true; } });
+                Object.keys(S.progress).forEach(function (q) { if (tsOf(S.progress[q]) <= cReset) { delete S.progress[q]; ch = true; } });
             } else if (M.resetAt > cReset) ahead = true;
             Object.keys(cDel).forEach(function (q) {
                 var t = +cDel[q] || 0;
                 if (t > (M.del[q] || 0)) M.del[q] = t;
-                if (S.progress[q] && ts(S.progress[q]) <= t) { delete S.progress[q]; ch = true; }
+                if (S.progress[q] && tsOf(S.progress[q]) <= t) { delete S.progress[q]; ch = true; }
             });
             Object.keys(M.del).forEach(function (q) { if ((+cDel[q] || 0) < M.del[q]) ahead = true; });
             Object.keys(cProg).forEach(function (q) {
-                var p = cProg[q], a = ts(p);
-                if (a <= M.resetAt || a <= (M.del[q] || 0)) return;
-                if (!S.progress[q] || a > ts(S.progress[q])) { S.progress[q] = p; ch = true; }
+                var p = cProg[q], a = tsOf(p);
+                if (!p || typeof p !== 'object' || a <= M.resetAt || a <= (M.del[q] || 0)) return;
+                if (!S.progress[q] || a > tsOf(S.progress[q])) { S.progress[q] = p; ch = true; }
             });
-            Object.keys(S.progress).forEach(function (q) { if (!cProg[q] || ts(S.progress[q]) > ts(cProg[q])) ahead = true; });
+            Object.keys(S.progress).forEach(function (q) { if (!cProg[q] || tsOf(S.progress[q]) > tsOf(cProg[q])) ahead = true; });
             Object.keys(cBk).forEach(function (q) {
                 var v = cBk[q] || [], t = +v[1] || 0, l = M.bk[q];
                 if (!l || t > (+l[1] || 0)) {
@@ -331,53 +351,246 @@
                 }
             });
             Object.keys(M.bk).forEach(function (q) { var c = cBk[q]; if (!c || (+M.bk[q][1] || 0) > (+c[1] || 0)) ahead = true; });
-            if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(function (q) { if (!M.bk[q] && !S.saved.has(q)) { S.saved.add(q); ch = true; } });
-            var cp = data.prefs && typeof data.prefs === 'object' ? data.prefs : null, lpt = A.prefsTs();
-            if (cp && cp.v && (+cp.ts || 0) > lpt) A.adoptPrefs(cp.v, +cp.ts);
-            else if (lpt && (!cp || lpt > (+cp.ts || 0))) ahead = true;
-            if (ch) S.persist(true);
-            else A.lsSet('t261_syncmeta_' + course.id + '_' + prof, M);
-            if (ahead && !inFlight) S.schedule();
+            if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(function (q) { if (!M.bk[q] && !S.saved.has(q)) { S.saved.add(q); M.bk[q] = [1, 1]; ch = true; } });
+            var cMk = data.mocks && typeof data.mocks === 'object' ? data.mocks : null;
+            if (cMk) {
+                var have = {}; S.mocks.forEach(function (m) { have[m.id] = 1; });
+                Object.keys(cMk).forEach(function (mid) { var m = cMk[mid]; if (m && typeof m === 'object' && !have[mid]) { S.mocks.push(m); have[mid] = 1; ch = true; } });
+                S.mocks.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+                if (S.mocks.length > 40) S.mocks = S.mocks.slice(0, 40);
+            }
+            if (!partial && S.mocks.some(function (m) { return !cMk || !cMk[m.id]; })) ahead = true;
+            var cp = data.prefs && typeof data.prefs === 'object' ? data.prefs : null;
+            if (cp && cp.v && (+cp.ts || 0) > A.prefsTs()) { A.adoptPrefs(cp.v, +cp.ts); if (cloudOn()) Sync.pushPrefs(); }
+            if (ch) { S.persist(true); A.emit('remote', { course: course.id, qids: Object.keys(cProg).concat(Object.keys(cDel)) }); }
+            else A.lsSet('t261_syncmeta_' + course.id + '_' + NS, M);
+            if (!partial) {
+                if (ahead) { S.full = true; S.schedule(); }
+                else { S.full = false; S.lastPush = Date.now(); S.setStatus('synced'); }
+            }
             return ch;
         };
-        S.pull = function (quiet) {
-            if (!cloudOn() || inFlight) return Promise.resolve();
-            if (!quiet) S.setStatus('syncing');
-            return fetch(KV_BASE + encodeURIComponent(k.cloud + prof), { cache: 'no-store' }).then(function (r) {
-                if (r.status === 404) { S.setStatus('synced'); return null; }
-                if (!r.ok) throw new Error('sync'); return r.json();
-            }).then(function (d) { if (d) S.merge(d); S.setStatus('synced'); }).catch(function () { S.setStatus('offline'); });
+        /* what changed here since the last send (everything, after a full compare) */
+        S.patchSince = function (since) {
+            var M = S.meta, p = {}, del = {}, bk = {}, mk = {}, n = 0;
+            Object.keys(S.progress).forEach(function (q) { if (tsOf(S.progress[q]) >= since) { p[q] = S.progress[q]; n++; } });
+            Object.keys(M.del).forEach(function (q) { if (M.del[q] >= since) { del[q] = M.del[q]; n++; } });
+            Object.keys(M.bk).forEach(function (q) { if ((+M.bk[q][1] || 0) >= since) { bk[q] = M.bk[q]; n++; } });
+            S.mocks.forEach(function (m) { if (!since || (S.newMocks && S.newMocks[m.id])) { mk[m.id] = m; n++; } });
+            var meta = { del: del, bk: bk };
+            if (M.resetAt && M.resetAt >= since) { meta.resetAt = M.resetAt; n++; }
+            return n ? { progress: p, meta: meta, mocks: mk } : null;
         };
-        S.payload = function () {
-            var old = A.lsGet(k.sim ? k.sim + prof : '', null);
-            return { profile: prof, progress: S.progress, bookmarks: Array.from(S.saved), simLibrary: Array.isArray(old) ? old : [],
-                meta: S.meta, prefs: { v: A.syncedPrefs(), ts: A.prefsTs() },
-                totalQuestions: course.questions ? course.questions.length : 0, attempted: Object.keys(S.progress).length, updatedAt: Date.now() };
-        };
+        var timer = 0, inFlight = false, again = false, fails = 0;
+        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 350); };
         S.push = function () {
             if (!cloudOn()) return;
             if (inFlight) { again = true; return; }
-            inFlight = true;
-            var url = KV_BASE + encodeURIComponent(k.cloud + prof);
-            fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
-                .then(function (d) { if (d) S.merge(d); return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S.payload()) }); })
-                .then(function () { S.setStatus('synced'); }).catch(function () { S.setStatus('saved here'); })
+            var mark = Date.now(), sentMocks = S.newMocks, patch = S.patchSince(S.full ? 0 : S.lastPush);
+            if (!patch) { S.setStatus('synced'); return; }
+            inFlight = true; S.newMocks = null;
+            Sync.send(docKey, patch).then(function () { fails = 0; S.full = false; S.lastPush = mark; S.setStatus('synced'); })
+                .catch(function (e) {
+                    if (sentMocks) S.newMocks = Object.assign(sentMocks, S.newMocks || {});
+                    if (!cloudOn()) return;
+                    S.setStatus('offline');
+                    /* keep trying: 2 s, 4 s, 8 s ... up to a minute; coming back online retries at once */
+                    if (e && e.status !== 413) { clearTimeout(timer); timer = setTimeout(S.push, Math.min(60000, 2000 * Math.pow(2, fails++))); }
+                })
                 .then(function () { inFlight = false; if (again) { again = false; S.push(); } });
         };
         A.stores[id] = S;
+        /* one-time copy of what the old access-code profile kept online */
+        if (OLD && !A.lsGet('t261_kvimp_' + course.id, 0) && (location.protocol === 'https:' && !LOCALHOST)) {
+            fetch(KV_BASE + encodeURIComponent(k.cloud + OLD), { cache: 'no-store' }).then(function (r) { return r.status === 404 ? {} : (r.ok ? r.json() : null); })
+                .then(function (d) { if (!d) return; A.lsSet('t261_kvimp_' + course.id, Date.now()); if (d.progress || d.meta) { delete d.prefs; S.merge(d, true); if (cloudOn()) { S.full = true; S.schedule(); } } })
+                .catch(function () {});
+        }
         return S;
     };
 
-    /* real-time sync: while the page is visible, check the cloud copy of every open course every 3.5 s */
-    setInterval(function () {
-        if (document.visibilityState !== 'visible' || !cloudOn()) return;
-        var prof = A.profile();
-        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S && S.prof === prof && S._pulled) S.pull(true); });
-    }, 3500);
-    document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState !== 'visible' || !cloudOn()) return;
-        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S && S._pulled) S.pull(true); });
+    /* ---------------- live sync ----------------
+       One WebSocket per page to the account's room; every change made on
+       another device arrives here within a moment, and changes made here are
+       sent as small patches. While offline, changes wait in this browser. */
+    var Sync = A.sync = { ws: null, state: 'off', cid: Math.random().toString(36).slice(2, 10), retry: 0, rt: 0, ping: 0 };
+    function setState(s) { if (Sync.state !== s) { Sync.state = s; A.emit('syncstate', s); } }
+    function api(method, path, body) {
+        var a = A.account(), h = { 'Content-Type': 'application/json' };
+        if (a) h.Authorization = 'Bearer ' + a.token;
+        return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+                if (r.ok) return j;
+                var e = new Error((j && j.message) || 'Something went wrong. Try again.'); e.code = j && j.error; e.status = r.status;
+                if (r.status === 401 && a && (e.code === 'expired' || e.code === 'auth')) lost(e.code);
+                throw e;
+            });
+        }, function () { var e = new Error('No connection. Check your internet and try again.'); e.code = 'offline'; throw e; });
+    }
+    A.api = api;
+    function allStores() { (A.COURSES || []).forEach(function (c) { A.store(c); }); }
+    function lost(why) {
+        if (!A.account()) return;
+        Sync.stop(); setAccount(null);
+        A.lsSet(NOTE_KEY, why === 'auth' ? 'signedout' : 'expired');
+        A.toast(why === 'auth' ? 'Signed out of sync. Your progress stays on this device.' : 'Your sync account expired and was deleted. Your progress stays on this device.', 'cloud');
+        if (A.render && A.route && A.route.page === 'home') A.render();
+    }
+    function updateAccount(acc) { var a = A.account(); if (a && acc) setAccount(Object.assign({}, a, acc)); }
+    Sync.send = function (key, patch) { return api('POST', '/v1/doc/' + key, { patch: patch, cid: Sync.cid }); };
+    var prefTimer = 0;
+    Sync.pushPrefs = function () {
+        if (!cloudOn()) return;
+        clearTimeout(prefTimer);
+        prefTimer = setTimeout(function () { Sync.send('prefs', { prefs: { v: A.syncedPrefs(), ts: A.prefsTs() } }).catch(function () { Sync.prefsDirty = true; }); }, 300);
+    };
+    /* full compare with the account's copy: on sign-in, on load and after a reconnect */
+    Sync.resync = function () {
+        if (!cloudOn()) return Promise.resolve();
+        allStores();
+        setState(Sync.ws && Sync.ws.readyState === 1 ? 'live' : 'syncing');
+        return api('GET', '/v1/state').then(function (j) {
+            if (!A.account()) return;
+            updateAccount(j.account);
+            var docs = j.docs || {};
+            (A.COURSES || []).forEach(function (c) { var S = A.store(c), d = docs[S.docKey]; S.merge(d ? d.doc : {}, false); });
+            var pd = docs.prefs && docs.prefs.doc && docs.prefs.doc.prefs, lpt = A.prefsTs();
+            if (pd && pd.v && (+pd.ts || 0) > lpt) A.adoptPrefs(pd.v, +pd.ts);
+            else if (lpt && (!pd || lpt > (+pd.ts || 0) || Sync.prefsDirty)) { Sync.prefsDirty = false; Sync.pushPrefs(); }
+            Sync.synced = Date.now();
+            setState(Sync.ws && Sync.ws.readyState === 1 ? 'live' : 'syncing');
+            A.emit('progress');
+        }).catch(function (e) { if (A.account()) setState('offline'); throw e; });
+    };
+    Sync.connect = function () {
+        if (!cloudOn() || Sync.ws || typeof WebSocket === 'undefined') return;
+        clearTimeout(Sync.rt);
+        var ws;
+        try { ws = new WebSocket(API.replace(/^http/, 'ws') + '/v1/live?token=' + encodeURIComponent(A.account().token) + '&cid=' + Sync.cid); } catch (e) { return; }
+        Sync.ws = ws;
+        var opened = false;
+        ws.onopen = function () {
+            opened = true; Sync.retry = 0; setState('live');
+            clearInterval(Sync.ping); Sync.ping = setInterval(function () { try { ws.send('ping'); } catch (e) {} }, 25000);
+            if (Sync.missed) { Sync.missed = false; Sync.resync().catch(function () {}); }
+            /* anything that failed to send while offline goes now */
+            Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S.status === 'offline') S.schedule(); });
+        };
+        ws.onmessage = function (e) {
+            if (e.data === 'pong') return;
+            var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+            if (m.t === 'patch') {
+                if (m.k === 'prefs') { var p = m.patch && m.patch.prefs; if (p && p.v && (+p.ts || 0) > A.prefsTs()) A.adoptPrefs(p.v, +p.ts); return; }
+                var c = (A.COURSES || []).filter(function (x) { return x.id.toLowerCase() === m.k; })[0];
+                if (c) A.store(c).merge(m.patch, true);
+            } else if (m.t === 'account') updateAccount(m.account);
+            else if (m.t === 'gone' || m.t === 'auth') lost(m.t === 'gone' ? 'expired' : 'auth');
+        };
+        ws.onclose = function () {
+            clearInterval(Sync.ping);
+            if (Sync.ws === ws) Sync.ws = null;
+            if (!cloudOn()) return;
+            setState('offline'); Sync.missed = true;
+            var wait = [1, 2, 4, 8, 15, 30][Math.min(Sync.retry++, 5)] * 1000;
+            if (!opened && Sync.retry > 6) wait = 60000;
+            if (!doc.hidden) Sync.rt = setTimeout(Sync.connect, wait);
+        };
+    };
+    Sync.start = function () {
+        if (!cloudOn()) { setState('off'); return; }
+        Sync.resync().catch(function () {});
+        Sync.connect();
+    };
+    Sync.stop = function () {
+        clearTimeout(Sync.rt); clearInterval(Sync.ping);
+        var ws = Sync.ws; Sync.ws = null;
+        if (ws) { ws.onclose = null; try { ws.close(1000, 'bye'); } catch (e) {} }
+        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; S.full = true; S.lastPush = 0; S.setStatus('this device'); });
+        setState('off');
+    };
+    function wake() {
+        if (!cloudOn()) return;
+        if (!Sync.ws) { Sync.retry = 0; Sync.missed = false; Sync.resync().catch(function () {}); Sync.connect(); }
+        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S.status === 'offline') S.push(); });
+        if (Sync.prefsDirty) { Sync.prefsDirty = false; Sync.pushPrefs(); }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') wake(); });
+    window.addEventListener('online', wake);
+    /* the same account signed in or out in another tab of this browser */
+    window.addEventListener('storage', function (e) {
+        if (e.key !== ACCT_KEY) return;
+        if (A.account()) { if (!Sync.ws) Sync.start(); } else Sync.stop();
+        A.emit('account');
     });
+
+    /* ---------------- sign up, sign in, extend ---------------- */
+    var USER_RE = /^[a-z0-9][a-z0-9._-]{2,23}$/;
+    A.checkUser = function (u) { return USER_RE.test(String(u || '').trim().toLowerCase()); };
+    /* the password is stretched here (PBKDF2, 150k rounds) and never leaves the browser */
+    function stretch(u, pw) {
+        var te = new TextEncoder();
+        if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('This browser cannot create accounts. Update it and try again.'));
+        return crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']).then(function (key) {
+            return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('term261|' + u), iterations: 150000 }, key, 256);
+        }).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join(''); });
+    }
+    function adopt(j) {
+        setAccount(Object.assign({ token: j.token }, j.account));
+        A.lsSet(NOTE_KEY, '');
+        Object.keys(A.stores).forEach(function (id) { A.stores[id].full = true; });
+        Sync.start();
+        return j.account;
+    }
+    A.signup = function (u, pw, weeks) {
+        u = String(u || '').trim().toLowerCase();
+        return stretch(u, pw).then(function (key) { return api('POST', '/v1/signup', { username: u, key: key, weeks: weeks }); }).then(adopt);
+    };
+    A.login = function (u, pw) {
+        u = String(u || '').trim().toLowerCase();
+        return stretch(u, pw).then(function (key) { return api('POST', '/v1/login', { username: u, key: key }); }).then(adopt);
+    };
+    A.logout = function () { var p = api('POST', '/v1/logout').catch(function () {}); Sync.stop(); setAccount(null); return p; };
+    A.extendAccount = function (weeks) { return api('POST', '/v1/extend', { weeks: weeks }).then(function (j) { updateAccount(j.account); return j.account; }); };
+    A.deleteAccount = function () { return api('DELETE', '/v1/account').then(function () { Sync.stop(); setAccount(null); }); };
+    A.acctNote = function (v) { if (v !== undefined) A.lsSet(NOTE_KEY, v); return A.lsGet(NOTE_KEY, ''); };
+    /* days until expiry, and whether extending is open */
+    A.acctTime = function (a) {
+        a = a || A.account(); if (!a) return null;
+        var now = Date.now(), left = a.expiresAt - now;
+        return { left: left, days: Math.max(0, Math.ceil(left / 864e5)), canExtend: now >= a.extendFrom, from: a.extendFrom };
+    };
+
+    /* ---------------- backup file ---------------- */
+    A.exportProgress = function () {
+        allStores();
+        var out = { app: 't261', version: 1, exported: Date.now(), prefs: { v: A.syncedPrefs(), ts: A.prefsTs() }, courses: {} };
+        A.COURSES.forEach(function (c) { var S = A.store(c); out.courses[c.id] = { progress: S.progress, saved: Array.from(S.saved), meta: S.meta, mocks: S.mocks }; });
+        var d = new Date(), name = 't261-progress-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json';
+        var url = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
+        var a = doc.createElement('a'); a.href = url; a.download = name; doc.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        return name;
+    };
+    A.importProgress = function (file) {
+        return file.text().then(function (t) {
+            var d = JSON.parse(t);
+            if (!d || d.app !== 't261' || !d.courses) throw new Error('That file is not a 261 progress backup.');
+            allStores();
+            var n = 0;
+            A.COURSES.forEach(function (c) {
+                var x = d.courses[c.id]; if (!x) return;
+                var S = A.store(c), before = Object.keys(S.progress).length, mk = {};
+                (x.mocks || []).forEach(function (m) { if (m && m.id != null) mk[m.id] = m; });
+                (x.mocks || []).forEach(function (m) { if (m && m.id != null && !S.mocks.some(function (y) { return y.id === m.id; })) { S.newMocks = S.newMocks || {}; S.newMocks[m.id] = 1; } });
+                S.merge({ progress: x.progress || {}, meta: x.meta || {}, bookmarks: x.saved || [], mocks: mk }, true);
+                if (cloudOn()) { S.full = true; S.schedule(); }
+                n += Math.max(0, Object.keys(S.progress).length - before);
+            });
+            if (d.prefs && d.prefs.v && (+d.prefs.ts || 0) > A.prefsTs()) A.adoptPrefs(d.prefs.v, +d.prefs.ts);
+            A.emit('progress');
+            return n;
+        });
+    };
 
     /* ---------------- maths ---------------- */
     var katexP = null;
@@ -402,6 +615,28 @@
                     throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'], ignoredClasses: ['no-math']
                 });
             } catch (e) {}
+        });
+    };
+
+    /* long lists (the print preview): only what is near the screen is typeset; the rest waits */
+    var KX_OPTS = function () { return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }],
+        throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'], ignoredClasses: ['no-math'] }; };
+    A.typesetLazy = function (box, sel) {
+        if (!box) return;
+        if (box._io) box._io.disconnect();
+        var items = A.$$(sel, box).filter(function (n) { return MATH_RE.test(n.textContent || ''); });
+        if (items.length < 24 || !('IntersectionObserver' in window)) { A.typeset(box); return; }
+        var io = box._io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting && !e.target.dataset.tx) { io.unobserve(e.target); e.target.dataset.tx = '1'; A.typeset(e.target); } });
+        }, { rootMargin: '900px 0px' });
+        items.forEach(function (n) { io.observe(n); });
+    };
+    A.typesetAll = function (box, sel) {
+        if (!box || !MATH_RE.test(box.textContent || '')) return Promise.resolve();
+        return A.katex().then(function (ok) {
+            if (!ok) return;
+            if (box._io) { box._io.disconnect(); box._io = null; }
+            A.$$(sel, box).forEach(function (n) { if (!n.dataset.tx && MATH_RE.test(n.textContent || '')) { n.dataset.tx = '1'; try { window.renderMathInElement(n, KX_OPTS()); } catch (e) {} } });
         });
     };
 
@@ -536,44 +771,124 @@
             }).join('') + '<p class="muted" style="font-size:12.5px;margin-top:20px">Shortcuts pause while you type in a field.</p></div></div>', { label: 'Keyboard shortcuts' });
     };
 
-    /* ---------------- profile panel ---------------- */
-    A.openProfile = function () {
-        var prof = A.profile();
-        var S = A.route.course ? A.store(A.route.course) : null;
-        A.openLayer('<div class="panel"><div class="panel-head"><h2>Profile</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body">' +
-            (prof ? '<div class="card pad" style="display:flex;gap:14px;align-items:center"><div class="mark" style="background:var(--hue);color:var(--hue-ink)">' + A.esc(prof.slice(0, 2).toUpperCase()) + '</div><div><b style="font-size:16px">' + A.esc(prof.toUpperCase()) + '</b><div class="muted" style="font-size:13px">Signed in on this device' + (S ? ' · progress ' + A.esc(S.status) : '') + '</div></div></div>' +
-                '<p class="muted" style="font-size:13.5px;margin:16px 0">Your answers, saved questions and mock results are stored on this device and, on the live site, synced to your profile.</p>' +
-                '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (S ? '<button class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button>' : '') + '<button class="btn danger" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>' +
-                (S ? '<div class="psec" style="margin-top:26px"><div class="lbl">' + A.esc(A.route.course.code) + ' progress</div><p class="muted" style="font-size:13px;margin:0 0 10px">Clears your answers in this course on every device. Saved questions and mock results stay.</p><button class="btn" data-resetc>' + A.icon('reset') + 'Reset ' + A.esc(A.route.course.code) + ' answers</button></div>' : '')
-                : '<p class="muted">Not signed in. Enter your access code to keep your progress with your profile.</p>' + gateForm()) +
-            '</div></div>', { label: 'Profile' });
-        var L = A.$('.layer:last-child');
-        var so = L.querySelector('[data-out]'); if (so) so.addEventListener('click', function () { A.signOut(); A.closeLayer(); A.toast('Signed out'); A.render(); });
-        var rc = L.querySelector('[data-resetc]'); if (rc) rc.addEventListener('click', function () {
-            A.confirm('Reset ' + A.route.course.code + ' answers?', 'Every answer in this course is cleared here and on your other devices. This cannot be undone.', 'Reset answers', true).then(function (ok) {
-                if (!ok) return; S.clearAll(); A.closeLayer(); A.toast(A.route.course.code + ' answers reset', 'reset'); A.render();
-            });
-        });
-        var sy = L.querySelector('[data-sync]'); if (sy) sy.addEventListener('click', function () { S.pull().then(function () { S.push(); A.toast('Synced', 'cloud'); A.render(); }); });
-        bindGate(L, function () { A.closeLayer(); A.render(); });
+    /* ---------------- account panel ---------------- */
+    A.fmtWhen = function (t) {
+        var d = new Date(t);
+        return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     };
-    function gateForm() {
-        return '<form class="gate-form" style="display:flex;gap:8px;margin-top:14px"><input class="input" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Access code" aria-label="Access code" style="padding-left:16px"><button class="btn primary" type="submit">Unlock</button></form>';
-    }
-    function bindGate(scope, ok) {
-        var f = scope.querySelector('.gate-form'); if (!f) return;
-        f.addEventListener('submit', function (e) {
+    A.leftText = function (t) {
+        if (t.left <= 0) return 'Expired';
+        if (t.left < 36e5) return 'Less than an hour left';
+        if (t.left < 864e5) return Math.ceil(t.left / 36e5) + ' hours left';
+        return t.days + ' days left';
+    };
+    var STATE_TXT = { live: 'Live: changes reach your other devices right away', syncing: 'Syncing', offline: 'Offline: changes stay here and sync when you are back', off: 'Not syncing' };
+    A.syncText = function () { return STATE_TXT[Sync.state] || ''; };
+    var WEEKS = [1, 2, 3, 4];
+    A.openProfile = A.openAccount = function (opts) {
+        opts = opts || {};
+        var mode = opts.mode || 'new', weeks = 2, extW = 1, busy = false;
+        var L = A.openLayer('<div class="panel"><div class="panel-head"><h2>Account</h2><button class="btn icon ghost" data-close aria-label="Close">' + A.icon('close') + '</button></div><div class="panel-body" data-body></div></div>',
+            { label: 'Account', onClose: function () { A.off('syncstate', live); A.off('account', live); } });
+        var body = L.querySelector('[data-body]');
+        function wk(n) { return n + (n > 1 ? ' weeks' : ' week'); }
+        function seg(attr, cur) { return '<div class="seg small acct-weeks" role="group">' + WEEKS.map(function (n) { return '<button type="button" data-' + attr + '="' + n + '" aria-pressed="' + (n === cur) + '">' + wk(n) + '</button>'; }).join('') + '</div>'; }
+        function draw() {
+            var a = A.account(), c = A.route && A.route.course, h = '';
+            if (a) {
+                var t = A.acctTime(a), total = Math.max(1, a.expiresAt - a.createdAt), frac = Math.max(0, Math.min(1, t.left / total));
+                h += '<div class="acct-card"><div class="mark acct-av">' + A.esc(a.username.slice(0, 2).toUpperCase()) + '</div><div class="acct-id"><b>' + A.esc(a.username) + '</b>' +
+                    '<span class="acct-st" data-state="' + Sync.state + '"><i></i>' + A.esc(A.syncText()) + '</span></div></div>' +
+                    '<div class="psec"><div class="lbl">Account time</div><div class="acct-exp' + (t.canExtend ? ' soon' : '') + '">' +
+                    '<div class="acct-exp-top"><b>' + A.leftText(t) + '</b><span>Ends ' + A.esc(A.fmtWhen(a.expiresAt)) + '</span></div>' +
+                    '<div class="acct-bar"><i style="width:' + (frac * 100).toFixed(1) + '%"></i></div>' +
+                    (t.canExtend
+                        ? '<p>Extend it now, or the account and its synced copy are deleted the moment it ends. Your progress stays on each device.</p>' + seg('extw', extW) +
+                          '<button type="button" class="btn primary" data-extend style="margin-top:12px">' + A.icon('clock') + 'Extend by ' + wk(extW) + '</button>'
+                        : '<p>You can extend it from ' + A.esc(A.fmtWhen(t.from)) + ', in its last 3 days. If it is not extended, it is deleted when it ends. Your progress stays on each device.</p>') +
+                    '</div></div>' +
+                    '<div class="acct-acts"><button type="button" class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button><button type="button" class="btn" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>';
+            } else {
+                if (A.acctNote() === 'expired') h += '<div class="acct-note">' + A.icon('clock') + '<span>Your sync account expired and was deleted. Your progress is still on this device. Create a new account to sync again.</span></div>';
+                h += '<div class="acct-intro">' + A.icon('cloud') + '<div><b>Sync across your devices</b><p>Everything works without an account, and your progress is saved in this browser. A free account keeps it in step, live, on your phone, laptop and any other device.</p></div></div>' +
+                    '<div class="seg small acct-tabs" role="group"><button type="button" data-mode="new" aria-pressed="' + (mode === 'new') + '">Create account</button><button type="button" data-mode="in" aria-pressed="' + (mode === 'in') + '">Sign in</button></div>' +
+                    '<form class="acct-form" novalidate>' +
+                    '<label class="fld"><span>Username</span><input class="input" name="u" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="for example sara.k" required></label>' +
+                    '<label class="fld"><span>Password</span><span class="pw"><input class="input" name="p" type="password" autocomplete="' + (mode === 'new' ? 'new-password' : 'current-password') + '" minlength="8" placeholder="' + (mode === 'new' ? 'At least 8 characters' : 'Your password') + '" required>' +
+                    '<button type="button" class="btn icon ghost sm" data-pwshow aria-label="Show password">' + A.icon('eye') + '</button></span></label>' +
+                    (mode === 'new' ? '<div class="fld"><span>Keep it for</span>' + seg('weeks', weeks) + '<small>You can extend it in its last 3 days. If you do not, the account and its synced copy are deleted the moment it ends. Your progress stays on each device.</small></div>' : '') +
+                    '<p class="form-err" role="alert" hidden></p>' +
+                    '<button class="btn primary acct-go" type="submit">' + (mode === 'new' ? 'Create account' : 'Sign in') + '</button>' +
+                    '<p class="muted acct-fine">No email needed. There is no password reset, so keep your password somewhere safe.</p></form>';
+            }
+            if (c) h += '<div class="psec"><div class="lbl">' + A.esc(c.code) + ' progress</div><p class="muted acct-p">Clears your answers in this course' + (a ? ' on every device' : '') + '. Saved questions and mock results stay.</p><button type="button" class="btn" data-resetc>' + A.icon('reset') + 'Reset ' + A.esc(c.code) + ' answers</button></div>';
+            h += '<div class="psec"><div class="lbl">Backup</div><p class="muted acct-p">A file with every answer, saved question and mock result in all courses. Restoring adds it to what is already here.</p>' +
+                '<div class="acct-acts"><button type="button" class="btn" data-export>' + A.icon('down') + 'Download backup</button><button type="button" class="btn" data-import>' + A.icon('up') + 'Restore from file</button></div><input type="file" accept="application/json,.json" data-file hidden></div>';
+            if (a) h += '<div class="psec"><div class="lbl">Delete</div><p class="muted acct-p">Deletes the account and its synced copy right away. Your progress stays on this device.</p><button type="button" class="btn danger" data-del>' + A.icon('x') + 'Delete account now</button></div>';
+            var keep = {}, f0 = body.querySelector('.acct-form');
+            if (f0) { keep.u = f0.u.value; keep.p = f0.p.value; }
+            body.innerHTML = h;
+            var f = body.querySelector('.acct-form');
+            if (f) { if (keep.u) f.u.value = keep.u; if (keep.p) f.p.value = keep.p; f.addEventListener('submit', submit); }
+        }
+        function live() { if (!busy && A.account()) { var st = body.querySelector('.acct-st'); if (st && !body.contains(document.activeElement)) draw(); else if (st) { st.dataset.state = Sync.state; st.lastChild.textContent = A.syncText(); } } else if (!A.account() && body.querySelector('.acct-card')) draw(); }
+        A.on('syncstate', live); A.on('account', live);
+        function fail(f, msg) {
+            var e = f.querySelector('.form-err'); e.textContent = msg; e.hidden = false;
+            f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+        }
+        function submit(e) {
             e.preventDefault();
-            var inp = f.querySelector('input');
-            if (A.signIn(inp.value)) { A.toast('Unlocked', 'check'); ok(); }
-            else { inp.classList.add('shake'); inp.value = ''; setTimeout(function () { inp.classList.remove('shake'); }, 420); }
+            var f = e.target, u = f.u.value.trim().toLowerCase(), p = f.p.value, btn = f.querySelector('.acct-go');
+            if (busy) return;
+            if (!A.checkUser(u)) return fail(f, 'Pick a username of 3 to 24 letters, numbers, dots, dashes or underscores.');
+            if (p.length < 8) return fail(f, 'Use a password of at least 8 characters.');
+            busy = true; btn.disabled = true; btn.textContent = mode === 'new' ? 'Creating your account' : 'Signing in';
+            (mode === 'new' ? A.signup(u, p, weeks) : A.login(u, p)).then(function () {
+                busy = false; draw();
+                A.toast(mode === 'new' ? 'Account created. Sync is on.' : 'Signed in. Sync is on.', 'check');
+                if (A.render && A.route && A.route.page === 'home') A.render();
+            }, function (err) {
+                busy = false; btn.disabled = false; btn.textContent = mode === 'new' ? 'Create account' : 'Sign in';
+                fail(f, err.message || 'Something went wrong. Try again.');
+            });
+        }
+        body.addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b || b.disabled) return;
+            var c = A.route && A.route.course;
+            if (b.dataset.mode) { mode = b.dataset.mode; draw(); var u = body.querySelector('input[name="u"]'); if (u) u.focus(); }
+            else if (b.dataset.weeks) { weeks = +b.dataset.weeks; A.$$('[data-weeks]', body).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
+            else if (b.dataset.extw) { extW = +b.dataset.extw; draw(); }
+            else if (b.hasAttribute('data-pwshow')) { var pi = b.parentNode.querySelector('input'), show = pi.type === 'password'; pi.type = show ? 'text' : 'password'; b.innerHTML = A.icon(show ? 'eyeoff' : 'eye'); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }
+            else if (b.hasAttribute('data-extend')) {
+                busy = true; b.disabled = true;
+                A.extendAccount(extW).then(function (acc) { busy = false; draw(); A.toast('Extended. It now ends ' + A.fmtWhen(acc.expiresAt), 'check'); if (A.route && A.route.page === 'home') A.render(); },
+                    function (err) { busy = false; b.disabled = false; A.toast(err.message); draw(); });
+            }
+            else if (b.hasAttribute('data-sync')) { b.disabled = true; Sync.resync().then(function () { A.toast('Synced', 'cloud'); }, function (err) { A.toast(err.message || 'Could not sync'); }).then(function () { b.disabled = false; }); }
+            else if (b.hasAttribute('data-out')) { A.logout(); draw(); A.toast('Signed out. Your progress stays on this device.'); if (A.route && A.route.page === 'home') A.render(); }
+            else if (b.hasAttribute('data-del')) {
+                A.confirm('Delete your account now?', 'The account and its synced copy are deleted right away. Your progress stays on this device. This cannot be undone.', 'Delete account', true).then(function (ok) {
+                    if (!ok) return;
+                    A.deleteAccount().then(function () { draw(); A.toast('Account deleted. Your progress stays on this device.'); if (A.route && A.route.page === 'home') A.render(); }, function (err) { A.toast(err.message); });
+                });
+            }
+            else if (b.hasAttribute('data-resetc') && c) {
+                A.confirm('Reset ' + c.code + ' answers?', 'Every answer in this course is cleared' + (A.account() ? ' here and on your other devices' : '') + '. This cannot be undone.', 'Reset answers', true).then(function (ok) {
+                    if (!ok) return; A.store(c).clearAll(); A.closeLayer(); A.toast(c.code + ' answers reset', 'reset'); A.render();
+                });
+            }
+            else if (b.hasAttribute('data-export')) { A.toast('Saved ' + A.exportProgress(), 'down'); }
+            else if (b.hasAttribute('data-import')) body.querySelector('[data-file]').click();
         });
-    }
-    A.gateView = function (course) {
-        return '<div class="gate view-enter"><div class="modal" style="text-align:center"><div class="mark" style="margin:0 auto 18px;background:var(--hue);color:var(--hue-ink)">' + A.esc(course.short) + '</div>' +
-            '<h2>' + A.esc(course.code) + ' needs an access code</h2><p>Enter the code you were given. It unlocks every course on this device.</p>' + gateForm() + '</div></div>';
+        body.addEventListener('change', function (e) {
+            if (!e.target.matches('[data-file]') || !e.target.files[0]) return;
+            A.importProgress(e.target.files[0]).then(function (n) { A.toast('Backup restored' + (n ? ': ' + n + ' answers added' : ''), 'check'); if (A.render) A.render(); }, function (err) { A.toast(err instanceof SyntaxError ? 'That file is not a 261 progress backup.' : err.message); });
+            e.target.value = '';
+        });
+        draw();
+        if (opts.focus !== false) setTimeout(function () { var u = body.querySelector('input[name="u"]'); if (u) u.focus({ preventScroll: true }); }, 60);
     };
-    A.bindGate = bindGate;
 
     /* ---------------- command palette ---------------- */
     function score(q, s) {

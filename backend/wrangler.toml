@@ -1,0 +1,29 @@
+# 261 sync API on Cloudflare Workers (free plan): https://api.term261.workers.dev
+name = "api"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ALLOWED_ORIGINS = "https://0xzhra.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "t261"
+database_id = "b150444e-9ea1-4b92-bcd5-d86c96724c85"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# every minute: delete expired accounts and their synced data
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true

@@ -45,6 +45,8 @@
             courseSig = sig;
         });
         A.on('prefs', function () { var d = A.$('[data-act="dark"]', topbar); if (d) d.innerHTML = I(A.THEMES[A.theme()].dark ? 'sun' : 'moon'); });
+        A.on('syncstate', function (st) { A.$$('.sdot').forEach(function (d) { d.dataset.state = st; }); });
+        A.on('account', function () { if (!A.route) return; drawChrome(); if (A.route.page === 'home' && !A.layerOpen()) A.render(); });
     }
     /* focus capsule: a 25-minute timer ring while focus mode is on, with a summary at the end */
     function focusCapsule() {
@@ -103,10 +105,10 @@
             '<div class="rail-grow"></div><button class="rbtn" data-act="pal" title="Search (' + A.mod + ' K)">' + I('search') + 'Search</button>' +
             '<button class="rbtn" data-act="appear" title="Settings: theme, answers, course order (Shift T)">' + I('gear') + 'Settings</button>' +
             '<button class="rbtn" data-act="keys" title="Shortcuts (?)">' + I('keyboard') + 'Keys</button>' +
-            '<button class="rbtn" data-act="profile" title="Profile">' + I('user') + (A.profile() ? A.profile().toUpperCase() : 'Profile') + '</button>' +
+            '<button class="rbtn acct-rb" data-act="profile" title="' + (A.account() ? esc(A.account().username) + ' · account and sync' : 'Account and sync') + '">' + I('user') + '<i class="sdot" data-state="' + A.sync.state + '"></i><span class="acct-rl">' + (A.account() ? esc(A.account().username) : 'Account') + '</span></button>' +
             '<div class="rail-sep"></div><button class="rbtn" data-act="rail" title="Hide sidebar (\\)" aria-label="Hide sidebar">' + I('sidebar') + 'Hide</button>';
         topbar.innerHTML = '<a class="mark" href="#/" aria-label="All courses">261</a><div class="topbar-title">' + (c ? esc(c.code) + '<small>' + esc(c.name) + '</small>' : 'Term 261<small>Study portal</small>') + '</div>' +
-            '<button class="btn icon ghost" data-act="pal" aria-label="Search">' + I('search') + '</button><button class="btn icon ghost" data-act="dark" aria-label="Light or dark">' + I(A.THEMES[A.theme()].dark ? 'sun' : 'moon') + '</button><button class="btn icon ghost" data-act="appear" aria-label="Settings">' + I('gear') + '</button>';
+            '<button class="btn icon ghost" data-act="pal" aria-label="Search">' + I('search') + '</button><button class="btn icon ghost" data-act="dark" aria-label="Light or dark">' + I(A.THEMES[A.theme()].dark ? 'sun' : 'moon') + '</button><button class="btn icon ghost" data-act="appear" aria-label="Settings">' + I('gear') + '</button><button class="btn icon ghost acct-tb" data-act="profile" aria-label="Account and sync">' + I('user') + '<i class="sdot" data-state="' + A.sync.state + '"></i></button>';
         if (c) {
             var t = [['', 'overview', 'Overview'], ['/notes', 'book', c.notes ? 'Notes' : 'Papers'], ['/practice', 'practice', 'Practice'], ['/mock', 'clock', 'Mock'], ['/print', 'printer', 'Print']];
             tabbar.innerHTML = t.map(function (x) { var pg = x[0] ? x[0].slice(1) : 'overview'; return '<a href="#/' + c.slug + x[0] + '"' + (r.page === pg ? ' aria-current="page"' : '') + '>' + I(x[1]) + x[2] + '</a>'; }).join('');
@@ -166,12 +168,10 @@
         if (!r.course) return home(holder);
         var c = r.course;
         try { localStorage.setItem('term261_course', c.id); } catch (e) {}
-        if (c.gate && !A.hasAccess()) { holder.innerHTML = A.gateView(c); A.bindGate(holder, function () { A.render(); }); return; }
         if (!c.questions) holder.innerHTML = '<div class="loading"><div class="spin"></div></div>';
         A.ensure(c).then(function () {
             if (A.route !== r) return;
             var S = A.store(c);
-            if (!S._pulled) { S._pulled = true; S.pull(); }
             if (c.notes && !c._nlist) A.notesIndex(c).then(function (l) { c._nlist = l; }).catch(function () {});
             var V = { overview: overview, notes: notes, practice: practice, mock: mock, print: print }[r.page];
             if (!V) { A.go('#/' + c.slug, true); return; }
@@ -191,16 +191,22 @@
         var lc = last && A.courseById(last);
         h.innerHTML = '<section class="home-hero"><div class="eyebrow">Term 261 · Study portal</div><h1>Pick a course.</h1>' +
             '<p>Practice past exam questions one at a time, sit timed mock exams, and print clean papers. Your progress is saved as you go.</p>' +
+            (A.account() ? '<p class="sync-line"><i class="sdot" data-state="' + A.sync.state + '"></i>Synced across your devices as <b>' + esc(A.account().username) + '</b></p>'
+                : '<p class="sync-line"><button type="button" class="linkish" data-acct>' + I('cloud') + 'Sync your progress across devices</button></p>') +
             (lc ? '<a class="resume" data-c="' + lc.id + '" href="#/' + lc.slug + '/practice"><span class="sw">' + lc.short + '</span><span class="tx"><small>Continue</small><b>' + esc(lc.code + ' · ' + lc.name) + '</b></span><span class="go">' + I('arrow') + '</span></a>' : '') +
-            '</section><div class="courses-head"><span class="lbl">Your courses</span><button type="button" class="btn sm ghost" data-customize>' + I('gear') + 'Reorder or hide</button></div><section class="courses">' + A.visibleCourses().map(function (c, i) {
+            '</section>' + acctNotice() + '<div class="courses-head"><span class="lbl">Your courses</span><button type="button" class="btn sm ghost" data-customize>' + I('gear') + 'Reorder or hide</button></div><section class="courses">' + A.visibleCourses().map(function (c, i) {
                 var S = c.questions ? A.store(c) : null, done = S ? Object.keys(S.progress).filter(function (k) { return c.byId[k]; }).length : 0;
                 return '<a class="course" data-c="' + c.id + '" href="#/' + c.slug + '"><div class="top"><span class="dot"></span><span class="code">' + c.code + '</span><span class="kbd k">Alt ' + (i + 1) + '</span></div>' +
                     '<h2>' + esc(c.name) + '</h2><div class="d">' + esc(c.desc) + '</div><div class="foot">' +
-                    (S ? '<div class="meter"><i style="width:' + A.pct(done, c.questions.length) + '%"></i></div><span>' + done + '/' + c.questions.length + '</span>' : '<span>' + (c.gate && !A.hasAccess() ? 'Access code needed' : 'Open') + '</span><div style="flex:1"></div>') +
+                    (S ? '<div class="meter"><i style="width:' + A.pct(done, c.questions.length) + '%"></i></div><span>' + done + '/' + c.questions.length + '</span>' : '<span>Open</span><div style="flex:1"></div>') +
                     '<span class="arrow">' + I('arrow') + '</span></div></a>';
             }).join('') + '</section>' + momentumCard(A.COURSES, 'Your momentum', 'Questions answered each day, all courses') +
             '<p class="hint-line">Press <span class="kbd">Alt</span><span class="kbd">1</span> to <span class="kbd">' + A.visibleCourses().length + '</span> to open a course, <span class="kbd">' + A.mod + '</span><span class="kbd">K</span> to search everything and <span class="kbd">?</span> for every shortcut.</p>';
         h.querySelector('[data-customize]').addEventListener('click', function () { A.openAppearance({ section: 'set-courses' }); });
+        h.addEventListener('click', function (e) {
+            if (e.target.closest('[data-acct]')) A.openAccount();
+            else if (e.target.closest('[data-note-x]')) { A.acctNote(''); A.render(); }
+        });
         /* elastic accordion: the card under the pointer (or focus) widens, the rest compress */
         var cs = h.querySelector('.courses'); cs.classList.add('accordion');
         function openCard(el) { A.$$('.course', cs).forEach(function (x) { x.classList.toggle('open', x === el); }); }
@@ -208,9 +214,20 @@
         A.$$('.course', cs).forEach(function (x) { x.addEventListener('pointerenter', function () { openCard(x); }); x.addEventListener('focus', function () { openCard(x); }); });
         /* warm up course data in the background so tiles show progress */
         A.visibleCourses().forEach(function (c) {
-            if (c.questions || (c.gate && !A.hasAccess())) return;
+            if (c.questions) return;
             h.querySelector('[data-c="' + c.id + '"]').addEventListener('pointerenter', function () { A.ensure(c); }, { once: true });
         });
+    }
+
+    /* expiry reminder in the account's last days, and a note once it is gone */
+    function acctNotice() {
+        var a = A.account();
+        if (a) {
+            var t = A.acctTime(a); if (!t.canExtend) return '';
+            return '<div class="notice warn"><span class="ic">' + I('clock') + '</span><span class="tx"><b>Your sync account ends ' + (t.left < 864e5 ? 'within a day' : 'in ' + t.days + ' days') + '</b><small>Extend it to keep syncing. When it ends, the account and its synced copy are deleted; progress stays on each device.</small></span><button type="button" class="btn sm primary" data-acct>Extend</button></div>';
+        }
+        if (A.acctNote() === 'expired') return '<div class="notice"><span class="ic">' + I('cloud') + '</span><span class="tx"><b>Your sync account expired and was deleted</b><small>Your progress is still on this device. Create a new account any time to sync again.</small></span><button type="button" class="btn sm" data-acct>New account</button><button type="button" class="btn icon ghost sm" data-note-x aria-label="Dismiss">' + I('close') + '</button></div>';
+        return '';
     }
 
     /* ---------------- momentum, mastery and chains ---------------- */
@@ -767,11 +784,15 @@
             drawF();
         }
 
+        /* an answer made on another device: redraw what is on screen */
+        var remoteT = 0;
+        function onRemote(e) { if (!e || e.course !== c.id) return; clearTimeout(remoteT); remoteT = setTimeout(function () { if (A.view && A.view.name === 'practice') { draw(false); drawMap(); } }, 120); }
+        A.on('remote', onRemote);
         A.view = {
             name: 'practice',
             onScroll: trackScroll,
             onProgress: function () { drawMap(); },
-            destroy: function () { persist(); A.off('focus', syncFocus); },
+            destroy: function () { persist(); A.off('focus', syncFocus); A.off('remote', onRemote); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k, q = curQ();
                 if (e.shiftKey && k !== '?') return false;
@@ -1041,13 +1062,13 @@
                 '<div class="psec"><div class="lbl">Title</div><input class="input" data-title style="padding-left:14px" placeholder="' + esc(c.code + ' · ' + c.name) + '" value="' + esc(o.title) + '"></div>' +
                 '<button class="btn primary lg" data-print style="width:100%;margin-top:22px"' + (n ? '' : ' disabled') + '>' + I('printer') + 'Print or save as PDF</button></div>' +
                 '<div class="sheet-preview" data-prev>' + (n ? paper() : '<div class="empty"><b>No questions</b>Pick another set of questions.</div>') + '</div></div>';
-            A.typeset(h.querySelector('[data-prev]'));
+            A.typesetLazy(h.querySelector('[data-prev]'), '.pq');
         }
         h.onclick = function (e) {
             var b = e.target.closest('button'); if (!b) return;
             if (b.dataset.kind) o.kind = b.dataset.kind; else if (b.dataset.scope) o.scope = b.dataset.scope;
             else if (b.hasAttribute('data-sol')) o.sol = !o.sol; else if (b.hasAttribute('data-cols')) o.cols = !o.cols;
-            else if (b.hasAttribute('data-print')) { var pr = A.$('#printRoot'); pr.innerHTML = h.querySelector('[data-prev]').innerHTML; setTimeout(function () { window.print(); }, 60); return; }
+            else if (b.hasAttribute('data-print')) { var pv = h.querySelector('[data-prev]'); b.disabled = true; A.typesetAll(pv, '.pq').then(function () { b.disabled = false; A.$('#printRoot').innerHTML = pv.innerHTML; setTimeout(function () { window.print(); }, 60); }); return; }
             else return;
             A.lsSet('t261_printcfg_' + c.id, o); draw();
         };
@@ -1085,7 +1106,7 @@
         out.push({ group: 'Settings', label: 'Light or dark', sub: 'Shift D', ic: 'moon', run: A.toggleDark });
         out.push({ group: 'Settings', label: 'Keyboard shortcuts', sub: '?', ic: 'keyboard', run: A.openKeys });
         out.push({ group: 'Settings', label: A.prefs.rail === 'hide' ? 'Show the sidebar' : 'Hide the sidebar', sub: '\\', ic: 'sidebar', run: function () { A.toggleRail(); } });
-        out.push({ group: 'Settings', label: 'Profile and sync', ic: 'user', run: A.openProfile });
+        out.push({ group: 'Settings', label: 'Account and sync', sub: A.account() ? A.account().username : 'Optional', ic: 'user', run: A.openAccount });
         if (c && (A.route.page === 'practice' || A.route.page === 'notes')) out.push({ group: 'Settings', label: 'Focus mode', sub: 'F', ic: 'focus', run: function () { A.setFocus(!root.classList.contains('focus')); } });
         Object.keys(A.STYLES).forEach(function (s) { A.STYLES[s].themes.forEach(function (t) { out.push({ group: 'Themes', label: A.STYLES[s].label + ' ' + A.THEMES[t].label, ic: 'palette', run: function () { A.setTheme(t); } }); }); });
         return out;
@@ -1094,12 +1115,31 @@
     /* ---------------- boot ---------------- */
     function boot() {
         A.sortCourses();
+        A.COURSES.forEach(function (c) { A.store(c); });
+        A.sync.start();
+        var a = A.account(), t = a && A.acctTime(a);
+        if (t && t.canExtend) try { if (!sessionStorage.getItem('t261_extnag')) { sessionStorage.setItem('t261_extnag', '1'); setTimeout(function () { A.toast('Your sync account ends ' + (t.left < 864e5 ? 'within a day' : 'in ' + t.days + ' days') + '. Extend it under Account.', 'clock'); }, 1200); } } catch (e) {}
         A.applyPrefs();
         frame();
         /* links from the old single-page shell: #coe202, #ise291 ... */
         var h = (location.hash || '').replace('#', '');
         if (h && h.charAt(0) !== '/' && A.courseById(h.toLowerCase())) history.replaceState(null, '', '#/' + h.toLowerCase());
         A.render();
+        offline();
+    }
+    /* offline: a service worker keeps the last copy of every page, bank and note you opened */
+    function offline() {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) {
+            var go = function () {
+                navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+                    var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; }).concat([location.href.split('#')[0]]);
+                    if (reg.active) reg.active.postMessage({ type: 'warm', urls: urls });
+                }).catch(function () {});
+            };
+            if (doc.readyState === 'complete') setTimeout(go, 1500); else window.addEventListener('load', function () { setTimeout(go, 1500); });
+        }
+        window.addEventListener('offline', function () { A.toast('Offline. Pages you opened before still work, and progress is saved here.', 'cloud'); });
+        window.addEventListener('online', function () { A.toast('Back online', 'cloud'); });
     }
     A.applyPrefs();
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();

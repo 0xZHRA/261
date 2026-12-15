@@ -128,7 +128,7 @@
           intro: 'The official 120-question booklet: Exploratory Data Analysis, Linear Regression, Classification and Clustering.',
           notes: false, papers: [['Booklet', 'Final practice questions (120 Qs)', 'ISE291/originals/ISE291_Final_Practice_Questions.pdf']] },
         { id: 'MATH201', slug: 'math201', key: 'math', code: 'MATH 201', short: 'MATH', name: 'Calculus III', desc: '10 chapters of notes with lecture videos · Major 2 and final bank · mock exams',
-          bankLabel: 'Major 2 and final bank', dir: 'MATH201/', gate: true,
+          bankLabel: 'Major 2 and final bank', dir: 'MATH201/', gate: false,
           keys: { progress: 'math201_final_progress_', bookmarks: 'math201_final_bookmarks_', cloud: 'math201_final_user_', sim: 'math201_final_sim_library_' },
           load: function () {
               /* both files publish window.MATH201_BANK, so load them one after the other */
@@ -148,7 +148,7 @@
           intro: 'Final exam questions from Term 232 to Term 253 and Major 2 questions from Term 221 to Term 253, each with a step-by-step solution.',
           notes: true, papers: [] },
         { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: '20 chapters of notes · Major 2 and final bank · mock exams',
-          bankLabel: 'Major 2 and final bank', dir: 'EE201/', gate: true,
+          bankLabel: 'Major 2 and final bank', dir: 'EE201/', gate: false,
           keys: { progress: 'ee201_progress_v1_', bookmarks: 'ee201_bookmarks_v1_', cloud: 'ee201_user_', sim: '' },
           load: function () { return A.load('EE201/ee201_exam2_bank.js').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
           intro: 'Official Major 2 and final exam questions, homework and textbook problems for Chapters 4 to 10, with guided solutions.',
