@@ -7,7 +7,18 @@ let cloudSyncPendingAfterFlight = false;
 let lastCloudFetchAt = 0;
 let lastFetchedProf = '';
 
+const VALID_PROFILE_KEYS = ['pass', 'pine', 'full'];
+
+/* the key entered on this device (shared by all 261 course pages); '' when locked */
+function getStoredAuth() {
+    try {
+        const v = (localStorage.getItem('term261_shared_auth') || localStorage.getItem('coe202_portal_device_auth') || '').trim().toLowerCase();
+        return VALID_PROFILE_KEYS.includes(v) ? v : '';
+    } catch (e) { return ''; }
+}
+
 function isCloudSyncEnabled() {
+    if (!getStoredAuth()) return false;   /* locked device: never read or write anyone's cloud progress */
     if (!KV_BASE || KV_BASE.indexOf('YOUR_KVDB') !== -1) return false;
     try {
         const loc = (typeof location !== 'undefined' ? location : (typeof window !== 'undefined' ? window.location : null));
@@ -62,6 +73,33 @@ function getProfileProgressKey(prof) {
 
 function getProfileBookmarksKey(prof) {
     return 'ise291_bookmarks_' + (prof || getCurrentProfile());
+}
+
+/* Per-profile sync metadata so deletions travel between devices:
+   del[qid] = time an attempt was cleared, bk[qid] = [on(1/0), time], resetAt = time of "reset all" */
+function syncMetaKey(prof) { return 'ise291_syncmeta_' + (prof || getCurrentProfile()); }
+function loadSyncMeta(prof) {
+    try {
+        const m = JSON.parse(localStorage.getItem(syncMetaKey(prof)) || '{}') || {};
+        return { del: m.del || {}, bk: m.bk || {}, resetAt: Number(m.resetAt) || 0 };
+    } catch (e) { return { del: {}, bk: {}, resetAt: 0 }; }
+}
+function saveSyncMeta(prof) {
+    if (typeof APP === 'undefined' || !APP.syncMeta) return;
+    try { localStorage.setItem(syncMetaKey(prof), JSON.stringify(APP.syncMeta)); } catch (e) {}
+}
+function ensureSyncMeta() {
+    if (typeof APP !== 'undefined' && !APP.syncMeta) APP.syncMeta = loadSyncMeta();
+    return APP.syncMeta;
+}
+function noteProgressDeleted(qid) { ensureSyncMeta().del[qid] = Date.now(); saveSyncMeta(); }
+function noteProgressResetAll() { const m = ensureSyncMeta(); m.resetAt = Date.now(); m.del = {}; saveSyncMeta(); }
+function noteBookmark(qid, on) { ensureSyncMeta().bk[qid] = [on ? 1 : 0, Date.now()]; saveSyncMeta(); }
+function entryTs(p) { return Number(p && (p.timestamp || p.ts)) || 0; }
+function getLocalThemeState() {
+    let name = '', ts = 0;
+    try { name = localStorage.getItem('ise291_theme') || ''; ts = Number(localStorage.getItem('ise291_theme_ts')) || 0; } catch (e) {}
+    return { name, ts };
 }
 
 function setSyncStatus(statusText) {
@@ -171,26 +209,71 @@ async function fetchCloudProfileData(prof, opts) {
 function mergeCloudData(cloudData, prof) {
     if (!cloudData) return;
     if (typeof APP === 'undefined') return;
-    let changed = false;
-    if (cloudData.progress && typeof cloudData.progress === 'object') {
-        for (const [qid, p] of Object.entries(cloudData.progress)) {
-            const local = APP.progress[qid];
-            const incTs = Number(p && (p.timestamp || p.ts)) || 0;
-            const locTs = Number(local && (local.timestamp || local.ts)) || 0;
-            if (!local || incTs > locTs) {
-                APP.progress[qid] = p;
-                changed = true;
-            }
+    const meta = ensureSyncMeta();
+    const cm = (cloudData.meta && typeof cloudData.meta === 'object') ? cloudData.meta : {};
+    const cDel = cm.del || {}, cBk = cm.bk || {}, cReset = Number(cm.resetAt) || 0;
+    const cProg = (cloudData.progress && typeof cloudData.progress === 'object') ? cloudData.progress : {};
+    let changed = false, localAhead = false;
+
+    /* "reset all progress" made on another device */
+    if (cReset > meta.resetAt) {
+        meta.resetAt = cReset;
+        for (const qid of Object.keys(APP.progress)) {
+            if (entryTs(APP.progress[qid]) <= cReset) { delete APP.progress[qid]; changed = true; }
+        }
+    } else if (meta.resetAt > cReset) localAhead = true;
+
+    /* attempts cleared on another device */
+    for (const [qid, t] of Object.entries(cDel)) {
+        const ts = Number(t) || 0;
+        if (ts > (meta.del[qid] || 0)) meta.del[qid] = ts;
+        if (APP.progress[qid] && entryTs(APP.progress[qid]) <= ts) { delete APP.progress[qid]; changed = true; }
+    }
+    for (const [qid, t] of Object.entries(meta.del)) { if ((Number(cDel[qid]) || 0) < t) { localAhead = true; break; } }
+
+    /* answers */
+    for (const [qid, p] of Object.entries(cProg)) {
+        const incTs = entryTs(p);
+        if (incTs <= meta.resetAt || incTs <= (meta.del[qid] || 0)) continue;
+        const local = APP.progress[qid];
+        if (!local || incTs > entryTs(local)) { APP.progress[qid] = p; changed = true; }
+    }
+    for (const [qid, p] of Object.entries(APP.progress)) {
+        if (!cProg[qid] || entryTs(p) > entryTs(cProg[qid])) { localAhead = true; break; }
+    }
+
+    /* bookmarks (latest on/off wins) */
+    for (const [qid, v] of Object.entries(cBk)) {
+        const ts = Number(v && v[1]) || 0;
+        const loc = meta.bk[qid];
+        if (!loc || ts > (Number(loc[1]) || 0)) {
+            meta.bk[qid] = [v[0] ? 1 : 0, ts];
+            const on = Boolean(v[0]);
+            if (on && !APP.bookmarks.has(qid)) { APP.bookmarks.add(qid); changed = true; }
+            if (!on && APP.bookmarks.has(qid)) { APP.bookmarks.delete(qid); changed = true; }
         }
     }
-    if (cloudData.bookmarks && Array.isArray(cloudData.bookmarks)) {
+    for (const [qid, v] of Object.entries(meta.bk)) {
+        const c = cBk[qid];
+        if (!c || (Number(v[1]) || 0) > (Number(c[1]) || 0)) { localAhead = true; break; }
+    }
+    if (Array.isArray(cloudData.bookmarks)) {   /* bookmarks saved before sync metadata existed */
         cloudData.bookmarks.forEach(bk => {
-            if (!APP.bookmarks.has(bk)) {
-                APP.bookmarks.add(bk);
-                changed = true;
-            }
+            if (!meta.bk[bk] && !APP.bookmarks.has(bk)) { APP.bookmarks.add(bk); changed = true; }
         });
     }
+
+    /* theme */
+    const lt = getLocalThemeState();
+    const ct = cloudData.theme && typeof cloudData.theme === 'object' ? cloudData.theme : null;
+    if (ct && ct.name && (Number(ct.ts) || 0) > lt.ts) {
+        try {
+            localStorage.setItem('ise291_theme', ct.name);
+            localStorage.setItem('ise291_theme_ts', String(Number(ct.ts) || 0));
+        } catch (e) {}
+        if (typeof applyPortalTheme === 'function') applyPortalTheme(ct.name);
+    } else if (lt.ts && (!ct || lt.ts > (Number(ct.ts) || 0))) localAhead = true;
+
     if (cloudData.simLibrary && Array.isArray(cloudData.simLibrary) && typeof mergeSimLibraries === 'function') {
         if (mergeSimLibraries(APP.sim.library, cloudData.simLibrary)) {
             if (typeof saveSimLibraryLocal === 'function') saveSimLibraryLocal(prof);
@@ -198,6 +281,7 @@ function mergeCloudData(cloudData, prof) {
         }
     }
 
+    saveSyncMeta(prof);
     if (changed) {
         try {
             localStorage.setItem(getProfileProgressKey(prof), JSON.stringify(APP.progress));
@@ -205,9 +289,13 @@ function mergeCloudData(cloudData, prof) {
         } catch(e) {}
         if (typeof updateProgressStats === 'function') updateProgressStats();
         if (APP.currentTab === 'practice' && typeof renderPracticeView === 'function') {
+            const y = window.scrollY;
             renderPracticeView();
+            window.scrollTo(0, y);
         }
     }
+    /* another device overwrote the cloud copy without this device's newer changes: send them again */
+    if (localAhead && !cloudSyncInFlight && !cloudSyncTimeout) scheduleCloudSync();
 }
 
 function scheduleCloudSync() {
@@ -221,7 +309,7 @@ function scheduleCloudSync() {
     cloudSyncTimeout = setTimeout(() => {
         cloudSyncTimeout = null;
         syncProfileToCloud();
-    }, 1000);
+    }, 300);
 }
 
 function buildCloudSyncPayload(prof) {
@@ -230,6 +318,8 @@ function buildCloudSyncPayload(prof) {
         progress: (typeof APP !== 'undefined' && APP.progress) ? APP.progress : {},
         bookmarks: (typeof APP !== 'undefined' && APP.bookmarks) ? Array.from(APP.bookmarks) : [],
         simLibrary: (typeof APP !== 'undefined' && APP.sim && Array.isArray(APP.sim.library)) ? APP.sim.library : [],
+        meta: (typeof APP !== 'undefined' && APP.syncMeta) ? APP.syncMeta : { del: {}, bk: {}, resetAt: 0 },
+        theme: getLocalThemeState(),
         totalQuestions: (typeof APP !== 'undefined' && APP.questions) ? APP.questions.length : 0,
         attempted: (typeof APP !== 'undefined' && APP.progress) ? Object.keys(APP.progress).length : 0,
         updatedAt: Date.now()
@@ -310,6 +400,8 @@ function openProfileSwitchModal() {
     });
     const activeCard = document.getElementById('profCard-' + curProf);
     if (activeCard) activeCard.classList.add('active');
+    const curEl = document.getElementById('profileModalCurrent');
+    if (curEl) curEl.textContent = curProf;
     modal.classList.add('open');
 }
 
@@ -343,6 +435,7 @@ function switchActiveProfile(newProf) {
         const { progress, bookmarks } = loadLocalProfileData(newProf);
         APP.progress = progress;
         APP.bookmarks = bookmarks;
+        APP.syncMeta = loadSyncMeta(newProf);
         if (typeof loadLocalSimLibrary === 'function') loadLocalSimLibrary(newProf);
 
         try {
@@ -394,12 +487,15 @@ window.addEventListener('storage', (ev) => {
     }
 });
 window.addEventListener('DOMContentLoaded', () => {
-    if (!isCloudSyncEnabled()) return;
+    /* always armed: the checks inside skip work while locked or offline */
     setInterval(() => {
-        if (document.visibilityState === 'visible') {
+        if (document.visibilityState === 'visible' && !cloudSyncInFlight && isCloudSyncEnabled()) {
             fetchCloudProfileData(getCurrentProfile(), { silent: true });
         }
-    }, 20000);
+    }, 3500);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && getStoredAuth()) fetchCloudProfileData(getCurrentProfile(), { force: true, silent: true });
+    });
 });
 function syncFilterDrawerState(forceState) {
     const card = document.getElementById('fxCard');
@@ -586,6 +682,7 @@ function initExamBank() {
             const { progress, bookmarks } = loadLocalProfileData(prof);
             APP.progress = progress;
             APP.bookmarks = bookmarks;
+            APP.syncMeta = loadSyncMeta(prof);
             if (typeof loadSimAutoPausePref === 'function') loadSimAutoPausePref();
             if (typeof loadLocalSimLibrary === 'function') loadLocalSimLibrary(prof);
 
@@ -1278,6 +1375,7 @@ function initExamBank() {
             if (!q) return;
             if (APP.progress[qid] && APP.progress[qid].correct) {
                 delete APP.progress[qid];
+                noteProgressDeleted(qid);
             } else {
                 APP.progress[qid] = { selected: 'DONE', correct: true, timestamp: Date.now() };
             }
@@ -1544,6 +1642,7 @@ function initExamBank() {
 
             // 1. Delete user progress & hide answer reveal for this question
             delete APP.progress[qid];
+            noteProgressDeleted(qid);
             APP.revealedAnswers.delete(qid);
             try {
                 localStorage.setItem(getProfileProgressKey(), JSON.stringify(APP.progress));
@@ -1712,8 +1811,10 @@ function initExamBank() {
         function toggleBookmark(qid) {
             if (APP.bookmarks.has(qid)) {
                 APP.bookmarks.delete(qid);
+                noteBookmark(qid, false);
             } else {
                 APP.bookmarks.add(qid);
+                noteBookmark(qid, true);
             }
 
             try {
@@ -1780,6 +1881,7 @@ function initExamBank() {
             const prof = getCurrentProfile();
             if (confirm(`Are you sure you want to reset all practice progress for profile "${prof}"? Bookmarks will be preserved.`)) {
                 APP.progress = {};
+                noteProgressResetAll();
                 try {
                     localStorage.removeItem(getProfileProgressKey(prof));
                 } catch(e) {}

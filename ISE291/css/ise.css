@@ -169,3 +169,90 @@ details.ise-walk-box:not([open]) > summary::after { content: " ▸"; }
 .ui-ico polygon { fill: currentColor; stroke: none; }
 .sim-bar-btn .ui-ico, .fx-shuffle-btn .ui-ico, .btn-toggle-ans .ui-ico { margin-inline-end: 0.35em; }
 details.ise-walk-box > summary .ui-ico { margin-inline-end: 0.45em; }
+
+/* device lock screen (from COE 202) */
+.auth-gate-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-body);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: background-color 0.2s ease;
+}
+html.auth-passed .auth-gate-screen {
+    display: none !important;
+}
+.auth-gate-box {
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.auth-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+.auth-gate-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding-block: 14px;
+    padding-inline-start: 16px;
+    padding-inline-end: 46px;
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.auth-gate-input:focus {
+    border-color: var(--border-focus);
+}
+.auth-gate-submit-btn {
+    position: absolute;
+    inset-inline-end: 8px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+.auth-gate-submit-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+}
+.auth-shake {
+    animation: shake 0.35s ease;
+    border-color: var(--status-err) !important;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+.auth-gate-lock { width: 30px; height: 30px; fill: none; stroke: var(--text-muted, currentColor); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.auth-gate-title { font-weight: 800; font-size: 15px; color: var(--text-primary, inherit); }
+.auth-gate-sub { font-size: 13px; color: var(--text-muted, inherit); margin-top: -6px; }
+.auth-gate-form { width: 100%; }
+.profile-key-form { display: flex; gap: 8px; margin: 10px 0 12px; }
+.profile-key-form .auth-gate-input { padding-inline-end: 16px; padding-block: 10px; }
+.profile-key-btn, .profile-lock-btn {
+    border: 1px solid var(--border-subtle, rgba(127,127,127,.3)); background: var(--bg-card, transparent);
+    color: var(--text-primary, inherit); border-radius: 10px; padding: 0 14px; font-weight: 700; cursor: pointer;
+}
+.profile-key-btn { background: var(--text-primary, #111); color: var(--bg-card, #fff); border-color: transparent; }
+.profile-lock-btn { width: 100%; padding: 10px 14px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.profile-lock-btn:hover { border-color: var(--status-err, #dc2626); color: var(--status-err, #dc2626); }

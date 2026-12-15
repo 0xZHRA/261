@@ -197,8 +197,12 @@ function toggleThemeMenu(e) {
 function selectPortalTheme(theme) {
     const t = normalizePortalTheme(theme);
     applyPortalTheme(t);
-    try { localStorage.setItem(PAPER_THEME_KEY, t); } catch (e) {}
+    try {
+        localStorage.setItem(PAPER_THEME_KEY, t);
+        localStorage.setItem('ise291_theme_ts', String(Date.now()));   /* newest theme choice wins on every device */
+    } catch (e) {}
     closeThemeMenu();
+    if (typeof getStoredAuth === 'function' && getStoredAuth()) scheduleCloudSync();
 }
 
 document.addEventListener('click', (e) => {
@@ -291,3 +295,53 @@ function uiIcon(name) {
     const d = UI_ICON_PATHS[name];
     return d ? `<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>` : '';
 }
+
+
+/* ---------------- Device lock (shared key with the other 261 course pages) ---------------- */
+function unlockWithKey(raw) {
+    const val = String(raw || '').trim().toLowerCase();
+    if (!VALID_PROFILE_KEYS.includes(val)) return false;
+    persistSharedAuth(val);
+    document.documentElement.classList.add('auth-passed');
+    switchActiveProfile(val);
+    return true;
+}
+
+function shakeInput(inp) {
+    inp.classList.add('auth-shake');
+    inp.value = '';
+    setTimeout(() => inp.classList.remove('auth-shake'), 400);
+}
+
+function handleDeviceAuth(e) {
+    if (e) e.preventDefault();
+    const inp = document.getElementById('gateKeyInput');
+    if (!inp) return;
+    if (!unlockWithKey(inp.value)) shakeInput(inp);
+    else inp.value = '';
+}
+
+function handleProfileKeySwitch(e) {
+    if (e) e.preventDefault();
+    const inp = document.getElementById('profileKeyInput');
+    if (!inp) return;
+    if (!unlockWithKey(inp.value)) shakeInput(inp);
+    else { inp.value = ''; closeProfileSwitchModal(); }
+}
+
+function lockThisDevice() {
+    if (!confirm('Lock this device? Your progress stays saved in your profile; you will need your key to open it again.')) return;
+    try {
+        const prof = getStoredAuth();
+        if (typeof syncProfileToCloud === 'function' && prof) syncProfileToCloud({ keepalive: true });
+        clearSharedAuth();
+        /* remove this profile's local copy so nothing is readable on this device while locked */
+        ['ise291_progress_', 'ise291_bookmarks_', 'ise291_syncmeta_', 'ise291_sim_library_'].forEach(k => localStorage.removeItem(k + prof));
+    } catch (e) {}
+    location.reload();
+}
+
+/* another tab on this device locked or switched */
+window.addEventListener('storage', (ev) => {
+    if (ev && ev.key === 'term261_shared_auth' && !getStoredAuth()) location.reload();
+});

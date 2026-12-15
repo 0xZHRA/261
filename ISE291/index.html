@@ -20,15 +20,40 @@
         document.documentElement.style.colorScheme = schemes[t];
     })();
 </script>
+<script>
+    /* Device lock: progress only loads after a valid key was entered on this device */
+    (function () {
+        try {
+            var auth = (localStorage.getItem('term261_shared_auth') || localStorage.getItem('coe202_portal_device_auth') || '').trim().toLowerCase();
+            if (['pass', 'pine', 'full'].indexOf(auth) !== -1) document.documentElement.classList.add('auth-passed');
+        } catch (e) {}
+    })();
+</script>
 <title>ISE 291 — Final Exam Bank</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initKaTeXWhenReady()"></script>
 <link rel="stylesheet" href="css/bank.css?v=3" />
-<link rel="stylesheet" href="css/ise.css?v=6" />
+<link rel="stylesheet" href="css/ise.css?v=7" />
 </head>
 <body>
+<div id="deviceAuthGate" class="auth-gate-screen">
+    <div class="auth-gate-box">
+        <svg class="auth-gate-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <div class="auth-gate-title">ISE 291 · Final Exam Bank</div>
+        <div class="auth-gate-sub">Enter your access key to continue</div>
+        <form class="auth-gate-form" onsubmit="handleDeviceAuth(event)" autocomplete="off">
+            <div class="auth-input-wrapper">
+                <input type="password" id="gateKeyInput" class="auth-gate-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus required aria-label="Access key" />
+                <button type="submit" class="auth-gate-submit-btn" title="Unlock" aria-label="Unlock">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 
 <div id="scrollProgressBar"></div>
 
@@ -80,7 +105,7 @@
                 </div>
             </div>
 
-            <button class="btn-profile-pill" id="btnProfileSwitch" onclick="openProfileSwitchModal()" aria-label="Switch User Profile" title="Switch User Profile (pass / pine / full)">
+            <button class="btn-profile-pill" id="btnProfileSwitch" onclick="openProfileSwitchModal()" aria-label="Switch User Profile" title="Profile and device lock">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 <span class="profile-prefix">Profile:</span>
                 <strong class="profile-name" id="activeProfileLabel">pass</strong>
@@ -99,30 +124,14 @@
             <button class="profile-modal-close" onclick="closeProfileSwitchModal()" aria-label="Close modal">&times;</button>
         </div>
         <div class="profile-modal-body">
-            <p class="profile-modal-desc">Select a profile to load local and cross-device cloud progress:</p>
-            <div class="profile-options-grid">
-                <button class="profile-option-card" id="profCard-pass" onclick="switchActiveProfile('pass')">
-                    <div class="profile-card-top">
-                        <strong class="profile-card-name">pass</strong>
-                        <span class="profile-card-badge">Primary</span>
-                    </div>
-                    <span class="profile-card-sub">Your personal progress synced across devices</span>
-                </button>
-                <button class="profile-option-card" id="profCard-pine" onclick="switchActiveProfile('pine')">
-                    <div class="profile-card-top">
-                        <strong class="profile-card-name">pine</strong>
-                        <span class="profile-card-badge">Secondary</span>
-                    </div>
-                    <span class="profile-card-sub">Alternative profile with independent progress</span>
-                </button>
-                <button class="profile-option-card" id="profCard-full" onclick="switchActiveProfile('full')">
-                    <div class="profile-card-top">
-                        <strong class="profile-card-name">full</strong>
-                        <span class="profile-card-badge complete">100% Complete</span>
-                    </div>
-                    <span class="profile-card-sub">All 120 practice questions answered correctly (reference key)</span>
-                </button>
-            </div>
+            <p class="profile-modal-desc">Signed in as <strong id="profileModalCurrent"></strong>. To switch profile, enter that profile's key.</p>
+            <form class="profile-key-form" onsubmit="handleProfileKeySwitch(event)" autocomplete="off">
+                <input type="password" id="profileKeyInput" class="auth-gate-input" placeholder="Profile key" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required aria-label="Profile key" />
+                <button type="submit" class="profile-key-btn">Switch</button>
+            </form>
+            <button type="button" class="profile-lock-btn" onclick="lockThisDevice()">
+                <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock this device
+            </button>
             <div class="profile-cloud-meta">
                 <span>Cloud sync: KV Store active</span>
                 <span id="profileCloudDetails">• connected</span>
@@ -610,7 +619,7 @@
 </main>
 
 <script src="bank.js?v=4"></script>
-<script src="js/bank_app.js?v=8"></script>
-<script src="js/ise_glue.js?v=7"></script>
+<script src="js/bank_app.js?v=9"></script>
+<script src="js/ise_glue.js?v=9"></script>
 </body>
 </html>

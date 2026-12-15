@@ -49,7 +49,7 @@
     })();
     /* Instant Device Auth Gatekeeper Check (auto-passes when AUTH_ENABLED is false) */
     (function () {
-        var authEnabled = false;
+        var authEnabled = true;
         if (!authEnabled) {
             document.documentElement.classList.add('auth-passed');
             return;
@@ -22119,6 +22119,11 @@ let lastCloudFetchAt = 0;
 let lastFetchedProf = '';
 
 function isCloudSyncEnabled() {
+    /* locked device (no key entered here): never read or write anyone's cloud progress */
+    try {
+        const k = (localStorage.getItem('coe202_portal_device_auth') || localStorage.getItem('term261_shared_auth') || '').trim().toLowerCase();
+        if (!['pass', 'pine', 'full'].includes(k)) return false;
+    } catch (e) { return false; }
     if (!KV_BASE || KV_BASE.indexOf('YOUR_KVDB') !== -1) return false;
     try {
         const loc = (typeof location !== 'undefined' ? location : (typeof window !== 'undefined' ? window.location : null));
@@ -22551,9 +22556,8 @@ window.addEventListener('storage', (ev) => {
     }
 });
 window.addEventListener('DOMContentLoaded', () => {
-    if (!isCloudSyncEnabled()) return;
     setInterval(() => {
-        if (document.visibilityState === 'visible') {
+        if (document.visibilityState === 'visible' && isCloudSyncEnabled()) {
             fetchCloudProfileData(getCurrentProfile(), { silent: true });
         }
     }, 20000);
