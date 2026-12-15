@@ -154,7 +154,19 @@
         }
         A.emit('prefs');
     };
-    A.savePrefs = function () { A.lsSet(PREF_KEY, A.prefs); A.applyPrefs(); };
+    var PREF_TS_KEY = 't261_prefs_ts';
+    A.prefsTs = function () { return +A.lsGet(PREF_TS_KEY, 0) || 0; };
+    A.savePrefs = function () {
+        A.lsSet(PREF_KEY, A.prefs); A.lsSet(PREF_TS_KEY, Date.now()); A.applyPrefs();
+        Object.keys(A.stores || {}).forEach(function (id) { var S = A.stores[id]; if (S && S.schedule) S.schedule(); });
+    };
+    /* the appearance that travels between devices (the sidebar state stays per device) */
+    A.syncedPrefs = function () { var o = JSON.parse(JSON.stringify(A.prefs)); delete o.rail; return o; };
+    A.adoptPrefs = function (v, ts) {
+        var rail = A.prefs.rail;
+        A.lsSet(PREF_KEY, Object.assign({}, v, { rail: rail })); A.lsSet(PREF_TS_KEY, ts);
+        A.prefs = readPrefs(); A.applyPrefs();
+    };
     if (mq) { var onMq = function () { if (A.prefs.auto) A.applyPrefs(); }; mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq); }
     window.addEventListener('storage', function (e) { if (e.key === PREF_KEY) { A.prefs = readPrefs(); A.applyPrefs(); } });
     A.setTheme = function (id) {
@@ -205,6 +217,7 @@
        questions and cloud sync carry over in both directions. */
     var KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
     function cloudOn() {
+        if (!A.hasAccess()) return false;   /* locked device: never read or write anyone's cloud progress */
         var h = (location.hostname || '').toLowerCase();
         if (location.protocol !== 'https:' && location.protocol !== 'http:') return false;
         if ((h === 'localhost' || h === '127.0.0.1' || h === '[::1]') && location.search.indexOf('cloudSync=1') < 0) return false;
@@ -212,7 +225,8 @@
     }
     A.stores = {};
     A.store = function (course) {
-        var prof = A.profile() || 'pass';
+        /* no key entered on this device: a private local-only guest store, never the PASS profile */
+        var prof = A.profile() || 'guest';
         var id = course.id + ':' + prof;
         if (A.stores[id]) return A.stores[id];
         var k = course.keys;
@@ -221,6 +235,7 @@
             progress: A.lsGet(k.progress + prof, {}) || {},
             saved: new Set(A.lsGet(k.bookmarks + prof, []) || []),
             mocks: A.lsGet('t261_mocks_' + course.id + '_' + prof, []) || [],
+            meta: (function (m) { m = m || {}; return { del: m.del || {}, bk: m.bk || {}, resetAt: +m.resetAt || 0 }; })(A.lsGet('t261_syncmeta_' + course.id + '_' + prof, null)),
             status: cloudOn() ? 'local' : 'local only'
         };
         if (prof === 'full' && !Object.keys(S.progress).length && course.questions) {
@@ -245,33 +260,69 @@
             if (course.id === 'EE201') r.chosenOrigLetter = letter;
             S.progress[q.id] = r; S.persist();
         };
-        S.clear = function (qid) { delete S.progress[qid]; S.persist(); };
-        S.toggleSaved = function (qid) { if (S.saved.has(qid)) S.saved.delete(qid); else S.saved.add(qid); S.persist(); return S.saved.has(qid); };
+        S.clear = function (qid) { delete S.progress[qid]; S.meta.del[qid] = Date.now(); S.persist(); };
+        S.clearAll = function () { S.progress = {}; S.meta.resetAt = Date.now(); S.meta.del = {}; S.persist(); };
+        S.toggleSaved = function (qid) {
+            var on = !S.saved.has(qid);
+            if (on) S.saved.add(qid); else S.saved.delete(qid);
+            S.meta.bk[qid] = [on ? 1 : 0, Date.now()];
+            S.persist(); return on;
+        };
         S.addMock = function (m) { S.mocks.unshift(m); S.mocks = S.mocks.slice(0, 40); A.lsSet('t261_mocks_' + course.id + '_' + prof, S.mocks); };
         S.persist = function (noSync) {
             A.lsSet(k.progress + prof, S.progress);
             A.lsSet(k.bookmarks + prof, Array.from(S.saved));
+            A.lsSet('t261_syncmeta_' + course.id + '_' + prof, S.meta);
             A.emit('progress', course.id);
             if (!noSync) S.schedule();
         };
         var timer = 0, inFlight = false, again = false;
-        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 1200); };
+        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 300); };
         S.setStatus = function (s) { S.status = s; A.emit('sync', S); };
         S.merge = function (data) {
             if (!data || typeof data !== 'object') return false;
-            var ch = false;
-            if (data.progress && typeof data.progress === 'object') Object.keys(data.progress).forEach(function (qid) {
-                var p = data.progress[qid], l = S.progress[qid];
-                var a = +(p && (p.timestamp || p.ts)) || 0, b = +(l && (l.timestamp || l.ts)) || 0;
-                if (!l || a > b) { S.progress[qid] = p; ch = true; }
+            var ch = false, ahead = false, M = S.meta;
+            var ts = function (r) { return +(r && (r.timestamp || r.ts)) || 0; };
+            var cm = (data.meta && typeof data.meta === 'object') ? data.meta : {};
+            var cDel = cm.del || {}, cBk = cm.bk || {}, cReset = +cm.resetAt || 0;
+            var cProg = (data.progress && typeof data.progress === 'object') ? data.progress : {};
+            if (cReset > M.resetAt) {
+                M.resetAt = cReset;
+                Object.keys(S.progress).forEach(function (q) { if (ts(S.progress[q]) <= cReset) { delete S.progress[q]; ch = true; } });
+            } else if (M.resetAt > cReset) ahead = true;
+            Object.keys(cDel).forEach(function (q) {
+                var t = +cDel[q] || 0;
+                if (t > (M.del[q] || 0)) M.del[q] = t;
+                if (S.progress[q] && ts(S.progress[q]) <= t) { delete S.progress[q]; ch = true; }
             });
-            if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(function (b) { if (!S.saved.has(b)) { S.saved.add(b); ch = true; } });
+            Object.keys(M.del).forEach(function (q) { if ((+cDel[q] || 0) < M.del[q]) ahead = true; });
+            Object.keys(cProg).forEach(function (q) {
+                var p = cProg[q], a = ts(p);
+                if (a <= M.resetAt || a <= (M.del[q] || 0)) return;
+                if (!S.progress[q] || a > ts(S.progress[q])) { S.progress[q] = p; ch = true; }
+            });
+            Object.keys(S.progress).forEach(function (q) { if (!cProg[q] || ts(S.progress[q]) > ts(cProg[q])) ahead = true; });
+            Object.keys(cBk).forEach(function (q) {
+                var v = cBk[q] || [], t = +v[1] || 0, l = M.bk[q];
+                if (!l || t > (+l[1] || 0)) {
+                    M.bk[q] = [v[0] ? 1 : 0, t];
+                    if (v[0] && !S.saved.has(q)) { S.saved.add(q); ch = true; }
+                    if (!v[0] && S.saved.has(q)) { S.saved.delete(q); ch = true; }
+                }
+            });
+            Object.keys(M.bk).forEach(function (q) { var c = cBk[q]; if (!c || (+M.bk[q][1] || 0) > (+c[1] || 0)) ahead = true; });
+            if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(function (q) { if (!M.bk[q] && !S.saved.has(q)) { S.saved.add(q); ch = true; } });
+            var cp = data.prefs && typeof data.prefs === 'object' ? data.prefs : null, lpt = A.prefsTs();
+            if (cp && cp.v && (+cp.ts || 0) > lpt) A.adoptPrefs(cp.v, +cp.ts);
+            else if (lpt && (!cp || lpt > (+cp.ts || 0))) ahead = true;
             if (ch) S.persist(true);
+            else A.lsSet('t261_syncmeta_' + course.id + '_' + prof, M);
+            if (ahead && !inFlight) S.schedule();
             return ch;
         };
-        S.pull = function () {
-            if (!cloudOn()) return Promise.resolve();
-            S.setStatus('syncing');
+        S.pull = function (quiet) {
+            if (!cloudOn() || inFlight) return Promise.resolve();
+            if (!quiet) S.setStatus('syncing');
             return fetch(KV_BASE + encodeURIComponent(k.cloud + prof), { cache: 'no-store' }).then(function (r) {
                 if (r.status === 404) { S.setStatus('synced'); return null; }
                 if (!r.ok) throw new Error('sync'); return r.json();
@@ -280,6 +331,7 @@
         S.payload = function () {
             var old = A.lsGet(k.sim ? k.sim + prof : '', null);
             return { profile: prof, progress: S.progress, bookmarks: Array.from(S.saved), simLibrary: Array.isArray(old) ? old : [],
+                meta: S.meta, prefs: { v: A.syncedPrefs(), ts: A.prefsTs() },
                 totalQuestions: course.questions ? course.questions.length : 0, attempted: Object.keys(S.progress).length, updatedAt: Date.now() };
         };
         S.push = function () {
@@ -295,6 +347,17 @@
         A.stores[id] = S;
         return S;
     };
+
+    /* real-time sync: while the page is visible, check the cloud copy of every open course every 3.5 s */
+    setInterval(function () {
+        if (document.visibilityState !== 'visible' || !cloudOn()) return;
+        var prof = A.profile();
+        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S && S.prof === prof && S._pulled) S.pull(true); });
+    }, 3500);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible' || !cloudOn()) return;
+        Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S && S._pulled) S.pull(true); });
+    });
 
     /* ---------------- maths ---------------- */
     var katexP = null;
