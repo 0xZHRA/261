@@ -143,6 +143,30 @@
 
     /* ---------------- shared question rendering ---------------- */
     var LET = 'ABCDEFGH';
+    /* exam shortcuts (course.examSets): each selects the sections one exam covers */
+    function examSets(c) {
+        return (c.examSets || []).map(function (e) {
+            var secs = e.secs ? e.secs.filter(function (k) { return c.secs[k]; }) : null;
+            var n = secs ? secs.reduce(function (a, k) { return a + c.secs[k].n; }, 0) : c.questions.length;
+            return { key: e.key, label: e.label, hint: e.hint || '', secs: secs, n: n };
+        });
+    }
+    function sameSecs(a, b) {
+        if (!a || !b) return !a && !b;
+        return a.length === b.length && a.every(function (k) { return b.indexOf(k) >= 0; });
+    }
+    function examRow(c, cur) {
+        var sets = examSets(c); if (!sets.length) return '';
+        return '<div class="wrap-tog exam-sets">' + sets.map(function (e) {
+            var empty = e.secs && !e.secs.length;
+            return '<button type="button" class="tog" data-exam="' + esc(e.key) + '" aria-pressed="' + (!empty && sameSecs(cur, e.secs)) + '"' + (empty ? ' disabled title="No ' + esc(e.label) + ' questions in the bank yet"' : (e.hint ? ' title="' + esc(e.hint) + '"' : '')) + '>' + esc(e.label) + '<span class="n">' + (empty ? 'none yet' : e.n) + '</span></button>';
+        }).join('') + '</div>';
+    }
+    function examSecs(c, key) {
+        var e = examSets(c).filter(function (x) { return x.key === key; })[0];
+        if (!e || !e.secs) return null;
+        return e.secs.length === Object.keys(c.secs).length ? null : e.secs.slice();
+    }
     function head(q, c, extra) {
         var s = c.secs[q.sec];
         return '<div class="q-head"><div class="q-meta"><span class="q-num">' + esc(q.n || '') + '</span><span class="q-sec"><b>' + esc(s.label) + '</b>' + esc(s.title) + '</span></div>' + (extra || '') + '</div>' +
@@ -478,6 +502,7 @@
             function drawF() {
                 var allSec = Object.keys(c.secs);
                 fb.innerHTML = '<div class="psec"><div class="lbl"><span>Order</span></div><div class="wrap-tog"><button type="button" class="tog" data-order="0" aria-pressed="' + !tmp.shuffle + '">Original order</button><button type="button" class="tog" data-order="1" aria-pressed="' + !!tmp.shuffle + '">' + I('shuffle') + 'Shuffled</button></div></div>' +
+                    (c.examSets ? '<div class="psec"><div class="lbl"><span>By exam</span></div>' + examRow(c, tmp.secs) + '</div>' : '') +
                     '<div class="psec"><div class="lbl"><span>Sections</span><button type="button" data-all="secs">' + (tmp.secs ? 'Select all' : 'Clear') + '</button></div>' +
                     c.topics.map(function (t) {
                         var on = t.secs.filter(function (s) { return has(tmp.secs, s.key); }).length;
@@ -499,6 +524,7 @@
                 var b = e.target.closest('button'); if (!b) return;
                 var allSecs = Object.keys(c.secs), allSrc = c.srcs.map(function (s) { return s.key; });
                 if (b.dataset.order != null) tmp.shuffle = b.dataset.order === '1';
+                else if (b.dataset.exam) tmp.secs = examSecs(c, b.dataset.exam);
                 else if (b.dataset.sec) tog('secs', b.dataset.sec, allSecs);
                 else if (b.dataset.src) tog('srcs', b.dataset.src, allSrc);
                 else if (b.dataset.tag) { var t = tmp.tags ? tmp.tags.slice() : [], j = t.indexOf(b.dataset.tag); if (j >= 0) t.splice(j, 1); else t.push(b.dataset.tag); tmp.tags = t.length ? t : null; }
@@ -585,7 +611,7 @@
                 }).join('') + '</div></div>' +
                 '<div class="card pad"><div class="card-title">Question pool</div><div class="wrap-tog">' + [['all', 'All questions'], ['new', 'Not yet answered'], ['newwrong', 'New and mistakes'], ['wrong', 'Mistakes only'], ['saved', 'Saved']].map(function (x) {
                     return '<button type="button" class="tog" data-pool="' + x[0] + '" aria-pressed="' + (cfg.pool === x[0]) + '">' + x[1] + '</button>';
-                }).join('') + '</div><div class="lbl" style="margin:20px 0 10px">Sections</div><div class="wrap-tog"><button type="button" class="tog" data-secall aria-pressed="' + !cfg.secs + '">All sections</button>' +
+                }).join('') + '</div>' + (c.examSets ? '<div class="lbl" style="margin:20px 0 10px">By exam</div>' + examRow(c, cfg.secs) : '') + '<div class="lbl" style="margin:20px 0 10px">Sections</div><div class="wrap-tog"><button type="button" class="tog" data-secall aria-pressed="' + !cfg.secs + '">All sections</button>' +
                 c.topics.map(function (t) { var on = !cfg.secs || t.secs.every(function (s) { return cfg.secs.indexOf(s.key) >= 0; }); return '<button type="button" class="tog" data-mt="' + esc(t.key) + '" aria-pressed="' + (on && !!cfg.secs) + '">' + esc(t.title) + '</button>'; }).join('') + '</div></div></div>' +
                 '<div class="card pad" style="position:sticky;top:74px"><div class="card-title">Summary</div><div class="summary-list"><div><span>Questions</span><b>' + n + '</b></div><div><span>Time</span><b>' + (mins ? mins + ' min' : 'Untimed') + '</b></div><div><span>Pool</span><b>' + P.length + ' available</b></div>' +
                 (mcq.length < c.questions.length ? '<div><span>Note</span><b style="font-weight:500;font-size:13px">Written questions stay in Practice</b></div>' : '') + '</div>' +
@@ -599,6 +625,7 @@
             else if (b.dataset.mpq != null) cfg.mpq = +b.dataset.mpq;
             else if (b.dataset.pool) cfg.pool = b.dataset.pool;
             else if (b.hasAttribute('data-secall')) cfg.secs = null;
+            else if (b.dataset.exam) cfg.secs = examSecs(c, b.dataset.exam);
             else if (b.dataset.mt) {
                 var t = c.topics.filter(function (x) { return x.key === b.dataset.mt; })[0], keys = t.secs.map(function (s) { return s.key; });
                 var cur = cfg.secs ? cfg.secs.slice() : [], on = keys.every(function (k) { return cur.indexOf(k) >= 0; });

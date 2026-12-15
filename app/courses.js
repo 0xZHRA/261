@@ -62,17 +62,23 @@
 
     /* ---------- MATH 201 ---------- */
     var MATH_SECS = {
+        '11.5': 'Lines and Planes in Space', '11.6': 'Surfaces in Space', '13.1': 'Functions of Several Variables', '13.2': 'Limits and Continuity',
+        '13.3': 'Partial Derivatives', '13.4': 'Differentials', '13.5': 'Chain Rules for Functions of Several Variables', '13.6': 'Directional Derivatives and Gradients',
         '11.7': 'Cylindrical and Spherical Coordinates', '13.7': 'Tangent Planes and Normal Lines', '13.8': 'Extrema of Functions of Two Variables',
         '13.9': 'Applications of Extrema', '13.10': 'Lagrange Multipliers', '14.1': 'Iterated Integrals and Area in the Plane', '14.2': 'Double Integrals and Volume',
         '14.3': 'Change of Variables: Polar Coordinates', '14.6': 'Triple Integrals and Applications', '14.7': 'Triple Integrals in Other Coordinates'
     };
     var MATH_CH = { '11': 'Chapter 11 · Vectors and the Geometry of Space', '13': 'Chapter 13 · Functions of Several Variables', '14': 'Chapter 14 · Multiple Integration' };
-    function math(bank) {
+    function math(bank, exam) {
+        var m2 = exam === 'M2';
         return bank.map(function (q) {
             var ch = String(q.section).split('.')[0];
             var choices = q.choices || [];
+            var pt = /^PT\d/.test(q.term);
             return {
-                id: q.id, n: String(q.number), src: 'Term ' + q.term + ' Final', srcKey: 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
+                id: q.id, n: String(q.number),
+                src: m2 ? (pt ? 'Major 2 practice test ' + q.term.slice(2) : 'Term ' + q.term + ' Major 2') : 'Term ' + q.term + ' Final',
+                srcKey: m2 ? 'M2-' + q.term : 'T' + q.term, sec: q.section, secTitle: MATH_SECS[q.section] || q.topic,
                 topicKey: ch, topicTitle: MATH_CH[ch] || 'Chapter ' + ch, tag: q.topic && q.topic !== MATH_SECS[q.section] ? q.topic : '',
                 html: q.question, ctx: '', ctxTitle: '', group: '', choices: choices, answer: letter(q.correct_answer), format: choices.length ? 'mcq' : 'written',
                 keyText: '', solution: q.solution || '', explanation: '', order: +q.number || 0, tags: []
@@ -121,11 +127,25 @@
           load: function () { return A.loadGlobal('ISE291/bank.js?v=4', 'ISE_BANK').then(function (b) { return iseLike(b, 'ISE291/', { num: function (q) { return q.number; } }); }); },
           intro: 'The official 120-question booklet: Exploratory Data Analysis, Linear Regression, Classification and Clustering.',
           notes: false, papers: [['Booklet', 'Final practice questions (120 Qs)', 'ISE291/originals/ISE291_Final_Practice_Questions.pdf']] },
-        { id: 'MATH201', slug: 'math201', key: 'math', code: 'MATH 201', short: 'MATH', name: 'Calculus III', desc: '10 chapters of notes with lecture videos · final exam bank · mock exams',
-          bankLabel: 'Final exam bank', dir: 'MATH201/', gate: true,
+        { id: 'MATH201', slug: 'math201', key: 'math', code: 'MATH 201', short: 'MATH', name: 'Calculus III', desc: '10 chapters of notes with lecture videos · Major 2 and final bank · mock exams',
+          bankLabel: 'Major 2 and final bank', dir: 'MATH201/', gate: true,
           keys: { progress: 'math201_final_progress_', bookmarks: 'math201_final_bookmarks_', cloud: 'math201_final_user_', sim: 'math201_final_sim_library_' },
-          load: function () { return A.load('MATH201/math201_final_bank.js?v=20261126_final_v1').then(function () { return math(window.MATH201_BANK); }); },
-          intro: 'Final exam questions from Term 232 to Term 253 after Major 2, each with a step-by-step solution.',
+          load: function () {
+              /* both files publish window.MATH201_BANK, so load them one after the other */
+              var fin;
+              return A.loadGlobal('MATH201/math201_final_bank.js?v=20261126_final_v1', 'MATH201_BANK').then(function (b) {
+                  fin = b || [];
+                  return A.loadGlobal('MATH201/math201_exam2_bank.js?v=20261215_m2', 'MATH201_BANK');
+              }).then(function (m2) { return math(fin).concat(math(m2 || [], 'M2')); });
+          },
+          /* exam shortcuts in Filters and Mock exam: sections each exam covers */
+          examSets: [
+              { key: 'all', label: 'All chapters', secs: null },
+              { key: 'final', label: 'Final chapters', hint: '11.7, 13.8 to 14.7', secs: ['11.7', '13.8', '13.9', '13.10', '14.1', '14.2', '14.3', '14.4', '14.5', '14.6', '14.7', '14.8'] },
+              { key: 'm2', label: 'Major 2', hint: '11.5 to 13.7', secs: ['11.5', '11.6', '13.1', '13.2', '13.3', '13.4', '13.5', '13.6', '13.7'] },
+              { key: 'm1', label: 'Major 1', hint: 'Chapters 10 and 11.1 to 11.4', secs: ['10.1', '10.2', '10.3', '10.4', '10.5', '11.1', '11.2', '11.3', '11.4'] }
+          ],
+          intro: 'Final exam questions from Term 232 to Term 253 and Major 2 questions from Term 221 to Term 253, each with a step-by-step solution.',
           notes: true, papers: [] },
         { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: '20 chapters of notes · Major 2 and final bank · mock exams',
           bankLabel: 'Major 2 and final bank', dir: 'EE201/', gate: true,
