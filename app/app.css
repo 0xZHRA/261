@@ -2379,3 +2379,10 @@ html[data-style="glass"]:not([data-effects="on"]) .menu { background: var(--surf
 /* long chapters: sections far from the screen are not laid out or drawn until
    they come near (the browser keeps their last size once seen) */
 .notes .n-sec { content-visibility: auto; contain-intrinsic-block-size: auto 1800px; }
+
+/* hide the chapter: the section label and topic give the method away */
+.q-sec-hid { display: none; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink-3); font: 500 12.5px var(--f-ui); cursor: pointer; }
+.q-sec-hid svg { width: 14px; height: 14px; }
+.q-sec-hid:hover { color: var(--ink); }
+html.hide-sec .q-sec, html.hide-sec .q-tag, html.hide-sec .q-secchip { display: none !important; }
+html.hide-sec .q-sec-hid { display: inline-flex; }

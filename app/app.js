@@ -596,8 +596,9 @@
     }
     function head(q, c, extra) {
         var s = c.secs[q.sec];
-        return '<div class="q-head"><div class="q-meta"><span class="q-num">' + esc(q.n || '') + '</span><span class="q-sec"><b>' + esc(s.label) + '</b>' + esc(s.title) + '</span></div>' + (extra || '') + '</div>' +
-            '<div class="q-src">' + esc(q.src) + (q.points ? ' · ' + q.points + ' pt' + (q.points > 1 ? 's' : '') : '') + (q.tag ? ' · ' + esc(q.tag) : '') + '</div>';
+        return '<div class="q-head"><div class="q-meta"><span class="q-num">' + esc(q.n || '') + '</span><span class="q-sec"><b>' + esc(s.label) + '</b>' + esc(s.title) + '</span>' +
+            '<button type="button" class="q-sec-hid" data-hidesec title="Show the chapter (H)">' + I('eyeoff') + 'Chapter hidden</button></div>' + (extra || '') + '</div>' +
+            '<div class="q-src">' + esc(q.src) + (q.points ? ' · ' + q.points + ' pt' + (q.points > 1 ? 's' : '') : '') + (q.tag ? '<span class="q-tag"> · ' + esc(q.tag) + '</span>' : '') + '</div>';
     }
     function body(q) {
         return (q.ctx ? '<div class="q-ctx rich"><span class="lbl">' + esc(q.ctxTitle || 'Shared information') + '</span>' + q.ctx + '</div>' : '') +
@@ -613,19 +614,50 @@
         if (Object.keys(m).length) STRUCK[qid] = m; else delete STRUCK[qid];
         A.lsSet('t261_struck', STRUCK);
     }
-    function optsHTML(q, picked, mode) {
-        /* mode: 'practice' (feedback), 'exam' (no feedback), 'review' */
+    /* Scrambled choice order, per question, for this browser session. data-opt keeps the paper's letter,
+       so answers, keys and crossed-out choices are unaffected; only the shown letter follows the new order.
+       "All/None of the above" stays where it is; a question whose choices name other letters is never scrambled. */
+    var ORD;
+    try { ORD = JSON.parse(sessionStorage.getItem('t261_ord') || '{}') || {}; } catch (e) { ORD = {}; }
+    function ordOf(q) {
+        var o = ORD[q.id];
+        return o && o.length === q.choices.length ? o : null;
+    }
+    function scramble(q) {
+        if (!q || q.format !== 'mcq' || q.choices.length < 2) return false;
+        var txt = q.choices.map(function (ch) { return A.strip(ch); });
+        if (txt.some(function (t) { return /\b(both|neither|either)\b.*\b[A-E]\b|\(?\b[A-E]\)?\s*(,|and|or|&)\s*\(?[A-E]\b\)?|\b(choices?|options?)\s+\(?[A-E]\b/i.test(t) && /\b[A-E]\b/.test(t); })) return false;
+        var pin = txt.map(function (t) { return /\b(all|none|any)\s+of\s+the\s+(above|preceding)|\ball\s+of\s+these|\bnone\s+of\s+these/i.test(t); });
+        var free = [], i; for (i = 0; i < txt.length; i++) if (!pin[i]) free.push(i);
+        if (free.length < 2) return false;
+        var prev = ordOf(q) || txt.map(function (_, k) { return k; }), next, tries = 0;
+        do {
+            var mix = free.slice();
+            for (i = mix.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = mix[i]; mix[i] = mix[j]; mix[j] = t; }
+            next = []; var f = 0; for (i = 0; i < txt.length; i++) next.push(pin[i] ? i : mix[f++]);
+        } while (next.join() === prev.join() && ++tries < 8);
+        if (next.every(function (v, k) { return v === k; })) delete ORD[q.id]; else ORD[q.id] = next;
+        try { sessionStorage.setItem('t261_ord', JSON.stringify(ORD)); } catch (e) {}
+        return true;
+    }
+    /* letter as shown on screen for the paper's letter L, and the paper's letter at shown position k */
+    function paperNote(q) { var d = shownL(q, q.answer); return d !== q.answer ? ' (' + q.answer + ' in the paper and the solution)' : ''; }
+    function shownL(q, L) { var o = ordOf(q), i = LET.indexOf(L); return o && i >= 0 ? LET[o.indexOf(i)] || L : L; }
+    function paperL(q, k) { var o = ordOf(q); return LET[o ? o[k] : k]; }
+    function optsHTML(q, picked, mode, scr) {
+        /* mode: 'practice' (feedback), 'exam' (no feedback), 'review'; scr: use the scrambled order (practice only) */
         if (!q.choices.length) return '';
         var show = mode === 'review' || (mode === 'practice' && picked);
         var canStrike = !show && mode !== 'review', st = canStrike ? struckOf(q.id) : {};
-        return '<div class="opts' + (longOpts(q) ? '' : ' cols2') + '" role="group" aria-label="Options">' + q.choices.map(function (ch, i) {
-            var L = LET[i], cls = '';
+        var o = scr ? ordOf(q) : null;
+        return '<div class="opts' + (longOpts(q) ? '' : ' cols2') + '" role="group" aria-label="Options">' + (o || q.choices.map(function (_, k) { return k; })).map(function (i, pos) {
+            var ch = q.choices[i], L = LET[i], D = LET[pos], cls = '';
             if (show) { if (L === q.answer) cls = 'right'; else if (L === picked) cls = 'wrong'; }
             else if (L === picked) cls = 'picked';
             var mk = cls === 'right' ? I('check') : (cls === 'wrong' ? I('x') : '');
             var off = !!st[L] && L !== picked;
-            return '<div class="optw' + (off ? ' struck' : '') + '"><button type="button" class="opt ' + cls + '" data-opt="' + L + '"' + (off ? ' aria-describedby="strk-note"' : '') + '><span class="L">' + L + '</span><span class="rich">' + ch + '</span><span class="mk">' + mk + '</span></button>' +
-                (canStrike ? '<button type="button" class="opt-x" data-strike="' + L + '" title="' + (off ? 'Bring back ' : 'Cross out ') + L + ' (right-click works too)" aria-label="' + (off ? 'Bring back choice ' : 'Cross out choice ') + L + '" aria-pressed="' + off + '">' + I(off ? 'reset' : 'x') + '</button>' : '') + '</div>';
+            return '<div class="optw' + (off ? ' struck' : '') + '"><button type="button" class="opt ' + cls + '" data-opt="' + L + '"' + (off ? ' aria-describedby="strk-note"' : '') + '><span class="L">' + D + '</span><span class="rich">' + ch + '</span><span class="mk">' + mk + '</span></button>' +
+                (canStrike ? '<button type="button" class="opt-x" data-strike="' + L + '" title="' + (off ? 'Bring back ' : 'Cross out ') + D + ' (right-click works too)" aria-label="' + (off ? 'Bring back choice ' : 'Cross out choice ') + D + '" aria-pressed="' + off + '">' + I(off ? 'reset' : 'x') + '</button>' : '') + '</div>';
         }).join('') + '</div>';
     }
     A.toggleStrike = toggleStrike;
@@ -813,9 +845,11 @@
             '<span class="tdiv"></span><button type="button" class="tbtn" data-shuf title="Shuffle the order (X)" aria-pressed="' + !!p.shuffle + '">' + I('shuffle') + '<span>Shuffle</span></button>' +
             '<button type="button" class="tbtn" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + '<span>Map</span></button>' +
             '<button type="button" class="tbtn" data-focus title="Focus mode (F)" aria-pressed="false">' + I('focus') + '<span>Focus</span></button>' +
+            '<button type="button" class="tbtn" data-hidesec title="Hide the chapter and topic of each question (H)" aria-pressed="' + !!A.prefs.hideSec + '">' + I('eyeoff') + '<span>Hide chapter</span></button>' +
             (c.notes ? '<button type="button" class="tbtn" data-split title="Notes beside the question" aria-pressed="' + !!p.split + '">' + I('book') + '<span>Notes beside</span></button>' : '') + '</div>' +
             '</div></section>' +
-            '<div class="focus-bar"><button type="button" class="focus-pill" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + 'Map<span class="kbd">M</span></button>' +
+            '<div class="focus-bar"><button type="button" class="focus-pill" data-hidesec title="Hide the chapter and topic (H)" aria-pressed="' + !!A.prefs.hideSec + '">' + I('eyeoff') + 'Hide chapter<span class="kbd">H</span></button>' +
+            '<button type="button" class="focus-pill" data-map title="Question map (M)" aria-pressed="' + p.map + '">' + I('map') + 'Map<span class="kbd">M</span></button>' +
             '<button type="button" class="focus-pill" data-focus>' + I('close') + 'Leave focus mode<span class="kbd">Esc</span></button></div>' +
             '<div class="active-filters" data-af></div>' +
             '<div class="pwrap"><div class="reader" data-reader></div>' +
@@ -852,7 +886,7 @@
             A.noteForSec(c, list[idx].sec).then(function (r) {
                 var sel = pane.querySelector('[data-splitsel]');
                 if (!sel.options.length) sel.innerHTML = r.list.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc((x.label ? x.label + ' · ' : '') + x.short) + '</option>'; }).join('');
-                if (r.ch) { splitPinned = false; splitLoad(r.ch); }
+                if (r.ch && !A.prefs.hideSec) { splitPinned = false; splitLoad(r.ch); }
                 else if (!splitCh) splitLoad(r.list.filter(function (x) { return x.group === 'Chapters'; })[0] || r.list[0]);
             }).catch(function () {});
         }
@@ -945,12 +979,12 @@
             var checked = q.format === 'mcq' && !!picked && S.shown(q.id), pending = q.format === 'mcq' && !!picked && !checked;
             var open = revealed[q.id] || checked;
             var verdict = '';
-            if (pending) verdict = '<div class="verdict pend">' + I('target') + 'You picked ' + picked + '. Change it or press Check.</div>';
-            if (checked) verdict = picked === q.answer ? '<div class="verdict ok">' + I('check') + 'Correct. The answer is ' + q.answer + '.</div>' : '<div class="verdict bad">' + I('x') + 'Not quite. You chose ' + picked + ', the answer is ' + q.answer + '.</div>';
+            if (pending) verdict = '<div class="verdict pend">' + I('target') + 'You picked ' + shownL(q, picked) + '. Change it or press Check.</div>';
+            if (checked) verdict = picked === q.answer ? '<div class="verdict ok">' + I('check') + 'Correct. The answer is ' + shownL(q, q.answer) + paperNote(q) + '.</div>' : '<div class="verdict bad">' + I('x') + 'Not quite. You chose ' + shownL(q, picked) + ', the answer is ' + shownL(q, q.answer) + paperNote(q) + '.</div>';
             if (q.format === 'written' && r) verdict = '<div class="verdict done">' + I('check') + 'Marked as done.</div>';
             return '<article class="q' + (checked ? ' done' : '') + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
                 head(q, c, '<div class="q-acts" role="group" aria-label="Question actions"><button class="btn' + (saved ? ' saved' : '') + '" data-save title="' + (saved ? 'Saved (S)' : 'Save (S)') + '" aria-label="Save" aria-pressed="' + saved + '">' + I('star') + '</button><button class="btn" data-reset title="Reset (R)" aria-label="Reset">' + I('reset') + '</button><button class="btn" data-share title="Copy link" aria-label="Copy link">' + I('link') + '</button></div>') +
-                body(q) + optsHTML(q, picked, pending ? 'exam' : 'practice') + verdict +
+                body(q) + optsHTML(q, picked, pending ? 'exam' : 'practice', true) + verdict +
                 '<div class="q-foot">' + (pending ? '<button class="btn sm hue" data-check>' + I('check') + 'Check<span class="kbd">Enter</span></button>' : '') +
                 '<button class="btn sm" data-reveal>' + I('eye') + (open ? 'Hide solution' : (q.format === 'written' ? 'Show answer and solution' : (pending ? 'Check and show solution' : 'Show solution'))) + '</button>' +
                 (q.format === 'written' ? '<button class="btn sm' + (r ? ' on' : '') + '" data-done>' + I('check') + (r ? 'Done' : 'Mark as done') + '</button>' : '') +
@@ -990,11 +1024,17 @@
             if (!p.map) return;
             h.querySelector('[data-mapn]').textContent = list.length;
             grid.innerHTML = chainWrap(list.slice(0, 600), function (q, i) {
-                return '<button type="button" data-go="' + i + '" class="' + S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (i === idx ? ' cur' : '') + '" title="' + esc((q.n ? q.n + ' · ' : '') + q.src + ' · ' + c.secs[q.sec].label + ' · ' + (i + 1) + ' of ' + list.length) + '">' + esc(mapLabel(q, i)) + '</button>';
+                return '<button type="button" data-go="' + i + '" class="' + S.stateOf(q) + (S.saved.has(q.id) ? ' sv' : '') + (i === idx ? ' cur' : '') + '" title="' + esc((q.n ? q.n + ' · ' : '') + q.src + (A.prefs.hideSec ? '' : ' · ' + c.secs[q.sec].label) + ' · ' + (i + 1) + ' of ' + list.length) + '">' + esc(mapLabel(q, i)) + '</button>';
             });
             var cur = grid.querySelector('.cur'); if (cur) { var t = cur.offsetTop - grid.clientHeight / 2; grid.scrollTop = t; }
         }
         /* the paper's own number (2C, 14, Q1.8, W1); ENGL labels carry the paper's term, which the tooltip already names */
+        function toggleHideSec() {
+            A.prefs.hideSec = !A.prefs.hideSec; A.savePrefs();
+            A.$$('[data-hidesec][aria-pressed]', h).forEach(function (x) { x.setAttribute('aria-pressed', A.prefs.hideSec); });
+            drawMap(); if (!A.prefs.hideSec) splitSync(true);
+            A.toast(A.prefs.hideSec ? 'Chapter hidden' : 'Chapter shown', A.prefs.hideSec ? 'eyeoff' : 'eye');
+        }
         function mapLabel(q, i) { var n = String(q.n || '').replace(/^T\d+\s+/, '').trim(); return n || String(i + 1); }
         function markCur() {
             A.$$('.q', reader).forEach(function (n) { n.classList.toggle('cur', list[idx] && n.dataset.q === list[idx].id); });
@@ -1032,6 +1072,11 @@
             else S.answer(q, L, L === q.answer, { shown: false });
             refreshCard(q); return true;
         }
+        function resetQ(q) {
+            S.clear(q.id); revealed[q.id] = false;
+            var mixed = scramble(q); refreshCard(q);
+            A.toast(mixed ? 'Question reset, choices shuffled' : 'Question reset', 'reset');
+        }
         function check(q) {
             if (!q || q.format !== 'mcq' || !S.picked(q.id) || S.shown(q.id)) return false;
             S.markShown(q.id); refreshCard(q); return true;
@@ -1053,7 +1098,7 @@
             if ((b = t.closest('[data-reveal]'))) { var q2 = c.byId[b.closest('[data-q]').dataset.q]; if (check(q2)) return; revealed[q2.id] = !(revealed[q2.id] || (q2.format === 'mcq' && S.picked(q2.id))); if (!revealed[q2.id] && S.picked(q2.id)) revealed[q2.id] = false; refreshCardToggle(q2); return; }
             if ((b = t.closest('[data-done]'))) { var q3 = c.byId[b.closest('[data-q]').dataset.q]; if (S.rec(q3.id)) S.clear(q3.id); else S.answer(q3, 'DONE', true); refreshCard(q3); return; }
             if ((b = t.closest('[data-save]'))) { var q4 = c.byId[b.closest('[data-q]').dataset.q]; A.toast(S.toggleSaved(q4.id) ? 'Saved' : 'Removed from saved', 'star'); refreshCard(q4); return; }
-            if ((b = t.closest('[data-reset]'))) { var q5 = c.byId[b.closest('[data-q]').dataset.q]; S.clear(q5.id); revealed[q5.id] = false; refreshCard(q5); A.toast('Question reset', 'reset'); return; }
+            if ((b = t.closest('[data-reset]'))) { var q5 = c.byId[b.closest('[data-q]').dataset.q]; resetQ(q5); return; }
             if ((b = t.closest('[data-share]'))) { var q6 = b.closest('[data-q]').dataset.q; var url = location.href.split('#')[0] + '#/' + c.slug + '/practice?q=' + encodeURIComponent(q6); (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { A.toast('Link copied', 'link'); }, function () { prompt('Copy this link', url); }); return; }
             if (t.closest('[data-next]')) return goTo(idx + 1);
             if (t.closest('[data-prev]')) return goTo(idx - 1);
@@ -1066,6 +1111,7 @@
             if (t.closest('[data-map]')) return toggleMap();
             if (t.closest('[data-focus]')) return A.setFocus(!root.classList.contains('focus'));
             if (t.closest('[data-split]')) return splitShow(!p.split);
+            if (t.closest('[data-hidesec]')) return toggleHideSec();
             if ((b = t.closest('[data-clear]'))) {
                 var k = b.dataset.clear;
                 if (k === 'all') { p.secs = p.srcs = p.tags = null; p.q = ''; p.status = 'all'; p.shuffle = false; search.value = ''; A.$$('[data-st]', h).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.st === 'all'); }); }
@@ -1181,16 +1227,17 @@
                 if (lk === 'j' || (p.view === 'one' && k === 'ArrowRight')) { goTo(idx + 1); return true; }
                 if (lk === 'k' || (p.view === 'one' && k === 'ArrowLeft')) { goTo(idx - 1); return true; }
                 var li = 'abcde'.indexOf(lk); if (li < 0 && /^[1-9]$/.test(lk)) li = +lk - 1;
-                if (li >= 0 && q) { if (choose(q, LET[li])) { A.toast(S.shown(q.id) ? 'Chose ' + LET[li] : 'Picked ' + LET[li] + '. Press Enter to check.'); } return true; }
+                if (li >= 0 && q) { if (li < q.choices.length && choose(q, paperL(q, li))) { A.toast(S.shown(q.id) ? 'Chose ' + LET[li] : 'Picked ' + LET[li] + '. Press Enter to check.'); } return true; }
                 if ((k === ' ' || k === 'Enter') && q) {
                     var tg = e.target; if (tg && tg.closest && tg.closest('button, a') && !tg.closest('[data-opt]')) return false;
                     if (check(q)) return true;
                     revealed[q.id] = !(revealed[q.id] || (q.format === 'mcq' && S.picked(q.id))); refreshCard(q); return true;
                 }
                 if (lk === 's' && q) { A.toast(S.toggleSaved(q.id) ? 'Saved' : 'Removed from saved', 'star'); refreshCard(q); return true; }
-                if (lk === 'r' && q) { S.clear(q.id); revealed[q.id] = false; refreshCard(q); A.toast('Question reset', 'reset'); return true; }
+                if (lk === 'r' && q) { resetQ(q); return true; }
                 if (lk === 'f') { A.setFocus(!root.classList.contains('focus')); return true; }
                 if (lk === 'm') { toggleMap(); return true; }
+                if (lk === 'h') { toggleHideSec(); return true; }
                 if (lk === 'x') { toggleShuffle(); return true; }
                 if (lk === 'l') { toggleLayout(); return true; }
                 if (k === '/') { search.focus(); search.select(); return true; }
@@ -1289,7 +1336,7 @@
         function draw(anim, back) {
             var q = qs[run.idx], picked = run.ans[q.id] || '', fl = run.flags.indexOf(q.id) >= 0;
             stage.innerHTML = '<article class="q' + (anim && A.motionOK() ? (back ? ' enter-back' : ' enter') : '') + '">' +
-                '<div class="q-head"><span class="q-num">Question ' + (run.idx + 1) + ' of ' + qs.length + '</span><span class="chip mono">' + esc(c.secs[q.sec].label) + '</span><span class="sp"></span><button class="btn sm' + (fl ? ' on' : '') + '" data-flag>' + I('flag') + (fl ? 'Flagged' : 'Flag') + '</button></div>' +
+                '<div class="q-head"><span class="q-num">Question ' + (run.idx + 1) + ' of ' + qs.length + '</span><span class="chip mono q-secchip">' + esc(c.secs[q.sec].label) + '</span><span class="sp"></span><button class="btn sm' + (fl ? ' on' : '') + '" data-flag>' + I('flag') + (fl ? 'Flagged' : 'Flag') + '</button></div>' +
                 body(q) + optsHTML(q, picked, 'exam') + '</article>' +
                 '<div class="stepper"><button class="btn" data-prev ' + (run.idx ? '' : 'disabled') + '>' + I('prev') + 'Previous</button><span class="sp"></span>' +
                 (run.idx < qs.length - 1 ? '<button class="btn primary" data-next>Next' + I('next') + '</button>' : '<button class="btn hue" data-submit>Finish and submit</button>') + '</div>';

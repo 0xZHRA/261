@@ -149,7 +149,7 @@
         motion: 'full', strength: 'bold', speed: 'normal', size: 'm', fx: 'auto', reveal: 'check', order: [], hidden: [],
         width: 100, density: 'comfortable', font: 'auto', radius: 'default', accent: 'course',
         railPos: 'left', railStyle: 'labels', tabStyle: 'both', hints: 'on', goal: 20,
-        sideSettings: 'right', sideAccount: 'right', sideSearch: 'center', splitSide: 'right', splitW: 0.5, name: '' };
+        sideSettings: 'right', sideAccount: 'right', sideSearch: 'center', splitSide: 'right', splitW: 0.5, hideSec: false, name: '' };
     var ENUMS = { motion: ['full', 'reduced', 'off'], strength: ['gentle', 'standard', 'bold'], speed: ['slow', 'normal', 'fast'], size: ['s', 'm', 'l', 'xl'], fx: ['auto', 'on', 'off'],
         reveal: ['check', 'instant'], density: ['compact', 'comfortable', 'spacious'], font: Object.keys(FONT_OPTS), radius: ['square', 'soft', 'default', 'round'],
         railPos: ['left', 'right', 'top', 'bottom'], railStyle: ['icons', 'labels', 'wide'], tabStyle: ['both', 'labels'], hints: ['on', 'off'],
@@ -230,6 +230,7 @@
         setA('data-effects', A.fxLevel());
         setA('data-rail', p.rail || 'show');
         A.splitCss(p.splitW);
+        root.classList.toggle('hide-sec', !!p.hideSec);
         ['strength', 'speed', 'density', 'radius', 'railPos', 'railStyle', 'tabStyle', 'hints', 'font', 'splitSide'].forEach(function (k) { setA('data-' + k.toLowerCase(), p[k]); });
         setV('--mk', MK[p.strength]); setV('--mt', MT[p.speed]);
         setV('--rk', RK[p.radius]); setV('--pill', PILL[p.radius]);
@@ -1092,7 +1093,7 @@
             [['\\'], 'Hide or show the sidebar'], [['Shift', 'D'], 'Light or dark'], [['Shift', 'T'], 'Settings'], [['G', 'O / P / M / R / N'], 'Go to Overview, Practice, Mock exam, Print or Notes']]],
         ['Notes', [[['[', ']'], 'Previous or next chapter'], [['C'], 'Chapter list'], [['J', 'K'], 'Next or previous heading']]],
         ['Practice', [[['J', 'K'], 'Next or previous question (also arrows)'], [['A–E'], 'Choose an option (or 1–5)'], [['Space'], 'Show or hide the solution'], [['S'], 'Save the question'],
-            [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['X'], 'Shuffle or exam order'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
+            [['R'], 'Reset the question'], [['F'], 'Focus mode'], [['M'], 'Question map'], [['H'], 'Hide or show the chapter'], [['X'], 'Shuffle or exam order'], [['L'], 'One at a time or list'], [['/'], 'Search questions']]],
         ['Mock exam', [[['J', 'K'], 'Next or previous'], [['A–E'], 'Answer'], [['X'], 'Flag for review'], [['P'], 'Pause or resume']]]
     ];
     A.openKeys = function () {
