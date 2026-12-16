@@ -2386,3 +2386,6 @@ html[data-style="glass"]:not([data-effects="on"]) .menu { background: var(--surf
 .q-sec-hid:hover { color: var(--ink); }
 html.hide-sec .q-sec, html.hide-sec .q-tag, html.hide-sec .q-secchip { display: none !important; }
 html.hide-sec .q-sec-hid { display: inline-flex; }
+
+/* filters: a section or source with no questions under the other choices */
+.tog.is-empty { opacity: .45; }

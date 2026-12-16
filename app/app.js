@@ -1155,22 +1155,35 @@
             function count() {
                 return filterList(c, S, { secs: tmp.secs, srcs: tmp.srcs, tags: tmp.tags, status: p.status, q: p.q }).length;
             }
-            function srcBtn(s) { return '<button type="button" class="tog" data-src="' + esc(s.key) + '" aria-pressed="' + has(tmp.srcs, s.key) + '">' + esc(s.label) + '<span class="n">' + s.n + '</span></button>'; }
+            var N = { sec: {}, top: {}, src: {}, grp: {} };
+            function tally() {
+                N = { sec: {}, top: {}, src: {}, grp: {} };
+                var gOf = {}; (c.srcGroups || []).forEach(function (g) { g.srcs.forEach(function (x) { gOf[x.key] = g.key; }); });
+                c.questions.forEach(function (q) {
+                    if (tmp.tags && !q.tags.some(function (t) { return tmp.tags.indexOf(t) >= 0; })) return;
+                    if (has(tmp.srcs, q.srcKey)) { N.sec[q.sec] = (N.sec[q.sec] || 0) + 1; N.top[q.topicKey] = (N.top[q.topicKey] || 0) + 1; }
+                    if (has(tmp.secs, q.sec)) { N.src[q.srcKey] = (N.src[q.srcKey] || 0) + 1; var g = gOf[q.srcKey]; if (g) N.grp[g] = (N.grp[g] || 0) + 1; }
+                });
+            }
+            function nTag(n) { return '<span class="n">' + (n || 0) + '</span>'; }
+            function zero(n) { return n ? '' : ' is-empty'; }
+            function srcBtn(s) { var n = N.src[s.key]; return '<button type="button" class="tog' + zero(n) + '" data-src="' + esc(s.key) + '" aria-pressed="' + has(tmp.srcs, s.key) + '">' + esc(s.label) + nTag(n) + '</button>'; }
             var mast = secMastery(c, S);
             function drawF() {
                 var allSec = Object.keys(c.secs);
+                tally();
                 fb.innerHTML = '<div class="psec"><div class="lbl"><span>Order</span></div><div class="wrap-tog"><button type="button" class="tog" data-order="0" aria-pressed="' + !tmp.shuffle + '">Original order</button><button type="button" class="tog" data-order="1" aria-pressed="' + !!tmp.shuffle + '">' + I('shuffle') + 'Shuffled</button></div></div>' +
                     (c.examSets ? '<div class="psec"><div class="lbl"><span>By exam</span></div>' + examRow(c, tmp.secs) + '</div>' : '') +
                     '<div class="psec"><div class="lbl"><span>Sections</span><button type="button" data-all="secs">' + (tmp.secs ? 'Select all' : 'Clear') + '</button></div>' +
                     c.topics.map(function (t) {
                         var on = t.secs.filter(function (s) { return has(tmp.secs, s.key); }).length;
-                        return '<div class="topic-row"><button type="button" class="topic" data-topic="' + esc(t.key) + '" aria-pressed="' + (on === t.secs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(t.title) + ' <span class="n">' + t.n + '</span></button><div class="wrap-tog">' +
-                            t.secs.map(function (s) { var x = mast[s.key]; return '<button type="button" class="tog ring-tog" data-sec="' + esc(s.key) + '" aria-pressed="' + has(tmp.secs, s.key) + '" title="' + esc(x.k + ' of ' + x.n + ' correct' + (x.d ? ' · ' + x.d + ' answered' : ' · not started')) + '">' + ringSVG(x.p, x.acc >= 0 && x.acc < 50) + '<b style="font-family:var(--f-mono);font-size:11.5px">' + esc(s.label) + '</b>' + esc(s.title) + '<span class="n">' + s.n + '</span></button>'; }).join('') + '</div></div>';
+                        return '<div class="topic-row"><button type="button" class="topic" data-topic="' + esc(t.key) + '" aria-pressed="' + (on === t.secs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(t.title) + ' ' + nTag(N.top[t.key]) + '</button><div class="wrap-tog">' +
+                            t.secs.map(function (s) { var x = mast[s.key]; return '<button type="button" class="tog ring-tog' + zero(N.sec[s.key]) + '" data-sec=""' + esc(s.key) + '" aria-pressed="' + has(tmp.secs, s.key) + '" title="' + esc(x.k + ' of ' + x.n + ' correct' + (x.d ? ' · ' + x.d + ' answered' : ' · not started')) + '">' + ringSVG(x.p, x.acc >= 0 && x.acc < 50) + '<b style="font-family:var(--f-mono);font-size:11.5px">' + esc(s.label) + '</b>' + esc(s.title) + nTag(N.sec[s.key]) + '</button>'; }).join('') + '</div></div>';
                     }).join('') + '</div>' +
                     (c.srcs.length > 1 ? '<div class="psec"><div class="lbl"><span>Sources</span><button type="button" data-all="srcs">' + (tmp.srcs ? 'Select all' : 'Clear') + '</button></div>' +
                         (c.srcGroups ? c.srcGroups.map(function (g) {
                             var on = g.srcs.filter(function (s) { return has(tmp.srcs, s.key); }).length;
-                            return '<div class="topic-row"><button type="button" class="topic" data-sgroup="' + esc(g.key) + '" aria-pressed="' + (on === g.srcs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(g.title) + ' <span class="n">' + g.n + '</span></button><div class="wrap-tog">' +
+                            return '<div class="topic-row"><button type="button" class="topic" data-sgroup="' + esc(g.key) + '" aria-pressed="' + (on === g.srcs.length ? 'true' : (on ? 'mixed' : 'false')) + '"><span class="box">' + I('check') + '</span>' + esc(g.title) + ' ' + nTag(N.grp[g.key]) + '</button><div class="wrap-tog">' +
                                 g.srcs.map(srcBtn).join('') + '</div></div>';
                         }).join('') : '<div class="wrap-tog">' + c.srcs.map(srcBtn).join('') + '</div>') + '</div>' : '') +
                     (c.tagList.length ? '<div class="psec"><div class="lbl"><span>Focus sets</span></div><div class="wrap-tog">' + c.tagList.map(function (t) { return '<button type="button" class="tog" data-tag="' + esc(t.key) + '" aria-pressed="' + !!(tmp.tags && tmp.tags.indexOf(t.key) >= 0) + '">' + esc(t.key) + '<span class="n">' + t.n + '</span></button>'; }).join('') + '</div></div>' : '');
