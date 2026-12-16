@@ -231,7 +231,7 @@
             '<div class="ph-kicker"><i></i>' + esc(c.code) + (ch.label ? ' · ' + esc(ch.label) : '') + (ch.group !== 'Chapters' ? ' · ' + esc(ch.group) : '') + '</div>' +
             '<h1>' + esc(ch.short) + '</h1>' + (ch.desc ? '<p class="nhead-desc">' + esc(ch.desc) + '</p>' : '') + (ch.ref ? '<p class="nhead-ref">' + I('book') + esc(ch.ref.replace(/^Textbook Reference:\s*/i, '')) + '</p>' : '') +
             '<div class="nhead-acts">' + (n ? '<a class="btn hue" href="#/' + c.slug + '/practice?sec=' + encodeURIComponent(ch.sec) + '">' + I('practice') + 'Practise this chapter<span class="n">' + n + '</span></a>' : '') +
-            '<button class="btn' + (read[ch.id] ? ' on' : '') + '" data-mark>' + I('check') + (read[ch.id] ? 'Finished' : 'Mark as finished') + '</button></div></header>' +
+            '<button class="btn' + (read[ch.id] ? ' on' : '') + '" data-mark>' + I('check') + '<span class="mk-l"><span>Mark as finished</span><span>Finished</span></span></button></div></header>' +
             '<div class="notes" data-body><div class="loading"><div class="spin"></div></div></div>' +
             '<nav class="nnext" aria-label="Chapters">' +
             (prev ? '<a class="nn prev" href="#/' + c.slug + '/notes/' + prev.id + '"><small>' + I('prev') + 'Previous</small><b>' + esc((prev.label ? prev.label + ' · ' : '') + prev.short) + '</b></a>' : '<span></span>') +
@@ -239,7 +239,9 @@
             '</article>' +
             '<aside class="ntoc" aria-label="On this page"><div class="lbl">On this page</div><nav data-toc></nav><div class="ntoc-prog"><i data-prog></i></div></aside>' +
             '</div>';
-        var body = h.querySelector('[data-body]'), toc = h.querySelector('[data-toc]'), heads = [], io = null, alive = true;
+        var body = h.querySelector('[data-body]'), toc = h.querySelector('[data-toc]'), heads = [], io = null, ro = null, alive = true;
+        var anchors = [], tops = [], docH = 1, secEls = [], bodyLen = 0, lastP = -1;
+        var nbarEl = h.querySelector('.nbar'), bar = h.querySelector('[data-prog]'), bar2 = h.querySelector('[data-prog2]');
         A.typeset(h.querySelector('.nhead'));
         var cur = h.querySelector('.nside .cur'); if (cur) setTimeout(function () { var L = h.querySelector('.nside-list'); L.scrollTop = cur.offsetTop - L.clientHeight / 3; }, 0);
 
@@ -269,19 +271,22 @@
             var after = [];
             if (body.querySelector('[data-widget]')) after.push(widgets().then(function () { if (alive && window.COE202Widgets) { try { window.COE202Widgets.mountInContainer(body); } catch (e) { console.error(e); } } }));
             if (ch.script) after.push(runScript('app/notes/' + c.slug + '/' + ch.script));
-            Promise.all(after).then(function () { if (alive) A.typeset(body); });
-            if (!after.length) A.typeset(body);
-            /* scrollspy */
-            if ('IntersectionObserver' in window && heads.length) {
-                io = new IntersectionObserver(function () { spy(); }, { rootMargin: '-80px 0px -70% 0px' });
-                heads.forEach(function (x) { io.observe(x); });
-            }
+            var afterP = Promise.all(after);
+            bodyLen = body.textContent.length;
+            secEls = A.$$('.n-sec', body);
+            /* scrollspy: positions come from the section boxes (cheap even while a
+               section is not drawn yet) and are measured again only when sizes change */
+            anchors = heads.map(function (x) { var s = x.closest('.n-sec'); return s && heads.filter(function (y) { return s.contains(y); }).length === 1 ? s : x; });
+            measure();
+            if ('ResizeObserver' in window) { ro = new ResizeObserver(function () { if (alive) { measure(); onScroll(); } }); ro.observe(body); }
             /* jump to a heading or restore the last position */
             var target = params.h ? heads.filter(function (x) { return x.id === params.h || slug(x.textContent) === params.h || x.textContent.toLowerCase().indexOf(String(params.h).toLowerCase()) >= 0; })[0] : null;
             var pos = A.lsGet('t261_npos', {}) || {}, saved = pos[c.id + '/' + ch.id];
             requestAnimationFrame(function () {
+                var sy = savedY(saved), back = null;
                 if (target) scrollToEl(target, false);
-                else if (saved && saved > 200) { window.scrollTo(0, saved); A.toast('Picked up where you left off', 'book'); }
+                else if (sy > 200) { window.scrollTo(0, sy); back = saved; A.toast('Picked up where you left off', 'book'); }
+                afterP.then(function () { if (alive) typesetBody(back); });
             });
         }).catch(function (e) {
             console.error(e);
@@ -289,16 +294,77 @@
         });
         A.ui.stagger(h.querySelectorAll('.nbar, .nhead, .nside, .ntoc'));
 
+        /* a section that was never drawn stands in with an estimated height. Before a jump, the sections above
+           the target are drawn for real once, so the target's position is exact; after a few frames they go back
+           to being drawn only near the screen, and the browser keeps their real size. Done again for a section
+           only when its formulas were typeset since, as that changes its height. */
+        function sizeAbove(el) {
+            var forced = [];
+            for (var i = 0; i < secEls.length; i++) {
+                var s = secEls[i], inside = s.contains(el);
+                if (!inside && !(s.compareDocumentPosition(el) & 4)) break;
+                var st = s.dataset.tx || '-';
+                if (s._sized !== st) { s._sized = st; s.style.contentVisibility = 'visible'; s.style.contain = 'layout style paint'; forced.push(s); }
+                if (inside) break;
+            }
+            if (!forced.length) return;
+            var n = 0;
+            (function back() { if (++n < 4) { requestAnimationFrame(back); return; } forced.forEach(function (s) { s.style.contentVisibility = ''; s.style.contain = ''; }); })();
+        }
         function scrollToEl(el, smooth) {
+            sizeAbove(el);
             /* the page's scroll padding follows the pinned header and the heading's own margin clears the chapter bar */
             if (A.holdHeader && el.getBoundingClientRect().top + window.scrollY > innerHeight / 2) A.holdHeader(smooth ? 1800 : 400);
             el.scrollIntoView({ block: 'start', behavior: smooth && A.motionOK() ? 'smooth' : 'auto' });
         }
+        /* formulas: the block on screen first, then outwards, in idle moments */
+        /* back: a saved reading position. Its section is typeset first, then the position is set again exactly,
+           because formulas change the height of the text above it (skipped once the reader scrolls on their own) */
+        function typesetBody(back) {
+            if (back && typeof back === 'object' && secEls[back.s] && A.typesetChunks) {
+                var moved = false, stop = function () { moved = true; };
+                ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true }); });
+                A.typesetChunks([secEls[back.s]]).then(function () {
+                    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { window.removeEventListener(ev, stop); });
+                    if (!alive) return;
+                    if (!moved) window.scrollTo(0, savedY(back));
+                    typesetBody();
+                });
+                return;
+            }
+            if (secEls.length < 3 || !A.typesetChunks) { A.typeset(body); return; }
+            var par = secEls[0].parentNode, units = A.$$(':scope > *', par), pre = [];
+            A.$$(':scope > *', body).forEach(function (n) { if (!n.contains(par)) pre.push(n); });
+            units = pre.concat(units);
+            var k = 0; for (var i = 0; i < units.length; i++) { if (units[i].getBoundingClientRect().bottom > 0) { k = i; break; } }
+            var order = [units[k]]; for (var d = 1; order.length < units.length; d++) { if (units[k + d]) order.push(units[k + d]); if (units[k - d]) order.push(units[k - d]); }
+            A.typesetChunks(order);
+        }
+        function measure() {
+            var y = window.scrollY;
+            tops = anchors.map(function (a) { return a.getBoundingClientRect().top + y; });
+            docH = Math.max(1, doc.documentElement.scrollHeight - innerHeight);
+        }
+        /* the reading position is kept per section, so it comes back right even
+           before the sections above it have been drawn */
+        function placeNow() {
+            var y = Math.round(window.scrollY);
+            if (!secEls.length) return y;
+            for (var i = secEls.length - 1; i >= 0; i--) { var t = secEls[i].getBoundingClientRect().top + y; if (t <= y) return { s: i, o: Math.round(y - t), y: y }; }
+            return y;
+        }
+        function savedY(sv) {
+            if (typeof sv === 'number') return sv;
+            if (sv && secEls[sv.s]) return secEls[sv.s].getBoundingClientRect().top + window.scrollY + (sv.o || 0);
+            return sv && sv.y || 0;
+        }
         var curH = -1;
         function spy() {
-            if (!heads.length) return;
-            var nb = h.querySelector('.nbar'), line = (nb ? nb.getBoundingClientRect().bottom : 60) + 100, k = 0;
-            for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top - line <= 0) k = i; else break; }
+            if (!heads.length || !tops.length) return;
+            var line = window.scrollY + (nbarEl ? nbarEl.getBoundingClientRect().bottom : 60) + 100, k = 0;
+            for (var i = 0; i < tops.length; i++) { if (tops[i] <= line) k = i; else break; }
+            /* at the very end of the chapter the last headings cannot reach the line: the last one on screen counts */
+            if (window.scrollY >= docH - 2) { var vis = window.scrollY + innerHeight - 80; for (var j = k + 1; j < tops.length; j++) { if (tops[j] <= vis) k = j; } }
             if (k !== curH) {
                 curH = k;
                 A.$$('[data-h]', toc).forEach(function (a) { a.classList.toggle('on', +a.dataset.h === k); });
@@ -307,17 +373,17 @@
         }
         var saveT = 0, markedAuto = false;
         function onScroll() {
+            /* reads first, then writes: nothing here forces an extra layout */
             spy();
-            var docH = doc.documentElement.scrollHeight - innerHeight, p = docH > 0 ? Math.min(1, window.scrollY / docH) : 1;
-            var bar = h.querySelector('[data-prog]'); if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
-            var bar2 = h.querySelector('[data-prog2]'); if (bar2) bar2.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-            h.querySelector('.nbar').classList.toggle('stuck', window.scrollY > 40);
-            clearTimeout(saveT); saveT = setTimeout(function () { var pos = A.lsGet('t261_npos', {}) || {}; pos[c.id + '/' + ch.id] = Math.round(window.scrollY); A.lsSet('t261_npos', pos); if (body.textContent.length > 400) setProg(c, ch.id, p); }, 250);
-            if (p > .92 && !markedAuto && !A.notesRead(c)[ch.id] && body.textContent.length > 400) { markedAuto = true; mark(true, true); }
+            var y = window.scrollY, p = Math.min(1, y / docH);
+            if (Math.abs(p - lastP) > .001) { lastP = p; var sx = 'scaleX(' + p.toFixed(4) + ')'; if (bar) bar.style.transform = sx; if (bar2) bar2.style.transform = sx; }
+            if (nbarEl) nbarEl.classList.toggle('stuck', y > 40);
+            clearTimeout(saveT); saveT = setTimeout(function () { if (!alive) return; var pos = A.lsGet('t261_npos', {}) || {}; pos[c.id + '/' + ch.id] = placeNow(); A.lsSet('t261_npos', pos); if (bodyLen > 400) setProg(c, ch.id, p); }, 250);
+            if (p > .92 && !markedAuto && bodyLen > 400 && !A.notesRead(c)[ch.id]) { markedAuto = true; mark(true, true); }
         }
         function mark(on, auto) {
             setRead(c, ch.id, on); if (on) setProg(c, ch.id, 1);
-            var b = h.querySelector('[data-mark]'); b.classList.toggle('on', on); b.innerHTML = I('check') + (on ? 'Finished' : 'Mark as finished');
+            var b = h.querySelector('[data-mark]'); b.classList.toggle('on', on);
             h.querySelector('.nside-list').innerHTML = chapterList(ch.id);
             if (on) A.toast(auto ? 'Chapter finished. Nice work.' : 'Marked as finished', 'check');
         }
@@ -360,7 +426,7 @@
         A.view = {
             name: 'notes',
             onScroll: onScroll,
-            destroy: function () { alive = false; if (io) io.disconnect(); root.classList.remove('nside-off'); },
+            destroy: function () { alive = false; if (io) io.disconnect(); if (ro) ro.disconnect(); root.classList.remove('nside-off'); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k;
                 if (e.shiftKey) return false;

@@ -146,11 +146,11 @@
     A.FONT_OPTS = FONT_OPTS; A.ACCENTS = ACCENTS;
     var PREF_KEY = 't261_prefs';
     var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true,
-        motion: 'full', strength: 'bold', speed: 'normal', size: 'm', effects: 'on', reveal: 'check', order: [], hidden: [],
+        motion: 'full', strength: 'bold', speed: 'normal', size: 'm', fx: 'auto', reveal: 'check', order: [], hidden: [],
         width: 100, density: 'comfortable', font: 'auto', radius: 'default', accent: 'course',
         railPos: 'left', railStyle: 'labels', tabStyle: 'both', hints: 'on', goal: 20,
         sideSettings: 'right', sideAccount: 'right', sideSearch: 'center', splitSide: 'right', splitW: 0.5, name: '' };
-    var ENUMS = { motion: ['full', 'reduced', 'off'], strength: ['gentle', 'standard', 'bold'], speed: ['slow', 'normal', 'fast'], size: ['s', 'm', 'l', 'xl'], effects: ['on', 'off'],
+    var ENUMS = { motion: ['full', 'reduced', 'off'], strength: ['gentle', 'standard', 'bold'], speed: ['slow', 'normal', 'fast'], size: ['s', 'm', 'l', 'xl'], fx: ['auto', 'on', 'off'],
         reveal: ['check', 'instant'], density: ['compact', 'comfortable', 'spacious'], font: Object.keys(FONT_OPTS), radius: ['square', 'soft', 'default', 'round'],
         railPos: ['left', 'right', 'top', 'bottom'], railStyle: ['icons', 'labels', 'wide'], tabStyle: ['both', 'labels'], hints: ['on', 'off'],
         sideSettings: ['right', 'left'], sideAccount: ['right', 'left'], sideSearch: ['center', 'left', 'right'], splitSide: ['right', 'left'] };
@@ -160,7 +160,8 @@
         if (STYLES[p.style]) o.style = p.style;
         if (p.themes) Object.keys(STYLES).forEach(function (s) { if (STYLES[s].themes.indexOf(p.themes[s]) >= 0) o.themes[s] = p.themes[s]; });
         if (typeof p.auto === 'boolean') o.auto = p.auto;
-        if (!p.effects && p.transparency) p.effects = p.transparency;
+        /* glass effects: the old on/off switch only carries over when it was turned off */
+        if (!p.fx && (p.effects || p.transparency) === 'off') p.fx = 'off';
         Object.keys(ENUMS).forEach(function (k) { if (ENUMS[k].indexOf(p[k]) >= 0) o[k] = p[k]; });
         o.rail = p.rail === 'hide' ? 'hide' : 'show';
         var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.length < 20; }).slice(0, 30) : []; };
@@ -191,29 +192,57 @@
     A.loadFont = function (k) { var f = FONT_OPTS[k]; if (f) loadFont(f.css); };
     var MK = { gentle: .45, standard: 1, bold: 1.5 }, MT = { slow: 1.45, normal: 1, fast: .62 };
     var RK = { square: .3, soft: .65, default: 1, round: 1.35 }, PILL = { square: '6px', soft: '12px', default: '999px', round: '999px' };
+    /* Auto glass: live blur costs a lot of drawing, so phones, low-core or
+       low-memory devices, data saver, and devices that measured slow frames
+       get the light look (same colours, no live blur). */
+    var weak = null;
+    A.weakDevice = function () {
+        if (weak !== null) return weak;
+        var n = navigator, c = n.connection || {};
+        weak = !!(c.saveData || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) ||
+            (window.matchMedia && matchMedia('(pointer: coarse)').matches));
+        try { if (localStorage.getItem('t261_fxslow') === '1') weak = true; } catch (e) {}
+        return weak;
+    };
+    A.fxLevel = function () { var f = A.prefs.fx; return f === 'auto' ? (A.weakDevice() ? 'lite' : 'on') : f; };
+    A.markSlow = function () { try { localStorage.setItem('t261_fxslow', '1'); } catch (e) {} weak = true; A.applyPrefs(); };
+    /* every write below is skipped when the value is already in place: a changed attribute on <html>
+       makes the browser restyle the whole page, so a slider tick only pays for what it really changed */
+    function setA(k, v) { v = String(v); if (root.getAttribute(k) !== v) root.setAttribute(k, v); }
+    function setV(k, v) { var st = root.style; if (v == null || v === '') { if (st.getPropertyValue(k)) st.removeProperty(k); } else if (st.getPropertyValue(k) !== String(v)) st.setProperty(k, v); }
+    A.setVar = setV;
+    /* page width and the notes pane split live in tiny style sheets of their own: changing one restyles only
+       the elements its rule names, where a variable on <html> would restyle every element on the page */
+    var dynEls = {};
+    A.dynCss = function (key, css) {
+        var el = dynEls[key];
+        if (!el) { el = dynEls[key] = doc.createElement('style'); el.setAttribute('data-dyn', key); doc.head.appendChild(el); }
+        if (el.textContent !== css) el.textContent = css;
+    };
+    A.splitCss = function (f) { f = +f; A.dynCss('split', '@media (min-width: 1001px) { html.split-open .pwrap { grid-template-columns: minmax(0, ' + (1 - f).toFixed(3) + 'fr) minmax(0, ' + f.toFixed(3) + 'fr) !important; } }'); };
     A.applyPrefs = function () {
-        var t = A.theme(), p = A.prefs, st = root.style;
-        root.setAttribute('data-style', p.style);
-        root.setAttribute('data-theme', t);
-        root.setAttribute('data-dark', THEMES[t].dark ? '1' : '0');
-        root.setAttribute('data-motion', A.mlevel());
-        root.setAttribute('data-size', p.size);
-        root.setAttribute('data-effects', p.effects);
-        root.setAttribute('data-rail', p.rail || 'show');
-        st.setProperty('--fq', (1 - p.splitW).toFixed(3) + 'fr'); st.setProperty('--fn', (+p.splitW).toFixed(3) + 'fr');
-        ['strength', 'speed', 'density', 'radius', 'railPos', 'railStyle', 'tabStyle', 'hints', 'font', 'splitSide'].forEach(function (k) { root.setAttribute('data-' + k.toLowerCase(), p[k]); });
-        st.setProperty('--mk', MK[p.strength]); st.setProperty('--mt', MT[p.speed]);
-        st.setProperty('--rk', RK[p.radius]); st.setProperty('--pill', PILL[p.radius]);
-        st.setProperty('--page-max', p.width >= 100 ? 'none' : Math.round(720 + p.width * 12) + 'px');
+        var t = A.theme(), p = A.prefs;
+        setA('data-style', p.style);
+        setA('data-theme', t);
+        setA('data-dark', THEMES[t].dark ? '1' : '0');
+        setA('data-motion', A.mlevel());
+        setA('data-size', p.size);
+        setA('data-effects', A.fxLevel());
+        setA('data-rail', p.rail || 'show');
+        A.splitCss(p.splitW);
+        ['strength', 'speed', 'density', 'radius', 'railPos', 'railStyle', 'tabStyle', 'hints', 'font', 'splitSide'].forEach(function (k) { setA('data-' + k.toLowerCase(), p[k]); });
+        setV('--mk', MK[p.strength]); setV('--mt', MT[p.speed]);
+        setV('--rk', RK[p.radius]); setV('--pill', PILL[p.radius]);
+        A.dynCss('width', '.views > .view, .views > .view[data-page="notes"] { max-width: ' + (p.width >= 100 ? 'none' : Math.round(720 + p.width * 12) + 'px') + '; }');
         var ac = p.accent !== 'course' ? A.accentHex() : '';
-        if (ac) { root.setAttribute('data-accent', ''); st.setProperty('--accent', ac); } else { root.removeAttribute('data-accent'); st.removeProperty('--accent'); }
+        if (ac) { setA('data-accent', ''); setV('--accent', ac); } else { if (root.hasAttribute('data-accent')) root.removeAttribute('data-accent'); setV('--accent', ''); }
         var f = FONT_OPTS[p.font];
         if (p.font !== 'auto' && f) {
             var stack = f.ui + (f.serif ? ', serif' : ', ui-sans-serif, system-ui, sans-serif');
-            st.setProperty('--f-ui', stack); st.setProperty('--f-read', stack); st.setProperty('--f-display', stack);
+            setV('--f-ui', stack); setV('--f-read', stack); setV('--f-display', stack);
             loadFont(f.css);
-        } else { st.removeProperty('--f-ui'); st.removeProperty('--f-read'); st.removeProperty('--f-display'); }
-        var m = doc.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES[t].meta);
+        } else { setV('--f-ui', ''); setV('--f-read', ''); setV('--f-display', ''); }
+        var m = doc.querySelector('meta[name="theme-color"]'); if (m && m.getAttribute('content') !== THEMES[t].meta) m.setAttribute('content', THEMES[t].meta);
         loadFont(FONTS[p.style]);
         A.emit('prefs');
     };
@@ -713,6 +742,27 @@
         }, { rootMargin: '900px 0px' });
         items.forEach(function (n) { io.observe(n); });
     };
+    /* long chapters: typeset one block at a time in idle moments, nearest
+       first, so opening a chapter never waits for hundreds of formulas */
+    var idle = window.requestIdleCallback ? function (f) { return requestIdleCallback(f, { timeout: 120 }); } : function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 8; } }); }, 16); };
+    A.typesetChunks = function (nodes, first) {
+        nodes = nodes.filter(function (n) { return n && !n.dataset.tx && MATH_RE.test(n.textContent || ''); });
+        if (!nodes.length) return Promise.resolve();
+        if (first) nodes.sort(function (a, b) { return (a === first ? -1 : 0) - (b === first ? -1 : 0); });
+        return A.katex().then(function (ok) {
+            if (!ok) return;
+            return new Promise(function (res) {
+                var i = 0, opts = KX_OPTS();
+                function one(n) { if (n.isConnected && !n.dataset.tx) { n.dataset.tx = '1'; try { window.renderMathInElement(n, opts); } catch (e) {} } }
+                /* the block on screen right away, the rest when the browser is idle */
+                one(nodes[i++]);
+                (function step(dl) {
+                    while (i < nodes.length && (!dl || dl.timeRemaining() > 4)) { one(nodes[i++]); if (!dl) break; }
+                    if (i < nodes.length) idle(step); else res();
+                })();
+            });
+        });
+    };
     A.typesetAll = function (box, sel) {
         if (!box || !MATH_RE.test(box.textContent || '')) return Promise.resolve();
         return A.katex().then(function (ok) {
@@ -779,9 +829,9 @@
 
     /* ---------------- settings panel ---------------- */
     var SET_GROUPS = {
-        look: ['style', 'themes', 'auto', 'accent', 'font', 'size', 'radius', 'density', 'width', 'effects'],
+        look: ['style', 'themes', 'auto', 'accent', 'font', 'size', 'radius', 'density', 'width'],
         layout: ['railPos', 'railStyle', 'tabStyle', 'sideSettings', 'sideAccount', 'sideSearch', 'hints'],
-        motion: ['motion', 'strength', 'speed'],
+        motion: ['motion', 'strength', 'speed', 'fx'],
         practice: ['reveal', 'goal', 'splitSide', 'splitW']
     };
     A.resetPrefs = function (keys) {
@@ -808,6 +858,7 @@
         function head(id, title, icn, sub) {
             return '<div class="set-h"><span class="set-hi">' + ic(icn) + '</span><div><h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' + (SET_GROUPS[id] ? '<button type="button" class="linkish set-rs" data-reset-sec="' + id + '">' + ic('reset') + 'Reset</button>' : '') + '</div>';
         }
+        function fxLabel() { var l = A.fxLevel(); return (A.prefs.fx === 'auto' ? 'Auto: ' : '') + (l === 'on' ? 'full glass' : l === 'lite' ? 'light' : 'off'); }
         function widthLabel() { var w = A.prefs.width; return w >= 100 ? 'Full width' : Math.round(720 + w * 12) + ' px'; }
         function themesHTML() {
             var p = A.prefs, cur = A.theme();
@@ -868,8 +919,7 @@
                 '<div class="lbl"><span>Content width</span><b class="set-val" data-wval>' + widthLabel() + '</b></div>' +
                 '<div class="range-w"><span>' + ic('notes') + '</span><input type="range" min="0" max="100" step="1" value="' + p.width + '" data-range="width" aria-label="Content width"><span>' + ic('width') + '</span></div>' +
                 '<div class="wbar" aria-hidden="true"><i style="width:' + (p.width >= 100 ? 100 : Math.round(30 + p.width * .62)) + '%"></i></div>' +
-                '<div class="lbl">Background effects</div>' + seg('effects', [['on', 'On'], ['off', 'Off']]) +
-                '<p class="set-note">Off removes the floating light and the frosted glass. Use it on slower devices.</p></section>' +
+                '</section>' +
 
                 '<section class="set-sec" id="set-layout">' + head('layout', 'Layout', 'sidebar', 'Where things sit and open.') +
                 '<div class="lbl">Sidebar position</div><div class="pos-cards">' + [['left', 'Left'], ['right', 'Right'], ['top', 'Top'], ['bottom', 'Bottom']].map(function (o) {
@@ -888,6 +938,8 @@
                 (reduce && p.motion === 'full' ? '<p class="set-note warn">Your device asks apps to reduce motion, so pages fade instead of moving. Turn that off in your system settings to see the full motion.</p>' : '<p class="set-note">Reduced keeps quick fades only. Off stops every animation.</p>') +
                 '<div class="lbl">Strength</div>' + seg('strength', [['gentle', 'Gentle'], ['standard', 'Standard'], ['bold', 'Bold']]) +
                 '<div class="lbl">Speed</div>' + seg('speed', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']]) +
+                '<div class="lbl"><span>Glass effects</span><b class="set-val" data-fxval>' + fxLabel() + '</b></div>' + seg('fx', [['auto', 'Auto'], ['on', 'Full'], ['off', 'Off']]) +
+                '<p class="set-note">Auto keeps the frosted glass on fast computers and uses a lighter look that is quicker to draw on phones and slower devices. Off also removes the background light.</p>' +
                 '<button type="button" class="btn" data-demo style="margin-top:14px">' + ic('play') + 'Play a page change</button></section>' +
 
                 '<section class="set-sec" id="set-practice">' + head('practice', 'Practice', 'practice', 'Answers, goals and the notes pane.') +
@@ -915,18 +967,28 @@
             A.prefs.order = all; A.savePrefs(); redrawCourses();
         }
         function redrawCourses() { var box = body.querySelector('[data-courses]'); if (!box) return; box.innerHTML = coursesHTML(); var cs = box.querySelector('[data-corder]'); if (cs && A.ui) A.ui.sortable(cs, '.corder-row', { axis: 'y', onDrop: function (ids) { reorder(ids); } }); }
+        function attr(el, k, v) { v = String(v); if (el.getAttribute(k) !== v) el.setAttribute(k, v); }
+        function text(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+        var thSig = '';
+        /* the live values beside the sliders: all a slider tick needs */
+        function refreshRanges() {
+            var p = A.prefs;
+            text(body.querySelector('[data-wval]'), widthLabel());
+            var wb = body.querySelector('.wbar i'); if (wb) { var w = (p.width >= 100 ? 100 : Math.round(30 + p.width * .62)) + '%'; if (wb.style.width !== w) wb.style.width = w; }
+            text(body.querySelector('[data-sval]'), Math.round(p.splitW * 100) + '%');
+        }
         function refresh(still) {
             var p = A.prefs;
-            A.$$('[data-set]', body).forEach(function (b) { b.setAttribute('aria-pressed', String(p[b.dataset.set]) === b.dataset.v); });
-            A.$$('[data-style]', body).forEach(function (b) { b.setAttribute('aria-pressed', p.style === b.dataset.style); });
-            A.$$('[data-accent]', body).forEach(function (b) { b.setAttribute('aria-pressed', p.accent === b.dataset.accent); });
-            var cu = body.querySelector('.swatch.custom'); if (cu) { cu.setAttribute('aria-pressed', /^#/.test(p.accent)); if (/^#/.test(p.accent)) cu.style.setProperty('--sw', p.accent); }
-            var au = body.querySelector('[data-auto]'); if (au) au.setAttribute('aria-checked', p.auto);
-            var wv = body.querySelector('[data-wval]'); if (wv) wv.textContent = widthLabel();
-            var wb = body.querySelector('.wbar i'); if (wb) wb.style.width = (p.width >= 100 ? 100 : Math.round(30 + p.width * .62)) + '%';
-            var sv = body.querySelector('[data-sval]'); if (sv) sv.textContent = Math.round(p.splitW * 100) + '%';
-            var th = body.querySelector('[data-themes]'); if (th) th.innerHTML = themesHTML();
-            panel.classList.toggle('left', p.sideSettings === 'left');
+            A.$$('[data-set]', body).forEach(function (b) { attr(b, 'aria-pressed', String(p[b.dataset.set]) === b.dataset.v); });
+            A.$$('[data-style]', body).forEach(function (b) { attr(b, 'aria-pressed', p.style === b.dataset.style); });
+            A.$$('[data-accent]', body).forEach(function (b) { attr(b, 'aria-pressed', p.accent === b.dataset.accent); });
+            var cu = body.querySelector('.swatch.custom'); if (cu) { attr(cu, 'aria-pressed', /^#/.test(p.accent)); if (/^#/.test(p.accent) && cu.style.getPropertyValue('--sw') !== p.accent) cu.style.setProperty('--sw', p.accent); }
+            var au = body.querySelector('[data-auto]'); if (au) attr(au, 'aria-checked', p.auto);
+            refreshRanges();
+            text(body.querySelector('[data-fxval]'), fxLabel());
+            var th = body.querySelector('[data-themes]'), ts = p.style + '|' + A.theme();
+            if (th && (ts !== thSig || !th.firstChild)) { thSig = ts; th.innerHTML = themesHTML(); }
+            if (panel.classList.contains('left') !== (p.sideSettings === 'left')) panel.classList.toggle('left', p.sideSettings === 'left');
             if (A.segInd) A.segInd(L, !!still);
         }
         function onPrefs() { if (!busy) refresh(false); }
@@ -992,12 +1054,22 @@
                 if (A.ui) A.ui.demoSwap(stage, nx, tabs.indexOf(nx) > tabs.indexOf(cur) ? 1 : -1, pages[tabs.indexOf(nx)]);
             }
         });
-        var nameT = 0;
+        var nameT = 0, liveRaf = 0, liveFull = false;
+        /* a slider fires many input events per frame: apply the newest value once per frame, save once it settles */
+        function live(full) {
+            liveFull = liveFull || full;
+            if (!liveRaf) liveRaf = requestAnimationFrame(function () {
+                liveRaf = 0; busy = true; A.applyPrefs(); busy = false;
+                if (liveFull) refresh(true); else refreshRanges();
+                liveFull = false;
+            });
+            clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250);
+        }
         body.addEventListener('input', function (e) {
             var t = e.target;
-            if (t.dataset.range === 'width') { busy = true; A.prefs.width = +t.value; A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
-            else if (t.dataset.range === 'splitW') { busy = true; A.prefs.splitW = +t.value / 100; A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
-            else if (t.hasAttribute('data-accent-custom')) { busy = true; A.prefs.accent = t.value.toLowerCase(); A.applyPrefs(); busy = false; refresh(true); clearTimeout(nameT); nameT = setTimeout(function () { A.savePrefs(); }, 250); }
+            if (t.dataset.range === 'width') { A.prefs.width = +t.value; live(false); }
+            else if (t.dataset.range === 'splitW') { A.prefs.splitW = +t.value / 100; live(false); }
+            else if (t.hasAttribute('data-accent-custom')) { A.prefs.accent = t.value.toLowerCase(); live(true); }
             else if (t.hasAttribute('data-name')) { clearTimeout(nameT); nameT = setTimeout(function () { busy = true; A.prefs.name = t.value.replace(/[<>]/g, '').trim().slice(0, 24); A.savePrefs(); busy = false; }, 300); }
         });
     };

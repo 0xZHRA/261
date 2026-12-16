@@ -16,7 +16,7 @@
     var TABS = [['overview', '', 'overview', 'Overview'], ['notes', '/notes', 'book', 'Notes'], ['practice', '/practice', 'practice', 'Practice'], ['mock', '/mock', 'clock', 'Mock<span class="tl-x"> exam</span>'], ['print', '/print', 'printer', 'Print']];
     var PAGES = TABS.map(function (t) { return t[0]; });
     function frame() {
-        doc.body.insertAdjacentHTML('afterbegin', '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
+        doc.body.insertAdjacentHTML('afterbegin', '<div class="amb" aria-hidden="true"></div>');
         rail = A.el('<nav class="rail glass" aria-label="Main"></nav>');
         main = A.el('<main class="main" id="main"></main>');
         chead = A.el('<div class="chead"></div>');
@@ -37,13 +37,37 @@
             if (raf) return;
             raf = requestAnimationFrame(function () {
                 raf = 0; var y = window.scrollY;
+                /* the page reads its layout first; class changes come after, so a frame never lays out twice */
+                if (A.view && A.view.onScroll) A.view.onScroll();
                 toTop.classList.toggle('on', y > innerHeight * 1.4);
                 if (Date.now() < holdUntil) lastY = y;
                 else if (Math.abs(y - lastY) > 8) { root.classList.toggle('scroll-down', y > lastY && y > 140); lastY = y; }
                 root.classList.toggle('scrolled', y > 4);
-                if (A.view && A.view.onScroll) A.view.onScroll();
             });
         }, { passive: true });
+        /* Auto glass, second check: time real frames while the user scrolls. If this
+           device cannot keep up (median frame slower than ~36 fps over a few scrolls),
+           switch to the light look and remember it for two weeks. */
+        (function () {
+            try { var t = +localStorage.getItem('t261_fxslow_at') || 0; if (t && Date.now() - t > 14 * 864e5) { localStorage.removeItem('t261_fxslow'); localStorage.removeItem('t261_fxslow_at'); } } catch (e) {}
+            var samples = [], gestures = 0, running = false, done = false;
+            function measure() {
+                if (done || running || A.prefs.fx !== 'auto' || A.fxLevel() !== 'on') return;
+                running = true; gestures++;
+                var last = 0, until = performance.now() + 700;
+                requestAnimationFrame(function f(t) {
+                    if (doc.hidden || root.classList.contains('vt-on')) { running = false; return; }
+                    if (last) samples.push(t - last); last = t;
+                    if (t < until) return requestAnimationFrame(f);
+                    running = false;
+                    if (samples.length < 45 || gestures < 2) return;
+                    done = true; window.removeEventListener('scroll', measure);
+                    var s2 = samples.slice().sort(function (a, b) { return a - b; });
+                    if (s2[Math.floor(s2.length / 2)] > 28) { try { localStorage.setItem('t261_fxslow_at', String(Date.now())); } catch (e) {} A.markSlow(); }
+                });
+            }
+            window.addEventListener('scroll', measure, { passive: true });
+        })();
         /* the header's height drives every sticky offset below it */
         var setH = function () { root.style.setProperty('--chead-h', chead.offsetHeight + 'px'); root.style.setProperty('--tb-h', (topbar.offsetHeight || 0) + 'px'); };
         if (window.ResizeObserver) new ResizeObserver(setH).observe(chead); else window.addEventListener('resize', setH);
@@ -68,7 +92,7 @@
                 if (A.route.page === 'home' && homeSig && !A.layerOpen()) A.render();
             }
             sig = s2;
-            var d = A.$('[data-act="dark"]', topbar); if (d) d.innerHTML = I(A.THEMES[A.theme()].dark ? 'sun' : 'moon');
+            var d = A.$('[data-act="dark"]', topbar), dk = A.THEMES[A.theme()].dark ? 'sun' : 'moon'; if (d && d.dataset.ic !== dk) { d.dataset.ic = dk; d.innerHTML = I(dk); }
             requestAnimationFrame(function () { segInd(cbar, true); });
         });
         A.on('syncstate', function (st) { A.$$('.sdot').forEach(function (d) { d.dataset.state = st; }); });
@@ -248,11 +272,19 @@
     function subnav() { return ''; }
     function notes(h, c, S, params) { return A.notesView(h, c, S, params); }
     function segInd(scope, still) {
+        /* reads first, then writes: one layout for all the indicators instead of one per indicator */
+        var jobs = [];
         A.$$('[data-seg]', scope).forEach(function (s) {
             var ind = s.querySelector('.seg-ind'), cur = s.querySelector('[aria-current="page"], [aria-pressed="true"]');
             if (!ind) return;
-            if (!cur || !s.offsetWidth) { if (!cur) ind.style.width = '0'; return; }
-            var x = cur.offsetLeft, w = cur.offsetWidth, ox = +ind.dataset.x, ow = +ind.dataset.w;
+            if (!cur || !s.offsetWidth) { jobs.push({ ind: ind, none: !cur }); return; }
+            jobs.push({ ind: ind, x: cur.offsetLeft, w: cur.offsetWidth });
+        });
+        jobs.forEach(function (j) {
+            var ind = j.ind;
+            if (j.none !== undefined) { if (j.none && ind.style.width !== '0px') ind.style.width = '0'; return; }
+            var x = j.x, w = j.w, ox = +ind.dataset.x, ow = +ind.dataset.w;
+            if (ox === x && ow === w && ind.style.width === w + 'px' && !ind.classList.contains('stretch')) { if (ind.classList.contains('still') !== !!still) ind.classList.toggle('still', !!still); return; }
             ind.dataset.x = x; ind.dataset.w = w;
             clearTimeout(ind._t); ind.classList.remove('stretch');
             /* liquid move: the pill first stretches over both tabs, then springs onto the new one */
@@ -835,7 +867,7 @@
             var PH = 't261_splith';
             function setF(f, save) {
                 f = A.clamp(f, .25, .75);
-                root.style.setProperty('--fq', (1 - f).toFixed(3) + 'fr'); root.style.setProperty('--fn', f.toFixed(3) + 'fr');
+                A.splitCss(f);
                 hd.setAttribute('aria-valuenow', Math.round(f * 100));
                 if (save && Math.abs(f - A.prefs.splitW) > .004) { A.prefs.splitW = +f.toFixed(3); A.savePrefs(); }
             }

@@ -65,9 +65,9 @@
         }
         var k = U.k(), origin = o.origin && shown(o.origin) ? o.origin : null;
         var ro = old.getBoundingClientRect();
-        root.style.setProperty('--vt-dx', (-(o.dir || 0) * 80 * k).toFixed(1) + 'px');
-        root.style.setProperty('--vt-ox', Math.round(innerWidth / 2 - ro.left) + 'px');
-        root.style.setProperty('--vt-oy', Math.round(innerHeight / 2 - ro.top) + 'px');
+        /* written on the transition's own layers, not on <html>: a variable on <html> would restyle every element */
+        var vtv = '--vt-dx: ' + (-(o.dir || 0) * 80 * k).toFixed(1) + 'px; --vt-ox: ' + Math.round(innerWidth / 2 - ro.left) + 'px; --vt-oy: ' + Math.round(innerHeight / 2 - ro.top) + 'px;';
+        if (A.dynCss) A.dynCss('vt', 'html.vt-on::view-transition-old(pgo), html.vt-on::view-transition-old(pgb) { ' + vtv + ' }');
         if (doc.startViewTransition && !U.noVT) {
             vtClear();
             var back = !!o.back;
@@ -170,11 +170,17 @@
     }, { passive: true });
 
     /* ---------------- staggered entrance ---------------- */
+    /* only the items on screen take part: rows below the fold would animate unseen and cost every frame */
     U.stagger = function (els, from) {
         if (U.level() === 'off' || !els) return;
         els = [].slice.call(els);
         els.forEach(function (el) { el.classList.remove('st-in'); });
-        if (els.length) void els[0].offsetWidth;
+        if (!els.length) return;
+        var vh = innerHeight, vw = innerWidth;
+        els = els.filter(function (el) {
+            var r = el.getBoundingClientRect();
+            return (r.width || r.height) && r.bottom > -20 && r.top < vh + 20 && r.right > -20 && r.left < vw + 20;
+        }).slice(0, 24);
         els.forEach(function (el, i) {
             el.style.setProperty('--i', Math.min(i + (from || 0), 18));
             el.classList.add('st-in');
