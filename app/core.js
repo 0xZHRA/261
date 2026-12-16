@@ -146,12 +146,12 @@
     A.FONT_OPTS = FONT_OPTS; A.ACCENTS = ACCENTS;
     var PREF_KEY = 't261_prefs';
     var DEF = { style: 'glass', themes: { glass: 'glass-light', paper: 'paper-ivory', plain: 'plain-light' }, auto: true,
-        motion: 'full', strength: 'bold', speed: 'normal', size: 'm', fx: 'auto', reveal: 'check', order: [], hidden: [],
+        motion: 'full', strength: 'bold', speed: 'normal', size: 'm', fx: 'auto', reveal: 'instant', order: [], hidden: [],
         width: 100, density: 'comfortable', font: 'auto', radius: 'default', accent: 'course',
         railPos: 'left', railStyle: 'labels', tabStyle: 'both', hints: 'on', goal: 20,
         sideSettings: 'right', sideAccount: 'right', sideSearch: 'center', splitSide: 'right', splitW: 0.5, hideSec: false, name: '' };
     var ENUMS = { motion: ['full', 'reduced', 'off'], strength: ['gentle', 'standard', 'bold'], speed: ['slow', 'normal', 'fast'], size: ['s', 'm', 'l', 'xl'], fx: ['auto', 'on', 'off'],
-        reveal: ['check', 'instant'], density: ['compact', 'comfortable', 'spacious'], font: Object.keys(FONT_OPTS), radius: ['square', 'soft', 'default', 'round'],
+        reveal: ['instant', 'check'], density: ['compact', 'comfortable', 'spacious'], font: Object.keys(FONT_OPTS), radius: ['square', 'soft', 'default', 'round'],
         railPos: ['left', 'right', 'top', 'bottom'], railStyle: ['icons', 'labels', 'wide'], tabStyle: ['both', 'labels'], hints: ['on', 'off'],
         sideSettings: ['right', 'left'], sideAccount: ['right', 'left'], sideSearch: ['center', 'left', 'right'], splitSide: ['right', 'left'] };
     A.PREF_DEF = DEF;
@@ -164,6 +164,10 @@
         if (!p.fx && (p.effects || p.transparency) === 'off') p.fx = 'off';
         Object.keys(ENUMS).forEach(function (k) { if (ENUMS[k].indexOf(p[k]) >= 0) o[k] = p[k]; });
         o.rail = p.rail === 'hide' ? 'hide' : 'show';
+        /* answers now show right after a pick; older saved prefs held the former default, so move them over once */
+        if (p.revealV !== 2) o.reveal = 'instant';
+        o.revealV = 2;
+        o.hideSec = p.hideSec === true;
         var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.length < 20; }).slice(0, 30) : []; };
         o.order = ids(p.order); o.hidden = ids(p.hidden);
         if (typeof p.width === 'number' && isFinite(p.width)) o.width = Math.round(A.clamp(p.width, 0, 100));
@@ -944,7 +948,7 @@
                 '<button type="button" class="btn" data-demo style="margin-top:14px">' + ic('play') + 'Play a page change</button></section>' +
 
                 '<section class="set-sec" id="set-practice">' + head('practice', 'Practice', 'practice', 'Answers, goals and the notes pane.') +
-                '<div class="lbl">Show the answer</div>' + seg('reveal', [['check', 'When I press Check'], ['instant', 'Right after I pick']]) +
+                '<div class="lbl">Show the answer</div>' + seg('reveal', [['instant', 'Right after I pick'], ['check', 'When I press Check']]) +
                 '<p class="set-note">With Check, you can change your pick until you check it, and the solution stays hidden until then.</p>' +
                 '<div class="lbl">Daily goal</div>' + seg('goal', [[0, 'Off'], [10, '10'], [20, '20'], [30, '30'], [50, '50']]) +
                 '<p class="set-note">Questions a day. The home page fills a ring as you go.</p>' +
