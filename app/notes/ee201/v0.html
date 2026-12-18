@@ -1,49 +1,59 @@
-
-    <div class="n-head">
-        <div>
-            <span class="n-kick">Prerequisite Emergency Toolkit</span>
-        </div>
-        <div>Read this once before touching Section 4.9. Nothing in Ch. 4, 6, or 7 is magic—it all boils down to these 6 tools.</div>
+<div class="n-video" data-v="[{&quot;id&quot;: &quot;nuLfvCV1Y1k&quot;, &quot;title&quot;: &quot;Alhassoun · Ch 1–4 Complete Review&quot;, &quot;sum&quot;: &quot;KFUPM Prof. Mohammad Alhassoun full problem session covering KVL/KCL, Nodal, Mesh, and Ch 4 theorems.&quot;}, {&quot;id&quot;: &quot;5NUzwCA4xqg&quot;, &quot;title&quot;: &quot;Alhassoun · Nodal Analysis (Ch 4.2–4.4)&quot;, &quot;sum&quot;: &quot;Node-voltage equations with independent and dependent sources.&quot;}, {&quot;id&quot;: &quot;AbPU8ocU94U&quot;, &quot;title&quot;: &quot;Alhassoun · Mesh Analysis (Ch 4.5–4.6)&quot;, &quot;sum&quot;: &quot;Mesh currents and supermeshes step by step.&quot;}]"></div>
+<div class="n-head">
+    <div>
+        <span class="n-kick">Final Exam Start Here</span>
     </div>
-    <div class="n-body">
-        <ol>
-            <li>
-                <strong>Ohm's Law &amp; Passive Sign Convention ($v = iR$):</strong>
-                Imagine current $i$ is water flowing downhill from a higher pressure ($+$) to a lower pressure ($-$).
-                When current $i$ enters the <strong>$+$ terminal</strong> of a resistor $R$, Ohm's Law says $v = +iR$. If $i$ enters the <strong>$-$ terminal</strong>, flip the sign: $v = -iR$.<br>
-                <em>Power rule:</em> $p = v \cdot i$ (with $i$ entering $+$). If $p &gt; 0$, the element <strong>absorbs</strong> (uses/stores) power; if $p &lt; 0$, it <strong>delivers</strong> (supplies) power.
-            </li>
-            <li>
-                <strong>KCL (Kirchhoff's Current Law — "What Flows In Must Flow Out"):</strong>
-                A <em>node</em> is ANY continuous copper wire (even if it bends around corners or splits into 3 branches!). Because charge cannot pile up at a dot:
-                $$\sum i_{\text{entering node}} = \sum i_{\text{leaving node}} \quad\text{or in Nodal Analysis:}\quad \sum_{k} \frac{v_{\text{node}} - v_{\text{neighbor}}}{R_k} + \sum i_{\text{leaving sources}} = 0.$$
-                <em>Golden check:</em> Always verify signs by asking: "Is this arrow pointing INTO my node (put $-$) or OUT OF my node (put $+$)?"
-            </li>
-            <li>
-                <strong>KVL (Kirchhoff's Voltage Law — "Around Any Closed Loop, Pressure Changes Sum to Zero"):</strong>
-                Pick a starting corner and walk clockwise around one closed path: if you hit $-$ then $+$ (a battery rise), write $-V$; if you hit $+$ then $-$ (a voltage drop), write $+V$. Sum $= 0$.
-            </li>
-            <li>
-                <strong>Series vs. Parallel &amp; Exact Divider Formulas (Zero Guesswork):</strong>
-                <ul>
-                    <li><strong>Series (same current $i$ flows through both, no branch split in between):</strong> $R_{\text{eq}} = R_1 + R_2$. Voltage splits directly by size (<strong>Voltage Divider Rule — VDR</strong>):
-                    $$v_{R_1} = V_{\text{total}} \cdot \frac{R_1}{R_1 + R_2}$$</li>
-                    <li><strong>Parallel (both ends touch the SAME two nodes, so same voltage $v$ across both):</strong> $R_{\text{eq}} = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}$. Current splits inversely (the <strong>other</strong> resistor goes on top! <strong>Current Divider Rule — CDR</strong>):
-                    $$i_{R_1} = I_{\text{total}} \cdot \frac{R_2}{R_1 + R_2}$$</li>
-                </ul>
-            </li>
-            <li>
-                <strong>Short Circuit ($0\,\Omega$) vs. Open Circuit ($\infty\,\Omega$) — Don't Confuse Them!</strong>
-                <ul>
-                    <li><strong>Short Circuit (plain wire):</strong> Voltage across it is <strong>ALWAYS $0\text{ V}$</strong> ($v = 0$), while current $i$ can be ANY value dictated by the rest of the circuit. <em>Wait: anything wired in parallel with a short has $0\text{ V}$ across it, so it gets bypassed (zero current)!</em></li>
-                    <li><strong>Open Circuit (broken wire):</strong> Current through it is <strong>ALWAYS $0\text{ A}$</strong> ($i = 0$), while voltage $v$ across the gap can be anything! <em>So any resistor in series with an open branch has $v_R = 0 \cdot R = 0\text{ V}$ (zero voltage drop—just read the node voltage right across it!).</em></li>
-                </ul>
-            </li>
-            <li>
-                <strong>Independent Sources (Circles) vs. Dependent Sources (Diamonds):</strong>
-                A <strong>circle</strong> ($10\text{ V}$ or $3\text{ A}$) pushes a fixed constant value no matter what. When you "turn off / deactivate" an independent source (for Superposition or $R_{Th}$):
-                <strong>Voltage source ($0\text{ V}$) $\to$ replace with a wire (Short); Current source ($0\text{ A}$) $\to$ erase it (Open).</strong><br>
-                A <strong>diamond</strong> ($2 v_x$ or $4 i_a$) is controlled by another voltage/current in the circuit—<strong>NEVER erase or deactivate a diamond dependent source</strong> during Superposition or $R_{Th}$!
-            </li>
-        </ol>
+    <div class="n-box n-note">
+        <strong>Term 261 Final Exam Logistics (15 Dec Blackboard Notice):</strong><br>
+        • <strong>When &amp; Where:</strong> Tuesday, <strong>22 December 2026</strong>, <strong>7:00 PM – 9:40 PM</strong> (160 min) · Bldg 54-021-9 (Male) / 54-021-10 (Female). Bring a complex-capable calculator (Casio FX-991).<br>
+        • <strong>Scope (Comprehensive):</strong> <strong>~60% Post-Major 2 (Ch. 9 &amp; Ch. 10)</strong> + <strong>~40% Exam 1 &amp; 2 Review (Ch. 1, 2, 3, 4, 6, 7)</strong>.<br>
+        • <strong>Format:</strong> <strong>6 Essay Problems (60 pts, 50%)</strong> + <strong>~20 MCQs (60 pts, 50%)</strong>.<br>
+        • <strong>EXCLUDED Topics:</strong> <strong>Chapter 8 (RLC)</strong>, <strong>Non-Sinusoidal RMS (Ex 9.4)</strong>, <strong>Section 9.10 Linear/Real Transformers</strong> (only Sec 9.11 Ideal Transformers is included), <strong>Power Factor Correction (Ex 10.6c)</strong>, and <strong>AC Delta-to-Wye (Sec 9.6)</strong>.
     </div>
+    <div class="n-box n-trap">
+        <strong>High-Priority Habits Before Starting Any Problem:</strong>
+        <ul>
+            <li><strong>Follow explicit method constraints:</strong> If a problem says <em>"using Superposition"</em>, <em>"using Nodal"</em>, or <em>"using Source Transformation"</em>, using another method earns <strong>0 points</strong>.</li>
+            <li><strong>Never turn off dependent sources:</strong> Keep diamond sources ($2v_x, 0.5i_x$) active in every Superposition case and use a $1\text{ A}$ / $1\text{ V}$ test source for $R_{\text{Th}}$ or $\mathbf{Z}_{\text{Th}}$.</li>
+            <li><strong>Check dot polarity &amp; signs explicitly:</strong> Mark $+$ at the dotted end of coils and Ideal Transformers before writing any KVL or ratio equation; verify $v(0^+)$ and $v(\infty)$ on transients.</li>
+            <li><strong>Always write units:</strong> $\text{V}, \text{A}, \Omega, \text{W}, \text{VA}, \text{VAR}$ on every boxed result.</li>
+        </ul>
+    </div>
+</div>
+<div class="n-body">
+    <h4>Chapters 1–4 Emergency Toolkit (The 6 Core Laws)</h4>
+    <ol>
+        <li>
+            <strong>Ohm's Law &amp; Passive Sign Convention ($v = iR$):</strong>
+            When current $i$ enters the <strong>$+$ terminal</strong> of a resistor $R$, $v = +iR$. If $i$ enters the <strong>$-$ terminal</strong>, flip the sign: $v = -iR$.<br>
+            <em>Power rule:</em> $p = v \cdot i$ (with $i$ entering $+$). If $p &gt; 0$, the element <strong>absorbs</strong> power; if $p &lt; 0$, it <strong>delivers</strong> power.
+        </li>
+        <li>
+            <strong>KCL (Kirchhoff's Current Law):</strong>
+            $$\sum i_{\text{entering node}} = \sum i_{\text{leaving node}} \quad\text{or in Nodal Analysis:}\quad \sum_{k} \frac{v_{\text{node}} - v_{\text{neighbor}}}{R_k} + \sum i_{\text{leaving sources}} = 0.$$
+            <em>Golden check:</em> Ask "Is this current arrow pointing INTO my node (put $-$) or OUT OF my node (put $+$)?"
+        </li>
+        <li>
+            <strong>KVL (Kirchhoff's Voltage Law):</strong>
+            Walk clockwise around one closed loop: hit $-$ then $+$ (rise) $\to -V$; hit $+$ then $-$ (drop) $\to +V$. Sum $= 0$.
+        </li>
+        <li>
+            <strong>Series vs. Parallel &amp; Dividers:</strong>
+            <ul>
+                <li><strong>Series:</strong> $R_{\text{eq}} = R_1 + R_2$. <strong>VDR:</strong> $v_{R_1} = V_{\text{total}} \cdot \frac{R_1}{R_1 + R_2}$.</li>
+                <li><strong>Parallel:</strong> $R_{\text{eq}} = \frac{R_1 R_2}{R_1 + R_2}$. <strong>CDR (other resistor on top!):</strong> $i_{R_1} = I_{\text{total}} \cdot \frac{R_2}{R_1 + R_2}$.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Short Circuit ($0\,\Omega$) vs. Open Circuit ($\infty\,\Omega$):</strong>
+            <ul>
+                <li><strong>Short:</strong> $v = 0\text{ V}$ always; parallel elements have $0\text{ V}$ across them and carry zero current.</li>
+                <li><strong>Open:</strong> $i = 0\text{ A}$ always; series resistors drop $0\text{ V}$.</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Independent Circles vs. Dependent Diamonds:</strong>
+            Deactivating an independent circle: <strong>Voltage source $\to$ Short wire</strong>; <strong>Current source $\to$ Open break</strong>. Never deactivate a diamond dependent source.
+        </li>
+    </ol>
+</div>
