@@ -6,7 +6,7 @@
 (function () {
     'use strict';
     var A = window.A, doc = document, root = doc.documentElement, I = A.icon, esc = A.esc;
-    var V = '2';
+    var V = '3';
 
     /* ---------- data ---------- */
     var idxCache = {}, htmlCache = {};
