@@ -3,7 +3,7 @@
    gets the newest version; the last copy is used when there is no
    connection. KaTeX and font files are versioned, so they come from the cache.
    The sync API and PDFs always go to the network. */
-var CACHE = 't261-offline-v2';
+var CACHE = 't261-offline-v3';
 
 self.addEventListener('install', function (e) {
     e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./']); }).catch(function () {}).then(function () { return self.skipWaiting(); }));

@@ -6,7 +6,7 @@
 (function () {
     'use strict';
     var A = window.A, doc = document, root = doc.documentElement, I = A.icon, esc = A.esc;
-    var V = '3';
+    var V = '4';
 
     /* ---------- data ---------- */
     var idxCache = {}, htmlCache = {};
@@ -57,8 +57,9 @@
     function secQs(c, ch) { return ch.sec && c.secs && c.secs[ch.sec] ? c.secs[ch.sec].n : 0; }
 
     /* ---------- widgets and scripts carried over from the classic pages ---------- */
-    var widgetsP = null;
+    var widgetsP = null, eeWgP = null;
     function widgets() { if (!widgetsP) widgetsP = A.load('COE202/js/interactive_widgets.js?v=2'); return widgetsP; }
+    function eeWatchGuide() { if (window.EE201WatchGuide) return Promise.resolve(); if (!eeWgP) eeWgP = A.load('app/notes/ee201/watch-guide.js?v=1').catch(function (e) { eeWgP = null; throw e; }); return eeWgP; }
     function runScript(src) {
         return new Promise(function (res) {
             var s = doc.createElement('script'); s.src = src + '?v=' + V + '&r=' + Date.now(); s.onload = s.onerror = function () { s.remove(); res(); };
@@ -166,6 +167,7 @@
             '<span class="bk-cta"><span class="btn primary lg">' + I('book') + (started && nextCh ? (lastCh === nextCh ? 'Continue reading' : 'Read next') : 'Start reading') + I('arrow') + '</span>' +
             (nextCh ? '<span class="bk-next"><small>' + (lastCh === nextCh ? 'You stopped at' : 'Up next') + '</small><b>' + esc((nextCh.label ? nextCh.label + ' · ' : '') + nextCh.short) + '</b></span>' : '') + '</span></a>' +
             '</section>' +
+            (c.id === 'EE201' ? '<section class="wg-slot" data-ee-wg></section>' : '') +
             '<section class="toc" aria-label="Contents"><div class="toc-h"><h2>Contents</h2><span class="sp"></span><div class="seg small" data-seg data-tocf><span class="seg-ind"></span><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="unread" aria-pressed="false">Unread</button><button type="button" data-f="started" aria-pressed="false">In progress</button></div></div>' +
             groups.map(function (g) {
                 return '<div class="toc-group">' + (groups.length > 1 ? '<div class="toc-gh"><span>' + esc(g.name) + '</span><i></i><small>' + g.items.length + '</small></div>' : '') + g.items.map(function (ch) {
@@ -182,6 +184,8 @@
                 }).join('') + '</div>';
             }).join('') + '<p class="toc-empty" hidden>Nothing here. Every chapter in this list is ' + 'finished or not started yet.</p></section>' + paperHTML;
         A.typeset(h);
+        var wgLib = h.querySelector('[data-ee-wg]');
+        if (wgLib) eeWatchGuide().then(function () { if (wgLib.isConnected && window.EE201WatchGuide) window.EE201WatchGuide.mount(wgLib, { collapsible: true }); }).catch(function () {});
         var tf = h.querySelector('[data-tocf]');
         tf.addEventListener('click', function (e) {
             var b = e.target.closest('[data-f]'); if (!b) return;
@@ -269,6 +273,8 @@
             toc.innerHTML = heads.map(function (x, i) { return '<a href="#" data-h="' + i + '" class="t-' + x.tagName.toLowerCase() + '">' + esc(plain(x.textContent)) + '</a>'; }).join('');
             if (!heads.length) h.querySelector('.ntoc').hidden = true;
             var after = [];
+            var wgIn = body.querySelector('[data-ee-wg]');
+            if (wgIn) after.push(eeWatchGuide().then(function () { if (alive && window.EE201WatchGuide) window.EE201WatchGuide.mount(wgIn, { collapsible: false }); }).catch(function () {}));
             if (body.querySelector('[data-widget]')) after.push(widgets().then(function () { if (alive && window.COE202Widgets) { try { window.COE202Widgets.mountInContainer(body); } catch (e) { console.error(e); } } }));
             if (ch.script) after.push(runScript('app/notes/' + c.slug + '/' + ch.script));
             var afterP = Promise.all(after);

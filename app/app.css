@@ -2389,3 +2389,109 @@ html.hide-sec .q-sec-hid { display: inline-flex; }
 
 /* filters: a section or source with no questions under the other choices */
 .tog.is-empty { opacity: .45; }
+
+/* ---------- 24. EE 201 Interactive Final Exam Watch Guide ---------- */
+.wg-slot { margin-top: 24px; }
+.wg-slot.wg-inline { margin: 14px 0 28px; }
+.wg { border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); overflow: hidden; box-shadow: var(--sh-1); font-family: var(--f-ui); }
+.wg-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--hue) 5%, var(--surface)); }
+.wg.is-collapsed .wg-head { border-bottom: 0; }
+.wg-head-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.wg-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wg-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r); background: var(--hue-soft); color: var(--hue); flex: none; }
+.wg-ic svg { width: 19px; height: 19px; }
+.wg-kicker { font: 650 11px var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--hue); margin-bottom: 2px; }
+.wg-title { margin: 0; font: 720 18px/1.25 var(--f-display); letter-spacing: -.01em; color: var(--ink); }
+.wg-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wg-stat { text-align: right; line-height: 1.25; }
+.wg-stat b { display: block; font: 700 13.5px var(--f-mono); color: var(--ink); }
+.wg-stat small { display: block; font: 500 12px var(--f-mono); color: var(--ink-3); }
+.wg-toggle svg { width: 15px; height: 15px; transition: transform .18s ease; }
+.wg.is-collapsed .wg-toggle svg { transform: rotate(-90deg); }
+.wg-bar { margin-top: 12px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.wg-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--ok); transition: width .22s ease; }
+
+.wg-body { padding: 16px 20px 20px; }
+.wg-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.wg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.wg-pills, .wg-topics { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wg-pill, .wg-tbtn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+    padding: 6px 12px; border-radius: var(--pill, 999px); font: 600 12.5px var(--f-ui); cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.wg-pill:hover, .wg-tbtn:hover { border-color: var(--hue-line); color: var(--ink); }
+.wg-pill[aria-pressed="true"], .wg-tbtn[aria-pressed="true"] {
+    background: var(--hue); color: var(--hue-ink); border-color: var(--hue);
+}
+.wg-search {
+    position: relative; display: flex; align-items: center; flex: 1 1 230px; max-width: 340px;
+}
+.wg-search svg { position: absolute; left: 11px; width: 15px; height: 15px; color: var(--ink-3); pointer-events: none; }
+.wg-search input {
+    width: 100%; padding: 7px 12px 7px 33px; border-radius: var(--r);
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    font: 500 13px var(--f-ui);
+}
+.wg-search input:focus { outline: none; border-color: var(--hue); box-shadow: 0 0 0 3px var(--hue-soft); }
+
+.wg-list { display: flex; flex-direction: column; gap: 20px; }
+.wg-gh { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.wg-gh-title { font: 700 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--hue); }
+.wg-gh i { flex: 1; height: 1px; background: var(--hue-line); }
+.wg-gh small { font: 600 11.5px var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+.wg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+
+.wg-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 13px 14px;
+    border-radius: var(--r); border: 1px solid var(--line); background: var(--surface-2);
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.wg-card:hover { border-color: var(--hue-line); box-shadow: var(--sh-1); }
+.wg-card.is-done { background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.wg-card.is-playing { grid-column: 1 / -1; border-color: var(--hue); background: var(--surface); }
+
+.wg-card-top { display: flex; align-items: flex-start; gap: 11px; }
+.wg-check {
+    flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 2px;
+    border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--surface);
+    color: transparent; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.wg-check svg { width: 14px; height: 14px; }
+.wg-check:hover { border-color: var(--ok); }
+.wg-check.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+.wg-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.wg-card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wg-badge { font: 700 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; }
+.wg-badge.core { background: var(--hue-soft); color: var(--hue); }
+.wg-badge.review { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); }
+.wg-meta-pill { font: 600 11px var(--f-mono); color: var(--ink-3); }
+.wg-card-title { margin: 0; font: 700 14.5px/1.35 var(--f-display); color: var(--ink); }
+.wg-card.is-done .wg-card-title { color: var(--ink-2); }
+.wg-card-covers { margin: 0; font: 450 13px/1.45 var(--f-ui); color: var(--ink-2); }
+
+.wg-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.wg-lessons { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.wg-lbl { font: 600 11px var(--f-mono); color: var(--ink-3); margin-right: 2px; }
+.wg-lesson {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+    border-radius: 6px; border: 1px solid var(--hue-line); background: var(--surface);
+    color: var(--hue); font: 600 11.5px var(--f-mono); text-decoration: none;
+}
+.wg-lesson svg { width: 12px; height: 12px; flex: none; }
+.wg-lesson:hover { background: var(--hue); color: var(--hue-ink); }
+
+.wg-vacts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wg-vacts .btn svg { width: 13px; height: 13px; }
+.wg-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: calc(var(--r) - 2px); overflow: hidden; background: #000; margin-top: 4px; }
+.wg-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.wg-empty { padding: 26px 16px; text-align: center; border-radius: var(--r); border: 1px dashed var(--line-strong); color: var(--ink-2); font-size: 13.5px; }
+
+@media (max-width: 720px) {
+    .wg-head { padding: 14px; }
+    .wg-body { padding: 12px 14px 16px; }
+    .wg-grid { grid-template-columns: 1fr; }
+    .wg-search { max-width: none; width: 100%; }
+    .wg-stat { text-align: left; }
+}
