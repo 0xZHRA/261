@@ -760,6 +760,20 @@
             acc(c.id + ':mom', 'Momentum', 'Questions answered each day', 'bolt', momentumCard([c], 'Last 14 days', 'Questions answered each day in ' + c.code)) +
             acc(c.id + ':mocks', 'Mock exams', S.mocks.length ? S.mocks.length + ' taken · best ' + best + '%' : 'None taken yet', 'clock', mockHTML) +
             acc(c.id + ':notes', c.notes ? 'Notes' : 'Papers', c.notes ? 'Chapters, continue reading' : 'The original booklets', 'book', notesHTML) +
+            (c.notes && c.papers && c.papers.length ? acc(c.id + ':files', 'Study files & PDFs', c.papers.length + ' files · Syllabus, Ch 9–10 suggested, HWs, Majors & slides', 'file', (function () {
+                var groups = [], byG = {};
+                c.papers.forEach(function (p) {
+                    var g = p[0] || 'Files';
+                    if (!byG[g]) { byG[g] = []; groups.push(g); }
+                    byG[g].push(p);
+                });
+                return groups.map(function (g) {
+                    return '<div style="margin:10px 0 4px;font:700 11px var(--f-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)">' + esc(g) + '</div>' +
+                        '<div class="links">' + byG[g].map(function (p) {
+                            return '<a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + I('file') + esc(p[1]) + I('ext', 'ext') + '</a>';
+                        }).join('') + '</div>';
+                }).join('');
+            })()) : '') +
             '</div>';
         A.accordions(h);
         if (c.notes) A.notesIndex(c).then(function (list) {
@@ -783,7 +797,25 @@
     function pkey(c) { return 't261_practice_' + c.id; }
     function pstate(c) {
         var s = A.lsGet(pkey(c), null) || {};
-        return { secs: s.secs || null, srcs: s.srcs || null, tags: s.tags || null, status: s.status || 'all', q: s.q || '', shuffle: !!s.shuffle, seed: s.seed || 1, view: s.view || 'one', pos: s.pos || '', page: s.page || 0, map: s.map !== false, split: !!s.split };
+        var changed = false;
+        var secs = s.secs || null, srcs = s.srcs || null, tags = s.tags || null;
+        if (secs && c.secs) {
+            var ns = secs.filter(function (k) { return !!c.secs[k]; });
+            if (ns.length !== secs.length) { secs = ns.length ? ns : null; changed = true; }
+        }
+        if (srcs && c.srcs) {
+            var validSrc = c.srcs.map(function (x) { return x.key; });
+            var nsr = srcs.filter(function (k) { return validSrc.indexOf(k) >= 0; });
+            if (nsr.length !== srcs.length) { srcs = nsr.length ? nsr : null; changed = true; }
+        }
+        if (tags && c.tagList) {
+            var validTag = c.tagList.map(function (x) { return x.key; });
+            var nt = tags.filter(function (k) { return validTag.indexOf(k) >= 0; });
+            if (nt.length !== tags.length) { tags = nt.length ? nt : null; changed = true; }
+        }
+        var out = { secs: secs, srcs: srcs, tags: tags, status: s.status || 'all', q: s.q || '', shuffle: !!s.shuffle, seed: s.seed || 1, view: s.view || 'one', pos: s.pos || '', page: s.page || 0, map: s.map !== false, split: !!s.split };
+        if (changed) A.lsSet(pkey(c), out);
+        return out;
     }
     function savePstate(c, p) { A.lsSet(pkey(c), p); }
     function seeded(arr, seed) {

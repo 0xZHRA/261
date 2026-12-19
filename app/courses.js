@@ -88,8 +88,13 @@
 
     /* ---------- EE 201 ---------- */
     var EE_CH = { '4': 'Chapter 4 · Circuit Analysis Techniques', '6': 'Chapter 6 · Inductance, Capacitance and Mutual Inductance', '7': 'Chapter 7 · First-Order RL and RC Circuits',
-        '8': 'Chapter 8 · Natural and Step Responses of RLC Circuits', '9': 'Chapter 9 · Sinusoidal Steady-State Analysis', '10': 'Chapter 10 · Sinusoidal Steady-State Power' };
-    function eeSrc(t) { return /Textbook|Nilsson/i.test(t) ? 'Textbook' : (/Homework|Quiz/i.test(t) ? 'Homework and quizzes' : 'Official exams'); }
+        '9': 'Chapter 9 · Sinusoidal Steady-State Analysis', '10': 'Chapter 10 · Sinusoidal Steady-State Power' };
+    function eeSrc(t) {
+        if (/Syllabus Suggested/i.test(t)) return 'T261 Syllabus Suggested';
+        if (/Homework/i.test(t)) return 'T261 Homeworks (HW3–HW4)';
+        if (/Textbook|Nilsson/i.test(t)) return 'Textbook Examples';
+        return 'Official Exams (2020–2026)';
+    }
     function ee(bank, topics, dir) {
         var views = {}; (topics || []).forEach(function (t) { views[t.view_id] = t; });
         return bank.map(function (q) {
@@ -97,12 +102,15 @@
             var ch = String(q.section).split('.')[0];
             var choices = q.choices || [];
             var mcq = q.format !== 'written' && choices.length;
+            var srcKey = eeSrc(q.source_type);
             var tags = [];
-            if (q.is_core_hw) tags.push('Core 80%: HW3 and HW4');
-            if (q.hw_gap) tags.push('20% outside HW3/HW4');
+            if (ch === '9' || ch === '10') tags.push('Core 60%: Ch 9 & Ch 10');
+            else tags.push('Review 40%: Ch 4, 6 & 7');
+            if (q.is_syllabus_suggested || /^261_HW/.test(q.term || '')) tags.push('Must-Do: T261 Syllabus & HW');
+            if (srcKey === 'Official Exams (2020–2026)') tags.push('Official Exams');
             var fig = q.figure ? dir + q.figure : '';
             return {
-                id: q.id, n: String(q.number || ''), src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: eeSrc(q.source_type),
+                id: q.id, n: String(q.number || ''), src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: srcKey,
                 sec: q.view_id, secLabel: q.section, secTitle: (v.title || q.topic).replace(/\s*\(Written Slot \d\)\s*/, ''),
                 topicKey: ch, topicTitle: EE_CH[ch] || 'Chapter ' + ch, tag: q.topic || '',
                 html: q.question + (fig ? '<figure class="m2-fig"><img src="' + fig + '" alt="Circuit for ' + A.esc(q.id) + '" loading="lazy"></figure>' : ''),
@@ -147,18 +155,36 @@
           ],
           intro: 'Final exam questions from Term 232 to Term 253 and Major 2 questions from Term 221 to Term 253, each with a step-by-step solution.',
           notes: true, papers: [] },
-        { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: '21 lessons with lecture videos · Ch 4–10 Final & Major 2 bank · mock exams',
-          bankLabel: 'Final & Major 2 bank', dir: 'EE201/', gate: false,
+        { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: '19 lessons + Eng. Karim Watch Guide · Final Exam bank (Ch 4, 6, 7, 9, 10) · mock exams & study files',
+          bankLabel: 'Final Exam bank', dir: 'EE201/', gate: false,
           keys: { progress: 'ee201_progress_v1_', bookmarks: 'ee201_bookmarks_v1_', cloud: 'ee201_user_', sim: '' },
-          load: function () { return A.load('EE201/ee201_exam2_bank.js').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
+          load: function () { return A.load('EE201/ee201_exam2_bank.js?v=4').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
           examSets: [
-              { key: 'all', label: 'All chapters', secs: null },
-              { key: 'final_all', label: 'T261 Final scope', hint: 'Ch 4, 6, 7, 9, 10 (no Ch 8)', secs: ['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v15','v16','v17','v18','v19','v20'] },
-              { key: 'post_m2', label: 'Post-Major 2 (60%)', hint: 'Ch 9 and Ch 10', secs: ['v15','v16','v17','v18','v19','v20'] },
-              { key: 'pre_m2', label: 'Exam 1 & 2 review (40%)', hint: 'Ch 4, 6, 7', secs: ['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'] }
+              { key: 'all', label: 'All Final scope', hint: 'Ch 4, 6, 7, 9, 10 (no Ch 8)', secs: null },
+              { key: 'post_m2', label: 'Core 60%: Ch 9 & 10', hint: 'Phasors, Ideal Xfmr, AC Power', secs: ['v15','v16','v17','v18','v19','v20'] },
+              { key: 'pre_m2', label: 'Review 40%: Ch 4, 6, 7', hint: 'Theorems, L/C, Mutual, RL/RC', secs: ['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'] }
           ],
-          intro: 'Official Term 261 Final and Major 2 exam questions, homework and textbook problems across Chapters 4 to 10 (60% Ch 9–10, 40% Ch 4–7; Ch 8 excluded).',
-          notes: true, papers: [] },
+          intro: 'Term 261 Final Exam bank (206 verified questions): 26 syllabus suggested textbook problems (Ch 9–10), T261 HW3–HW4, and recent official exams (2020–2026). Ch 8, linear transformers, PF correction, and quizzes are excluded.',
+          notes: true, papers: [
+            ['Final Exam Brief', 'EE 201 (261) Course Syllabus', 'EE201/files/EE201_261_Course_Syllabus.pdf'],
+            ['Final Exam Brief', 'Term 261 Final Exam Format & Exclusions (.md)', 'EE201/files/EE201_Final_Exam_Format.md'],
+            ['Suggested Textbook Problems (60% Core)', 'Ch 9 Suggested Problems & Official 10th Ed Solutions (13/16 in-scope)', 'EE201/files/Ch09_Suggested_Problems_and_Solutions.pdf'],
+            ['Suggested Textbook Problems (60% Core)', 'Ch 10 Suggested Problems & Official 10th Ed Solutions (13/15 in-scope)', 'EE201/files/Ch10_Suggested_Problems_and_Solutions.pdf'],
+            ['Term 261 Solved Homeworks', 'Homework 1 Solution', 'EE201/files/EE201_261_HW1_Solution.pdf'],
+            ['Term 261 Solved Homeworks', 'Homework 2 Solution', 'EE201/files/EE201_261_HW2_Solution.pdf'],
+            ['Term 261 Solved Homeworks', 'Homework 3 Problems & Solutions', 'EE201/files/EE201_261_HW3_Problems_and_Solutions.pdf'],
+            ['Term 261 Solved Homeworks', 'Homework 4 Problems & Solutions', 'EE201/files/EE201_261_HW4_Problems_and_Solutions.pdf'],
+            ['Term 261 Solved Homeworks', 'Homework 5 Solution (AC Circuits)', 'EE201/files/EE201_261_HW5_Solution.pdf'],
+            ['Recent Solved Majors (40% Review)', 'T252 Major 1 Solved (Ch 1–4, official KEY)', 'EE201/files/EE201_T252_Major1_Solved.pdf'],
+            ['Recent Solved Majors (40% Review)', 'T242 Major 2 Solved (Ch 4/6/7, official KEY)', 'EE201/files/EE201_T242_Major2_Solved.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 01 · Circuit Variables', 'EE201/files/Ch01_Circuit_Variables.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 02 · Circuit Elements, Ohm, KVL & KCL', 'EE201/files/Ch02_Circuit_Elements_OhmsLaw_KVL_KCL.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 03 · Simple Resistive Circuits', 'EE201/files/Ch03_Simple_Resistive_Circuits.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 04 · Techniques of Circuit Analysis', 'EE201/files/Ch04_Techniques_of_Circuit_Analysis.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 06 · Inductors, Capacitors & Mutual Inductance', 'EE201/files/Ch06_Inductors_Capacitors_and_Mutual_Inductance.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 07 · First-Order RL & RC Circuits', 'EE201/files/Ch07_First_Order_RL_and_RC_Circuits.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 09 · Sinusoidal Steady-State & Ideal Transformers', 'EE201/files/Ch09_Sinusoidal_Steady_State_and_Ideal_Transformers.pdf'],
+            ['Split Chapter Slides (No Ch 8)', 'Ch 10 · AC Power & Max Power Transfer', 'EE201/files/Ch10_AC_Power_Calculations_and_Max_Power_Transfer.pdf']] },
         { id: 'ENGL214', slug: 'engl214', key: 'engl', code: 'ENGL 214', short: 'ENGL', name: 'Academic & Professional Communication', desc: 'Revision notes · final exam bank (454 Qs from 7 papers) · mock exams',
           bankLabel: 'Final exam bank', dir: 'ENGL214/', gate: false,
           keys: { progress: 'engl214_progress_', bookmarks: 'engl214_bookmarks_', cloud: 'engl214_portal_user_', sim: 'engl214_sim_library_' },
