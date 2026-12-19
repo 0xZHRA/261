@@ -38,12 +38,12 @@ $i(t) = -20 + 7.071\cos(10t - 45^\circ)\text{ A}$. At $t = 1\text{ s}$, $10\text
                         </figure>
                         <h4>Step-by-Step Solution Blueprint</h4>
                         <ol>
-                            <li><strong>Step 1 — Series/Parallel ($9.6$):</strong> Combine impedances with complex arithmetic. <em>(Note: Term 261 syllabus explicitly excludes $\Delta$-to-Y impedance conversions!)</em></li><li><strong>Step 2 — AC Thévenin ($9.7$):</strong> Zero independent circle sources; keep dependent diamond sources active using $1\angle 0^\circ\text{ V}$ test source or $V_{oc}/I_{sc}$ (like F131 P2 &amp; F133 Q5–Q6!).</li><li><strong>Step 3 — Different Frequencies:</strong> Partition sources by $\omega$: solve $\omega=0$, solve $\omega_1$, solve $\omega_2$, convert EACH to $\cos(\omega_k t + \theta_k)$, then sum $x_0 + x_1(t) + x_2(t)$!</li>
+                            <li><strong>Step 1 — Series/Parallel ($9.6$):</strong> Combine impedances cleanly with complex arithmetic (series adds; parallel uses product-over-sum).</li><li><strong>Step 2 — AC Thévenin ($9.7$):</strong> Zero independent circle sources; keep dependent diamond sources active using $1\angle 0^\circ\text{ V}$ test source or $V_{oc}/I_{sc}$ (like F131 P2 &amp; F133 Q5–Q6!).</li><li><strong>Step 3 — Different Frequencies:</strong> Partition sources by $\omega$: solve $\omega=0$, solve $\omega_1$, solve $\omega_2$, convert EACH to $\cos(\omega_k t + \theta_k)$, then sum $x_0 + x_1(t) + x_2(t)$!</li>
                         </ol>
                         <h4>Common Exam Traps &amp; Sign Killers</h4>
                         <div class="n-box n-trap"><strong>Adding $5 + 100\angle 120^\circ$ Directly (F131 Rubric Warning!):</strong> KFUPM Final 131 Q4 grading key gives <strong>0/3 points</strong> if you add DC scalar and AC phasor before converting back to time domain!</div><div class="n-box n-trap"><strong>Parallel Reactance Resonance Formula Error:</strong> $(L \parallel C)$ at $\omega$ is $\frac{j\omega L (-j/\omega C)}{j\omega L - j/\omega C} = \frac{L/C}{j(\omega L - 1/\omega C)}$ — check sign carefully when tuning $\text{Im}(Z)=0$!</div>
                         <div class="n-box n-note">
-                            <strong>80/20 Term 261 HW3 &amp; HW4 Audit:</strong> Post-Major 2 Week 12 (Final Exam): Series/Parallel impedances (**Delta-to-Wye EXCLUDED** on Term 261 syllabus), AC Source Trans &amp; Thévenin, and Multi-Frequency / AC+DC Superposition.
+                            <strong>Reference Slide Alignment:</strong> Matches <code>Ch09_Sinusoidal_Steady_State_and_Ideal_Transformers.pdf</code> (Nilsson Sec 9.5–9.7: series/parallel impedances, AC source transformation, AC Thévenin, and multi-frequency / AC+DC superposition).
                         </div>
                     </div>
                 </div>

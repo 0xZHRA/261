@@ -6,7 +6,7 @@
 (function () {
     'use strict';
     var A = window.A, doc = document, root = doc.documentElement, I = A.icon, esc = A.esc;
-    var V = '4';
+    var V = '5';
 
     /* ---------- data ---------- */
     var idxCache = {}, htmlCache = {};
@@ -14,7 +14,7 @@
         if (!c.notes) return Promise.resolve([]);
         if (idxCache[c.id]) return idxCache[c.id];
         idxCache[c.id] = fetch('app/notes/' + c.slug + '/index.json?v=' + V).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) {
-            var order = { 'Start here': 0, 'Final exam core (60% · Ch 9–10)': 1, 'Chapters': 1, 'Revision notes': 1, 'Comprehensive review (40% · Ch 4, 6, 7)': 2, 'Exam and quiz guides': 3, 'Excluded from T261 Final': 4 };
+            var order = { 'Start here': 0, 'Final exam core (60% · Ch 9–10)': 1, 'Chapters': 1, 'Revision notes': 1, 'Comprehensive review (40% · Ch 4, 6, 7)': 2, 'Exam and quiz guides': 3 };
             list.forEach(function (ch, i) {
                 ch.i0 = i;
                 var lab = '', t = ch.title || '';
