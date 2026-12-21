@@ -613,6 +613,7 @@
         var m = Object.assign({}, struckOf(qid)); if (m[L]) delete m[L]; else m[L] = 1;
         if (Object.keys(m).length) STRUCK[qid] = m; else delete STRUCK[qid];
         A.lsSet('t261_struck', STRUCK);
+        if (A.route && A.route.course && A.store) A.store(A.route.course).setStruck(qid, m);
     }
     /* Scrambled choice order, per question, for this browser session. data-opt keeps the paper's letter,
        so answers, keys and crossed-out choices are unaffected; only the shown letter follows the new order.
@@ -1260,12 +1261,14 @@
         /* an answer made on another device: redraw what is on screen */
         var remoteT = 0;
         function onRemote(e) { if (!e || e.course !== c.id) return; clearTimeout(remoteT); remoteT = setTimeout(function () { if (A.view && A.view.name === 'practice') { draw(false); drawMap(); } }, 120); }
+        function onStruck(e) { if (!e || e.course !== c.id || !e.remote) return; STRUCK = A.lsGet('t261_struck', null) || {}; if (A.view && A.view.name === 'practice') draw(false); }
         A.on('remote', onRemote);
+        A.on('struck', onStruck);
         A.view = {
             name: 'practice',
             onScroll: trackScroll,
             onProgress: function () { drawMap(); },
-            destroy: function () { persist(); A.off('focus', syncFocus); A.off('remote', onRemote); },
+            destroy: function () { persist(); A.off('focus', syncFocus); A.off('remote', onRemote); A.off('struck', onStruck); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k, q = curQ();
                 if (e.shiftKey && k !== '?') return false;
@@ -1364,7 +1367,7 @@
     }
     function startRun(c, S, qids, mpq) {
         var run = { id: Date.now(), qids: qids, ans: {}, flags: [], idx: 0, limit: mpq ? Math.round(qids.length * mpq * 60) : 0, used: 0, paused: false, started: Date.now() };
-        A.lsSet(runKey(c, S), run);
+        S.setMockRun(run);
         A.render();
     }
     function exam(h, c, S, run) {
@@ -1377,7 +1380,7 @@
             '<div class="exam-wrap"><div data-stage></div><aside class="card exam-nav-side"><div class="card-title">Questions<span class="sp"></span><span class="lbl" data-ansn></span></div><div class="qmap-grid" data-grid></div>' +
             '<div class="legend"><span><i style="background:var(--hue-soft);border:1px solid var(--hue)"></i>Answered</span><span><i style="background:var(--warn)"></i>Flagged</span></div></div></aside></div>';
         var stage = h.querySelector('[data-stage]'), grid = h.querySelector('[data-grid]'), timerEl = h.querySelector('[data-timer]');
-        function save() { A.lsSet(runKey(c, S), run); }
+        function save(quiet) { S.setMockRun(run, quiet); }
         function draw(anim, back) {
             var q = qs[run.idx], picked = run.ans[q.id] || '', fl = run.flags.indexOf(q.id) >= 0;
             stage.innerHTML = '<article class="q' + (anim && A.motionOK() ? (back ? ' enter-back' : ' enter') : '') + '">' +
@@ -1402,7 +1405,7 @@
         function loop() {
             var now = Date.now(), dt = (now - last) / 1000; last = now;
             if (!run.paused && !doc.hidden) { run.used += dt; if (run.limit && timeLeft() <= 0) { run.used = run.limit; save(); return submit(true); } }
-            drawTimer(); if ((tick++ % 5) === 0) save();
+            drawTimer(); if ((tick++ % 5) === 0) save(true);
         }
         var iv = setInterval(loop, 1000);
         function go(i) { var back = i < run.idx; run.idx = A.clamp(i, 0, qs.length - 1); save(); draw(true, back); window.scrollTo({ top: 0 }); }
@@ -1417,8 +1420,7 @@
                 var correct = 0;
                 qs.forEach(function (q) { var a = run.ans[q.id]; if (!a) return; var k = a === q.answer; if (k) correct++; S.answer(q, a, k); });
                 var m = { id: run.id, ts: Date.now(), n: qs.length, correct: correct, answered: Object.keys(run.ans).length, time: Math.round(run.used), limit: run.limit, qids: run.qids, ans: run.ans, flags: run.flags };
-                S.addMock(m); S.persist();
-                try { localStorage.removeItem(runKey(c, S)); } catch (e) {}
+                S.addMock(m); S.setMockRun(null, true); S.persist();
                 if (auto) A.toast('Time is up. Submitted.', 'clock');
                 A.go('#/' + c.slug + '/mock?r=' + m.id);
             });
@@ -1439,10 +1441,21 @@
             var b = e.target.closest('.optw [data-opt]'); if (!b) return;
             e.preventDefault(); toggleStrike(qs[run.idx].id, b.dataset.opt); draw();
         });
+        var onMockRun = function (e) {
+            if (!e || e.course !== c.id || !e.remote) return;
+            var nr = A.lsGet(runKey(c, S), null);
+            if (!nr) { clearInterval(iv); A.go('#/' + c.slug + '/mock'); return; }
+            run = nr; draw(); drawTimer();
+        };
+        var onStruckExam = function (e) {
+            if (!e || e.course !== c.id || !e.remote) return;
+            STRUCK = A.lsGet('t261_struck', null) || {}; draw();
+        };
+        A.on('mockrun', onMockRun); A.on('struck', onStruckExam);
         draw(); drawTimer();
         A.view = {
             name: 'exam',
-            destroy: function () { clearInterval(iv); save(); },
+            destroy: function () { clearInterval(iv); A.off('mockrun', onMockRun); A.off('struck', onStruckExam); save(true); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k;
                 if (e.shiftKey) return false;

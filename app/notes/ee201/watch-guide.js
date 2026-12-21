@@ -285,9 +285,12 @@
             if ((b = t.closest('[data-wg-done]'))) {
                 var id = b.getAttribute('data-wg-done');
                 watched = lsGet(WATCH_KEY, {}) || {};
-                if (watched[id]) delete watched[id];
-                else watched[id] = Date.now();
-                lsSet(WATCH_KEY, watched);
+                var on = !watched[id];
+                if (on) watched[id] = Date.now();
+                else delete watched[id];
+                var eeC = window.A && A.courseById && A.courseById('EE201');
+                if (eeC && A.store) A.store(eeC).setWatch(id, on);
+                else lsSet(WATCH_KEY, watched);
                 updateStatsUI();
                 renderList();
                 return;
@@ -310,6 +313,17 @@
                 renderList();
             }, 90);
         });
+
+        if (window.A && A.on) {
+            var onWatch = function (ev) {
+                if (!el.isConnected) { A.off('watch', onWatch); return; }
+                if (!ev || ev.course !== 'EE201') return;
+                watched = lsGet(WATCH_KEY, {}) || {};
+                updateStatsUI();
+                renderList();
+            };
+            A.on('watch', onWatch);
+        }
 
         renderShell();
     }

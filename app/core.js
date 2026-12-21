@@ -252,24 +252,30 @@
         A.emit('prefs');
     };
     var PREF_TS_KEY = 't261_prefs_ts';
-    A.prefsTs = function () { return +A.lsGet(PREF_TS_KEY, 0) || 0; };
+    var maxTs = 0;
+    function bumpTs(t) { t = +t || 0; if (t > maxTs) maxTs = t; return t; }
+    function nextTs(cur) { var t = Math.max(Date.now(), maxTs + 1, (+cur || 0) + 1); maxTs = t; return t; }
+    A.nextTs = nextTs;
+    A.prefsTs = function () { return bumpTs(+A.lsGet(PREF_TS_KEY, 0) || 0); };
     A.savePrefs = function () {
-        A.lsSet(PREF_KEY, A.prefs); A.lsSet(PREF_TS_KEY, Date.now()); A.applyPrefs();
+        var ts = nextTs(A.prefsTs());
+        A.lsSet(PREF_KEY, A.prefs); A.lsSet(PREF_TS_KEY, ts); A.applyPrefs();
         if (A.sync) A.sync.pushPrefs();
     };
     /* the appearance that travels between devices (the sidebar state stays per device) */
     A.syncedPrefs = function () { var o = JSON.parse(JSON.stringify(A.prefs)); delete o.rail; return o; };
     A.adoptPrefs = function (v, ts) {
         var rail = A.prefs.rail;
+        bumpTs(ts);
         if (v && v.name === undefined && A.prefs.name) v = Object.assign({}, v, { name: A.prefs.name });
-        A.lsSet(PREF_KEY, Object.assign({}, v, { rail: rail })); A.lsSet(PREF_TS_KEY, ts);
+        A.lsSet(PREF_KEY, Object.assign({}, v, { rail: rail })); A.lsSet(PREF_TS_KEY, +ts);
         A.prefs = readPrefs(); A.applyPrefs();
     };
     if (mq) { var onMq = function () { if (A.prefs.auto) A.applyPrefs(); }; mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq); }
     if (reduceMQ) { var onRm = function () { A.applyPrefs(); }; reduceMQ.addEventListener ? reduceMQ.addEventListener('change', onRm) : reduceMQ.addListener(onRm); }
     /* the name shown on the home page and in the sidebar: the display name, else the account's username */
     A.displayName = function () { var a = A.account && A.account(); return A.prefs.name || (a ? a.username : ''); };
-    window.addEventListener('storage', function (e) { if (e.key === PREF_KEY) { A.prefs = readPrefs(); A.applyPrefs(); } });
+    window.addEventListener('storage', function (e) { if (e.key === PREF_KEY || e.key === PREF_TS_KEY) { A.prefsTs(); A.prefs = readPrefs(); A.applyPrefs(); } });
     A.setTheme = function (id) {
         var s = id.split('-')[0]; if (!STYLES[s] || !THEMES[id]) return;
         A.prefs.style = s; A.prefs.themes[s] = id; A.prefs.auto = false; A.savePrefs();
@@ -388,7 +394,7 @@
             progress: A.lsGet(k.progress + NS, {}) || {},
             saved: new Set(A.lsGet(k.bookmarks + NS, []) || []),
             mocks: A.lsGet('t261_mocks_' + course.id + '_' + NS, []) || [],
-            meta: (function (m) { m = m || {}; return { del: m.del || {}, bk: m.bk || {}, resetAt: +m.resetAt || 0 }; })(A.lsGet('t261_syncmeta_' + course.id + '_' + NS, null)),
+            meta: (function (m) { m = m || {}; return { del: m.del || {}, bk: m.bk || {}, resetAt: +m.resetAt || 0, nr: m.nr || {}, np: m.np || {}, wt: m.wt || {}, st: m.st || {}, mr: m.mr || null }; })(A.lsGet('t261_syncmeta_' + course.id + '_' + NS, null)),
             status: cloudOn() ? 'syncing' : 'this device', lastPush: 0, full: true
         };
         /* every saved question carries a dated entry, so saving and unsaving sync both ways */
@@ -401,7 +407,7 @@
             return r;
         };
         S.shown = function (qid) { var r = S.progress[qid]; return !!r && r.shown !== false; };
-        S.markShown = function (qid) { var r = S.progress[qid]; if (!r || r.shown !== false) return; var now = Date.now(); r.shown = true; r.timestamp = r.ts = now; S.persist(); };
+        S.markShown = function (qid) { var r = S.progress[qid]; if (!r || r.shown !== false) return; var now = nextTs(); r.shown = true; r.timestamp = r.ts = now; S.persist(); };
         S.picked = function (qid) { var r = S.progress[qid]; return r ? (r.selected || r.chosenOrigLetter || '') : ''; };
         S.stateOf = function (q) {
             var r = S.rec(q.id); if (!r) return '';
@@ -409,19 +415,65 @@
             return r.correct ? 'ok' : 'bad';
         };
         S.answer = function (q, letter, correct, extra) {
-            var now = Date.now();
+            var now = nextTs();
             var r = { selected: letter, correct: !!correct, timestamp: now, ts: now };
             if (extra) Object.keys(extra).forEach(function (x) { r[x] = extra[x]; });
             if (course.id === 'EE201') r.chosenOrigLetter = letter;
             S.progress[q.id] = r; S.persist();
         };
-        S.clear = function (qid) { delete S.progress[qid]; S.meta.del[qid] = Date.now(); S.persist(); };
-        S.clearAll = function () { S.progress = {}; S.meta.resetAt = Date.now(); S.meta.del = {}; S.persist(); };
+        S.clear = function (qid) { delete S.progress[qid]; S.meta.del[qid] = nextTs(); S.persist(); };
+        S.clearAll = function () { S.progress = {}; S.meta.resetAt = nextTs(); S.meta.del = {}; S.persist(); };
         S.toggleSaved = function (qid) {
             var on = !S.saved.has(qid);
             if (on) S.saved.add(qid); else S.saved.delete(qid);
-            S.meta.bk[qid] = [on ? 1 : 0, Date.now()];
+            S.meta.bk[qid] = [on ? 1 : 0, nextTs()];
             S.persist(); return on;
+        };
+        S.setNoteRead = function (chId, on) {
+            var rk = 't261_read_' + course.id, r = A.lsGet(rk, {}) || {};
+            var t = nextTs(S.meta.nr[chId] && S.meta.nr[chId][1]);
+            if (on) r[chId] = t; else delete r[chId];
+            A.lsSet(rk, r);
+            S.meta.nr[chId] = [on ? 1 : 0, t];
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            A.emit('notes', { course: course.id });
+            S.schedule();
+        };
+        S.setNoteProg = function (chId, frac) {
+            var pk = 't261_nprog_' + course.id, m = A.lsGet(pk, {}) || {};
+            frac = Math.round(A.clamp(+frac || 0, 0, 1) * 1000) / 1000;
+            if ((m[chId] || 0) >= frac - .004 && frac < 1) return;
+            var t = nextTs(S.meta.np[chId] && S.meta.np[chId][1]);
+            m[chId] = frac;
+            A.lsSet(pk, m);
+            S.meta.np[chId] = [frac, t];
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            S.schedule();
+        };
+        S.setWatch = function (vid, on) {
+            var wk = 't261_eewatch_' + course.id, w = A.lsGet(wk, {}) || {};
+            var t = nextTs(S.meta.wt[vid] && S.meta.wt[vid][1]);
+            if (on) w[vid] = t; else delete w[vid];
+            A.lsSet(wk, w);
+            S.meta.wt[vid] = [on ? 1 : 0, t];
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            A.emit('watch', { course: course.id });
+            S.schedule();
+        };
+        S.setStruck = function (qid, map) {
+            var v = map && typeof map === 'object' ? Object.assign({}, map) : {};
+            var t = nextTs(S.meta.st[qid] && S.meta.st[qid].ts);
+            S.meta.st[qid] = { v: v, ts: t };
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            S.schedule();
+        };
+        S.setMockRun = function (run, quiet) {
+            var mk = 't261_mockrun_' + course.id + '_' + NS;
+            if (run) A.lsSet(mk, run); else try { localStorage.removeItem(mk); } catch (e) {}
+            var t = nextTs(S.meta.mr && S.meta.mr.ts);
+            S.meta.mr = { v: run || null, ts: t };
+            A.lsSet('t261_syncmeta_' + course.id + '_' + NS, S.meta);
+            if (!quiet) S.schedule();
         };
         S.addMock = function (m) { S.mocks.unshift(m); S.mocks = S.mocks.slice(0, 40); A.lsSet('t261_mocks_' + course.id + '_' + NS, S.mocks); S.newMocks = S.newMocks || {}; S.newMocks[m.id] = 1; };
         S.persist = function (noSync) {
@@ -438,28 +490,29 @@
            anything newer here is sent back. Returns true when this copy changed. */
         S.merge = function (data, partial) {
             if (!data || typeof data !== 'object') return false;
-            var ch = false, ahead = false, M = S.meta;
+            var ch = false, chNotes = false, chWatch = false, chStruck = false, chMockRun = false, ahead = false, M = S.meta;
             var cm = (data.meta && typeof data.meta === 'object') ? data.meta : {};
             var cDel = cm.del || {}, cBk = cm.bk || {}, cReset = +cm.resetAt || 0;
             var cProg = (data.progress && typeof data.progress === 'object') ? data.progress : {};
             if (cReset > M.resetAt) {
+                bumpTs(cReset);
                 M.resetAt = cReset;
                 Object.keys(S.progress).forEach(function (q) { if (tsOf(S.progress[q]) <= cReset) { delete S.progress[q]; ch = true; } });
             } else if (M.resetAt > cReset) ahead = true;
             Object.keys(cDel).forEach(function (q) {
-                var t = +cDel[q] || 0;
+                var t = +cDel[q] || 0; bumpTs(t);
                 if (t > (M.del[q] || 0)) M.del[q] = t;
                 if (S.progress[q] && tsOf(S.progress[q]) <= t) { delete S.progress[q]; ch = true; }
             });
             Object.keys(M.del).forEach(function (q) { if ((+cDel[q] || 0) < M.del[q]) ahead = true; });
             Object.keys(cProg).forEach(function (q) {
-                var p = cProg[q], a = tsOf(p);
+                var p = cProg[q], a = tsOf(p); bumpTs(a);
                 if (!p || typeof p !== 'object' || a <= M.resetAt || a <= (M.del[q] || 0)) return;
                 if (!S.progress[q] || a > tsOf(S.progress[q])) { S.progress[q] = p; ch = true; }
             });
             Object.keys(S.progress).forEach(function (q) { if (!cProg[q] || tsOf(S.progress[q]) > tsOf(cProg[q])) ahead = true; });
             Object.keys(cBk).forEach(function (q) {
-                var v = cBk[q] || [], t = +v[1] || 0, l = M.bk[q];
+                var v = cBk[q] || [], t = +v[1] || 0, l = M.bk[q]; bumpTs(t);
                 if (!l || t > (+l[1] || 0)) {
                     M.bk[q] = [v[0] ? 1 : 0, t];
                     if (v[0] && !S.saved.has(q)) { S.saved.add(q); ch = true; }
@@ -468,6 +521,77 @@
             });
             Object.keys(M.bk).forEach(function (q) { var c = cBk[q]; if (!c || (+M.bk[q][1] || 0) > (+c[1] || 0)) ahead = true; });
             if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(function (q) { if (!M.bk[q] && !S.saved.has(q)) { S.saved.add(q); M.bk[q] = [1, 1]; ch = true; } });
+            /* notes read & progress */
+            var cnt = data.notes && typeof data.notes === 'object' ? data.notes : null;
+            if (cnt) {
+                var cr = cnt.read && typeof cnt.read === 'object' ? cnt.read : null;
+                if (cr) {
+                    var rk = 't261_read_' + course.id, rMap = A.lsGet(rk, {}) || {}, rCh = false;
+                    Object.keys(cr).forEach(function (id) {
+                        var v = cr[id], t = +(v && v[1]) || 0, l = M.nr[id]; bumpTs(t);
+                        if (!Array.isArray(v) || (l && t <= (+l[1] || 0))) return;
+                        M.nr[id] = [v[0] ? 1 : 0, t];
+                        if (v[0]) rMap[id] = t; else delete rMap[id];
+                        rCh = true; chNotes = true;
+                    });
+                    if (rCh) A.lsSet(rk, rMap);
+                }
+                var cp2 = cnt.prog && typeof cnt.prog === 'object' ? cnt.prog : null;
+                if (cp2) {
+                    var pk = 't261_nprog_' + course.id, pMap = A.lsGet(pk, {}) || {}, pCh = false;
+                    Object.keys(cp2).forEach(function (id) {
+                        var v = cp2[id], f = +(v && v[0]) || 0, t = +(v && v[1]) || 0, l = M.np[id]; bumpTs(t);
+                        if (!Array.isArray(v) || (l && (t < (+l[1] || 0) || (t === (+l[1] || 0) && f <= (+l[0] || 0))))) return;
+                        M.np[id] = [f, t]; pMap[id] = f; pCh = true; chNotes = true;
+                    });
+                    if (pCh) A.lsSet(pk, pMap);
+                }
+            }
+            if (!partial) {
+                var crAll = (cnt && cnt.read) || {}, cpAll = (cnt && cnt.prog) || {};
+                if (Object.keys(M.nr).some(function (id) { return !crAll[id] || (+M.nr[id][1] || 0) > (+crAll[id][1] || 0); })) ahead = true;
+                if (Object.keys(M.np).some(function (id) { return !cpAll[id] || (+M.np[id][1] || 0) > (+cpAll[id][1] || 0); })) ahead = true;
+            }
+            /* watch guide */
+            var cwt = data.watch && typeof data.watch === 'object' ? data.watch : null;
+            if (cwt) {
+                var wk = 't261_eewatch_' + course.id, wMap = A.lsGet(wk, {}) || {}, wCh = false;
+                Object.keys(cwt).forEach(function (vid) {
+                    var v = cwt[vid], t = +(v && v[1]) || 0, l = M.wt[vid]; bumpTs(t);
+                    if (!Array.isArray(v) || (l && t <= (+l[1] || 0))) return;
+                    M.wt[vid] = [v[0] ? 1 : 0, t];
+                    if (v[0]) wMap[vid] = t; else delete wMap[vid];
+                    wCh = true; chWatch = true;
+                });
+                if (wCh) A.lsSet(wk, wMap);
+            }
+            if (!partial && Object.keys(M.wt).some(function (vid) { return !cwt || !cwt[vid] || (+M.wt[vid][1] || 0) > (+cwt[vid][1] || 0); })) ahead = true;
+            /* struck choices */
+            var cst = data.struck && typeof data.struck === 'object' ? data.struck : null;
+            if (cst) {
+                var sMap = A.lsGet('t261_struck', {}) || {}, sCh = false;
+                Object.keys(cst).forEach(function (q) {
+                    var e = cst[q], t = +(e && e.ts) || 0, l = M.st[q]; bumpTs(t);
+                    if (!e || typeof e.v !== 'object' || (l && t <= (+l.ts || 0))) return;
+                    M.st[q] = { v: e.v, ts: t };
+                    if (Object.keys(e.v).length) sMap[q] = e.v; else delete sMap[q];
+                    sCh = true; chStruck = true;
+                });
+                if (sCh) A.lsSet('t261_struck', sMap);
+            }
+            if (!partial && Object.keys(M.st).some(function (q) { return !cst || !cst[q] || (+M.st[q].ts || 0) > (+cst[q].ts || 0); })) ahead = true;
+            /* active/paused mock run */
+            var cmr = data.mockRun && typeof data.mockRun === 'object' ? data.mockRun : null;
+            if (cmr && (cmr.v === null || typeof cmr.v === 'object')) {
+                var mrt = +cmr.ts || 0; bumpTs(mrt);
+                if (!M.mr || mrt > (+M.mr.ts || 0)) {
+                    M.mr = { v: cmr.v, ts: mrt };
+                    var mrk = 't261_mockrun_' + course.id + '_' + NS;
+                    if (cmr.v) A.lsSet(mrk, cmr.v); else try { localStorage.removeItem(mrk); } catch (e) {}
+                    chMockRun = true;
+                }
+            }
+            if (!partial && M.mr && (!cmr || (+M.mr.ts || 0) > (+cmr.ts || 0))) ahead = true;
             var cMk = data.mocks && typeof data.mocks === 'object' ? data.mocks : null;
             if (cMk) {
                 var have = {}; S.mocks.forEach(function (m) { have[m.id] = 1; });
@@ -480,32 +604,46 @@
             if (cp && cp.v && (+cp.ts || 0) > A.prefsTs()) { A.adoptPrefs(cp.v, +cp.ts); if (cloudOn()) Sync.pushPrefs(); }
             if (ch) { S.persist(true); A.emit('remote', { course: course.id, qids: Object.keys(cProg).concat(Object.keys(cDel)) }); }
             else A.lsSet('t261_syncmeta_' + course.id + '_' + NS, M);
+            if (chNotes) A.emit('notes', { course: course.id, remote: true });
+            if (chWatch) A.emit('watch', { course: course.id, remote: true });
+            if (chStruck) A.emit('struck', { course: course.id, remote: true });
+            if (chMockRun) A.emit('mockrun', { course: course.id, remote: true });
             if (!partial) {
                 if (ahead) { S.full = true; S.schedule(); }
                 else { S.full = false; S.lastPush = Date.now(); S.setStatus('synced'); }
             }
-            return ch;
+            return ch || chNotes || chWatch || chStruck || chMockRun;
         };
         /* what changed here since the last send (everything, after a full compare) */
         S.patchSince = function (since) {
-            var M = S.meta, p = {}, del = {}, bk = {}, mk = {}, n = 0;
+            var M = S.meta, p = {}, del = {}, bk = {}, mk = {}, nr = {}, np = {}, wt = {}, st = {}, n = 0;
             Object.keys(S.progress).forEach(function (q) { if (tsOf(S.progress[q]) >= since) { p[q] = S.progress[q]; n++; } });
             Object.keys(M.del).forEach(function (q) { if (M.del[q] >= since) { del[q] = M.del[q]; n++; } });
             Object.keys(M.bk).forEach(function (q) { if ((+M.bk[q][1] || 0) >= since) { bk[q] = M.bk[q]; n++; } });
+            Object.keys(M.nr).forEach(function (id) { if ((+M.nr[id][1] || 0) >= since) { nr[id] = M.nr[id]; n++; } });
+            Object.keys(M.np).forEach(function (id) { if ((+M.np[id][1] || 0) >= since) { np[id] = M.np[id]; n++; } });
+            Object.keys(M.wt).forEach(function (vid) { if ((+M.wt[vid][1] || 0) >= since) { wt[vid] = M.wt[vid]; n++; } });
+            Object.keys(M.st).forEach(function (q) { if ((+M.st[q].ts || 0) >= since) { st[q] = M.st[q]; n++; } });
             S.mocks.forEach(function (m) { if (!since || (S.newMocks && S.newMocks[m.id])) { mk[m.id] = m; n++; } });
             var meta = { del: del, bk: bk };
             if (M.resetAt && M.resetAt >= since) { meta.resetAt = M.resetAt; n++; }
-            return n ? { progress: p, meta: meta, mocks: mk } : null;
+            var out = { progress: p, meta: meta, mocks: mk };
+            if (Object.keys(nr).length || Object.keys(np).length) out.notes = { read: nr, prog: np };
+            if (Object.keys(wt).length) out.watch = wt;
+            if (Object.keys(st).length) out.struck = st;
+            if (M.mr && (+M.mr.ts || 0) >= since) { out.mockRun = M.mr; n++; }
+            return n ? out : null;
         };
         var timer = 0, inFlight = false, again = false, fails = 0;
-        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 350); };
+        S.schedule = function () { if (!cloudOn()) return; clearTimeout(timer); S.setStatus('syncing'); timer = setTimeout(S.push, 200); };
         S.push = function () {
             if (!cloudOn()) return;
             if (inFlight) { again = true; return; }
-            var mark = Date.now(), sentMocks = S.newMocks, patch = S.patchSince(S.full ? 0 : S.lastPush);
+            var mark = Math.min(Date.now(), S.lastPush ? S.lastPush : Date.now());
+            var sentAt = Date.now(), sentMocks = S.newMocks, patch = S.patchSince(S.full ? 0 : Math.min(mark, sentAt));
             if (!patch) { S.setStatus('synced'); return; }
             inFlight = true; S.newMocks = null;
-            Sync.send(docKey, patch).then(function () { fails = 0; S.full = false; S.lastPush = mark; S.setStatus('synced'); })
+            Sync.send(docKey, patch).then(function () { fails = 0; S.full = false; S.lastPush = sentAt; S.setStatus('synced'); })
                 .catch(function (e) {
                     if (sentMocks) S.newMocks = Object.assign(sentMocks, S.newMocks || {});
                     if (!cloudOn()) return;
@@ -516,12 +654,6 @@
                 .then(function () { inFlight = false; if (again) { again = false; S.push(); } });
         };
         A.stores[id] = S;
-        /* one-time copy of what the old access-code profile kept online */
-        if (OLD && !A.lsGet('t261_kvimp_' + course.id, 0) && (location.protocol === 'https:' && !LOCALHOST)) {
-            fetch(KV_BASE + encodeURIComponent(k.cloud + OLD), { cache: 'no-store' }).then(function (r) { return r.status === 404 ? {} : (r.ok ? r.json() : null); })
-                .then(function (d) { if (!d) return; A.lsSet('t261_kvimp_' + course.id, Date.now()); if (d.progress || d.meta) { delete d.prefs; S.merge(d, true); if (cloudOn()) { S.full = true; S.schedule(); } } })
-                .catch(function () {});
-        }
         return S;
     };
 
@@ -529,12 +661,14 @@
        One WebSocket per page to the account's room; every change made on
        another device arrives here within a moment, and changes made here are
        sent as small patches. While offline, changes wait in this browser. */
-    var Sync = A.sync = { ws: null, state: 'off', cid: Math.random().toString(36).slice(2, 10), retry: 0, rt: 0, ping: 0 };
+    var Sync = A.sync = { ws: null, state: 'off', cid: Math.random().toString(36).slice(2, 10), retry: 0, rt: 0, ping: 0, poll: 0, lastPong: 0, lastWake: 0 };
     function setState(s) { if (Sync.state !== s) { Sync.state = s; A.emit('syncstate', s); } }
-    function api(method, path, body) {
+    function api(method, path, body, opts) {
         var a = A.account(), h = { 'Content-Type': 'application/json' };
         if (a) h.Authorization = 'Bearer ' + a.token;
-        return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }).then(function (r) {
+        var init = { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' };
+        if (opts && opts.keepalive) init.keepalive = true;
+        return fetch(API + path, init).then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (j) {
                 if (r.ok) return j;
                 var e = new Error((j && j.message) || 'Something went wrong. Try again.'); e.code = j && j.error; e.status = r.status;
@@ -553,12 +687,17 @@
         if (A.render && A.route && A.route.page === 'home') A.render();
     }
     function updateAccount(acc) { var a = A.account(); if (a && acc) setAccount(Object.assign({}, a, acc)); }
-    Sync.send = function (key, patch) { return api('POST', '/v1/doc/' + key, { patch: patch, cid: Sync.cid }); };
+    Sync.send = function (key, patch, opts) { return api('POST', '/v1/doc/' + key, { patch: patch, cid: Sync.cid }, opts); };
     var prefTimer = 0;
     Sync.pushPrefs = function () {
         if (!cloudOn()) return;
         clearTimeout(prefTimer);
-        prefTimer = setTimeout(function () { Sync.send('prefs', { prefs: { v: A.syncedPrefs(), ts: A.prefsTs() } }).catch(function () { Sync.prefsDirty = true; }); }, 300);
+        prefTimer = setTimeout(function () { prefTimer = 0; Sync.send('prefs', { prefs: { v: A.syncedPrefs(), ts: A.prefsTs() } }).catch(function () { Sync.prefsDirty = true; }); }, 80);
+    };
+    Sync.flushPrefs = function () {
+        if (!cloudOn() || (!prefTimer && !Sync.prefsDirty)) return;
+        clearTimeout(prefTimer); prefTimer = 0; Sync.prefsDirty = false;
+        Sync.send('prefs', { prefs: { v: A.syncedPrefs(), ts: A.prefsTs() } }, { keepalive: true }).catch(function () { Sync.prefsDirty = true; });
     };
     /* full compare with the account's copy: on sign-in, on load and after a reconnect */
     Sync.resync = function () {
@@ -585,14 +724,21 @@
         try { ws = new WebSocket(API.replace(/^http/, 'ws') + '/v1/live?token=' + encodeURIComponent(A.account().token) + '&cid=' + Sync.cid); } catch (e) { return; }
         Sync.ws = ws;
         var opened = false;
+        Sync.lastPong = Date.now();
         ws.onopen = function () {
-            opened = true; Sync.retry = 0; setState('live');
-            clearInterval(Sync.ping); Sync.ping = setInterval(function () { try { ws.send('ping'); } catch (e) {} }, 25000);
+            opened = true; Sync.retry = 0; Sync.lastPong = Date.now(); setState('live');
+            clearInterval(Sync.ping);
+            Sync.ping = setInterval(function () {
+                if (Date.now() - Sync.lastPong > 30000) { try { ws.close(); } catch (e) {} return; }
+                try { ws.send('ping'); } catch (e) {}
+            }, 20000);
             if (Sync.missed) { Sync.missed = false; Sync.resync().catch(function () {}); }
             /* anything that failed to send while offline goes now */
             Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S.status === 'offline') S.schedule(); });
+            if (Sync.prefsDirty) { Sync.prefsDirty = false; Sync.pushPrefs(); }
         };
         ws.onmessage = function (e) {
+            Sync.lastPong = Date.now();
             if (e.data === 'pong') return;
             var m; try { m = JSON.parse(e.data); } catch (x) { return; }
             if (m.t === 'patch') {
@@ -616,22 +762,36 @@
         if (!cloudOn()) { setState('off'); return; }
         Sync.resync().catch(function () {});
         Sync.connect();
+        clearInterval(Sync.poll);
+        Sync.poll = setInterval(function () {
+            if (!cloudOn() || doc.hidden) return;
+            if (Sync.state !== 'live') Sync.resync().catch(function () {});
+        }, 12000);
     };
     Sync.stop = function () {
-        clearTimeout(Sync.rt); clearInterval(Sync.ping);
+        clearTimeout(Sync.rt); clearInterval(Sync.ping); clearInterval(Sync.poll); clearTimeout(prefTimer); prefTimer = 0; Sync.poll = 0;
         var ws = Sync.ws; Sync.ws = null;
         if (ws) { ws.onclose = null; try { ws.close(1000, 'bye'); } catch (e) {} }
         Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; S.full = true; S.lastPush = 0; S.setStatus('this device'); });
         setState('off');
     };
-    function wake() {
+    function wake(force) {
         if (!cloudOn()) return;
-        if (!Sync.ws) { Sync.retry = 0; Sync.missed = false; Sync.resync().catch(function () {}); Sync.connect(); }
+        var now = Date.now();
+        if (!force && now - Sync.lastWake < 4000) return;
+        Sync.lastWake = now;
+        if (!Sync.ws || Sync.ws.readyState !== 1) { Sync.retry = 0; Sync.missed = false; Sync.connect(); }
+        Sync.resync().catch(function () {});
         Object.keys(A.stores).forEach(function (id) { var S = A.stores[id]; if (S.status === 'offline') S.push(); });
         if (Sync.prefsDirty) { Sync.prefsDirty = false; Sync.pushPrefs(); }
     }
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') wake(); });
-    window.addEventListener('online', wake);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') wake();
+        else Sync.flushPrefs();
+    });
+    window.addEventListener('pagehide', function () { Sync.flushPrefs(); });
+    window.addEventListener('focus', function () { wake(); });
+    window.addEventListener('online', function () { wake(true); });
     /* the same account signed in or out in another tab of this browser */
     window.addEventListener('storage', function (e) {
         if (e.key !== ACCT_KEY) return;
@@ -988,14 +1148,21 @@
             A.$$('[data-style]', body).forEach(function (b) { attr(b, 'aria-pressed', p.style === b.dataset.style); });
             A.$$('[data-accent]', body).forEach(function (b) { attr(b, 'aria-pressed', p.accent === b.dataset.accent); });
             var cu = body.querySelector('.swatch.custom'); if (cu) { attr(cu, 'aria-pressed', /^#/.test(p.accent)); if (/^#/.test(p.accent) && cu.style.getPropertyValue('--sw') !== p.accent) cu.style.setProperty('--sw', p.accent); }
+            var cInp = body.querySelector('[data-accent-custom]'); if (cInp && doc.activeElement !== cInp && /^#/.test(p.accent) && cInp.value.toLowerCase() !== p.accent.toLowerCase()) cInp.value = p.accent;
             var au = body.querySelector('[data-auto]'); if (au) attr(au, 'aria-checked', p.auto);
+            var wInp = body.querySelector('[data-range="width"]'); if (wInp && doc.activeElement !== wInp) wInp.value = String(p.width);
+            var sInp = body.querySelector('[data-range="splitW"]'); if (sInp && doc.activeElement !== sInp) sInp.value = String(Math.round(p.splitW * 100));
+            var nInp = body.querySelector('[data-name]'); if (nInp && doc.activeElement !== nInp && nInp.value !== p.name) nInp.value = p.name;
             refreshRanges();
             text(body.querySelector('[data-fxval]'), fxLabel());
             var th = body.querySelector('[data-themes]'), ts = p.style + '|' + A.theme();
             if (th && (ts !== thSig || !th.firstChild)) { thSig = ts; th.innerHTML = themesHTML(); }
             if (panel.classList.contains('left') !== (p.sideSettings === 'left')) panel.classList.toggle('left', p.sideSettings === 'left');
+            var ordSig = (p.order || []).join(',') + '|' + (p.hidden || []).join(',');
+            if (ordSig !== lastOrdSig) { lastOrdSig = ordSig; redrawCourses(); }
             if (A.segInd) A.segInd(L, !!still);
         }
+        var lastOrdSig = (A.prefs.order || []).join(',') + '|' + (A.prefs.hidden || []).join(',');
         function onPrefs() { if (!busy) refresh(false); }
         var busy = false;
         A.on('prefs', onPrefs);
@@ -1154,7 +1321,7 @@
                     '<div class="seg small acct-tabs" role="group"><button type="button" data-mode="new" aria-pressed="' + (mode === 'new') + '">Create account</button><button type="button" data-mode="in" aria-pressed="' + (mode === 'in') + '">Sign in</button></div>' +
                     '<form class="acct-form" novalidate>' +
                     '<label class="fld"><span>Username</span><input class="input" name="u" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" placeholder="for example sara.k" required></label>' +
-                    '<label class="fld"><span>Password</span><span class="pw"><input class="input" name="p" type="password" autocomplete="' + (mode === 'new' ? 'new-password' : 'current-password') + '" minlength="8" placeholder="' + (mode === 'new' ? 'At least 8 characters' : 'Your password') + '" required>' +
+                    '<label class="fld"><span>Password</span><span class="pw"><input class="input" name="p" type="password" autocomplete="' + (mode === 'new' ? 'new-password' : 'current-password') + '"' + (mode === 'new' ? ' minlength="8"' : '') + ' placeholder="' + (mode === 'new' ? 'At least 8 characters' : 'Your password') + '" required>' +
                     '<button type="button" class="btn icon ghost sm" data-pwshow aria-label="Show password">' + A.icon('eye') + '</button></span></label>' +
                     (mode === 'new' ? '<div class="fld"><span>Keep it for</span>' + seg('weeks', weeks) + '<small>You can extend it in its last 3 days. If you do not, the account and its synced copy are deleted the moment it ends. Your progress stays on each device.</small></div>' : '') +
                     '<p class="form-err" role="alert" hidden></p>' +
@@ -1190,7 +1357,8 @@
             var f = e.target, u = f.u.value.trim().toLowerCase(), p = f.p.value, btn = f.querySelector('.acct-go');
             if (busy) return;
             if (!A.checkUser(u)) return fail(f, 'Pick a username of 3 to 24 letters, numbers, dots, dashes or underscores.');
-            if (p.length < 8) return fail(f, 'Use a password of at least 8 characters.');
+            if (mode === 'new' && p.length < 8) return fail(f, 'Use a password of at least 8 characters.');
+            if (mode !== 'new' && !p) return fail(f, 'Enter your password.');
             busy = true; btn.disabled = true; btn.textContent = mode === 'new' ? 'Creating your account' : 'Signing in';
             (mode === 'new' ? A.signup(u, p, weeks) : A.login(u, p)).then(function () {
                 busy = false; draw();

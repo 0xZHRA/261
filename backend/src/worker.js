@@ -225,14 +225,15 @@ export default {
 
 /* Last-writer-wins merge, the same rules the page uses: answers by their
    timestamp, deletions and resets as dated tombstones, saved questions as
-   [on, time], finished mock exams by id. Returns only what actually changed (sent on to other devices),
-   or null. */
+   [on, time], notes read/progress, watched videos, struck choices, active
+   mock run, and finished mock exams by id. Returns only what actually changed
+   (sent on to other devices), or null. */
 export function mergeDoc(doc, p) {
     if (!obj(p)) return null;
     const eff = {};
     let ch = false;
     const pf = obj(p.prefs);
-    if (pf && obj(pf.v) && (+pf.ts || 0) > (+(doc.prefs && doc.prefs.ts) || 0) && JSON.stringify(pf.v).length < 8000) {
+    if (pf && obj(pf.v) && (+pf.ts || 0) > (+(doc.prefs && doc.prefs.ts) || 0) && JSON.stringify(pf.v).length < 16000) {
         doc.prefs = { v: pf.v, ts: +pf.ts }; eff.prefs = doc.prefs; ch = true;
     }
     const pm = obj(p.meta), pp = obj(p.progress);
@@ -271,6 +272,69 @@ export function mergeDoc(doc, p) {
         }
         if (Object.keys(em).length) eff.meta = em;
         if (Object.keys(ep).length) eff.progress = ep;
+    }
+    /* notes read checkmarks and scroll progress */
+    const nt = obj(p.notes);
+    if (nt) {
+        const N = doc.notes = obj(doc.notes) || {};
+        const en = {};
+        const nr = obj(nt.read);
+        if (nr) {
+            const DR = N.read = obj(N.read) || {}, er = {};
+            for (const id in nr) {
+                const v = nr[id];
+                if (!id || id.length > 64 || !Array.isArray(v)) continue;
+                const t = +v[1] || 0, cur = DR[id];
+                if (cur && t <= (+cur[1] || 0)) continue;
+                DR[id] = [v[0] ? 1 : 0, t]; er[id] = DR[id]; ch = true;
+            }
+            if (Object.keys(er).length) en.read = er;
+        }
+        const np = obj(nt.prog);
+        if (np) {
+            const DP = N.prog = obj(N.prog) || {}, ep = {};
+            for (const id in np) {
+                const v = np[id];
+                if (!id || id.length > 64 || !Array.isArray(v)) continue;
+                const f = Math.max(0, Math.min(1, +v[0] || 0)), t = +v[1] || 0, cur = DP[id];
+                if (cur && (t < (+cur[1] || 0) || (t === (+cur[1] || 0) && f <= (+cur[0] || 0)))) continue;
+                DP[id] = [f, t]; ep[id] = DP[id]; ch = true;
+            }
+            if (Object.keys(ep).length) en.prog = ep;
+        }
+        if (Object.keys(en).length) eff.notes = en;
+    }
+    /* watched lecture videos (e.g. EE 201 Watch Guide) */
+    const wt = obj(p.watch);
+    if (wt) {
+        const W = doc.watch = obj(doc.watch) || {}, ew = {};
+        for (const vid in wt) {
+            const v = wt[vid];
+            if (!vid || vid.length > 40 || !Array.isArray(v)) continue;
+            const t = +v[1] || 0, cur = W[vid];
+            if (cur && t <= (+cur[1] || 0)) continue;
+            W[vid] = [v[0] ? 1 : 0, t]; ew[vid] = W[vid]; ch = true;
+        }
+        if (Object.keys(ew).length) eff.watch = ew;
+    }
+    /* struck-out MCQ choices per question */
+    const st = obj(p.struck);
+    if (st) {
+        const S = doc.struck = obj(doc.struck) || {}, es = {};
+        for (const q in st) {
+            const e = obj(st[q]);
+            if (!qok(q) || !e || !obj(e.v)) continue;
+            const t = +e.ts || 0, cur = S[q];
+            if (cur && t <= (+cur.ts || 0)) continue;
+            if (JSON.stringify(e).length > 256) continue;
+            S[q] = { v: e.v, ts: t }; es[q] = S[q]; ch = true;
+        }
+        if (Object.keys(es).length) eff.struck = es;
+    }
+    /* active/paused mock exam run */
+    const mr = obj(p.mockRun);
+    if (mr && (mr.v === null || obj(mr.v)) && (+mr.ts || 0) > (+(doc.mockRun && doc.mockRun.ts) || 0) && JSON.stringify(mr).length < 60000) {
+        doc.mockRun = { v: mr.v, ts: +mr.ts }; eff.mockRun = doc.mockRun; ch = true;
     }
     /* finished mock exams: kept by id, newest 40 */
     const mk = obj(p.mocks);

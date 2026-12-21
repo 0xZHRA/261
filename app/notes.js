@@ -47,10 +47,10 @@
     };
     function readKey(c) { return 't261_read_' + c.id; }
     A.notesRead = function (c) { return A.lsGet(readKey(c), {}) || {}; };
-    function setRead(c, id, on) { var r = A.notesRead(c); if (on) r[id] = Date.now(); else delete r[id]; A.lsSet(readKey(c), r); }
+    function setRead(c, id, on) { var r = A.notesRead(c); if (on) r[id] = Date.now(); else delete r[id]; A.lsSet(readKey(c), r); if (A.store) A.store(c).setNoteRead(id, on); }
     function progKey(c) { return 't261_nprog_' + c.id; }
     A.notesProg = function (c) { return A.lsGet(progKey(c), {}) || {}; };
-    function setProg(c, id, f) { var m = A.notesProg(c); if ((m[id] || 0) >= f - .004) return; m[id] = Math.round(f * 1000) / 1000; A.lsSet(progKey(c), m); }
+    function setProg(c, id, f) { var m = A.notesProg(c); if ((m[id] || 0) >= f - .004) return; f = Math.round(f * 1000) / 1000; m[id] = f; A.lsSet(progKey(c), m); if (A.store) A.store(c).setNoteProg(id, f); }
     function chProg(c, id, read, prog) { return read[id] ? 1 : Math.min(.99, prog[id] || 0); }
     function lastKey(c) { return 't261_lastnote_' + c.id; }
     A.lastNote = function (c) { return A.lsGet(lastKey(c), null); };
@@ -59,7 +59,7 @@
     /* ---------- widgets and scripts carried over from the classic pages ---------- */
     var widgetsP = null, eeWgP = null;
     function widgets() { if (!widgetsP) widgetsP = A.load('COE202/js/interactive_widgets.js?v=2'); return widgetsP; }
-    function eeWatchGuide() { if (window.EE201WatchGuide) return Promise.resolve(); if (!eeWgP) eeWgP = A.load('app/notes/ee201/watch-guide.js?v=1').catch(function (e) { eeWgP = null; throw e; }); return eeWgP; }
+    function eeWatchGuide() { if (window.EE201WatchGuide) return Promise.resolve(); if (!eeWgP) eeWgP = A.load('app/notes/ee201/watch-guide.js?v=2').catch(function (e) { eeWgP = null; throw e; }); return eeWgP; }
     function runScript(src) {
         return new Promise(function (res) {
             var s = doc.createElement('script'); s.src = src + '?v=' + V + '&r=' + Date.now(); s.onload = s.onerror = function () { s.remove(); res(); };
@@ -198,7 +198,22 @@
             A.ui.stagger(shown.slice(0, 18));
         });
         A.ui.stagger(h.querySelectorAll('.book-cover, .toc-h, .toc-gh, .toc-row'));
-        A.view = { name: 'notes-lib' };
+        function onNotes(ev) {
+            if (!ev || ev.course !== c.id || !ev.remote) return;
+            var rd = A.notesRead(c), pg2 = A.notesProg(c), nr = list.filter(function (x) { return rd[x.id]; }).length;
+            var tot = list.reduce(function (a, x) { return a + chProg(c, x.id, rd, pg2); }, 0), p = list.length ? Math.round(tot / list.length * 100) : 0;
+            var pm = h.querySelector('.bk-prog .meter i'); if (pm) pm.style.width = p + '%';
+            var ps = h.querySelector('.bk-prog small'); if (ps) ps.textContent = (nr ? nr + ' of ' + list.length + ' finished · ' : '') + p + '% read';
+            A.$$('.toc-row', h).forEach(function (row) {
+                var href = row.getAttribute('href') || '', id = href.split('/').pop(), f = chProg(c, id, rd, pg2), dn = f >= 1, p1 = Math.round(f * 100);
+                var st = dn ? 'read' : f > .02 ? 'started' : 'unread';
+                row.classList.remove('read', 'started', 'unread'); row.classList.add(st); row.dataset.state = st;
+                var bi = row.querySelector('.toc-bar i'); if (bi) bi.style.width = p1 + '%';
+                var stEl = row.querySelector('.toc-st'); if (stEl) stEl.innerHTML = dn ? I('check') + 'Read' : (row.classList.contains('cur') ? 'Continue' : f > .02 ? p1 + '%' : 'New');
+            });
+        }
+        A.on('notes', onNotes);
+        A.view = { name: 'notes-lib', destroy: function () { A.off('notes', onNotes); } };
     }
 
     /* ---------- reader ---------- */
@@ -429,10 +444,16 @@
                 return;
             }
         });
+        function onNotes(ev) {
+            if (!ev || ev.course !== c.id || !ev.remote) return;
+            var mk = h.querySelector('[data-mark]'); if (mk) mk.classList.toggle('on', !!A.notesRead(c)[ch.id]);
+            var nl = h.querySelector('.nside-list'); if (nl) nl.innerHTML = chapterList(ch.id);
+        }
+        A.on('notes', onNotes);
         A.view = {
             name: 'notes',
             onScroll: onScroll,
-            destroy: function () { alive = false; if (io) io.disconnect(); if (ro) ro.disconnect(); root.classList.remove('nside-off'); },
+            destroy: function () { alive = false; A.off('notes', onNotes); if (io) io.disconnect(); if (ro) ro.disconnect(); root.classList.remove('nside-off'); },
             keys: function (e) {
                 var k = e.key, lk = k.length === 1 ? k.toLowerCase() : k;
                 if (e.shiftKey) return false;
