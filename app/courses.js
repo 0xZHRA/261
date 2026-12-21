@@ -87,30 +87,44 @@
     }
 
     /* ---------- EE 201 ---------- */
-    var EE_CH = { '4': 'Chapter 4 · Circuit Analysis Techniques', '6': 'Chapter 6 · Inductance, Capacitance and Mutual Inductance', '7': 'Chapter 7 · First-Order RL and RC Circuits',
-        '9': 'Chapter 9 · Sinusoidal Steady-State Analysis', '10': 'Chapter 10 · Sinusoidal Steady-State Power' };
-    function eeSrc(t) {
-        if (/Syllabus Suggested/i.test(t)) return 'T261 Syllabus Suggested';
-        if (/Homework/i.test(t)) return 'T261 Homeworks (HW3–HW4)';
-        if (/Textbook|Nilsson/i.test(t)) return 'Textbook Examples';
-        return 'Official Exams (2020–2026)';
+    var EE_CH = {
+        '1': 'Chapter 1–3 & 4.1–4.8 · Basic Laws, Nodal & Mesh',
+        '4': 'Chapter 4 · Circuit Analysis Techniques',
+        '6': 'Chapter 6 · Inductance, Capacitance and Mutual Inductance',
+        '7': 'Chapter 7 · First-Order RL and RC Circuits',
+        '9': 'Chapter 9 · Sinusoidal Steady-State Analysis',
+        '10': 'Chapter 10 · Sinusoidal Steady-State Power'
+    };
+    function eeSrcMeta(q) {
+        var t = String(q.term || ''), st = String(q.source_type || '');
+        if (/^261_HW(\d+)/.test(t)) {
+            var n = t.match(/^261_HW(\d+)/)[1];
+            return { key: 'T261_HW' + n, label: 'HW ' + n + ' · Term 261 Solution', group: 'Term 261 Homeworks' };
+        }
+        if (/Syllabus Suggested/i.test(st) || t === '261_SYL')
+            return { key: 'T261_SYL', label: 'T261 Syllabus Suggested (Ch 9–10)', group: 'Textbook & Syllabus' };
+        if (/Textbook|Nilsson/i.test(st) || t === 'TB')
+            return { key: 'TB_EX', label: 'Textbook Worked Examples & Problems', group: 'Textbook & Syllabus' };
+        if (/Final|Midterm/i.test(st) || /_FIN$|_MT$/.test(t))
+            return { key: 'OFFICIAL_FINAL_MT', label: 'Official Finals & Midterms (2020–2025)', group: 'Official Exams' };
+        return { key: 'OFFICIAL_M2', label: 'Official Major & Exam 1 Papers', group: 'Official Exams' };
     }
     function ee(bank, topics, dir) {
         var views = {}; (topics || []).forEach(function (t) { views[t.view_id] = t; });
         return bank.map(function (q) {
             var v = views[q.view_id] || {};
-            var ch = String(q.section).split('.')[0];
+            var ch = q.view_id === 'v0' ? '1' : String(q.section).split('.')[0];
             var choices = q.choices || [];
             var mcq = q.format !== 'written' && choices.length;
-            var srcKey = eeSrc(q.source_type);
+            var sm = eeSrcMeta(q);
             var tags = [];
             if (ch === '9' || ch === '10') tags.push('Core 60%: Ch 9 & Ch 10');
-            else tags.push('Review 40%: Ch 4, 6 & 7');
+            else tags.push('Review 40%: Ch 1–7');
             if (q.is_syllabus_suggested || /^261_HW/.test(q.term || '')) tags.push('Must-Do: T261 Syllabus & HW');
-            if (srcKey === 'Official Exams (2020–2026)') tags.push('Official Exams');
+            if (sm.group === 'Official Exams') tags.push('Official Exams');
             var fig = q.figure ? dir + q.figure : '';
             return {
-                id: q.id, n: String(q.number || ''), src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: srcKey,
+                id: q.id, n: String(q.number || ''), src: (q.term ? 'T' + q.term + ' · ' : '') + q.source_type, srcKey: sm.key, srcLabel: sm.label, srcGroup: sm.group,
                 sec: q.view_id, secLabel: q.section, secTitle: (v.title || q.topic).replace(/\s*\(Written Slot \d\)\s*/, ''),
                 topicKey: ch, topicTitle: EE_CH[ch] || 'Chapter ' + ch, tag: q.topic || '',
                 html: q.question + (fig ? '<figure class="m2-fig"><img src="' + fig + '" alt="Circuit for ' + A.esc(q.id) + '" loading="lazy"></figure>' : ''),
@@ -158,13 +172,13 @@
         { id: 'EE201', slug: 'ee201', key: 'ee', code: 'EE 201', short: 'EE', name: 'Electric Circuits', desc: '19 lessons + Eng. Karim Watch Guide · Final Exam bank (Ch 4, 6, 7, 9, 10) · mock exams & study files',
           bankLabel: 'Final Exam bank', dir: 'EE201/', gate: false,
           keys: { progress: 'ee201_progress_v1_', bookmarks: 'ee201_bookmarks_v1_', cloud: 'ee201_user_', sim: '' },
-          load: function () { return A.load('EE201/ee201_exam2_bank.js?v=4').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
+          load: function () { return A.load('EE201/ee201_exam2_bank.js?v=5').then(function () { return ee(window.EE201_BANK, window.EE201_TOPICS, 'EE201/'); }); },
           examSets: [
-              { key: 'all', label: 'All Final scope', hint: 'Ch 4, 6, 7, 9, 10 (no Ch 8)', secs: null },
+              { key: 'all', label: 'All Final scope', hint: 'Ch 1–7, 9, 10 (no Ch 8)', secs: null },
               { key: 'post_m2', label: 'Core 60%: Ch 9 & 10', hint: 'Phasors, Ideal Xfmr, AC Power', secs: ['v15','v16','v17','v18','v19','v20'] },
-              { key: 'pre_m2', label: 'Review 40%: Ch 4, 6, 7', hint: 'Theorems, L/C, Mutual, RL/RC', secs: ['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'] }
+              { key: 'pre_m2', label: 'Review 40%: Ch 1–7', hint: 'Laws, Nodal/Mesh, L/C, RL/RC', secs: ['v0','v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'] }
           ],
-          intro: 'Term 261 Final Exam bank (206 verified questions): 26 syllabus suggested textbook problems (Ch 9–10), T261 HW3–HW4, and recent official exams (2020–2026). Ch 8, linear transformers, PF correction, and quizzes are excluded.',
+          intro: 'Term 261 Final Exam bank (222 verified questions): 26 syllabus suggested textbook problems (Ch 9–10), T261 HW1–HW5 (HW1 P2–P5, HW2–HW5 complete), textbook examples, and recent official exams (2020–2025). Ch 8, linear transformers, PF correction, and quizzes are excluded.',
           notes: true, papers: [
             ['Final Exam Brief', 'EE 201 (261) Course Syllabus', 'EE201/files/EE201_261_Course_Syllabus.pdf'],
             ['Final Exam Brief', 'Term 261 Final Exam Format & Exclusions (.md)', 'EE201/files/EE201_Final_Exam_Format.md'],
@@ -229,7 +243,7 @@
                 tmap[q.topicKey].n++;
                 if (!secMap[q.sec]) { secMap[q.sec] = { key: q.sec, label: q.secLabel || q.sec, title: q.secTitle, topic: q.topicKey, n: 0 }; tmap[q.topicKey].secs.push(secMap[q.sec]); }
                 secMap[q.sec].n++;
-                if (!smap[q.srcKey]) { smap[q.srcKey] = { key: q.srcKey, label: q.src, group: q.srcGroup || '', n: 0 }; srcs.push(smap[q.srcKey]); }
+                if (!smap[q.srcKey]) { smap[q.srcKey] = { key: q.srcKey, label: q.srcLabel || q.src, group: q.srcGroup || '', n: 0 }; srcs.push(smap[q.srcKey]); }
                 smap[q.srcKey].n++;
                 (q.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; });
             });
@@ -238,6 +252,15 @@
             topics.sort(function (a, b) { return cmp(a.key, b.key); });
             topics.forEach(function (t) { t.secs.sort(function (a, b) { return cmp(a.label, b.label); }); });
             if (c.id === 'MATH201' || c.id === 'COE202') srcs.sort(function (a, b) { return cmp(b.key, a.key); });
+            else if (c.id === 'EE201') {
+                var eeGrpOrd = { 'Term 261 Homeworks': 0, 'Textbook & Syllabus': 1, 'Official Exams': 2 };
+                var eeSrcOrd = { 'T261_HW1': 1, 'T261_HW2': 2, 'T261_HW3': 3, 'T261_HW4': 4, 'T261_HW5': 5, 'T261_SYL': 10, 'TB_EX': 11, 'OFFICIAL_FINAL_MT': 20, 'OFFICIAL_M2': 21 };
+                srcs.sort(function (a, b) {
+                    var gd = (eeGrpOrd[a.group] != null ? eeGrpOrd[a.group] : 9) - (eeGrpOrd[b.group] != null ? eeGrpOrd[b.group] : 9);
+                    if (gd) return gd;
+                    return (eeSrcOrd[a.key] != null ? eeSrcOrd[a.key] : 99) - (eeSrcOrd[b.key] != null ? eeSrcOrd[b.key] : 99);
+                });
+            }
             c.topics = topics; c.secs = secMap; c.srcs = srcs;
             /* papers grouped by exam (Final exams, Major 2 exams ...) when the course labels them */
             var sg = {}; c.srcGroups = [];

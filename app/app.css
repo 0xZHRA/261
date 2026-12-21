@@ -760,6 +760,9 @@ html[data-dark="1"] .sheet-preview { background: #26272c; }
 .rich .q-table-cap, .rich .q-fig-cap { display: block; margin: .3em 0; color: var(--ink-3); font-size: .85em; font-family: var(--f-ui); }
 .rich .q-table-pair, .rich .q-table-row, .rich .q-export-grid { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
 .rich .q-blank { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--ink-3); }
+.rich .q-parts { list-style: none; padding: 0; margin: .65em 0 .1em; display: grid; gap: 7px; }
+.rich .q-parts li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; align-items: baseline; margin: 0; padding: 7px 11px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); }
+.rich .q-part-lbl { font: 700 .88em var(--f-mono); color: var(--hue); white-space: nowrap; }
 .rich figure, .rich .m2-fig { margin: .9em 0; text-align: center; }
 .rich .m2-key-ans { margin: 0 0 .5em; padding: 10px 14px; border-radius: var(--r-sm); background: var(--ok-soft); color: var(--ink); font-family: var(--f-ui); }
 .rich .m2-key-ans strong:first-child { color: var(--ok); }
