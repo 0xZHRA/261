@@ -1336,9 +1336,6 @@
                     (a ? '' : ' Create an account to keep it on every device.') + '</small>' +
                     (!a && OLD ? '<button type="button" class="btn sm primary" data-usecode>' + A.icon('user') + 'Use the name ' + A.esc(OLD) + '</button>' : '') + '</div></div>';
             }
-            if (c) h += '<div class="psec"><div class="lbl">' + A.esc(c.code) + ' progress</div><p class="muted acct-p">Clears your answers in this course' + (a ? ' on every device' : '') + '. Saved questions and mock results stay.</p><button type="button" class="btn" data-resetc>' + A.icon('reset') + 'Reset ' + A.esc(c.code) + ' answers</button></div>';
-            h += '<div class="psec"><div class="lbl">Backup</div><p class="muted acct-p">A file with every answer, saved question and mock result in all courses. Restoring adds it to what is already here.</p>' +
-                '<div class="acct-acts"><button type="button" class="btn" data-export>' + A.icon('down') + 'Download backup</button><button type="button" class="btn" data-import>' + A.icon('up') + 'Restore from file</button></div><input type="file" accept="application/json,.json" data-file hidden></div>';
             if (a) h += '<div class="psec"><div class="lbl">Delete</div><p class="muted acct-p">Deletes the account and its synced copy right away. Your progress stays on this device.</p><button type="button" class="btn danger" data-del>' + A.icon('x') + 'Delete account now</button></div>';
             var keep = {}, f0 = body.querySelector('.acct-form');
             if (f0) { keep.u = f0.u.value; keep.p = f0.p.value; }
@@ -1397,18 +1394,6 @@
                     A.deleteAccount().then(function () { draw(); A.toast('Account deleted. Your progress stays on this device.'); if (A.route && A.route.page === 'home') A.render(); }, function (err) { A.toast(err.message); });
                 });
             }
-            else if (b.hasAttribute('data-resetc') && c) {
-                A.confirm('Reset ' + c.code + ' answers?', 'Every answer in this course is cleared' + (A.account() ? ' here and on your other devices' : '') + '. This cannot be undone.', 'Reset answers', true).then(function (ok) {
-                    if (!ok) return; A.store(c).clearAll(); A.closeLayer(); A.toast(c.code + ' answers reset', 'reset'); A.render();
-                });
-            }
-            else if (b.hasAttribute('data-export')) { A.toast('Saved ' + A.exportProgress(), 'down'); }
-            else if (b.hasAttribute('data-import')) body.querySelector('[data-file]').click();
-        });
-        body.addEventListener('change', function (e) {
-            if (!e.target.matches('[data-file]') || !e.target.files[0]) return;
-            A.importProgress(e.target.files[0]).then(function (n) { A.toast('Backup restored' + (n ? ': ' + n + ' answers added' : ''), 'check'); if (A.render) A.render(); }, function (err) { A.toast(err instanceof SyntaxError ? 'That file is not a 261 progress backup.' : err.message); });
-            e.target.value = '';
         });
         draw();
         if (opts.focus !== false) setTimeout(function () { var u = body.querySelector('input[name="u"]'); if (u) u.focus({ preventScroll: true }); }, 60);
