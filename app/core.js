@@ -342,23 +342,6 @@
         A.lsSet('t261_name_seed', 1);
         if (!A.prefs.name) { A.prefs.name = OLD.toUpperCase(); A.lsSet(PREF_KEY, A.prefs); }
     }
-    /* how much of the old code's progress is in this browser's copy now */
-    A.legacyReport = function () {
-        if (!OLD) return null;
-        var out = { code: OLD.toUpperCase(), total: 0, here: 0, cleared: 0, courses: [] };
-        (A.COURSES || []).forEach(function (c) {
-            var old = A.lsGet(c.keys.progress + OLD, null); if (!old || typeof old !== 'object') return;
-            var S = A.store(c), ids = Object.keys(old), here = 0, cleared = 0;
-            ids.forEach(function (q) {
-                if (S.progress[q]) here++;
-                else { var t = tsOf(old[q]); if (t <= S.meta.resetAt || t <= (S.meta.del[q] || 0)) cleared++; }
-            });
-            out.total += ids.length; out.here += here; out.cleared += cleared;
-            if (ids.length) out.courses.push({ code: c.code, total: ids.length, here: here, cleared: cleared });
-        });
-        return out;
-    };
-    var KV_BASE = 'https://kvdb.io/Vc3nLuNA8mMdWRX5VSH33j/';
     function seedLocal(course) {
         var k = course.keys;
         try { if (localStorage.getItem(k.progress + NS) !== null) return; } catch (e) { return; }
@@ -827,7 +810,6 @@
     };
     A.logout = function () { var p = api('POST', '/v1/logout').catch(function () {}); Sync.stop(); setAccount(null); return p; };
     A.extendAccount = function (weeks) { return api('POST', '/v1/extend', { weeks: weeks }).then(function (j) { updateAccount(j.account); return j.account; }); };
-    A.deleteAccount = function () { return api('DELETE', '/v1/account').then(function () { Sync.stop(); setAccount(null); }); };
     A.acctNote = function (v) { if (v !== undefined) A.lsSet(NOTE_KEY, v); return A.lsGet(NOTE_KEY, ''); };
     /* days until expiry, and whether extending is open */
     A.acctTime = function (a) {
@@ -835,38 +817,6 @@
         if (a.permanent || a.expiresAt === 0) return { permanent: true, left: Infinity, days: Infinity, canExtend: false, from: 0 };
         var now = Date.now(), left = a.expiresAt - now;
         return { left: left, days: Math.max(0, Math.ceil(left / 864e5)), canExtend: now >= a.extendFrom, from: a.extendFrom };
-    };
-
-    /* ---------------- backup file ---------------- */
-    A.exportProgress = function () {
-        allStores();
-        var out = { app: 't261', version: 1, exported: Date.now(), prefs: { v: A.syncedPrefs(), ts: A.prefsTs() }, courses: {} };
-        A.COURSES.forEach(function (c) { var S = A.store(c); out.courses[c.id] = { progress: S.progress, saved: Array.from(S.saved), meta: S.meta, mocks: S.mocks }; });
-        var d = new Date(), name = 't261-progress-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json';
-        var url = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
-        var a = doc.createElement('a'); a.href = url; a.download = name; doc.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        return name;
-    };
-    A.importProgress = function (file) {
-        return file.text().then(function (t) {
-            var d = JSON.parse(t);
-            if (!d || d.app !== 't261' || !d.courses) throw new Error('That file is not a 261 progress backup.');
-            allStores();
-            var n = 0;
-            A.COURSES.forEach(function (c) {
-                var x = d.courses[c.id]; if (!x) return;
-                var S = A.store(c), before = Object.keys(S.progress).length, mk = {};
-                (x.mocks || []).forEach(function (m) { if (m && m.id != null) mk[m.id] = m; });
-                (x.mocks || []).forEach(function (m) { if (m && m.id != null && !S.mocks.some(function (y) { return y.id === m.id; })) { S.newMocks = S.newMocks || {}; S.newMocks[m.id] = 1; } });
-                S.merge({ progress: x.progress || {}, meta: x.meta || {}, bookmarks: x.saved || [], mocks: mk }, true);
-                if (cloudOn()) { S.full = true; S.schedule(); }
-                n += Math.max(0, Object.keys(S.progress).length - before);
-            });
-            if (d.prefs && d.prefs.v && (+d.prefs.ts || 0) > A.prefsTs()) A.adoptPrefs(d.prefs.v, +d.prefs.ts);
-            A.emit('progress');
-            return n;
-        });
     };
 
     /* ---------------- maths ---------------- */
@@ -1047,13 +997,6 @@
                 '<p class="set-note">Drag to reorder, here or right in the sidebar. The order sets the home page, the sidebar and Alt 1 to ' + on.length + '. Archived courses leave the home page and sidebar; search still finds them.</p>' +
                 ((A.prefs.order || []).length || hid.length ? '<button type="button" class="btn sm ghost" data-corder-reset>' + ic('reset') + 'Default order, nothing archived</button>' : '');
         }
-        function legacyHTML() {
-            var lg = A.legacyReport && A.legacyReport();
-            if (!lg || !lg.total) return '';
-            var all = lg.here + lg.cleared >= lg.total;
-            return '<div class="legacy"><span class="ic">' + ic(all ? 'check' : 'clock') + '</span><div><b>' + (all ? 'Your ' + esc(lg.code) + ' progress is all here' : lg.here + ' of ' + lg.total + ' ' + esc(lg.code) + ' answers are here') + '</b><small>' +
-                lg.here + ' answers saved under the old code ' + esc(lg.code) + ' are in this browser' + (lg.cleared ? ', and ' + lg.cleared + ' were cleared later by a reset' : '') + ': ' + lg.courses.map(function (x) { return esc(x.code) + ' ' + x.here; }).join(' · ') + '.</small></div></div>';
-        }
         function draw() {
             var p = A.prefs, acct = A.account && A.account();
             var reduce = reduceMQ && reduceMQ.matches;
@@ -1122,7 +1065,7 @@
 
                 '<section class="set-sec" id="set-you">' + head('you', 'You', 'user', 'Your name and your account.') +
                 '<label class="fld"><span>Display name</span><input class="input" data-name maxlength="24" autocomplete="nickname" placeholder="' + (acct ? esc(acct.username) : 'For example Sara') + '" value="' + esc(p.name) + '"></label>' +
-                '<p class="set-note">Shown on the home page and in the sidebar' + (acct ? ', and synced with your account' : '') + '.</p>' + legacyHTML() +
+                '<p class="set-note">Shown on the home page and in the sidebar' + (acct ? ', and synced with your account' : '') + '.</p>' +
                 '<button type="button" class="btn" data-open-acct style="margin-top:12px">' + ic('user') + (acct ? 'Account: ' + esc(acct.username) : 'Account and sync') + '</button></section>';
             var cs = body.querySelector('[data-corder]');
             if (cs && A.ui) A.ui.sortable(cs, '.corder-row', { axis: 'y', onDrop: function (ids) { reorder(ids); } });
@@ -1335,15 +1278,6 @@
                     '<button class="btn primary acct-go" type="submit">' + (mode === 'new' ? 'Create account' : 'Sign in') + '</button>' +
                     '<p class="muted acct-fine">No email needed. There is no password reset, so keep your password somewhere safe.</p></form>';
             }
-            var lg = A.legacyReport && A.legacyReport();
-            if (lg && lg.total) {
-                var all = lg.here + lg.cleared >= lg.total;
-                h += '<div class="legacy"><span class="ic">' + A.icon(all ? 'check' : 'clock') + '</span><div><b>' + (all ? 'Your ' + A.esc(lg.code) + ' progress is all here' : lg.here + ' of ' + lg.total + ' ' + A.esc(lg.code) + ' answers are here') + '</b><small>' +
-                    lg.here + ' answers from the old code ' + A.esc(lg.code) + ' are in this browser' + (lg.cleared ? ' (' + lg.cleared + ' more were cleared later by a reset)' : '') + ': ' + lg.courses.map(function (x) { return A.esc(x.code) + ' ' + x.here; }).join(' · ') + '.' +
-                    (a ? '' : ' Create an account to keep it on every device.') + '</small>' +
-                    (!a && OLD ? '<button type="button" class="btn sm primary" data-usecode>' + A.icon('user') + 'Use the name ' + A.esc(OLD) + '</button>' : '') + '</div></div>';
-            }
-            if (a && !t.permanent) h += '<div class="psec"><div class="lbl">Delete</div><p class="muted acct-p">Deletes the account and its synced copy right away. Your progress stays on this device.</p><button type="button" class="btn danger" data-del>' + A.icon('x') + 'Delete account now</button></div>';
             var keep = {}, f0 = body.querySelector('.acct-form');
             if (f0) { keep.u = f0.u.value; keep.p = f0.p.value; }
             body.innerHTML = h;
@@ -1377,13 +1311,6 @@
             var b = e.target.closest('button'); if (!b || b.disabled) return;
             var c = A.route && A.route.course;
             if (b.dataset.mode) { mode = b.dataset.mode; draw(); var u = body.querySelector('input[name="u"]'); if (u) u.focus(); }
-            else if (b.hasAttribute('data-usecode')) {
-                mode = 'new'; draw();
-                var fu = body.querySelector('input[name="u"]'), fp = body.querySelector('input[name="p"]');
-                if (fu) { fu.value = OLD; fu.closest('.fld').classList.add('flash'); }
-                if (fp) fp.focus();
-                var fm = body.querySelector('.acct-form'); if (fm) fm.scrollIntoView({ block: 'nearest', behavior: A.motionOK() ? 'smooth' : 'auto' });
-            }
             else if (b.hasAttribute('data-rename')) { A.closeLayer(); setTimeout(function () { A.openSettings({ section: 'you' }); }, 60); }
             else if (b.dataset.weeks) { weeks = +b.dataset.weeks; A.$$('[data-weeks]', body).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
             else if (b.dataset.extw) { extW = +b.dataset.extw; draw(); }
@@ -1395,12 +1322,6 @@
             }
             else if (b.hasAttribute('data-sync')) { b.disabled = true; Sync.resync().then(function () { A.toast('Synced', 'cloud'); }, function (err) { A.toast(err.message || 'Could not sync'); }).then(function () { b.disabled = false; }); }
             else if (b.hasAttribute('data-out')) { A.logout(); draw(); A.toast('Signed out. Your progress stays on this device.'); if (A.route && A.route.page === 'home') A.render(); }
-            else if (b.hasAttribute('data-del')) {
-                A.confirm('Delete your account now?', 'The account and its synced copy are deleted right away. Your progress stays on this device. This cannot be undone.', 'Delete account', true).then(function (ok) {
-                    if (!ok) return;
-                    A.deleteAccount().then(function () { draw(); A.toast('Account deleted. Your progress stays on this device.'); if (A.route && A.route.page === 'home') A.render(); }, function (err) { A.toast(err.message); });
-                });
-            }
         });
         draw();
         if (opts.focus !== false) setTimeout(function () { var u = body.querySelector('input[name="u"]'); if (u) u.focus({ preventScroll: true }); }, 60);
