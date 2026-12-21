@@ -832,6 +832,7 @@
     /* days until expiry, and whether extending is open */
     A.acctTime = function (a) {
         a = a || A.account(); if (!a) return null;
+        if (a.permanent || a.expiresAt === 0) return { permanent: true, left: Infinity, days: Infinity, canExtend: false, from: 0 };
         var now = Date.now(), left = a.expiresAt - now;
         return { left: left, days: Math.max(0, Math.ceil(left / 864e5)), canExtend: now >= a.extendFrom, from: a.extendFrom };
     };
@@ -1282,6 +1283,7 @@
         return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     };
     A.leftText = function (t) {
+        if (t.permanent) return 'Permanent';
         if (t.left <= 0) return 'Expired';
         if (t.left < 36e5) return 'Less than an hour left';
         if (t.left < 864e5) return Math.ceil(t.left / 36e5) + ' hours left';
@@ -1299,19 +1301,24 @@
         function wk(n) { return n + (n > 1 ? ' weeks' : ' week'); }
         function seg(attr, cur) { return '<div class="seg small acct-weeks" role="group">' + WEEKS.map(function (n) { return '<button type="button" data-' + attr + '="' + n + '" aria-pressed="' + (n === cur) + '">' + wk(n) + '</button>'; }).join('') + '</div>'; }
         function draw() {
-            var a = A.account(), c = A.route && A.route.course, h = '';
+            var a = A.account(), c = A.route && A.route.course, h = '', t = a ? A.acctTime(a) : null;
             if (a) {
-                var t = A.acctTime(a), total = Math.max(1, a.expiresAt - a.createdAt), frac = Math.max(0, Math.min(1, t.left / total));
+                var total = Math.max(1, a.expiresAt - a.createdAt), frac = t.permanent ? 1 : Math.max(0, Math.min(1, t.left / total));
                 h += '<div class="acct-card"><div class="mark acct-av">' + A.esc(a.username.slice(0, 2).toUpperCase()) + '</div><div class="acct-id"><b>' + A.esc(a.username) + '</b>' +
                     '<span class="acct-st" data-state="' + Sync.state + '"><i></i>' + A.esc(A.syncText()) + '</span></div></div>' +
-                    '<div class="psec"><div class="lbl">Account time</div><div class="acct-exp' + (t.canExtend ? ' soon' : '') + '">' +
-                    '<div class="acct-exp-top"><b>' + A.leftText(t) + '</b><span>Ends ' + A.esc(A.fmtWhen(a.expiresAt)) + '</span></div>' +
-                    '<div class="acct-bar"><i style="width:' + (frac * 100).toFixed(1) + '%"></i></div>' +
-                    (t.canExtend
-                        ? '<p>Extend it now, or the account and its synced copy are deleted the moment it ends. Your progress stays on each device.</p>' + seg('extw', extW) +
-                          '<button type="button" class="btn primary" data-extend style="margin-top:12px">' + A.icon('clock') + 'Extend by ' + wk(extW) + '</button>'
-                        : '<p>You can extend it from ' + A.esc(A.fmtWhen(t.from)) + ', in its last 3 days. If it is not extended, it is deleted when it ends. Your progress stays on each device.</p>') +
-                    '</div></div>' +
+                    (t.permanent
+                        ? '<div class="psec"><div class="lbl">Account</div><div class="acct-exp">' +
+                          '<div class="acct-exp-top"><b>Permanent</b><span>Admin · Never expires</span></div>' +
+                          '<div class="acct-bar"><i style="width:100%"></i></div>' +
+                          '<p>This admin account stays active permanently across all your devices.</p></div></div>'
+                        : '<div class="psec"><div class="lbl">Account time</div><div class="acct-exp' + (t.canExtend ? ' soon' : '') + '">' +
+                          '<div class="acct-exp-top"><b>' + A.leftText(t) + '</b><span>Ends ' + A.esc(A.fmtWhen(a.expiresAt)) + '</span></div>' +
+                          '<div class="acct-bar"><i style="width:' + (frac * 100).toFixed(1) + '%"></i></div>' +
+                          (t.canExtend
+                              ? '<p>Extend it now, or the account and its synced copy are deleted the moment it ends. Your progress stays on each device.</p>' + seg('extw', extW) +
+                                '<button type="button" class="btn primary" data-extend style="margin-top:12px">' + A.icon('clock') + 'Extend by ' + wk(extW) + '</button>'
+                              : '<p>You can extend it from ' + A.esc(A.fmtWhen(t.from)) + ', in its last 3 days. If it is not extended, it is deleted when it ends. Your progress stays on each device.</p>') +
+                          '</div></div>') +
                     '<div class="acct-acts"><button type="button" class="btn" data-sync>' + A.icon('cloud') + 'Sync now</button><button type="button" class="btn" data-out>' + A.icon('lock') + 'Sign out on this device</button></div>';
             } else {
                 var nm = A.prefs.name;
@@ -1336,7 +1343,7 @@
                     (a ? '' : ' Create an account to keep it on every device.') + '</small>' +
                     (!a && OLD ? '<button type="button" class="btn sm primary" data-usecode>' + A.icon('user') + 'Use the name ' + A.esc(OLD) + '</button>' : '') + '</div></div>';
             }
-            if (a) h += '<div class="psec"><div class="lbl">Delete</div><p class="muted acct-p">Deletes the account and its synced copy right away. Your progress stays on this device.</p><button type="button" class="btn danger" data-del>' + A.icon('x') + 'Delete account now</button></div>';
+            if (a && !t.permanent) h += '<div class="psec"><div class="lbl">Delete</div><p class="muted acct-p">Deletes the account and its synced copy right away. Your progress stays on this device.</p><button type="button" class="btn danger" data-del>' + A.icon('x') + 'Delete account now</button></div>';
             var keep = {}, f0 = body.querySelector('.acct-form');
             if (f0) { keep.u = f0.u.value; keep.p = f0.p.value; }
             body.innerHTML = h;

@@ -69,7 +69,8 @@ async function over(env, k, max) {
 }
 const ipKey = (req) => sha('ip|' + (req.headers.get('CF-Connecting-IP') || 'local'));
 
-const pub = (a) => ({ username: a.username, createdAt: a.created_at, expiresAt: a.expires_at, extendFrom: a.expires_at - EXTEND_WINDOW, maxWeeks: MAX_WEEKS });
+const isPerm = (a) => +a.expires_at === 0;
+const pub = (a) => ({ username: a.username, createdAt: a.created_at, expiresAt: a.expires_at, permanent: isPerm(a), extendFrom: isPerm(a) ? 0 : a.expires_at - EXTEND_WINDOW, maxWeeks: MAX_WEEKS });
 const room = (env, id) => env.ROOM.get(env.ROOM.idFromName(id));
 
 async function newSession(env, accountId) {
@@ -98,7 +99,7 @@ async function auth(req, env, ctx) {
     const th = await sha(t);
     const a = await env.DB.prepare('SELECT a.* FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.token_hash = ?').bind(th).first();
     if (!a) return null;
-    if (a.expires_at <= Date.now()) { ctx.waitUntil(removeAccount(env, a.id).catch(() => {})); return { expired: true }; }
+    if (!isPerm(a) && a.expires_at <= Date.now()) { ctx.waitUntil(removeAccount(env, a.id).catch(() => {})); return { expired: true }; }
     a.th = th;
     return a;
 }
@@ -112,7 +113,7 @@ async function signup(req, env) {
     if (!(weeks >= 1 && weeks <= MAX_WEEKS)) return fail(400, 'weeks', 'Pick 1 to ' + MAX_WEEKS + ' weeks.');
     const now = Date.now();
     const old = await env.DB.prepare('SELECT id, expires_at FROM accounts WHERE username = ?').bind(username).first();
-    if (old && old.expires_at > now) return fail(409, 'taken', 'That username is taken. Pick another one.');
+    if (old && (isPerm(old) || old.expires_at > now)) return fail(409, 'taken', 'That username is taken. Pick another one.');
     if (old) await removeAccount(env, old.id);
     const ip = await ipKey(req);
     if (await over(env, 'su:' + ip, 20)) return fail(429, 'rate', 'Too many new accounts from this network today. Try again tomorrow.');
@@ -137,7 +138,7 @@ async function login(req, env) {
     const ip = await ipKey(req), uk = 'lu:' + username, ik = 'li:' + ip;
     if ((await over(env, uk, 10)) || (await over(env, ik, 60))) return fail(429, 'rate', 'Too many tries. Wait 15 minutes, then try again.');
     let a = await env.DB.prepare('SELECT * FROM accounts WHERE username = ?').bind(username).first();
-    if (a && a.expires_at <= Date.now()) { await removeAccount(env, a.id); a = null; }
+    if (a && !isPerm(a) && a.expires_at <= Date.now()) { await removeAccount(env, a.id); a = null; }
     if (!a || !same(await sha(a.salt + ':' + key), a.hash)) {
         await hit(env, uk, 15 * MIN); await hit(env, ik, 15 * MIN);
         return fail(401, 'login', 'Wrong username or password. Accounts are deleted when they expire.');
@@ -146,6 +147,7 @@ async function login(req, env) {
 }
 
 async function extend(req, env, a) {
+    if (isPerm(a)) return json({ account: pub(a) });
     const b = await readBody(req), weeks = Math.floor(+b.weeks), now = Date.now();
     if (!(weeks >= 1 && weeks <= MAX_WEEKS)) return fail(400, 'weeks', 'Pick 1 to ' + MAX_WEEKS + ' weeks.');
     if (now < a.expires_at - EXTEND_WINDOW) return fail(409, 'early', 'You can extend in the last 3 days before the account expires.');
@@ -193,7 +195,7 @@ async function route(req, env, ctx) {
     }
     if (p === '/v1/extend' && m === 'POST') return extend(req, env, a);
     if (p === '/v1/logout' && m === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(a.th).run(); return json({ ok: true }); }
-    if (p === '/v1/account' && m === 'DELETE') { await removeAccount(env, a.id); return json({ ok: true }); }
+    if (p === '/v1/account' && m === 'DELETE') { if (isPerm(a)) return fail(403, 'permanent', 'This admin account cannot be deleted.'); await removeAccount(env, a.id); return json({ ok: true }); }
     return fail(404, 'route', 'Not found.');
 }
 
@@ -215,7 +217,7 @@ export default {
     /* every minute: delete expired accounts with their data, and old rate-limit rows */
     async scheduled(ev, env, ctx) {
         const now = Date.now();
-        const { results } = await env.DB.prepare('SELECT id FROM accounts WHERE expires_at <= ? LIMIT 200').bind(now).all();
+        const { results } = await env.DB.prepare('SELECT id FROM accounts WHERE expires_at > 0 AND expires_at <= ? LIMIT 200').bind(now).all();
         for (const r of results || []) {
             try { await removeAccount(env, r.id); } catch (e) { console.log('cleanup failed', r.id, e && e.message); }
         }
